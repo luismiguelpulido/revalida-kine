@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reválida Kinesiología U. de Chile — Portal Maestro v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="setView('home')">
+        <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-black text-base shadow-sm">
+          RK
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold leading-tight">Reválida Kinesiología — U. de Chile</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Centro de Dominio y Micro-Apps Visuales</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="setView('home')" id="nav-home" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition">Inicio</button>
+        <button onclick="setView('review')" id="nav-review" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+          Repaso <span id="navReviewBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px]">0</span>
+        </button>
+        <button onclick="setView('simulacro')" id="nav-simulacro" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition">Simulacro</button>
+        <button onclick="detectFiles(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition" title="Escanear archivos nuevos en GitHub">↻</button>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition" title="Cambiar modo claro/oscuro">🌙</button>
+        <button onclick="openBackupModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 text-white text-xs font-bold shadow-sm transition">Respaldo</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="app" class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 fade-in"></main>
+
+  <!-- MODAL: PREPARAR PUNTO PENDIENTE -->
+  <div id="pendingModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="pmCode" class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
+          <h2 id="pmTitle" class="text-lg font-extrabold mt-2"></h2>
+        </div>
+        <button onclick="closePendingModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+        <p>Archivo esperado en tu repositorio GitHub:</p>
+        <code id="pmFile" class="inline-block font-mono font-bold text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded"></code>
+      </div>
+      <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-2.5">
+        <p class="text-xs font-bold text-sky-900 dark:text-sky-200">1. Copia este punto y pégalo en tu cuaderno de NotebookLM:</p>
+        <div id="pmPrompt" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 font-mono text-xs select-all"></div>
+        <button id="pmCopyBtn" onclick="copyPendingPrompt()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Copiar punto para NotebookLM</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">2. Pega el dossier en tu chat con Gemini para generar <span id="pmFile2" class="font-mono font-bold"></span> y súbelo a GitHub.</p>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURACIÓN HORIZONTE -->
+  <div id="horizonModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold">Horizonte y Repaso</h2>
+        <button onclick="closeHorizonModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Fecha estimada de referencia (editable)</label>
+          <input id="cfgTargetDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Solo referencia orientativa de ritmo semanal, sin alertas agresivas.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Días antes de marcar «Toca repasar» (temas dominados)</label>
+          <input id="cfgDecayDays" type="number" min="3" max="60" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer pt-1">
+          <input id="cfgShowHorizon" type="checkbox" class="rounded accent-sky-600 w-4 h-4" />
+          Mostrar tarjeta de horizonte y ritmo semanal en Inicio
+        </label>
+      </div>
+      <button onclick="saveHorizonSettings()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition">Guardar preferencias</button>
+    </div>
+  </div>
+
+  <!-- MODAL: RESPALDO -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 max-w-lg w-full p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">Respaldo y Sincronización</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Transfiere dominio, notas, checklists y banco de errores entre dispositivos</p>
+        </div>
+        <button onclick="closeBackupModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div id="backupFeedback" class="hidden p-3 rounded-xl text-xs font-bold border"></div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">1. Archivo JSON completo</div>
+        <div class="flex gap-2">
+          <button onclick="exportJsonBackup()" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Exportar .json</button>
+          <button onclick="document.getElementById('backupFileInput').click()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Importar .json</button>
+          <input id="backupFileInput" type="file" accept=".json" class="hidden" onchange="importJsonBackup(event)" />
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">2. Código Base64 rápido</div>
+        <div id="b64Preview" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] break-all max-h-20 overflow-y-auto"></div>
+        <button onclick="copyB64()" class="w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">Copiar código Base64</button>
+        <textarea id="b64Input" rows="2" placeholder="Pega aquí tu código Base64 para restaurar..." class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono"></textarea>
+        <button onclick="applyB64()" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Aplicar código</button>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div id="resetStep1">
+          <button onclick="toggleResetConfirm(true)" class="w-full py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-bold transition">Reiniciar todo el progreso</button>
+        </div>
+        <div id="resetStep2" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 space-y-2">
+          <p class="text-xs font-bold text-rose-900 dark:text-rose-200 text-center">¿Confirmas borrar todo el historial, dominio y banco de errores?</p>
+          <div class="flex gap-2">
+            <button onclick="toggleResetConfirm(false)" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold">Cancelar</button>
+            <button onclick="confirmResetAll()" class="flex-1 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">Sí, reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+const GITHUB_USER = 'luismiguelpulido';
+const GITHUB_REPO = 'revalida-kine';
+
+const SYLLABUS = [
+  {
+    id: 'a1', code: '1', title: 'Desempeño Profesional', icon: '🩺',
+    subtitle: 'Rol profesional, modelo CIF, ética, entrevista clínica y alianza terapéutica',
+    accent: { ring: 'border-slate-300 dark:border-slate-700 hover:border-slate-500', badge: 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200', bar: 'bg-slate-600', text: 'text-slate-700 dark:text-slate-300' },
+    blocks: [
+      {
+        id: '1.1', title: '1. Aspectos básicos del desempeño profesional',
+        topics: [
+          { id: '1.1.1', file: '1_1_1.html', title: 'Rol del kinesiólogo y profesionalismo' },
+          { id: '1.1.2', file: '1_1_2.html', title: 'Modelo de la CIF en el quehacer del kinesiólogo' },
+          { id: '1.1.3', file: '1_1_3.html', title: 'Aspectos legales y éticos generales de la profesión en Chile' },
+          { id: '1.1.4', file: '1_1_4.html', title: 'Interprofesionalidad, entrevista, historia clínica y alianza terapéutica' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a2', code: '2', title: 'Área Musculo-Esquelética', icon: '🦴',
+    subtitle: 'Biomecánica, reparación tisular, patologías por región, dolor, imagenología, evaluación e intervención',
+    accent: { ring: 'border-amber-200 dark:border-amber-900/70 hover:border-amber-400', badge: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300', bar: 'bg-amber-500', text: 'text-amber-700 dark:text-amber-400' },
+    blocks: [
+      {
+        id: '2.1', title: '2.1 Biomecánica y Anatomía Funcional',
+        topics: [
+          { id: '2.1.1', file: '2_1_1.html', title: 'Fisiología articular y principios generales de biomecánica' },
+          { id: '2.1.2', file: '2_1_2.html', title: 'Goniometría y anatomía funcional (MMSS y MMII)' },
+          { id: '2.1.3', file: '2_1_3.html', title: 'Biomecánica de miembro superior (cintura escapular, codo, muñeca, mano y pulgar)' },
+          { id: '2.1.4', file: '2_1_4.html', title: 'Biomecánica de miembro inferior (cadera, rodilla, pierna, tobillo y pie)' },
+          { id: '2.1.5', file: '2_1_5.html', title: 'Movilidad funcional de columna y análisis de marcha normal y patológica' }
+        ]
+      },
+      {
+        id: '2.2', title: '2.2 Reparación Tisular e Implicancias Clínicas',
+        topics: [
+          { id: '2.2.1', file: '2_2_1.html', title: 'Propiedades del tejido conectivo y reparación epitelial' },
+          { id: '2.2.2', file: '2_2_2.html', title: 'Lesiones y reparación de tendones, ligamentos y tejido muscular' },
+          { id: '2.2.3', file: '2_2_3.html', title: 'Lesiones y reparación ósea, articular, cartilaginosa y meniscal' }
+        ]
+      },
+      {
+        id: '2.3', title: '2.3 Patologías Traumáticas y Ortopédicas Comunes (por región)',
+        topics: [
+          { id: '2.3.1', file: '2_3_1.html', title: 'Cintura escapular (manguito rotador/bicipital, luxación GH, fractura húmero, degenerativos)' },
+          { id: '2.3.2', file: '2_3_2.html', title: 'Codo y antebrazo (esguince, luxación y fractura de codo)' },
+          { id: '2.3.3', file: '2_3_3.html', title: 'Muñeca, mano, dedos y pulgar (esguinces, fracturas, artritis/artrosis, rizartrosis)' },
+          { id: '2.3.4', file: '2_3_4.html', title: 'Cadera y pelvis (luxación, fractura/artroplastia/OTS, artrosis, desgarros)' },
+          { id: '2.3.5', file: '2_3_5.html', title: 'Rodilla (luxación, meniscos, fracturas/prótesis, artrosis, patelofemoral y patela)' },
+          { id: '2.3.6', file: '2_3_6.html', title: 'Pierna, tobillo y pie (esguince/fractura, tendinitis/ruptura Aquiles, fascitis, espolón)' },
+          { id: '2.3.7', file: '2_3_7.html', title: 'Columna cervical y dorsal (latigazo, opérculo torácico y procesos degenerativos)' },
+          { id: '2.3.8', file: '2_3_8.html', title: 'Columna lumbar y pelvis (dolor lumbar, HNP, síndrome facetario, piriforme)' },
+          { id: '2.3.9', file: '2_3_9.html', title: 'Postura y alteraciones posturales (escoliosis y anisomelia)' }
+        ]
+      },
+      {
+        id: '2.4', title: '2.4 Dolor y Manejo Clínico',
+        topics: [
+          { id: '2.4.1', file: '2_4_1.html', title: 'Fisiología, valoración, modulación y tipos de dolor (nociceptivo, neuropático, mixto, nociplástico)' },
+          { id: '2.4.2', file: '2_4_2.html', title: 'Modelo biopsicosocial, dolor crónico y ejercicio terapéutico' }
+        ]
+      },
+      {
+        id: '2.5', title: '2.5 Imagenología Musculoesquelética',
+        topics: [
+          { id: '2.5.1', file: '2_5_1.html', title: 'Fundamentos de Rx y RM (proyecciones y secuencias T1–T2)' },
+          { id: '2.5.2', file: '2_5_2.html', title: 'Imagenología aplicada de MMSS, MMII y columna' }
+        ]
+      },
+      {
+        id: '2.6', title: '2.6 Razonamiento Clínico',
+        topics: [
+          { id: '2.6.1', file: '2_6_1.html', title: 'Modelos de razonamiento, categorías de hipótesis y diagnóstico kinesiológico' },
+          { id: '2.6.2', file: '2_6_2.html', title: 'Sistema de banderas y pronóstico funcional' }
+        ]
+      },
+      {
+        id: '2.7', title: '2.7 Agentes Electrofísicos',
+        topics: [
+          { id: '2.7.1', file: '2_7_1.html', title: 'Principios, dosificación y electroterapia (estimulación, fortalecimiento, analgesia)' },
+          { id: '2.7.2', file: '2_7_2.html', title: 'Crioterapia, termoterapia superficial/profunda y ultrasonido' }
+        ]
+      },
+      {
+        id: '2.8', title: '2.8 Estrategias de Evaluación',
+        topics: [
+          { id: '2.8.1', file: '2_8_1.html', title: 'Tests especiales ortopédicos (MMSS, MMII, columna) y sensibilidad/especificidad' },
+          { id: '2.8.2', file: '2_8_2.html', title: 'Tests neurológicos (MMSS, MMII, columna) y tests de neurodinámica' },
+          { id: '2.8.3', file: '2_8_3.html', title: 'Escalas clínicas (Tampa, PCS, Hipervigilancia, FABQ, CSI, NDI, Oswestry) y telesalud' }
+        ]
+      },
+      {
+        id: '2.9', title: '2.9 Estrategias de Intervención',
+        topics: [
+          { id: '2.9.1', file: '2_9_1.html', title: 'Dosificación terapéutica, ejercicio terapéutico y principios de control motor' },
+          { id: '2.9.2', file: '2_9_2.html', title: 'Estrategias de educación a usuarios y ayudas técnicas (criterios MINSAL)' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a3', code: '3', title: 'Cuidados Respiratorios', icon: '🫁',
+    subtitle: 'Fisiología, bomba respiratoria, pediatría, fisiopatología, semiología, KTR y ventilación mecánica',
+    accent: { ring: 'border-sky-200 dark:border-sky-900/70 hover:border-sky-400', badge: 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300', bar: 'bg-sky-600', text: 'text-sky-700 dark:text-sky-400' },
+    blocks: [
+      {
+        id: '3.1', title: '3.1 Anatomía Funcional y Fisiología del Sistema Respiratorio',
+        topics: [
+          { id: '3.1.1', file: '3_1_1.html', title: 'Conceptos básicos de estructura y función del aparato respiratorio' },
+          { id: '3.1.2', file: '3_1_2.html', title: 'Anatomía funcional de la bomba respiratoria' },
+          { id: '3.1.3', file: '3_1_3.html', title: 'Diferencias anátomo-funcionales entre el niño y el adulto' },
+          { id: '3.1.4', file: '3_1_4.html', title: 'Mecanismos de defensa del aparato respiratorio' },
+          { id: '3.1.5', file: '3_1_5.html', title: 'Equilibrio ácido-base normal' },
+          { id: '3.1.6', file: '3_1_6.html', title: 'Mecánica ventilatoria' },
+          { id: '3.1.7', file: '3_1_7.html', title: 'Captación y transporte de oxígeno (O₂)' },
+          { id: '3.1.8', file: '3_1_8.html', title: 'Eliminación de dióxido carbónico (CO₂)' },
+          { id: '3.1.9', file: '3_1_9.html', title: 'Regulación de la respiración' }
+        ]
+      },
+      {
+        id: '3.2', title: '3.2 Fisiopatología y Semiología del Sistema Respiratorio',
+        topics: [
+          { id: '3.2.1', file: '3_2_1.html', title: 'Patologías obstructivas y crónicas (Asma, EPOC, SBO, Bronquiolitis obliterante, FQ, Bronquiectasias)' },
+          { id: '3.2.2', file: '3_2_2.html', title: 'Patologías infecciosas, restrictivas y ENM (NAC, atelectasia, enfermedades neuromusculares)' },
+          { id: '3.2.3', file: '3_2_3.html', title: 'Alteraciones del equilibrio ácido-base' },
+          { id: '3.2.4', file: '3_2_4.html', title: 'Insuficiencia respiratoria' },
+          { id: '3.2.5', file: '3_2_5.html', title: 'Mecánica ventilatoria en condiciones de enfermedad' },
+          { id: '3.2.6', file: '3_2_6.html', title: 'Alteraciones de la ventilación-perfusión (V/Q) y apneas-hipoapneas' },
+          { id: '3.2.7', file: '3_2_7.html', title: 'Semiología respiratoria y examen físico general y torácico alterado' },
+          { id: '3.2.8', file: '3_2_8.html', title: 'Exámenes de laboratorio y radiología torácica básica' },
+          { id: '3.2.9', file: '3_2_9.html', title: 'Espirometría y flujometría' }
+        ]
+      },
+      {
+        id: '3.3', title: '3.3 Estrategias de Intervención Kinesiológica',
+        topics: [
+          { id: '3.3.1', file: '3_3_1.html', title: 'Kinesiterapia respiratoria: ejercicios respiratorios y técnicas manuales' },
+          { id: '3.3.2', file: '3_3_2.html', title: 'Kinesiterapia respiratoria basada en dispositivos mecánicos' },
+          { id: '3.3.3', file: '3_3_3.html', title: 'Aerosolterapia' },
+          { id: '3.3.4', file: '3_3_4.html', title: 'Oxigenoterapia' },
+          { id: '3.3.5', file: '3_3_5.html', title: 'Ventilación mecánica no invasiva (VNI)' },
+          { id: '3.3.6', file: '3_3_6.html', title: 'Ventilación mecánica invasiva (VMI)' },
+          { id: '3.3.7', file: '3_3_7.html', title: 'Rehabilitación pulmonar y educación a usuarios' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a4', code: '4', title: 'Área Neurokinesiología', icon: '🧠',
+    subtitle: 'Control motor, neurofisiología, neurokinesiología adulto e infantil',
+    accent: { ring: 'border-violet-200 dark:border-violet-900/70 hover:border-violet-400', badge: 'bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300', bar: 'bg-violet-600', text: 'text-violet-700 dark:text-violet-400' },
+    blocks: [
+      {
+        id: '4.1', title: '4.1 Aspectos Generales y Básicos',
+        topics: [
+          { id: '4.1.1', file: '4_1_1.html', title: 'Estructuras del SNC/SNP (Kandel, corteza, tronco, médula, ganglios basales, cerebelo, UNM)' },
+          { id: '4.1.2', file: '4_1_2.html', title: 'Integración sensoriomotriz (vías) y teorías de control y aprendizaje motor' },
+          { id: '4.1.3', file: '4_1_3.html', title: 'Control postural (tono, inervación recíproca), equilibrio, marcha y coordinación oculomanual' }
+        ]
+      },
+      {
+        id: '4.2', title: '4.2 Neurokinesiología Adulto',
+        topics: [
+          { id: '4.2.1', file: '4_2_1.html', title: 'Enfermedad cerebrovascular (ACV GES, isquémico, HSA por aneurisma)' },
+          { id: '4.2.2', file: '4_2_2.html', title: 'Enfermedades neurodegenerativas (Parkinson, Alzheimer) y ELA' },
+          { id: '4.2.3', file: '4_2_3.html', title: 'Traumatismos del SNC (TEC, lesión medular) y enfermedades desmielinizantes' },
+          { id: '4.2.4', file: '4_2_4.html', title: 'Neuropatías (Guillain-Barré, alteraciones metabólicas, paciente crítico)' },
+          { id: '4.2.5', file: '4_2_5.html', title: 'Examinación por escalas, etapas (aguda/subaguda/crónica) y banderas rojas' }
+        ]
+      },
+      {
+        id: '4.3', title: '4.3 Neurokinesiología Infantil',
+        topics: [
+          { id: '4.3.1', file: '4_3_1.html', title: 'Desarrollo motor típico (grueso, fino, postural) y atípico' },
+          { id: '4.3.2', file: '4_3_2.html', title: 'Condiciones prevalentes (PCI, RDPM y prematuridad)' },
+          { id: '4.3.3', file: '4_3_3.html', title: 'Alteraciones genéticas y neuromusculares (Sd. Down, Duchenne, AME, espina bífida)' },
+          { id: '4.3.4', file: '4_3_4.html', title: 'Problemáticas ortopédicas asociadas, examinación, diagnóstico CIF e intervención' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a5', code: '5', title: 'Responsabilidad Ética y Legal', icon: '⚖️',
+    subtitle: 'Marco legal chileno del ejercicio de la kinesiología y derechos del paciente',
+    accent: { ring: 'border-rose-200 dark:border-rose-900/70 hover:border-rose-400', badge: 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300', bar: 'bg-rose-600', text: 'text-rose-700 dark:text-rose-400' },
+    blocks: [
+      {
+        id: '5.1', title: '5. Marco Normativo y Ético en Chile',
+        topics: [
+          { id: '5.1.1', file: '5_1_1.html', title: 'Protección de la vida privada (Ley 19.628) e investigación en humanos (Ley 20.120)' },
+          { id: '5.1.2', file: '5_1_2.html', title: 'Derechos y deberes en salud (Ley 20.584) y fichas clínicas (Decreto 41)' },
+          { id: '5.1.3', file: '5_1_3.html', title: 'Reglamento del ejercicio profesional (Decreto 1082) y Código de Ética' }
+        ]
+      }
+    ]
+  }
+];
+
+let ui = {
+  view: 'home',
+  areaId: 'a3',
+  search: '',
+  filterStatus: 'all',
+  layoutMode: 'list',
+  availableFiles: new Set(),
+  submodulesByTopic: {},
+  scanning: false,
+  isLocalFile: window.location.protocol === 'file:',
+  simScope: 'all',
+  simCount: 15,
+  simLoading: false,
+  simQuestions: [],
+  simAnswers: {},
+  simSubmitted: false,
+  simErrorMsg: ''
+};
+
+function defaultProgress() {
+  return {
+    completed: {},
+    scores: {},
+    checklist: {},
+    lastReviewed: {},
+    reviewCount: {},
+    wrongBank: {},
+    settings: {
+      darkMode: false,
+      targetDate: '2027-05-15',
+      showHorizon: true,
+      decayDays: 14,
+      layoutMode: 'list'
+    },
+    updatedAt: null
+  };
+}
+
+function loadProgress() {
+  const def = defaultProgress();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      const merged = {
+        ...def,
+        ...p,
+        completed: p.completed || {},
+        scores: p.scores || {},
+        checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {},
+        reviewCount: p.reviewCount || {},
+        wrongBank: p.wrongBank || {},
+        settings: { ...def.settings, ...(p.settings || {}) }
+      };
+      Object.keys(merged.scores).forEach(tid => {
+        if (!merged.checklist[tid]) merged.checklist[tid] = { app: true, exam: false, recall: false };
+        if (merged.scores[tid].pct >= 80) merged.checklist[tid].exam = true;
+        if (!merged.lastReviewed[tid]) merged.lastReviewed[tid] = merged.updatedAt || new Date().toISOString();
+      });
+      Object.keys(merged.completed).forEach(tid => {
+        if (merged.completed[tid]) {
+          if (!merged.checklist[tid]) merged.checklist[tid] = { app: true, exam: true, recall: false };
+          else merged.checklist[tid].app = true;
+          if (!merged.lastReviewed[tid]) merged.lastReviewed[tid] = merged.updatedAt || new Date().toISOString();
+        }
+      });
+      return merged;
+    }
+  } catch {}
+  return def;
+}
+
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+}
+
+function applyThemeFromStorage() {
+  const p = loadProgress();
+  const dark = !!p.settings.darkMode;
+  document.documentElement.classList.toggle('dark', dark);
+  const btn = document.getElementById('btnTheme');
+  if (btn) btn.textContent = dark ? '☀️' : '🌙';
+  ui.layoutMode = p.settings.layoutMode || 'list';
+}
+
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyThemeFromStorage();
+}
+
+function setLayoutMode(mode) {
+  const p = loadProgress();
+  p.settings.layoutMode = mode;
+  ui.layoutMode = mode;
+  saveProgress(p);
+  render();
+}
+
+function getAllTopics() {
+  const out = [];
+  SYLLABUS.forEach(a => a.blocks.forEach(b => b.topics.forEach(t => out.push({ ...t, areaId: a.id, areaCode: a.code, areaTitle: a.title, blockId: b.id, blockTitle: b.title }))));
+  return out;
+}
+
+function daysSince(iso) {
+  if (!iso) return null;
+  const diff = Date.now() - new Date(iso).getTime();
+  return Math.max(0, Math.floor(diff / 86400000));
+}
+
+function getMastery(topicId, prog) {
+  const chk = prog.checklist[topicId] || { app: false, exam: false, recall: false };
+  const sc = prog.scores[topicId];
+  const comp = !!prog.completed[topicId];
+  const last = prog.lastReviewed[topicId];
+  const days = daysSince(last);
+  const decayDominated = prog.settings.decayDays || 14;
+  const decayStudying = Math.max(3, Math.floor(decayDominated / 2));
+
+  const hasActivity = chk.app || chk.exam || chk.recall || !!sc || comp;
+  if (!hasActivity) {
+    return {
+      code: 'unseen',
+      label: 'Sin ver',
+      dot: 'bg-slate-300 dark:bg-slate-600',
+      badge: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400',
+      reason: 'Aún no iniciado',
+      days: null
+    };
+  }
+
+  if (sc && sc.pct < 70) {
+    return {
+      code: 'review',
+      label: 'Toca repasar',
+      dot: 'bg-amber-500',
+      badge: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
+      reason: `Nota baja (${sc.pct}%) — reforzar`,
+      days
+    };
+  }
+
+  const allChecklist = chk.app && chk.exam && chk.recall;
+  const highMastery = allChecklist || (comp && (!sc || sc.pct >= 80) && (chk.exam || chk.recall));
+
+  if (highMastery) {
+    if (days !== null && days >= decayDominated) {
+      return {
+        code: 'review',
+        label: 'Toca repasar',
+        dot: 'bg-amber-500',
+        badge: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
+        reason: `${days} días sin repasar`,
+        days
+      };
+    }
+    return {
+      code: 'mastered',
+      label: 'Dominado',
+      dot: 'bg-emerald-500',
+      badge: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300',
+      reason: days === 0 ? 'Repasado hoy' : (days !== null ? `Hace ${days} d` : 'Dominio consolidado'),
+      days
+    };
+  }
+
+  if (days !== null && days >= decayStudying) {
+    return {
+      code: 'review',
+      label: 'Toca repasar',
+      dot: 'bg-amber-500',
+      badge: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
+      reason: `En estudio • ${days} d sin ver`,
+      days
+    };
+  }
+
+  return {
+    code: 'studying',
+    label: 'En estudio',
+    dot: 'bg-sky-500',
+    badge: 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300',
+    reason: days === 0 ? 'Visto hoy' : (days !== null ? `Hace ${days} d` : 'En progreso'),
+    days
+  };
+}
+
+function toggleCheckStep(topicId, stepKey) {
+  const p = loadProgress();
+  if (!p.checklist[topicId]) p.checklist[topicId] = { app: false, exam: false, recall: false };
+  p.checklist[topicId][stepKey] = !p.checklist[topicId][stepKey];
+  p.lastReviewed[topicId] = new Date().toISOString();
+  const c = p.checklist[topicId];
+  p.completed[topicId] = !!(c.app && c.exam && c.recall);
+  if (!p.completed[topicId]) delete p.completed[topicId];
+  saveProgress(p);
+  render();
+}
+
+function markReviewedToday(topicId) {
+  const p = loadProgress();
+  if (!p.checklist[topicId]) p.checklist[topicId] = { app: true, exam: false, recall: false };
+  p.lastReviewed[topicId] = new Date().toISOString();
+  p.reviewCount[topicId] = (p.reviewCount[topicId] || 0) + 1;
+  saveProgress(p);
+  render();
+}
+
+function launchTopic(topicId, file) {
+  const p = loadProgress();
+  if (!p.checklist[topicId]) p.checklist[topicId] = { app: true, exam: false, recall: false };
+  else p.checklist[topicId].app = true;
+  p.lastReviewed[topicId] = new Date().toISOString();
+  saveProgress(p);
+  window.location.href = file;
+}
+
+async function detectFiles(force = false) {
+  if (ui.isLocalFile) { render(); return; }
+  ui.scanning = true;
+  render();
+  const found = new Set();
+  const subs = {};
+  try {
+    const cacheKey = 'rk_files_cache_v2';
+    let list = null;
+    if (!force) {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed.ts < 90000) list = parsed.files;
+      }
+    }
+    if (!list) {
+      const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`);
+      if (res.ok) {
+        const data = await res.json();
+        list = data.filter(f => f.type === 'file' && f.name.endsWith('.html') && f.name !== 'index.html').map(f => f.name);
+        sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), files: list }));
+      }
+    }
+    if (list) {
+      list.forEach(name => {
+        found.add(name);
+        const m = name.match(/^(\d+_\d+_\d+)_(.+)\.html$/);
+        if (m) {
+          const parentFile = m[1] + '.html';
+          if (!subs[parentFile]) subs[parentFile] = [];
+          subs[parentFile].push({ file: name, label: m[2].replace(/_/g, ' ') });
+        }
+      });
+    } else {
+      const topics = getAllTopics();
+      await Promise.all(topics.map(async t => {
+        try {
+          const r = await fetch(t.file, { method: 'HEAD' });
+          if (r.ok) found.add(t.file);
+        } catch {}
+      }));
+    }
+  } catch {}
+  ui.availableFiles = found;
+  ui.submodulesByTopic = subs;
+  ui.scanning = false;
+  render();
+}
+
+function extractQuizFromHtml(htmlText) {
+  const jsonMatch = htmlText.match(/<script[^>]*id=["']quiz-data["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (jsonMatch) {
+    try { return JSON.parse(jsonMatch[1].trim()); } catch {}
+  }
+  const startIdx = htmlText.indexOf('const QUIZ = [');
+  if (startIdx === -1) return [];
+  const arrStart = htmlText.indexOf('[', startIdx);
+  let depth = 0, inStr = null, esc = false, endIdx = -1;
+  for (let i = arrStart; i < htmlText.length; i++) {
+    const ch = htmlText[i];
+    if (esc) { esc = false; continue; }
+    if (ch === '\\') { esc = true; continue; }
+    if (inStr) {
+      if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') { inStr = ch; continue; }
+    if (ch === '[') depth++;
+    else if (ch === ']') {
+      depth--;
+      if (depth === 0) { endIdx = i; break; }
+    }
+  }
+  if (endIdx === -1) return [];
+  try {
+    const literal = htmlText.slice(arrStart, endIdx + 1);
+    const fn = new Function('return ' + literal);
+    const arr = fn();
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+async function startSimulacro() {
+  ui.simLoading = true;
+  ui.simErrorMsg = '';
+  ui.simAnswers = {};
+  ui.simSubmitted = false;
+  ui.simQuestions = [];
+  render();
+
+  const prog = loadProgress();
+  if (ui.simScope === 'errors') {
+    const errs = Object.entries(prog.wrongBank || {}).map(([qid, item]) => ({ ...item, qid }));
+    if (errs.length === 0) {
+      ui.simLoading = false;
+      ui.simErrorMsg = 'Tu banco de errores está limpio. Cuando falles alguna pregunta en un simulacro, aparecerá aquí para reforzarla.';
+      render();
+      return;
+    }
+    ui.simQuestions = shuffleArray(errs).slice(0, ui.simCount);
+    ui.simLoading = false;
+    render();
+    return;
+  }
+
+  const allTopics = getAllTopics();
+  const targetTopics = allTopics.filter(t => {
+    const matchArea = ui.simScope === 'all' || t.areaId === ui.simScope;
+    return matchArea && ui.availableFiles.has(t.file);
+  });
+
+  if (targetTopics.length === 0) {
+    ui.simLoading = false;
+    ui.simErrorMsg = 'No hay micro-apps publicadas en el alcance seleccionado todavía.';
+    render();
+    return;
+  }
+
+  const pool = [];
+  await Promise.all(targetTopics.map(async t => {
+    try {
+      const res = await fetch(t.file);
+      if (!res.ok) return;
+      const html = await res.text();
+      const qs = extractQuizFromHtml(html);
+      qs.forEach((q, idx) => {
+        if (q && q.q && Array.isArray(q.options)) {
+          pool.push({
+            qid: `${t.id}#${idx}`,
+            topicId: t.id,
+            topicTitle: t.title,
+            areaId: t.areaId,
+            q: q.q,
+            options: q.options,
+            correct: q.correct,
+            exp: q.exp || q.explanation || ''
+          });
+        }
+      });
+    } catch {}
+  }));
+
+  if (pool.length === 0) {
+    ui.simLoading = false;
+    ui.simErrorMsg = ui.isLocalFile
+      ? 'En modo archivo local el navegador bloquea la lectura entre archivos. Usa tu enlace de GitHub Pages para correr el Simulacro Mixto.'
+      : 'No se pudieron extraer preguntas de los módulos seleccionados.';
+    render();
+    return;
+  }
+
+  ui.simQuestions = shuffleArray(pool).slice(0, Math.min(ui.simCount, pool.length));
+  ui.simLoading = false;
+  render();
+}
+
+function submitSimulacro() {
+  const prog = loadProgress();
+  const byTopic = {};
+
+  ui.simQuestions.forEach((q, i) => {
+    const ok = ui.simAnswers[i] === q.correct;
+    if (!byTopic[q.topicId]) byTopic[q.topicId] = { correct: 0, total: 0 };
+    byTopic[q.topicId].total++;
+    if (ok) {
+      byTopic[q.topicId].correct++;
+      if (prog.wrongBank[q.qid]) delete prog.wrongBank[q.qid];
+    } else {
+      prog.wrongBank[q.qid] = {
+        q: q.q, options: q.options, correct: q.correct, exp: q.exp,
+        topicId: q.topicId, topicTitle: q.topicTitle, areaId: q.areaId,
+        misses: (prog.wrongBank[q.qid]?.misses || 0) + 1
+      };
+    }
+    prog.lastReviewed[q.topicId] = new Date().toISOString();
+  });
+
+  saveProgress(prog);
+  ui.simSubmitted = true;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function setView(v, areaId = null) {
+  ui.view = v;
+  if (areaId) ui.areaId = areaId;
+  history.replaceState(null, '', v === 'area' ? `#${ui.areaId}` : `#${v}`);
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openPendingModal(topicId, title, file) {
+  document.getElementById('pmCode').textContent = `Punto ${topicId} • Pendiente`;
+  document.getElementById('pmTitle').textContent = title;
+  document.getElementById('pmFile').textContent = file;
+  document.getElementById('pmFile2').textContent = file;
+  document.getElementById('pmPrompt').textContent = `${topicId} ${title}`;
+  document.getElementById('pmCopyBtn').textContent = 'Copiar punto para NotebookLM';
+  document.getElementById('pendingModal').classList.remove('hidden');
+}
+function closePendingModal() { document.getElementById('pendingModal').classList.add('hidden'); }
+async function copyPendingPrompt() {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('pmPrompt').textContent);
+    document.getElementById('pmCopyBtn').textContent = '✓ Copiado — pégalo en NotebookLM';
+  } catch {}
+}
+
+function openHorizonModal() {
+  const p = loadProgress();
+  document.getElementById('cfgTargetDate').value = p.settings.targetDate || '2027-05-15';
+  document.getElementById('cfgDecayDays').value = p.settings.decayDays || 14;
+  document.getElementById('cfgShowHorizon').checked = p.settings.showHorizon !== false;
+  document.getElementById('horizonModal').classList.remove('hidden');
+}
+function closeHorizonModal() { document.getElementById('horizonModal').classList.add('hidden'); }
+function saveHorizonSettings() {
+  const p = loadProgress();
+  p.settings.targetDate = document.getElementById('cfgTargetDate').value || '2027-05-15';
+  p.settings.decayDays = Math.max(3, Math.min(60, Number(document.getElementById('cfgDecayDays').value) || 14));
+  p.settings.showHorizon = document.getElementById('cfgShowHorizon').checked;
+  saveProgress(p);
+  closeHorizonModal();
+  render();
+}
+
+function encodeB64(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function decodeB64(str) {
+  const bin = atob(str.trim());
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function showBackupMsg(text, ok = true) {
+  const el = document.getElementById('backupFeedback');
+  el.textContent = text;
+  el.className = `p-3 rounded-xl text-xs font-bold border ${ok ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800'}`;
+  el.classList.remove('hidden');
+}
+function openBackupModal() {
+  document.getElementById('backupFeedback').classList.add('hidden');
+  toggleResetConfirm(false);
+  document.getElementById('b64Preview').textContent = encodeB64(loadProgress());
+  document.getElementById('b64Input').value = '';
+  document.getElementById('backupModal').classList.remove('hidden');
+}
+function closeBackupModal() { document.getElementById('backupModal').classList.add('hidden'); }
+function toggleResetConfirm(show) {
+  document.getElementById('resetStep1').classList.toggle('hidden', show);
+  document.getElementById('resetStep2').classList.toggle('hidden', !show);
+}
+function confirmResetAll() {
+  const curSettings = loadProgress().settings;
+  const fresh = defaultProgress();
+  fresh.settings = curSettings;
+  saveProgress(fresh);
+  toggleResetConfirm(false);
+  document.getElementById('b64Preview').textContent = encodeB64(loadProgress());
+  showBackupMsg('Progreso reiniciado a 0%.');
+  render();
+}
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify(loadProgress(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'revalida_kine_progreso_v2.json';
+  a.click();
+  showBackupMsg('Respaldo descargado.');
+}
+function importJsonBackup(ev) {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    try {
+      const p = JSON.parse(e.target.result);
+      if (typeof p.completed !== 'object') throw new Error();
+      saveProgress({ ...defaultProgress(), ...p });
+      applyThemeFromStorage();
+      document.getElementById('b64Preview').textContent = encodeB64(loadProgress());
+      showBackupMsg('¡Respaldo importado con éxito!');
+      render();
+    } catch { showBackupMsg('Archivo inválido.', false); }
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+async function copyB64() {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('b64Preview').textContent);
+    showBackupMsg('Código Base64 copiado.');
+  } catch { showBackupMsg('Copia el código manualmente.', false); }
+}
+function applyB64() {
+  try {
+    const p = decodeB64(document.getElementById('b64Input').value);
+    if (typeof p.completed !== 'object') throw new Error();
+    saveProgress({ ...defaultProgress(), ...p });
+    applyThemeFromStorage();
+    document.getElementById('b64Input').value = '';
+    document.getElementById('b64Preview').textContent = encodeB64(loadProgress());
+    showBackupMsg('¡Progreso restaurado!');
+    render();
+  } catch { showBackupMsg('Código inválido.', false); }
+}
+
+function updateNavPills(reviewCount) {
+  ['home', 'review', 'simulacro'].forEach(id => {
+    const el = document.getElementById('nav-' + id);
+    const active = ui.view === id || (id === 'home' && ui.view === 'area');
+    el.className = active
+      ? 'nav-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition flex items-center gap-1.5'
+      : 'nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5';
+  });
+  const badge = document.getElementById('navReviewBadge');
+  if (reviewCount > 0) {
+    badge.textContent = reviewCount;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function renderTopicRowOrCard(t, prog, compact) {
+  const avail = ui.availableFiles.has(t.file);
+  const subs = ui.submodulesByTopic[t.file] || [];
+  const hasApp = avail || subs.length > 0;
+  const m = getMastery(t.id, prog);
+  const chk = prog.checklist[t.id] || { app: false, exam: false, recall: false };
+  const sc = prog.scores[t.id];
+
+  const checklistHtml = `
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button onclick="event.stopPropagation(); toggleCheckStep('${t.id}','app')" class="px-2 py-0.5 rounded-lg text-[11px] font-bold border transition ${chk.app ? 'bg-sky-600 text-white border-sky-600' : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-sky-400'}" title="Micro-app explorada">
+        ${chk.app ? '✓' : '○'} Visual
+      </button>
+      <button onclick="event.stopPropagation(); toggleCheckStep('${t.id}','exam')" class="px-2 py-0.5 rounded-lg text-[11px] font-bold border transition ${chk.exam ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-emerald-400'}" title="Examen teórico ≥80%">
+        ${chk.exam ? '✓' : '○'} Test ≥80%
+      </button>
+      <button onclick="event.stopPropagation(); toggleCheckStep('${t.id}','recall')" class="px-2 py-0.5 rounded-lg text-[11px] font-bold border transition ${chk.recall ? 'bg-violet-600 text-white border-violet-600' : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-violet-400'}" title="Repaso activo / Flashcards">
+        ${chk.recall ? '✓' : '○'} Recall
+      </button>
+    </div>
+  `;
+
+  if (compact) {
+    return `
+      <div class="p-3.5 rounded-2xl border ${hasApp ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600' : 'bg-slate-50/70 dark:bg-slate-900/40 border-dashed border-slate-200 dark:border-slate-800'} transition flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0 flex-1">
+          <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${m.dot}" title="${m.label}"></span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-bold ${hasApp ? 'text-sky-700 dark:text-sky-400' : 'text-slate-400'}">${t.id}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.badge}">${m.label}</span>
+              ${sc ? `<span class="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300">${sc.score10}/10 (${sc.pct}%)</span>` : ''}
+              ${m.days !== null ? `<span class="text-[11px] text-slate-400">• ${m.reason}</span>` : ''}
+            </div>
+            <div class="font-bold text-sm mt-0.5 ${hasApp ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'}">${t.title}</div>
+            ${subs.length > 0 ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${subs.map(s => `<a href="${s.file}" class="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-[11px] font-bold capitalize">${s.label} →</a>`).join('')}</div>` : ''}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          ${checklistHtml}
+          ${m.code === 'review' ? `<button onclick="markReviewedToday('${t.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 hover:bg-amber-200 text-xs font-bold transition" title="Registrar repaso hoy">✓ Repasado</button>` : ''}
+          ${avail
+            ? `<button onclick="launchTopic('${t.id}','${t.file}')" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Abrir →</button>`
+            : `<button onclick="openPendingModal('${t.id}','${t.title.replace(/'/g, "\\'")}','${t.file}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">Preparar +</button>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="p-4 rounded-2xl border-2 ${hasApp ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600' : 'bg-slate-50/70 dark:bg-slate-900/40 border-dashed border-slate-200 dark:border-slate-800'} transition flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="font-mono text-xs font-bold ${hasApp ? 'text-sky-700 dark:text-sky-400' : 'text-slate-400'}">${t.id}</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.badge}">
+            <span class="w-1.5 h-1.5 rounded-full ${m.dot}"></span>${m.label}
+          </span>
+        </div>
+        <h3 class="font-bold text-sm leading-snug ${hasApp ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'}">${t.title}</h3>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+          ${sc ? `Mejor nota: <strong>${sc.score10}/10</strong> (${sc.pct}%) • ` : ''}${m.reason}
+        </div>
+        ${subs.length > 0 ? `<div class="flex flex-wrap gap-1.5 mt-2">${subs.map(s => `<a href="${s.file}" class="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-[11px] font-bold capitalize">${s.label} →</a>`).join('')}</div>` : ''}
+      </div>
+
+      <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+        ${checklistHtml}
+        <div class="flex items-center justify-between gap-2">
+          ${m.code === 'review' ? `<button onclick="markReviewedToday('${t.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">✓ Repasado hoy</button>` : `<span class="text-[11px] font-mono text-slate-400">${t.file}</span>`}
+          ${avail
+            ? `<button onclick="launchTopic('${t.id}','${t.file}')" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">Abrir →</button>`
+            : `<button onclick="openPendingModal('${t.id}','${t.title.replace(/'/g, "\\'")}','${t.file}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition">Preparar +</button>`
+          }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const root = document.getElementById('app');
+  const prog = loadProgress();
+  const allTopics = getAllTopics();
+
+  const counts = { unseen: 0, studying: 0, mastered: 0, review: 0, available: 0 };
+  const reviewQueue = [];
+  allTopics.forEach(t => {
+    if (ui.availableFiles.has(t.file) || (ui.submodulesByTopic[t.file]?.length > 0)) counts.available++;
+    const m = getMastery(t.id, prog);
+    counts[m.code]++;
+    if (m.code === 'review') reviewQueue.push({ ...t, mastery: m, score: prog.scores[t.id] });
+  });
+  reviewQueue.sort((a, b) => {
+    const sa = a.score ? a.score.pct : 100;
+    const sb = b.score ? b.score.pct : 100;
+    if (sa !== sb) return sa - sb;
+    return (b.mastery.days || 0) - (a.mastery.days || 0);
+  });
+
+  const wrongCount = Object.keys(prog.wrongBank || {}).length;
+  updateNavPills(reviewQueue.length + wrongCount);
+
+  const totalCount = allTopics.length;
+  const masteredPct = Math.round((counts.mastered / Math.max(1, totalCount)) * 100);
+  const studyingPct = Math.round((counts.studying / Math.max(1, totalCount)) * 100);
+  const reviewPct = Math.round((counts.review / Math.max(1, totalCount)) * 100);
+
+  const target = new Date((prog.settings.targetDate || '2027-05-15') + 'T00:00:00');
+  const daysLeft = Math.max(0, Math.ceil((target.getTime() - Date.now()) / 86400000));
+  const weeksLeft = Math.max(1, Math.round(daysLeft / 7));
+  const remainingTopics = Math.max(0, totalCount - counts.mastered);
+  const pacePerWeek = (remainingTopics / weeksLeft).toFixed(1);
+
+  if (ui.view === 'home') {
+    const q = ui.search.trim().toLowerCase();
+    const matches = q ? allTopics.filter(t => t.id.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || t.blockTitle.toLowerCase().includes(q)) : [];
+
+    root.innerHTML = `
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Tablero de Dominio — Reválida</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              ${totalCount} módulos atómicos • ${ui.scanning ? 'escaneando repositorio...' : counts.available + ' micro-apps publicadas'} • semáforo con curva de repaso (${prog.settings.decayDays} días)
+            </p>
+          </div>
+          ${prog.settings.showHorizon !== false ? `
+            <div onclick="openHorizonModal()" class="cursor-pointer px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition flex items-center gap-4 shrink-0" title="Clic para ajustar fecha de referencia">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Horizonte orientativo</div>
+                <div class="text-lg font-black text-sky-700 dark:text-sky-400">${daysLeft} días <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">(~${weeksLeft} sem)</span></div>
+              </div>
+              <div class="pl-4 border-l border-slate-200 dark:border-slate-700">
+                <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400">Ritmo sugerido</div>
+                <div class="text-lg font-black text-slate-800 dark:text-slate-200">${pacePerWeek} <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">temas/sem</span></div>
+              </div>
+            </div>
+          ` : `
+            <button onclick="openHorizonModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">Configurar horizonte</button>
+          `}
+        </div>
+
+        <div class="space-y-2">
+          <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+            <div class="h-full bg-emerald-500 transition-all duration-500" style="width:${masteredPct}%" title="Dominados"></div>
+            <div class="h-full bg-sky-500 transition-all duration-500" style="width:${studyingPct}%" title="En estudio"></div>
+            <div class="h-full bg-amber-500 transition-all duration-500" style="width:${reviewPct}%" title="Toca repasar"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="font-bold text-emerald-800 dark:text-emerald-300">${counts.mastered} Dominados (${masteredPct}%)</span>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/50">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              <span class="font-bold text-sky-800 dark:text-sky-300">${counts.studying} En estudio</span>
+            </div>
+            <button onclick="setView('review')" class="flex items-center gap-2 p-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 hover:border-amber-400 text-left transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="font-bold text-amber-800 dark:text-amber-300">${counts.review} Toca repasar</span>
+            </button>
+            <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              <span class="font-bold text-slate-600 dark:text-slate-300">${counts.unseen} Sin ver</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <input id="searchBox" type="text" value="${ui.search.replace(/"/g, '&quot;')}" oninput="ui.search=this.value; render(); const b=document.getElementById('searchBox'); b.focus(); b.setSelectionRange(b.value.length,b.value.length);" placeholder="Buscar tema por código o palabra clave (ej. 3.1.2, Hoover, rodilla, CIF, VNI)..." class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+
+        ${matches.length > 0 ? `
+          <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            ${matches.map(t => renderTopicRowOrCard(t, prog, true)).join('')}
+          </div>
+        ` : ''}
+      </section>
+
+      ${(reviewQueue.length > 0 || wrongCount > 0 || counts.available > 0) ? `
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <button onclick="setView('review')" class="text-left p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 hover:border-amber-400 transition flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-amber-700 dark:text-amber-400">Prioridad de Repaso</div>
+              <div class="text-sm font-bold mt-0.5">${reviewQueue.length} temas para refrescar • ${wrongCount} errores guardados</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold shrink-0">Revisar →</span>
+          </button>
+
+          <button onclick="setView('simulacro')" class="text-left p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900/60 hover:border-sky-400 transition flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-sky-700 dark:text-sky-400">Simulacro Mixto Intercalado</div>
+              <div class="text-sm font-bold mt-0.5">Mezcla preguntas de tus ${counts.available} micro-apps publicadas o entrena tus errores</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0">Entrenar →</span>
+          </button>
+        </section>
+      ` : ''}
+
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        ${SYLLABUS.map(area => {
+          const topics = area.blocks.flatMap(b => b.topics);
+          let aAvail = 0, aMastered = 0, aReview = 0, aStudying = 0;
+          topics.forEach(t => {
+            if (ui.availableFiles.has(t.file) || (ui.submodulesByTopic[t.file]?.length > 0)) aAvail++;
+            const m = getMastery(t.id, prog);
+            if (m.code === 'mastered') aMastered++;
+            else if (m.code === 'review') aReview++;
+            else if (m.code === 'studying') aStudying++;
+          });
+          const pM = Math.round((aMastered / Math.max(1, topics.length)) * 100);
+          const pS = Math.round((aStudying / Math.max(1, topics.length)) * 100);
+          const pR = Math.round((aReview / Math.max(1, topics.length)) * 100);
+
+          return `
+            <button onclick="setView('area','${area.id}')" class="text-left bg-white dark:bg-slate-900 rounded-2xl border-2 ${area.accent.ring} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">${area.icon}</div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold ${area.accent.badge}">Área ${area.code}</span>
+                </div>
+                <h2 class="text-lg font-extrabold mb-1">${area.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${area.subtitle}</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+                  <div class="h-full bg-emerald-500" style="width:${pM}%"></div>
+                  <div class="h-full bg-sky-500" style="width:${pS}%"></div>
+                  <div class="h-full bg-amber-500" style="width:${pR}%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-600 dark:text-slate-400">${aAvail}/${topics.length} publicados • ${aMastered} dominados</span>
+                  <span class="font-bold ${area.accent.text}">Abrir →</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </section>
+    `;
+    return;
+  }
+
+  if (ui.view === 'area') {
+    const area = SYLLABUS.find(a => a.id === ui.areaId) || SYLLABUS[2];
+    const areaTopics = area.blocks.flatMap(b => b.topics);
+    const areaMastered = areaTopics.filter(t => getMastery(t.id, prog).code === 'mastered').length;
+
+    root.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <button onclick="setView('home')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition">← Volver al Tablero</button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select onchange="ui.filterStatus=this.value; render();" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+            <option value="all" ${ui.filterStatus==='all'?'selected':''}>Todos (${areaTopics.length})</option>
+            <option value="available" ${ui.filterStatus==='available'?'selected':''}>Solo publicados</option>
+            <option value="review" ${ui.filterStatus==='review'?'selected':''}>Toca repasar</option>
+            <option value="studying" ${ui.filterStatus==='studying'?'selected':''}>En estudio</option>
+            <option value="mastered" ${ui.filterStatus==='mastered'?'selected':''}>Dominados</option>
+          </select>
+
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700">
+            <button onclick="setLayoutMode('list')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ui.layoutMode==='list'?'bg-white dark:bg-slate-700 shadow-sm':''}">Lista</button>
+            <button onclick="setLayoutMode('cards')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${ui.layoutMode==='cards'?'bg-white dark:bg-slate-700 shadow-sm':''}">Tarjetas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-3xl shrink-0">${area.icon}</div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Área ${area.code} del Temario Oficial</span>
+            <h1 class="text-2xl font-extrabold">${area.title}</h1>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">${area.subtitle}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-2xl font-black ${area.accent.text}">${areaMastered}/${areaTopics.length}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">dominados</div>
+          </div>
+          <button onclick="ui.simScope='${area.id}'; setView('simulacro');" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">Simulacro área</button>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        ${area.blocks.map(block => {
+          const filtered = block.topics.filter(t => {
+            if (ui.filterStatus === 'all') return true;
+            if (ui.filterStatus === 'available') return ui.availableFiles.has(t.file) || (ui.submodulesByTopic[t.file]?.length > 0);
+            return getMastery(t.id, prog).code === ui.filterStatus;
+          });
+          if (filtered.length === 0) return '';
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+              <h2 class="text-sm sm:text-base font-extrabold mb-3.5 pb-2 border-b border-slate-100 dark:border-slate-800">${block.title}</h2>
+              <div class="${ui.layoutMode === 'list' ? 'space-y-2.5' : 'grid grid-cols-1 md:grid-cols-2 gap-3.5'}">
+                ${filtered.map(t => renderTopicRowOrCard(t, prog, ui.layoutMode === 'list')).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  if (ui.view === 'review') {
+    const errorsArr = Object.entries(prog.wrongBank || {}).map(([qid, item]) => ({ ...item, qid }));
+    root.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Repaso Intercalado y Curva de Olvido</span>
+            <h1 class="text-2xl font-extrabold mt-0.5">Cola de Prioridad de Repaso</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Prioriza automáticamente notas &lt;70% y temas que superaron ${prog.settings.decayDays} días sin revisión.</p>
+          </div>
+          <button onclick="openHorizonModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Ajustar intervalo (${prog.settings.decayDays} d)</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/60 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-extrabold text-base text-rose-700 dark:text-rose-400">Foco en Errores (${errorsArr.length} preguntas pendientes)</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Cada pregunta fallada en los simulacros queda guardada aquí hasta que la respondas bien.</p>
+          </div>
+          <button ${errorsArr.length === 0 ? 'disabled' : ''} onclick="ui.simScope='errors'; setView('simulacro'); startSimulacro();" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white text-xs font-bold transition">Entrenar mis errores →</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h2 class="font-extrabold text-base">Temas marcados como «Toca repasar» (${reviewQueue.length})</h2>
+          ${reviewQueue.length === 0
+            ? `<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center text-sm text-slate-500 dark:text-slate-400">No tienes temas pendientes de repaso hoy. A medida que estudies y pasen los días, aparecerán aquí por orden de prioridad.</div>`
+            : `<div class="space-y-2.5">${reviewQueue.map(t => renderTopicRowOrCard(t, prog, true)).join('')}</div>`
+          }
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (ui.view === 'simulacro') {
+    const wrongCount = Object.keys(prog.wrongBank || {}).length;
+    const answeredCount = Object.keys(ui.simAnswers).length;
+
+    let bodyHtml = '';
+    if (ui.simLoading) {
+      bodyHtml = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center text-sm font-bold text-sky-600">Recopilando preguntas de tus micro-apps publicadas...</div>`;
+    } else if (ui.simErrorMsg) {
+      bodyHtml = `<div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-sm text-amber-900 dark:text-amber-200">${ui.simErrorMsg}</div>`;
+    } else if (ui.simQuestions.length > 0 && !ui.simSubmitted) {
+      bodyHtml = `
+        <div class="space-y-4">
+          ${ui.simQuestions.map((q, qi) => `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300">${q.topicId} • ${q.topicTitle}</span>
+                <span class="text-xs font-bold text-slate-400">#${qi + 1}/${ui.simQuestions.length}</span>
+              </div>
+              <div class="font-bold text-sm sm:text-base mb-3">${q.q}</div>
+              <div class="space-y-2">
+                ${q.options.map((opt, oi) => {
+                  const sel = ui.simAnswers[qi] === oi;
+                  return `
+                    <button onclick="ui.simAnswers[${qi}]=${oi}; render();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span>
+                      <span>${opt}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+          <div class="flex justify-end">
+            <button ${answeredCount < ui.simQuestions.length ? 'disabled' : ''} onclick="submitSimulacro()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">
+              Calificar simulacro (${answeredCount}/${ui.simQuestions.length})
+            </button>
+          </div>
+        </div>
+      `;
+    } else if (ui.simQuestions.length > 0 && ui.simSubmitted) {
+      const correct = ui.simQuestions.reduce((acc, q, i) => acc + (ui.simAnswers[i] === q.correct ? 1 : 0), 0);
+      const pct = Math.round((correct / ui.simQuestions.length) * 100);
+      const score10 = ((correct / ui.simQuestions.length) * 10).toFixed(1);
+      bodyHtml = `
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+            <h2 class="text-xl font-extrabold">Resultado del Simulacro Mixto</h2>
+            <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${ui.simQuestions.length})</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Las preguntas falladas se guardaron automáticamente en tu Banco de Errores y las acertadas se limpiaron.</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <button onclick="startSimulacro()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Nuevo simulacro</button>
+              <button onclick="setView('review')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold">Ir a Repaso</button>
+            </div>
+          </div>
+          ${ui.simQuestions.map((q, qi) => {
+            const ok = ui.simAnswers[qi] === q.correct;
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+                <div class="text-[11px] font-mono font-bold text-slate-500 mb-1">${q.topicId} • ${q.topicTitle}</div>
+                <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+                <p class="text-sm"><span class="text-slate-500">Tu elección:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[ui.simAnswers[qi]]}</strong></p>
+                ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+                ${q.exp ? `<div class="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-700 dark:text-slate-300"><strong>Justificación:</strong> ${q.exp}</div>` : ''}
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Práctica Intercalada Automática</span>
+            <h1 class="text-2xl font-extrabold mt-0.5">Simulacro Mixto y Banco de Errores</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Extrae y mezcla preguntas directamente desde tus micro-apps publicadas en GitHub Pages.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Alcance</label>
+              <select onchange="ui.simScope=this.value;" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option value="all" ${ui.simScope==='all'?'selected':''}>Todas las áreas publicadas (${counts.available} módulos)</option>
+                <option value="errors" ${ui.simScope==='errors'?'selected':''}>Solo mi Banco de Errores (${wrongCount})</option>
+                ${SYLLABUS.map(a => `<option value="${a.id}" ${ui.simScope===a.id?'selected':''}>Área ${a.code}: ${a.title}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Cantidad de preguntas</label>
+              <select onchange="ui.simCount=Number(this.value);" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option value="10" ${ui.simCount===10?'selected':''}>10 preguntas</option>
+                <option value="15" ${ui.simCount===15?'selected':''}>15 preguntas</option>
+                <option value="20" ${ui.simCount===20?'selected':''}>20 preguntas</option>
+              </select>
+            </div>
+            <button onclick="startSimulacro()" class="py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition">Iniciar simulacro</button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+}
+
+applyThemeFromStorage();
+const h = window.location.hash;
+if (h && h.startsWith('#a')) { ui.view = 'area'; ui.areaId = h.slice(1); }
+else if (h === '#review') { ui.view = 'review'; }
+else if (h === '#simulacro') { ui.view = 'simulacro'; }
+detectFiles(false);
+</script>
+</body>
+</html>
