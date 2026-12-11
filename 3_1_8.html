@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1.8 Eliminación de Dióxido Carbónico (CO₂) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.8</span>
+        <span>Área 3 • Cuidados Respiratorios</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky 8ª • West • Patiño • Cruz Mena • Bertrand • MINSAL [Ministerio de Salud])</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Eliminación de dióxido carbónico (CO₂)</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        La eliminación del CO₂ metabólico (VCO₂ [Producción Metabólica de Dióxido de Carbono]) exige su transporte sanguíneo en tres formas en equilibrio dinámico —bicarbonato catalizado por la AC (Anhidrasa Carbónica), compuestos carbamínicos y CO₂ disuelto—, su descarga pulmonar facilitada por la oxigenación de la Hb (Hemoglobina) (efecto Haldane) y una VA (Ventilación Alveolar) efectiva que supere el espacio muerto fisiológico (VD/VT [Relación Espacio Muerto / Volumen Corriente]).
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Presiones normales de CO₂</div>
+          <div class="text-lg font-black mt-0.5">PaCO₂ 40 (35–45) • PvCO₂ 46</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PECO₂ 27–28 mmHg • PETCO₂ 35–43 (3–5 mmHg bajo PaCO₂)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">VCO₂ y difusión pulmonar</div>
+          <div class="text-lg font-black mt-0.5">200–250 mL/min (~0,25 s)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">20–25× más difusible que O₂ • AC acelera ~13.000×</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Contenido y pendiente CO₂</div>
+          <div class="text-lg font-black mt-0.5">45–55 mL/dL (4,7 mL/100 mL)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Entre 40–50 mmHg vs. 1,7 mL/100 mL del O₂ (curva casi lineal)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Transporte (West: Art. / Dif. V-A)</div>
+          <div class="text-lg font-black mt-0.5">90/5/5% vs. 60/30/10%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">HCO₃⁻ / Carbamino (Hb-CO₂) / Disuelto</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Espacio muerto (VD/VT)</div>
+          <div class="text-lg font-black mt-0.5">0,20–0,35 (Crítico &gt;0,60)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">VDanat ~150 mL • aceptable en VM: 0,40–0,60</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Metas clínicas clave</div>
+          <div class="text-lg font-black mt-0.5">VNI pH 7,10–7,35 • SDRA ≥7,20</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">EPOC Venturi 24–28% (88–92%) • TEC/ECV: normocapnia</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('transporte')" id="tab-transporte" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫧 Transporte, Flujo y Ecuaciones</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Hipérbola/VD·VT • Hiperoxia EPOC • Capnografía)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Capnografía, VNI/VM, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: TRANSPORTE, FLUJO Y ECUACIONES ==================== -->
+    <section id="panel-transporte" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta de Eliminación del CO₂ y Manejo Clínico (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde el eritrocito hasta el soporte ventilatorio y red MINSAL</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fisiología Exhaustiva del CO₂</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Transporte/Hamburger • Curva/Haldane • Hipérbola • Espacio Muerto • Hiperoxia)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- COMPARACIÓN VISUAL: TRANSPORTE ARTERIAL VS DIFERENCIA ARTERIOVENOSA (WEST) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold">Contraste clave de examen (West Fig. 6-4): Sangre Arterial vs. Diferencia Arteriovenosa Neta</h3>
+          <span class="text-xs font-bold text-slate-500">Por qué Hb-CO₂ sube de 5% a 30% en recambio neto</span>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <div class="font-bold mb-1">Sangre arterial total (West): 90% HCO₃⁻ • 5% Carbamino • 5% Disuelto</div>
+            <div class="w-full h-5 rounded-xl overflow-hidden flex text-[10px] font-black text-white text-center leading-5">
+              <div class="bg-sky-600" style="width:90%">HCO₃⁻ 90%</div>
+              <div class="bg-amber-500" style="width:5%">5%</div>
+              <div class="bg-emerald-600" style="width:5%">5%</div>
+            </div>
+          </div>
+          <div>
+            <div class="font-bold mb-1">Diferencia arteriovenosa / Recambio neto (West): 60% HCO₃⁻ • 30% Carbamino (efecto Haldane) • 10% Disuelto</div>
+            <div class="w-full h-5 rounded-xl overflow-hidden flex text-[10px] font-black text-white text-center leading-5">
+              <div class="bg-sky-600" style="width:60%">HCO₃⁻ 60%</div>
+              <div class="bg-amber-500" style="width:30%">Carbamino (Hb-CO₂) 30%</div>
+              <div class="bg-emerald-600" style="width:10%">Disuelto 10%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE FÓRMULAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones Fundamentales de Eliminación de CO₂</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1.5">
+            <div class="font-bold text-sky-300 text-sm">Ventilación Alveolar e Hipérbola</div>
+            <div class="font-mono">VE = VT × f • VA = (VT − VD) × f</div>
+            <div class="font-mono">VA = VE × (1 − VD/VT)</div>
+            <div class="font-mono">PaCO₂ = 0,863 × (VCO₂ / VA)</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1.5">
+            <div class="font-bold text-amber-300 text-sm">Espacio Muerto (Bohr-Enghoff y VM)</div>
+            <div class="font-mono">VD/VT = (PaCO₂ − PECO₂) / PaCO₂</div>
+            <div class="font-mono text-[11px]">VM: 0,32 + 0,0106(Pa−PET) + 0,003(FR) + 0,0015(Edad)</div>
+            <div class="text-slate-300 pt-0.5">Normal: 0,20–0,35 • VM: 0,40–0,60 • Crítico &gt;0,60.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1.5">
+            <div class="font-bold text-emerald-300 text-sm">Henderson-Hasselbalch</div>
+            <div class="font-mono">pH = 6,1 + log([HCO₃⁻] / [PaCO₂ × 0,03])</div>
+            <div class="text-slate-300 pt-1">Respuesta ventilatoria normal al CO₂: ~2,5 L/min por cada +1 mmHg de PaCO₂.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: ECUACIÓN ALVEOLAR, HIPÉRBOLA DE PACO2 Y PATRÓN VENTILATORIO (VD/VT) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Hipérbola Metabólica y Trampa del Patrón Rápido-Superficial</span>
+            <h2 class="text-lg font-extrabold">Ecuación Alveolar (PaCO₂ = 0,863 × VCO₂ / VA) y Relación VD/VT</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setCo2Preset(500,12,150,200,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal (VE 6 L)</button>
+            <button onclick="setCo2Preset(250,36,150,200,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Rápido/Superf. (VE 9 L)</button>
+            <button onclick="setCo2Preset(500,18,310,220,true)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Embolia (↑VDalv)</button>
+            <button onclick="setCo2Preset(600,14,150,360,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Fiebre / ↑VCO₂</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>VT (Volumen Corriente)</span><span id="cVtTxt" class="font-mono text-sky-600">500 mL</span></div>
+                <input id="cVt" type="range" min="200" max="800" step="10" value="500" oninput="updateCo2Lab()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FR (Frecuencia Respiratoria)</span><span id="cFrTxt" class="font-mono text-amber-600">12 rpm</span></div>
+                <input id="cFr" type="range" min="8" max="40" value="12" oninput="updateCo2Lab()" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>VD (Espacio Muerto Fisiológico)</span><span id="cVdTxt" class="font-mono text-rose-600">150 mL</span></div>
+                <input id="cVd" type="range" min="100" max="400" step="10" value="150" oninput="updateCo2Lab()" class="w-full accent-rose-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>VCO₂ (Producción de CO₂)</span><span id="cVco2Txt" class="font-mono text-violet-600">200 mL/min</span></div>
+                <input id="cVco2" type="range" min="150" max="400" step="10" value="200" oninput="updateCo2Lab()" class="w-full accent-violet-600" />
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-bold cursor-pointer w-full">
+              <input id="chkTep" type="checkbox" onchange="updateCo2Lab()" class="accent-rose-600 w-4 h-4" />
+              Simular Embolia Pulmonar / PEEP excesiva (+100 mL VDalv)
+            </label>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 440 195" class="w-full h-auto" id="hyperbolaSvg"></svg>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">VE (L/min)</div><div id="outVe" class="text-sm font-black font-mono mt-0.5">6,0</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">VA (L/min)</div><div id="outVa" class="text-sm font-black font-mono mt-0.5 text-sky-600">4,2</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">VD/VT</div><div id="outVdVt" class="text-sm font-black font-mono mt-0.5">0,30</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaCO₂</div><div id="outPaco2" class="text-sm font-black font-mono mt-0.5">41</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">pH est.</div><div id="outPhCo2" class="text-sm font-black font-mono mt-0.5">7,39</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Pa−PETCO₂</div><div id="outCapGrad" class="text-sm font-black font-mono mt-0.5">4</div></div>
+            </div>
+            <div id="co2LabFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: HIPERCAPNIA AGRAVADA POR HIPEROXIA EN EPOC VS ENM VS SANO -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Hipercapnia Inducida por Hiperoxia (3 Mecanismos)</span>
+            <h2 class="text-lg font-extrabold">Efecto de FiO₂ (Fracción Inspirada de Oxígeno) y VNI (Ventilación No Invasiva)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex gap-1" id="hypCondButtons"></div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-xs font-bold cursor-pointer">
+              <input id="chkHypVni" type="checkbox" onchange="updateHypLab()" class="accent-emerald-600 w-4 h-4" />
+              VNI (IPAP 16 / EPAP 5)
+            </label>
+          </div>
+        </div>
+
+        <div class="text-xs space-y-1">
+          <div class="flex justify-between font-bold"><span>FiO₂ administrada:</span><span id="hypFio2Txt" class="font-mono text-rose-600">28%</span></div>
+          <input id="hypFio2" type="range" min="21" max="100" value="28" oninput="updateHypLab()" class="w-full accent-rose-600" />
+          <div class="flex justify-between text-[10px] text-slate-500"><span>21% Aire</span><span class="text-emerald-600 font-bold">24–28% Venturi controlado</span><span class="text-rose-600 font-bold">60–100% Hiperoxia</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" id="hypMechCards"></div>
+        <div id="hypFeedback" class="p-3.5 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- SIMULADOR 3: CAPNOGRAFÍA VISUAL + CALCULADORA VD/VT (BOHR-ENGHOFF Y VM) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Reconocimiento Visual • Capnograma Temporal</span>
+            <h3 class="text-base font-extrabold">Fases I–IV y Patrones Críticos de Capnografía</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="capnoButtons"></div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-2">
+            <svg viewBox="0 0 300 145" class="w-full h-auto" id="capnoSvg"></svg>
+          </div>
+          <div id="capnoDetail" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Calculadora Bohr-Enghoff • Espacio Muerto Fisiológico</span>
+            <h3 class="text-base font-extrabold">VD/VT = (PaCO₂ − PECO₂) / PaCO₂</h3>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <div class="flex justify-between font-bold"><span>PaCO₂ arterial (mmHg):</span><span id="bPaTxt" class="font-mono text-rose-600">50 mmHg</span></div>
+              <input id="bPa" type="range" min="25" max="90" value="50" oninput="updateBohrCalc()" class="w-full accent-rose-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>PECO₂ espirada media (mmHg):</span><span id="bPeTxt" class="font-mono text-sky-600">20 mmHg</span></div>
+              <input id="bPe" type="range" min="8" max="60" value="20" oninput="updateBohrCalc()" class="w-full accent-sky-600" />
+            </div>
+          </div>
+          <div id="bohrResult" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnósticos Diferenciales Críticos en Retención de CO₂</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Comparación</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Entidad A</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Entidad B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-400">Hipoventilación extrapulmonar vs. pulmonar</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Extrapulmonar pura:</strong> PaCO₂ &gt;45 mmHg con <strong>DA-aO₂ normal (10–20 mmHg)</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Pulmonar o mixta:</strong> PaCO₂ &gt;45 mmHg con <strong>DA-aO₂ aumentada (&gt;20 mmHg)</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-400">Acidosis respiratoria aguda vs. crónica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Aguda:</strong> HCO₃⁻ sube mínimamente (+1/10 mmHg), pH cae marcadamente</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Crónica:</strong> retención renal de HCO₃⁻ acerca pH a normal (si coexiste hipoxemia/lactato, HCO₃⁻ cae → acidosis mixta)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-700 dark:text-rose-400">Asma grave vs. EPOC hipercápnica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Asma grave:</strong> inicialmente hipocápnico; el paso a <strong>normocapnia</strong> indica fatiga inminente y VM</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>EPOC:</strong> tolera hipercapnia crónica estable; indica VNI/VM solo si hay <strong>acidemia (pH &lt;7,35)</strong> o fatiga</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Fisiología: West/Levitzky/Egan's)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA CHILENA, VNI/VM, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Monitoreo de CO₂, ENM y Soporte Ventilatorio</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>ENM (Enfermedades Neuromusculares):</strong> PIM cae antes que CVF. CV &lt;60% predice trastorno en sueño REM; <strong>&lt;40%</strong> hipoventilación nocturna continua; <strong>&lt;25%</strong> hipoventilación diurna. SpO₂ nocturna &lt;88% &gt;5 min indica VNI nocturna.</li>
+            <li>• <strong>VNI en EPOC exacerbada (Evidencia A):</strong> disnea moderada-grave, accesorios, FR &gt;24–25 rpm, PaCO₂ &gt;45 y pH 7,10–7,35. Programar IPAP 15–20 / EPAP 4–6 cmH₂O con mascarilla facial completa (evita fugas orales). Útil para destete precoz en EPOC y posextubación en ENM (FR 10–12, PS 18–20, VT 700–1.500 mL).</li>
+            <li>• <strong>VM invasiva y O₂ controlado:</strong> en EPOC/asma buscar normalizar el pH (VT 5–8 mL/kg, FR 10–14 rpm, flujo 80–100 L/min onda cuadrada, I:E 1:3–1:6). En SDRA, hipercapnia permisiva con pH ≥7,20 (en acidosis metabólica compensada no bajar PaCO₂ de 25 mmHg). En retenedores crónicos: Venturi 24–28%, GSA a los 30 min, meta PaO₂ 55–60 mmHg / SpO₂ 88–92%.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena MINSAL (AVI-AVNI / AVIA-AVNIA / GES)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Programas Domiciliarios MINSAL:</strong> <strong>AVI-AVNI</strong> (pediátricos) y <strong>AVIA-AVNIA</strong> (adultos) para reintegrar a domicilio a usuarios con insuficiencia ventilatoria hipercápnica crónica (ENM, cifoescoliosis, EPOC).</li>
+            <li>• <strong>Ingreso y seguimiento en red:</strong> el especialista broncopulmonar en nivel secundario realiza el ingreso en <strong>respiratorio.minsal.cl</strong> para transferir equipamiento e insumos, coordinando visitas domiciliarias y controles entre nivel secundario, APS (Salas IRA-ERA) y SAMU.</li>
+            <li>• <strong>Rehabilitación Respiratoria GES:</strong> en Salas ERA para EPOC (indicada desde disnea <strong>mMRC ≥2</strong>) mejorando capacidad funcional y calidad de vida.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Intubación y capnografía</strong>PaCO₂ &gt;55 con pH &lt;7,20 (&gt;50 con pH &lt;7,30 en altitud), VD/VT &gt;0,60, CV &lt;10–15 mL/kg, PIM &lt;20, VT &lt;5 mL/kg, FR &gt;35 rpm o PETCO₂ súbito en 0.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Neurocríticos (TEC / ECV)</strong>Hipercapnia permisiva estrictamente contraindicada (↑ PIC, ↓ PPC; metas PIC &lt;20 y PPC ≥60–70 mmHg). Evitar también hiperventilación brusca si PPC baja (isquemia).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Exclusión VNI</strong>Paro, inestabilidad cardiovascular, compromiso de conciencia/no colaborador, alto riesgo de aspiración, secreciones copiosas, cirugía/trauma facial, quemaduras, neumotórax no drenado o FiO₂ &gt;40%.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">EMR, TEF y ENM</strong>Evitar EMR ante hipercapnia, CVF &lt;25% o progresión rápida; evitar TEF vigorosa en lactantes obstructivos; nunca O₂ aislado sin soporte/tos asistida en ENM.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Falla de bomba (patrón E) o falla ventilatoria con ↑PaCO₂, acidosis respiratoria y requerimiento de VM (patrón F APTA), fatiga muscular, trastornos del sueño, HTP y disfunción ventricular derecha.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación moderada a grave para mantener ventilación espontánea, toser eficazmente, tolerar esfuerzos y realizar AVD por disnea (mMRC), somnolencia diurna y fatiga.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción familiar, escolar y laboral por dependencia ventilatoria crónica; los programas MINSAL AVI-AVNI / AVNIA-AVIA y rehabilitación respiratoria reintegran al domicilio y mejoran calidad de vida.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.1.8 (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.1.8", "topicTitle": "Eliminación de dióxido carbónico (CO₂)", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Transporte CO₂", "sub": "AC • Hamburger • Haldane", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Producción Metabólica y Transporte Sanguíneo de CO₂", "bullets": ["VCO₂ (Producción Metabólica de Dióxido de Carbono) basal: 200–250 mL/min (~13.000–24.000 mmol/día de ácido volátil). Contenido sanguíneo total: 45–55 mL/dL; 90–95% ingresa al eritrocito.", "En el eritrocito, la AC (Anhidrasa Carbónica) acelera ~13.000× la formación de HCO₃⁻ (Bicarbonato), que sale al plasma intercambiándose por Cl⁻ (efecto Hamburger / equilibrio de Gibbs-Donnan), mientras HHb (Desoxihemoglobina) amortigua H⁺ y forma Hb-CO₂ (Carbaminohemoglobina).", "En capilares pulmonares, el gradiente inverso (PvCO₂ 45–46 vs. PACO₂ 40 mmHg) y la oxigenación de la Hb (Hemoglobina) (efecto Haldane) revierten todas las reacciones en ~0,25 s (difunde 20–25× más rápido que el O₂)."]}, {"id": "B", "short": "B. VA y Bohr", "sub": "0,863×VCO₂/VA • VD/VT", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo B: Ventilación Alveolar (VA), Hipérbola y Espacio Muerto (Bohr)", "bullets": ["VA (Ventilación Alveolar) = (VT − VD) × f = VE × (1 − VD/VT). Ecuación alveolar: PaCO₂ = 0,863 × (VCO₂ / VA), generando una hipérbola rectangular (duplicar VA reduce PaCO₂ a la mitad; reducir VA a la mitad la duplica).", "Espacio muerto fisiológico (VDphys = VDanat [~150 mL, Fowler] + VDalv): medido por ecuación de Bohr-Enghoff VD/VT = (PaCO₂ − PECO₂) / PaCO₂ (normal 0,20–0,35 en West; 0,33–0,45 en Egan's; aceptable en VM [Ventilación Mecánica] 0,40–0,60; crítico >0,60).", "La respiración rápida y superficial (↓VT, ↑FR) dispara VD/VT y causa hipercapnia incluso con VE (Ventilación Minuto) alta."]}, {"id": "C", "short": "C. GSA y Capnografía", "sub": "PaCO₂ 35–45 • PETCO₂", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo C: Evaluación Clínica, GSA (Gasometría Arterial) y Capnografía", "bullets": ["GSA (Gasometría Arterial): PaCO₂ normal 35–45 mmHg (<35 hipocapnia; >45 hipercapnia). En insuficiencia global (PaCO₂ >45 y PaO₂ <60), DA-aO₂ normal (10–20 mmHg) señala hipoventilación extrapulmonar pura y >20 mmHg causa pulmonar/mixta.", "Capnografía temporal (fases I–IV): PETCO₂ (Presión Parcial de Dióxido de Carbono al Final de la Espiración) normal 35–43 mmHg (3–5 mmHg bajo PaCO₂). El gradiente PaCO₂ − PETCO₂ aumenta al elevarse el espacio muerto alveolar (embolia, EPOC [Enfermedad Pulmonar Obstructiva Crónica], SDRA [Síndrome de Distrés Respiratorio Agudo], PEEP excesiva, paro).", "En ENM (Enfermedades Neuromusculares): caída de PIM precede a CVF; CV <60% predice alteración en REM, <40% hipoventilación nocturna continua y <25% diurna; SpO₂ <88% >5 min nocturnos indica VNI nocturna."]}, {"id": "D", "short": "D. Manejo VNI / VM", "sub": "Evid. A • pH ≥7,20", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Soporte Ventilatorio y Oxigenoterapia Controlada", "bullets": ["EPOC exacerbada acidótica (pH 7,10–7,35, PaCO₂ >45, FR >24–25): VNI (Ventilación No Invasiva) binivel grado A con mascarilla facial completa (IPAP 15–20 / EPAP 4–6 cmH₂O) + O₂ controlado (Venturi 24–28%, meta SpO₂ 88–92% / PaO₂ 55–60 mmHg, control GSA a los 30 min).", "VM (Ventilación Mecánica) en obstrucción grave: meta normalizar el pH (NO bajar bruscamente la PaCO₂ basal del retenedor crónico), VT 5–8 mL/kg, FR baja (10–14 rpm), flujo 80–100 L/min, I:E 1:3 a 1:6.", "SDRA: hipercapnia permisiva con VT 6–8 mL/kg, Pplat <30 y DP <15 manteniendo pH ≥7,20; en neurocríticos (ECV/TEC) la hipercapnia permisiva está estrictamente contraindicada (normocapnia)."]}, {"id": "E", "short": "E. Seguridad / MINSAL", "sub": "AVI-AVNI • Normocapnia", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Seguridad Clínica y Red Chilena MINSAL (Ministerio de Salud)", "bullets": ["Banderas rojas de intubación: PaCO₂ >55 mmHg con pH <7,20 (o >50 con pH <7,30 en altitud), VD/VT >0,60, CV <10–15 mL/kg, PIM <20 cmH₂O, FR >35 rpm, paso de hipocapnia a normocapnia en asma o PETCO₂ súbito en cero.", "Evitar hiperoxia en EPOC/ENM (aumenta espacio muerto por abolición de vasoconstricción hipóxica + efecto Haldane) y nunca dar O₂ aislado sin soporte ventilatorio ni tos asistida en ENM.", "Red MINSAL: programas AVI-AVNI (pediátricos) y AVIA-AVNIA (adultos) ingresados por especialista broncopulmonar en respiratorio.minsal.cl coordinando nivel secundario, Salas IRA-ERA en APS y SAMU (rehabilitación ERA desde disnea mMRC ≥2)."]}], "pillars": [{"id": "transporte", "label": "1. Formas de Transporte, AC y Efecto Hamburger", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Cinética Eritrocitaria del CO₂ y Equilibrio de Gibbs-Donnan", "items": ["Reparto plasma-eritrocito: ~5–10% queda en plasma (sin AC [Anhidrasa Carbónica], proporción dCO₂/H₂CO₃ = 800–1.000:1) y ~90–95% ingresa al eritrocito.", "Tres formas (West): en sangre arterial 90% HCO₃⁻ (Bicarbonato), 5% carbamino y 5% disuelto; en la diferencia arteriovenosa neta 60% HCO₃⁻, 30% carbamino y 10% disuelto.", "Anhidrasa Carbónica (AC) y Efecto Hamburger: la AC acelera ~13.000× la hidratación (CO₂ + H₂O ⇌ H⁺ + HCO₃⁻). Los H⁺ son amortiguados por la Hb (amortiguación isohídrica) y el HCO₃⁻ sale al plasma intercambiándose por Cl⁻ (desviación de cloruro / equilibrio de Gibbs-Donnan), atrayendo agua por osmolaridad y aumentando levemente el volumen del eritrocito venoso.", "Compuestos carbamínicos (Hb-CO₂ [Carbaminohemoglobina], distinto de HbCO [Carboxihemoglobina]): unión rápida y no enzimática del CO₂ a grupos -NH₂ terminales de la globina (muy favorecida en desoxihemoglobina)."]}, {"id": "curva", "label": "2. Curva de Disociación CO₂ y Efecto Haldane", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Linealidad Fisiológica, Alta Pendiente y Sinergia Bohr-Haldane", "items": ["A diferencia de la curva sigmoidea del O₂, la curva de disociación del CO₂ es casi lineal (sin meseta superior) y mucho más empinada: entre 40 y 50 mmHg cambia ~4,7 mL/100 mL (frente a solo 1,7 mL/100 mL para el O₂).", "Dos consecuencias clave: (1) un gradiente V-A de solo 5–7 mmHg (45–46 vs. 40 mmHg) basta para eliminar todo el CO₂ metabólico; (2) en desequilibrio V/Q, hiperventilar zonas sanas compensa la retención de CO₂ de zonas mal ventiladas (imposible con el O₂ por la meseta de Hb).", "Efecto Haldane: la HHb (Desoxihemoglobina) es un ácido más débil (acepta mejor H⁺) y fija más CO₂ carbamínico que la HbO₂ (Oxihemoglobina), desplazando la curva hacia arriba/izquierda en tejidos. Al oxigenarse en el pulmón, la HbO₂ libera H⁺ y desplaza CO₂ hacia el alvéolo.", "Acoplamiento Bohr-Haldane: operan simultáneamente en direcciones complementarias, trazando una línea fisiológica más vertical entre el punto arterial (a) y venoso (v)."]}, {"id": "hiperbola", "label": "3. Ecuación Alveolar, Hipérbola y Control Químico", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Relación Inversa PaCO₂–VA, Reservas Corporales y Quimiorreceptores", "items": ["PaCO₂ = 0,863 × (VCO₂ / VA), con VCO₂ en STPD (mL/min) y VA en BTPS (L/min). Describe una hipérbola rectangular: duplicar VA baja PaCO₂ a la mitad (40 → 20 mmHg); reducir VA a la mitad la duplica (40 → 80 mmHg).", "En hipercapnia crónica (VA basal baja), el paciente opera en la rama empinada de la hipérbola: pequeñas caídas adicionales de VA disparan bruscamente la PaCO₂.", "Enormes reservas corporales de CO₂ (como bicarbonato en sangre e intersticio): tras un cambio agudo de VA, la PaCO₂ tarda varios minutos en alcanzar su nuevo estado estable.", "Control neural: quimiorreceptores centrales (pH del LCR [Líquido Cefalorraquídeo], 60–90% de la respuesta sostenida) y carotídeos periféricos (respuesta rápida) ajustan la ventilación en ~2,5 L/min por cada +1 mmHg de PaCO₂."]}, {"id": "espacio", "label": "4. Espacio Muerto (Fowler vs. Bohr-Enghoff)", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Anatómico, Alveolar, Fisiológico e Instrumental", "items": ["VDanat (~150 mL adulto): vías de conducción; sube con broncodilatación y baja con broncoconstricción; se mide con método de Fowler (lavado de N₂ o fase II de capnografía volumétrica).", "VDalv: alvéolos ventilados no perfundidos o con V/Q infinito (embolia pulmonar, bajo GC, PEEP excesiva, enfisema). VDphys = VDanat + VDalv (~30% del VT en sanos). En VM se añade espacio muerto instrumental/mecánico (crítico en neonatos).", "Ecuación de Bohr-Enghoff: VD/VT = (PaCO₂ − PECO₂) / PaCO₂ (reemplaza PACO₂ por PaCO₂; en presencia de shunt significativo sobrestima levemente VDalv). Rango normal: 0,20–0,35 (West) / 0,33–0,45 (Egan's); aceptable en VM 0,40–0,60; crítico >0,60.", "Nota VAF-HFV (Ventilación de Alta Frecuencia): permite eliminar CO₂ usando VT menores al espacio muerto anatómico por mecanismos no convectivos."]}, {"id": "hiperoxia", "label": "5. Sistema Abierto y Hipercapnia por Hiperoxia", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Tamponamiento Abierto y Triple Mecanismo de Narcosis por O₂ en EPOC", "items": ["La eliminación pulmonar de CO₂ mantiene abierto el tampón bicarbonato (53% del total sanguíneo; 47% no bicarbonato con 35% Hb). pH = 6,1 + log([HCO₃⁻] / [PaCO₂ × 0,03]).", "Hipercapnia agravada por hiperoxia en EPOC — 3 mecanismos en orden de importancia: (1) Aumento del espacio muerto fisiológico al abolir la vasoconstricción pulmonar hipóxica en zonas V/Q bajas, «robando» perfusión a zonas bien ventiladas; (2) Efecto Haldane (mayor HbO₂ libera CO₂ al plasma); (3) Disminución de VE por atenuación del estímulo hipóxico periférico e inducción de sueño en pacientes deprivados (menor peso cuantitativo frente al espacio muerto).", "Conducta preventiva: oxigenoterapia controlada (Venturi 24–28%, meta SpO₂ 88–92% / PaO₂ 55–60 mmHg) con control de GSA a los 30 minutos."]}], "capnoModes": {"normal": {"label": "Normal (Fases I–IV)", "grad": "3–5 mmHg", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "desc": "Fase I en cero (espacio muerto anatómico), Fase II ascenso rápido (mezcla bronco-alveolar), Fase III meseta alveolar plana (PETCO₂ 35–43 mmHg, 3–5 mmHg bajo PaCO₂) y Fase IV caída rápida a cero al inspirar gas fresco.", "path": "M25 120 L70 120 L95 48 L220 44 L235 120 L275 120"}, "epoc": {"label": "Obstrucción / EPOC («Aleta de tiburón»)", "grad": "Aumentado (>5–15 mmHg)", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "desc": "Pendiente de Fase II reducida y Fase III marcadamente inclinada hacia arriba sin meseta plana por vaciamiento secuencial heterogéneo de unidades con constantes de tiempo (τ) distintas.", "path": "M25 120 L65 120 Q115 72 220 34 L238 120 L275 120"}, "reinh": {"label": "Reinhalación de CO₂ (Fase IV no baja a 0)", "grad": "Variable (↑ línea base)", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "desc": "La línea base inspiratoria (Fase IV y Fase I) NO regresa a cero: indica reinhalación de CO₂ por válvula espiratoria defectuosa, exceso de espacio muerto instrumental o agotamiento de cal sodada.", "path": "M25 96 L70 96 L95 38 L220 34 L235 96 L275 96"}, "tep": {"label": "Embolia / ↑ Espacio Muerto Alveolar", "grad": "Muy alto (ej. 20–25 mmHg)", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "desc": "Morfología conservada pero PETCO₂ marcadamente baja (ej. 22–26 mmHg) frente a PaCO₂ elevada (ej. 50 mmHg): el gas de alvéolos ventilados sin perfusión diluye el CO₂ espirado ampliando la brecha PaCO₂ − PETCO₂.", "path": "M25 120 L70 120 L95 84 L220 82 L235 120 L275 120"}, "paro": {"label": "🚨 PETCO₂ = 0 (Extubación / Paro)", "grad": "Ausencia de onda", "cls": "border-rose-400 dark:border-rose-700 bg-rose-100/70 dark:bg-rose-950/60", "desc": "Caída súbita a línea plana en cero: bandera roja inmediata que exige descartar extubación accidental, desconexión del circuito ventilatorio, shock profundo o paro cardiorrespiratorio.", "path": "M25 120 L70 120 L95 48 L145 46 L160 120 L275 120"}}, "traps": [{"myth": "«Si la VE (Ventilación Minuto) es alta (ej. 12 L/min), el paciente no puede estar reteniendo CO₂»", "truth": "Falso. Según VA = VE × (1 − VD/VT), un patrón rápido y superficial (↓VT, ↑FR) o un aumento de espacio muerto alveolar eleva VD/VT, desploma la VA efectiva y causa hipercapnia pese a VE elevada."}, {"myth": "«El O₂ al 100% agrava la hipercapnia en EPOC únicamente por pérdida del estímulo hipóxico periférico»", "truth": "Trampa clásica. La pérdida del estímulo hipóxico tiene un rol menor frente al aumento del espacio muerto fisiológico (abolición de vasoconstricción hipóxica en zonas mal ventiladas que «roba» flujo) y al efecto Haldane."}, {"myth": "«Una SpO₂ de 96% con cánula nasal descarta hipoventilación e hipercapnia»", "truth": "Falso. El O₂ suplementario corrige fácilmente la hipoxemia de la hipoventilación sin resolver la retención de CO₂, permitiendo hipercapnia silenciosa."}, {"myth": "«Un valor de PETCO₂ normal o bajo descarta hipercapnia en embolia pulmonar o EPOC grave»", "truth": "Falso. Al aumentar el espacio muerto alveolar (embolia, EPOC, SDRA, PEEP excesiva), el gas no perfundido diluye el CO₂ espirado ampliando la brecha PaCO₂ − PETCO₂ muy por encima de los 3–5 mmHg normales."}, {"myth": "«En un retenedor crónico de CO₂ conectado a VM, la meta inmediata es normalizar PaCO₂ a 40 mmHg»", "truth": "Error grave. El riñón ya retuvo HCO₃⁻ compensatoriamente; bajar bruscamente la PaCO₂ provoca alcalosis metabólica posthipercápnica. La meta es normalizar el pH y corregir la PaCO₂ gradualmente."}, {"myth": "«La hipercapnia permisiva puede aplicarse en cualquier pulmón rígido, incluyendo politraumatizados con TEC grave»", "truth": "Falso. Está estrictamente contraindicada en TEC/ECV o hipertensión intracraneal porque el CO₂ dilata las arteriolas cerebrales (vía pH del LCR) elevando la PIC y reduciendo la PPC."}], "discrepancies": [{"title": "1. Proporciones porcentuales de las formas de transporte de CO₂ en sangre", "detail": "West (Fig. 6-4) distingue sangre arterial (90% HCO₃⁻, 5% carbamino, 5% disuelto) vs. diferencia arteriovenosa (60% HCO₃⁻, 30% carbamino, 10% disuelto); Egan's Cap. 12 (~80% / ~12% / ~8% total; Fig. 12.13 flujo tisular: 63% / 21% / 5% en eritrocito); Levitzky (80–90% HCO₃⁻, 5–10% carbamino); Patiño (75% / 20% / 5%).", "rule": "Jerarquía fisiológica: prevalece la diferenciación de West (arterial vs. diferencia V-A) y Levitzky (80–90% HCO₃⁻), aclarando que las diferencias reflejan contenido total vs. flujo neto tisular."}, {"title": "2. Solubilidad relativa del CO₂ frente al O₂ y producción diaria", "detail": "Solubilidad: West, Levitzky y Bertrand (~20× mayor que O₂) vs. Patiño (25×). Producción diaria en Egan's Cap. 14: ~13.000 vs. ~24.000 mmol/día según estimación metabólica basal.", "rule": "Jerarquía fisiológica: prevalece ~20 veces (West, Levitzky) como coeficiente comparativo estándar."}, {"title": "3. Rango normal de VD/VT (Relación Espacio Muerto / Volumen Corriente)", "detail": "West (0,20–0,35) y Patiño (0,20–0,40) vs. Egan's (0,33–0,45 en sanos; 0,40–0,60 aceptable en VM; >0,60 crítico).", "rule": "Jerarquía: prevalece 0,20–0,35 (West) para fisiología en reposo y 0,40–0,60 (Egan's) como rango operativo en paciente ventilado."}, {"title": "4. Ecuación original de Bohr (PACO₂) frente a modificación clínica de Enghoff (PaCO₂)", "detail": "West y Egan's (Fig. 19.28) precisan que Bohr usa PACO₂ media, mientras Enghoff la sustituye por PaCO₂ para uso clínico.", "rule": "Advertencia fisiológica: ante cortocircuito (shunt) significativo, la aproximación de Enghoff sobrestima levemente el espacio muerto alveolar."}], "cases": [{"q": "Varón de 68 años con EPOC (Enfermedad Pulmonar Obstructiva Crónica) avanzada ingresa con FR 28 rpm, pH 7,28, PaCO₂ 66 mmHg, HCO₃⁻ 30 mEq/L y PaO₂ 48 mmHg. Tras 45 min con mascarilla de O₂ al 60% presenta somnolencia profunda, pH 7,18, PaCO₂ 84 mmHg y PaO₂ 95 mmHg. ¿Qué tres mecanismos explican este agravamiento y cuál es la conducta inmediata?", "hint": "Considera redistribución de perfusión alveolar, efecto Haldane y criterios de VNI vs. intubación ante compromiso de conciencia.", "a": "Hipercapnia agravada por hiperoxia debida a: (1) aumento del espacio muerto fisiológico por abolición de la vasoconstricción hipóxica en zonas mal ventiladas («robo» de perfusión), (2) efecto Haldane (HbO₂ libera CO₂ al plasma) y (3) menor VE por atenuación del estímulo hipóxico e inducción de sueño. Conducta: bajar O₂ a titulación controlada (Venturi 24–28%, meta SpO₂ 88–92% / PaO₂ 55–60 mmHg) e iniciar VNI binivel de inmediato si coopera y protege vía aérea, o intubación orotraqueal si persiste somnolencia profunda/narcosis."}, {"q": "Paciente de 52 años en postoperatorio abdominal mayor en VM presenta súbitamente disnea e hipotensión: PaCO₂ 50 mmHg, PETCO₂ 26 mmHg y PECO₂ 20 mmHg. ¿Cuánto vale su VD/VT (Relación Espacio Muerto / Volumen Corriente), qué indica la brecha de 24 mmHg y qué diagnóstico sugiere?", "hint": "Aplica Bohr-Enghoff (PaCO₂ − PECO₂) / PaCO₂ y compara PaCO₂ − PETCO₂ contra el rango normal (3–5 mmHg).", "a": "VD/VT = (50 − 20) / 50 = 0,60 (60%, umbral crítico patológico). La brecha PaCO₂ − PETCO₂ subió de 3–5 mmHg a 24 mmHg, traduciendo un incremento agudo de alvéolos ventilados sin perfusión (espacio muerto alveolar), altamente sugerente de embolia pulmonar aguda o caída crítica del gasto cardíaco."}, {"q": "Paciente de 24 años con asma severa ingresa con FR 34 rpm y PaCO₂ 29 mmHg. Tras 3 horas persiste con FR 36 rpm, sudoración y uso marcado de accesorios, mostrando ahora PaCO₂ 41 mmHg y pH 7,36. ¿Cómo interpretar esta «normalización» y qué decisión exige?", "hint": "Compara la tendencia 29 → 41 mmHg junto a FR >35 rpm y agotamiento clínico.", "a": "En una crisis asmática grave se espera hiperventilación con hipocapnia; el tránsito hacia normocapnia (41 mmHg) con FR >35 rpm y agotamiento es un signo ominoso de fatiga muscular inspiratoria inminente y preludio de hipercapnia progresiva y paro respiratorio, constituyendo indicación razonable de ventilación mecánica sin esperar la acidemia severa."}, {"q": "Adolescente de 16 años con distrofia muscular de Duchenne presenta cefalea matutina, somnolencia diurna, CVF 36% y pulsioximetría nocturna con SpO₂ <88% durante 18 min continuos. Su hermano sufrió un TEC grave y está en UCI con PIC de 24 mmHg. ¿Qué conducta corresponde a cada uno según la normativa chilena y la fisiología cerebral?", "hint": "Cruza CV <40% + SpO₂ <88% >5 min con el programa AVNI MINSAL, y recuerda el efecto vasodilatador del CO₂ sobre la PIC.", "a": "El adolescente tiene hipoventilación nocturna sintomática confirmada (CV <40% y SpO₂ <88% >5 min) e indicación de VNI nocturna: el especialista broncopulmonar debe ingresarlo al programa AVNI en respiratorio.minsal.cl con seguimiento en red entre nivel secundario, APS y SAMU. En su hermano neurocrítico (PIC 24 mmHg), la hipercapnia permisiva está contraindicada porque el CO₂ acidifica el LCR y produce vasodilatación cerebral elevando la PIC y reduciendo la PPC (mantener normocapnia, PIC <20 y PPC ≥60–70 mmHg)."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con hipoventilación alveolar pura por sobredosis de sedantes respira aire ambiente y presenta PaCO₂ (Presión Arterial de Dióxido de Carbono) de 64 mmHg y PaO₂ (Presión Arterial de Oxígeno) de 54 mmHg. ¿Cómo se encontrará su DA-aO₂ (Diferencia Alvéolo-Arterial de Oxígeno)?", "options": ["Aumentada (>40 mmHg) por cortocircuito intrapulmonar.", "Normal (10–20 mmHg), porque la hipoxemia es secundaria únicamente al desplazamiento del O₂ alveolar por el CO₂ retenido.", "Negativa por alta solubilidad del CO₂.", "Aumentada (>30 mmHg) e irreductible con O₂ al 40%."], "correct": 1, "exp": "En la hipoventilación alveolar extrapulmonar el parénquima está intacto; el gradiente alvéolo-arterial de oxígeno permanece normal (10–20 mmHg), diferenciándola de las causas pulmonares."}, {"q": "Durante la monitorización con capnografía en un paciente con EPOC (Enfermedad Pulmonar Obstructiva Crónica) en VM (Ventilación Mecánica), ¿cuál es la diferencia normal entre PaCO₂ y PETCO₂ (Presión Parcial de Dióxido de Carbono al Final de la Espiración) en sanos, y qué ocurre al aumentar el espacio muerto alveolar?", "options": ["Normal 15–20 mmHg; disminuye al aumentar el espacio muerto.", "Normal 3–5 mmHg (PETCO₂ menor que PaCO₂); aumenta al incrementarse el espacio muerto alveolar.", "Normal 0 mmHg; permanece invariable en embolia pulmonar.", "Normal 3–5 mmHg (PETCO₂ mayor que PaCO₂); desaparece en fase III."], "correct": 1, "exp": "En personas sanas la PETCO₂ es 3 a 5 mmHg menor que la PaCO₂, y el gradiente PaCO₂ − PETCO₂ se amplía al aumentar el espacio muerto alveolar (EPOC, SDRA, embolia pulmonar o PEEP excesiva)."}, {"q": "Al aplicar la ecuación de Bohr modificada (VD/VT = [PaCO₂ − PECO₂] / PaCO₂), ¿qué valor indica un aumento grave del espacio muerto fisiológico que actúa como criterio de falla ventilatoria y contraindicación para la extubación?", "options": [">0,20.", ">0,35.", ">0,60.", "<0,25."], "correct": 2, "exp": "El rango normal de VD/VT es 0,20–0,35 (hasta 0,40), considerándose >0,60 como indicador crítico de ventilación ineficiente que requiere soporte ventilatorio (la extubación exige <0,60)."}, {"q": "¿Cuál es el mecanismo cuantitativamente más importante por el cual la administración de FiO₂ (Fracción Inspirada de Oxígeno) elevada agrava la hipercapnia en un paciente con EPOC crónica descompensada?", "options": ["Depresión directa e irreversible de la AC (Anhidrasa Carbónica) eritrocitaria.", "Aumento del espacio muerto fisiológico por abolición de la vasoconstricción pulmonar hipóxica en zonas mal ventiladas, sumado al efecto Haldane.", "Disminución exclusiva de la VCO₂ (Producción Metabólica de Dióxido de Carbono).", "Cierre reflejo de la glotis ante hiperoxia."], "correct": 1, "exp": "Suprimir la vasoconstricción hipóxica en zonas V/Q bajas «roba» perfusión desde áreas mejor ventiladas aumentando el espacio muerto alveolar, lo cual junto al efecto Haldane supera en peso a la caída del estímulo hipóxico periférico."}, {"q": "En un paciente con ECV (Enfermedad Cerebrovascular) o TEC (Traumatismo Encéfalo Craneano) grave conectado a VM (Ventilación Mecánica), ¿cuál es la conducta correcta respecto al manejo de la PaCO₂?", "options": ["Aplicar hipercapnia permisiva (PaCO₂ 65 mmHg) de rutina para proteger el pulmón.", "Mantener normocapnia, evitando la hipercapnia permisiva porque la vasodilatación cerebral inducida por CO₂ aumenta la PIC (Presión Intracraneal).", "Inducir hiperventilación mecánica intensa y sostenida (PaCO₂ <20 mmHg) en presencia de PPC (Presión de Perfusión Cerebral) baja.", "Titular PEEP >20 cmH₂O para reducir la PIC."], "correct": 1, "exp": "El CO₂ es un potente vasodilatador cerebral; la hipercapnia permisiva está contraindicada en ECV y lesión cerebral aguda por elevar la PIC, y la hiperventilación agresiva arriesga isquemia si la PPC está reducida."}, {"q": "¿Qué conjunto de criterios en una exacerbación de EPOC respalda el inicio de VNI (Ventilación No Invasiva) con grado de evidencia A?", "options": ["Paro respiratorio inminente, secreciones copiosas viscosas y pH 7,02.", "Disnea moderada-grave con uso de musculatura accesoria, FR >25 rpm, PaCO₂ >45 mmHg y acidosis respiratoria con pH ≤7,35 (7,10–7,35) en paciente colaborador.", "Neumotórax no drenado con hipotensión arterial severa.", "Hipercapnia crónica estable con pH 7,41 sin disnea aguda."], "correct": 1, "exp": "La VNI en EPOC exacerbada tiene indicación grado A ante acidosis respiratoria (pH 7,10–7,35), hipercapnia y mayor trabajo respiratorio, excluyendo paro, coma, secreciones copiosas o inestabilidad hemodinámica."}, {"q": "En un paciente con SDRA (Síndrome de Distrés Respiratorio Agudo) ventilado con volumen corriente bajo (6 mL/kg de peso predicho) bajo estrategia de hipercapnia permisiva, ¿cuál es el límite mínimo de pH arterial aceptado habitualmente?", "options": ["pH ≥7,35.", "pH ≥7,20.", "pH ≥6,95.", "No existe límite de pH mientras la SpO₂ sea >85%."], "correct": 1, "exp": "La hipercapnia permisiva tolera el ascenso de PaCO₂ para limitar VT y presión meseta (<30 cmH₂O), manteniendo el pH arterial ≥7,20."}, {"q": "¿Qué hallazgo en la pulsioximetría nocturna y en la espirometría de un paciente con ENM (Enfermedades Neuromusculares) indica hipoventilación nocturna continua y necesidad de VNI nocturna?", "options": ["CV (Capacidad Vital) >80% y SpO₂ nocturna >95%.", "CV <40% del predicho y desaturación nocturna SpO₂ <88% durante más de 5 minutos.", "VEF₁/CVF <0,50 con respuesta broncodilatadora positiva.", "PEEP intrínseca de 12 cmH₂O."], "correct": 1, "exp": "Una CV <40% predice hipoventilación nocturna continua y una SpO₂ <88% por >5 minutos en el registro nocturno indica VNI nocturna."}, {"q": "En un paciente conectado a VM, la curva del capnógrafo muestra repentinamente una línea plana en cero (PETCO₂ = 0 mmHg). ¿Cuáles son las causas prioritarias a descartar de inmediato?", "options": ["Aumento leve del espacio muerto anatómico por broncodilatación.", "Extubación/desconexión del circuito ventilatorio, o bien paro cardíaco / shock profundo sin retorno de CO₂ al pulmón.", "Alcalosis metabólica compensada.", "Administración de bicarbonato endovenoso."], "correct": 1, "exp": "Una caída súbita de PETCO₂ a cero alerta ausencia de flujo de gas exhalado (extubación/desconexión) o ausencia de perfusión pulmonar que lleve CO₂ al alvéolo (shock profundo o paro cardiorrespiratorio)."}, {"q": "En Chile, ¿cómo opera el programa AVNI-AVI / AVNIA-AVIA (Asistencia Ventilatoria Invasiva / No Invasiva en Niños y Adultos) del MINSAL (Ministerio de Salud) para usuarios con insuficiencia ventilatoria crónica?", "options": ["Solo entrega equipos de oxigenoterapia sin soporte ventilatorio ni visitas en domicilio.", "El ingreso lo realiza el médico especialista broncopulmonar encargado en nivel secundario con registro en respiratorio.minsal.cl, articulando transferencia tecnológica domiciliaria y seguimiento en red entre nivel secundario, APS y SAMU.", "Es exclusivo para pacientes agudos durante su estadía en UCI sin extensión domiciliaria.", "Excluye a pacientes con ENM y cifoescoliosis."], "correct": 1, "exp": "Los programas AVI-AVNI / AVNIA-AVIA del MINSAL ingresan usuarios mediante el especialista broncopulmonar en nivel secundario registrándolos en respiratorio.minsal.cl para transferir equipamiento/insumos y coordinar seguimiento con APS (Salas IRA-ERA) y SAMU."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['transporte', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'transporte';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (HIPÉRBOLA DE PACO2 + VD/VT)
+function setCo2Preset(vt, fr, vd, vco2, tep) {
+  document.getElementById('cVt').value = vt;
+  document.getElementById('cFr').value = fr;
+  document.getElementById('cVd').value = vd;
+  document.getElementById('cVco2').value = vco2;
+  document.getElementById('chkTep').checked = tep;
+  updateCo2Lab();
+}
+function updateCo2Lab() {
+  const vt = Number(document.getElementById('cVt').value);
+  const fr = Number(document.getElementById('cFr').value);
+  const vdBase = Number(document.getElementById('cVd').value);
+  const vco2 = Number(document.getElementById('cVco2').value);
+  const tep = document.getElementById('chkTep').checked;
+
+  const vd = Math.min(vt - 40, vdBase + (tep ? 100 : 0));
+  document.getElementById('cVtTxt').textContent = vt + ' mL';
+  document.getElementById('cFrTxt').textContent = fr + ' rpm';
+  document.getElementById('cVdTxt').textContent = vd + ' mL';
+  document.getElementById('cVco2Txt').textContent = vco2 + ' mL/min';
+
+  const ve = (vt * fr) / 1000; // L/min
+  const va = Math.max(0.8, ((vt - vd) * fr) / 1000); // L/min
+  const vdvt = vd / vt;
+  const paco2 = Math.min(130, 0.863 * (vco2 / va));
+  const hco3Acute = 24 + 0.1 * (paco2 - 40);
+  const ph = 6.1 + Math.log10(Math.max(10, hco3Acute) / (paco2 * 0.03));
+  const vdAlv = Math.max(0, vd - 150);
+  const capGrad = Math.round(4 + (vdAlv / 15));
+
+  document.getElementById('outVe').textContent = ve.toFixed(1).replace('.', ',');
+  document.getElementById('outVa').textContent = va.toFixed(1).replace('.', ',');
+  document.getElementById('outVdVt').textContent = vdvt.toFixed(2).replace('.', ',');
+  document.getElementById('outPaco2').textContent = Math.round(paco2);
+  document.getElementById('outPhCo2').textContent = ph.toFixed(2).replace('.', ',');
+  document.getElementById('outCapGrad').textContent = capGrad;
+
+  const vdEl = document.getElementById('outVdVt');
+  vdEl.className = vdvt >= 0.60 ? 'text-sm font-black font-mono mt-0.5 text-rose-600' : (vdvt > 0.40 ? 'text-sm font-black font-mono mt-0.5 text-amber-600' : 'text-sm font-black font-mono mt-0.5 text-emerald-600');
+
+  // Graficar hipérbola PaCO2 = 0.863 * VCO2 / VA (VA: 1..10 L/min -> x: 48..415; PaCO2: 10..110 -> y: 168..22)
+  const mapX = (v) => 48 + ((Math.min(10, Math.max(1, v)) - 1) / 9) * 367;
+  const mapY = (p) => 168 - ((Math.min(110, Math.max(10, p)) - 10) / 100) * 146;
+  let ptsBase = [], ptsAct = [];
+  for (let v = 1.6; v <= 10; v += 0.25) {
+    const pB = 0.863 * 200 / v;
+    const pA = 0.863 * vco2 / v;
+    if (pB <= 110) ptsBase.push(`${mapX(v).toFixed(1)},${mapY(pB).toFixed(1)}`);
+    if (pA <= 110) ptsAct.push(`${mapX(v).toFixed(1)},${mapY(pA).toFixed(1)}`);
+  }
+  const px = mapX(va), py = mapY(paco2);
+
+  document.getElementById('hyperbolaSvg').innerHTML = `
+    <rect x="48" y="${mapY(45).toFixed(1)}" width="367" height="${(mapY(35)-mapY(45)).toFixed(1)}" fill="#10b981" opacity="0.16"/>
+    <line x1="48" y1="168" x2="420" y2="168" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="48" y1="20" x2="48" y2="168" stroke="#64748b" stroke-width="1.5"/>
+    <polyline points="${ptsBase.join(' ')}" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>
+    <polyline points="${ptsAct.join(' ')}" fill="none" stroke="#0284c7" stroke-width="3"/>
+    <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${paco2 > 45 ? '#e11d48' : (paco2 < 35 ? '#d97706' : '#059669')}" stroke="#ffffff" stroke-width="2"/>
+    <text x="415" y="34" text-anchor="end" font-size="9.5" font-weight="800" fill="#0284c7">Hipérbola VCO₂ ${vco2} mL/min</text>
+    <text x="415" y="${(mapY(40) + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="800" fill="#059669">Normocapnia (35–45)</text>
+    <text x="${mapX(2)}" y="185" text-anchor="middle" font-size="9" fill="#64748b">2</text>
+    <text x="${mapX(4.3)}" y="185" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">4,3 L/min</text>
+    <text x="${mapX(7)}" y="185" text-anchor="middle" font-size="9" fill="#64748b">7</text>
+    <text x="${mapX(10)}" y="185" text-anchor="end" font-size="9" fill="#64748b">10 L/min (VA)</text>
+    <text x="15" y="96" text-anchor="middle" transform="rotate(-90 15 96)" font-size="9.5" font-weight="700" fill="#64748b">PaCO₂ (mmHg)</text>
+  `;
+
+  let msgs = [], cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  if (vdvt >= 0.60) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 VD/VT crítico (${vdvt.toFixed(2).replace('.', ',')} ≥ 0,60):</strong> ventilación gravemente ineficiente (contraindica extubación). Nota cómo aunque la VE es ${ve.toFixed(1).replace('.', ',')} L/min, la VA efectiva cae a ${va.toFixed(1).replace('.', ',')} L/min.`);
+  }
+  if (paco2 > 45) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>Hipercapnia (PaCO₂ ${Math.round(paco2)} mmHg • pH agudo ~${ph.toFixed(2).replace('.', ',')}):</strong> estás en la rama empinada de la hipérbola; pequeños descensos adicionales de VA disparan la PaCO₂.`);
+  } else if (paco2 < 35) {
+    cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800';
+    msgs.push(`<strong>Hipocapnia (PaCO₂ ${Math.round(paco2)} mmHg):</strong> hiperventilación alveolar (alcalosis respiratoria aguda).`);
+  }
+  if (capGrad > 8) msgs.push(`<strong>Brecha capnográfica PaCO₂ − PETCO₂ ampliada (~${capGrad} mmHg):</strong> sugiere aumento del espacio muerto alveolar (embolia pulmonar, EPOC o PEEP excesiva).`);
+  if (msgs.length === 0) msgs.push(`<strong>✓ Eliminación de CO₂ fisiológica:</strong> VA (${va.toFixed(1).replace('.', ',')} L/min) mantiene PaCO₂ normal (${Math.round(paco2)} mmHg) con VD/VT normal (${vdvt.toFixed(2).replace('.', ',')}) y brecha Pa−PETCO₂ de ${capGrad} mmHg.`);
+  const fb = document.getElementById('co2LabFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (HIPEROXIA EN EPOC VS ENM VS SANO)
+let hypCond = 'epoc';
+const HYP_CONDS = { epoc: 'EPOC Retenedor', enm: 'ENM Crónica', sano: 'Sano' };
+function setHypCond(c) { hypCond = c; updateHypLab(); }
+function updateHypLab() {
+  document.getElementById('hypCondButtons').innerHTML = Object.keys(HYP_CONDS).map(k => `<button onclick="setHypCond('${k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${k===hypCond ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${HYP_CONDS[k]}</button>`).join('');
+  const fio2 = Number(document.getElementById('hypFio2').value);
+  const vni = document.getElementById('chkHypVni').checked;
+  document.getElementById('hypFio2Txt').textContent = fio2 + '%';
+
+  let m1 = '', m2 = '', m3 = '', fbCls = '', fbTxt = '';
+  if (hypCond === 'sano') {
+    m1 = 'Sin zonas V/Q bajas críticas; espacio muerto sin cambios.';
+    m2 = 'Efecto Haldane compensado de inmediato por quimiorreceptores centrales.';
+    m3 = 'Ventilación minuto estable (PaCO₂ 40 mmHg).';
+    fbCls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+    fbTxt = '<strong>Sujeto sano:</strong> la hiperoxia no induce hipercapnia significativa, aunque FiO₂ >50–60% prolongada genera atelectasias por reabsorción.';
+  } else if (hypCond === 'epoc') {
+    const high = fio2 >= 40 && !vni;
+    m1 = high ? '🚨 <strong>1° Mecanismo (Mayor peso):</strong> abolición de VPH en zonas V/Q bajas «roba» flujo sanguíneo y dispara VD/VT.' : '✓ Vasoconstricción pulmonar hipóxica preservada con FiO₂ controlada.';
+    m2 = high ? '🚨 <strong>2° Mecanismo (Haldane):</strong> mayor HbO₂ desplaza CO₂ carbamínico y H⁺ liberando CO₂ disuelto al plasma.' : '✓ Sin sobrecarga aguda de CO₂ por efecto Haldane.';
+    m3 = high ? '⚠ <strong>3° Mecanismo (Menor peso):</strong> cae el impulso hipóxico periférico + inducción de sueño en paciente deprivado.' : (vni ? '✓ VNI (IPAP 16 / EPAP 5) descarga bomba, vence auto-PEEP y elimina CO₂.' : 'Meta SpO₂ 88–92% (PaO₂ 55–60 mmHg) con Venturi 24–28%.');
+    if (vni && fio2 <= 40) {
+      fbCls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      fbTxt = '<strong>✓ Estrategia óptima (Evidencia A):</strong> VNI con mascarilla facial completa + FiO₂ controlada (≤40% para SpO₂ 88–92%) revierte acidosis respiratoria y evita intubación.';
+    } else if (high) {
+      fbCls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+      fbTxt = '<strong>🚨 Narcosis hipercápnica por hiperoxia (FiO₂ ' + fio2 + '% sin VNI):</strong> PaCO₂ escala de ~66 a &gt;84 mmHg y pH cae bajo 7,20. Reducir a Venturi 24–28% y activar VNI (o intubar si hay coma).';
+    } else {
+      fbCls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+      fbTxt = '<strong>Oxigenoterapia controlada (Venturi 24–28%):</strong> controlar GSA a los 30 min para confirmar PaO₂ 55–60 mmHg sin acidemia; si persiste pH ≤7,35 activar VNI arriba.';
+    }
+  } else {
+    m1 = 'Parénquima habitualmente sano (DA-aO₂ normal); el problema es falla de bomba.';
+    m2 = fio2 > 35 && !vni ? '⚠ O₂ suplementario oculta desaturación (SpO₂ 96%) mientras la PaCO₂ sube silenciosamente.' : 'Monitorear PaCO₂ y pH, no solo SpO₂.';
+    m3 = vni ? '✓ VNI + protocolo de tos asistida corrigen la hipoventilación alveolar.' : '🚨 Error grave dar O₂ aislado en ENM sin VNI ni tos asistida.';
+    fbCls = vni ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    fbTxt = vni ? '<strong>✓ Manejo adecuado en ENM:</strong> VNI (PS 18–20 cmH₂O, FR 10–12) corrige la hipoventilación alveolar y previene hipercapnia.' : '<strong>🚨 Alerta en ENM:</strong> nunca administrar O₂ aislado ante desaturación; aplicar primero tos asistida y soporte ventilatorio (VNI).';
+  }
+
+  document.getElementById('hypMechCards').innerHTML = `
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Espacio Muerto / VPH</div><div>${m1}</div></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Efecto Haldane / SpO₂</div><div>${m2}</div></div>
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Ventilación Minuto / VNI</div><div>${m3}</div></div>
+  `;
+  const fb = document.getElementById('hypFeedback');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed ${fbCls}`;
+  fb.innerHTML = fbTxt;
+}
+
+// TAB 2: CAPNOGRAFÍA + CALCULADORA BOHR
+let activeCapno = 'epoc';
+function selectCapno(k) {
+  activeCapno = k;
+  document.getElementById('capnoButtons').innerHTML = Object.keys(APP.capnoModes).map(id => `<button onclick="selectCapno('${id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${id===activeCapno ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${APP.capnoModes[id].label}</button>`).join('');
+  const c = APP.capnoModes[activeCapno];
+  const col = activeCapno === 'normal' ? '#059669' : (activeCapno === 'epoc' ? '#d97706' : '#e11d48');
+  document.getElementById('capnoSvg').innerHTML = `
+    <line x1="25" y1="120" x2="280" y2="120" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="25" y1="18" x2="25" y2="120" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="25" y1="44" x2="280" y2="44" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <path d="${c.path}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"/>
+    <text x="278" y="39" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">~40 mmHg</text>
+    <text x="50" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">I</text>
+    <text x="88" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">II</text>
+    <text x="160" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">III (Meseta alveolar)</text>
+    <text x="242" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">IV</text>
+  `;
+  const box = document.getElementById('capnoDetail');
+  box.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${c.cls}`;
+  box.innerHTML = `<div class="font-extrabold">${c.label} • Gradiente Pa−PETCO₂: <span class="font-mono">${c.grad}</span></div><p class="mt-1 text-slate-700 dark:text-slate-300">${c.desc}</p>`;
+}
+
+function updateBohrCalc() {
+  const pa = Number(document.getElementById('bPa').value);
+  let pe = Number(document.getElementById('bPe').value);
+  if (pe >= pa) { pe = pa - 2; document.getElementById('bPe').value = pe; }
+  document.getElementById('bPaTxt').textContent = pa + ' mmHg';
+  document.getElementById('bPeTxt').textContent = pe + ' mmHg';
+  const vdvt = (pa - pe) / pa;
+  const pct = Math.round(vdvt * 100);
+  const box = document.getElementById('bohrResult');
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msg = 'Rango fisiológico normal en reposo (0,20–0,35 West / hasta 0,45 Egan\'s).';
+  if (vdvt >= 0.60) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msg = '🚨 <strong>Umbral crítico (≥0,60):</strong> ventilación gravemente ineficiente, indica necesidad de soporte ventilatorio y contraindica la extubación.';
+  } else if (vdvt > 0.40) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msg = '⚠ <strong>Espacio muerto elevado (0,40–0,60):</strong> rango aceptable en paciente conectado a VM (Ventilación Mecánica), pero exige vigilar carga ventilatoria.';
+  }
+  box.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${cls}`;
+  box.innerHTML = `<div class="text-base font-black font-mono mb-1">VD/VT = (${pa} − ${pe}) / ${pa} = ${vdvt.toFixed(2).replace('.', ',')} (${pct}%)</div><div>${msg}</div>`;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.1.8</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('transporte');
+renderFlow();
+renderPillars();
+updateCo2Lab();
+updateHypLab();
+selectCapno('epoc');
+updateBohrCalc();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
