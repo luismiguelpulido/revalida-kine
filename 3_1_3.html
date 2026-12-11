@@ -3,240 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3.1.3 Diferencias Anátomo-Funcionales Niño vs. Adulto — Reválida Kinesiología</title>
+  <title>3.1.3 Diferencias Anátomo-Funcionales entre el Niño y el Adulto — Reválida Kinesiología</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <style>
     body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
     .fade-in { animation: fadeIn 0.22s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
 
+  <!-- BARRA SUPERIOR FIJA -->
   <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">← Respiratoria</a>
-        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Portal</a>
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
       </div>
       <div class="flex items-center gap-2">
         <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
-        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🌙</button>
-        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
       </div>
     </div>
   </nav>
 
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
   <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
       <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
         <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.3</span>
         <span>Área 3 • Cuidados Respiratorios</span>
         <span>•</span>
-        <span>Incluye Consenso Chileno SOCHINEP 2018</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Hough • Levitzky • Postiaux • Bertrand • Sánchez y Concha • SOCHINEP [Sociedad Chilena de Neumología Pediátrica] • MINSAL [Ministerio de Salud])</span>
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Diferencias anátomo-funcionales entre el niño y el adulto</h1>
       <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-        El aparato respiratorio del recién nacido y lactante no es un adulto en miniatura: presenta vías estrechas, escaso cartílago, ventilación colateral inmadura y caja torácica cartilaginosa horizontal muy distensible. Esto obliga a mantener hiperinsuflación dinámica fisiológica y determina hitos estrictos de intervención kinésica (24 meses y 8–12 años).
+        El aparato respiratorio del RN (Recién Nacido) y del niño pequeño no es una versión en miniatura del adulto, sino un sistema en maduración con alta resistencia al flujo, pared torácica muy complaciente, baja proporción de fibras diafragmáticas tipo I, ventilación colateral inmadura y alto volumen de cierre. Dominar las transiciones madurativas (2 años y 8–12 años) fundamenta el examen físico pediátrico y la selección de técnicas kinésicas seguras.
       </p>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
-        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
-          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Resistencia (Raw)</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">42 vs. 1,6</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">cmH₂O·L⁻¹·s⁻¹ • Bronquiolo 0,1 vs 0,5 mm</div>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Vía aérea &lt;2 mm (Aporte a R)</div>
+          <div class="text-lg font-black mt-0.5">Hasta 50% vs. 20%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">≤5 años vs. adulto • bronquiolo terminal 0,1 mm al nacer vs. 0,2–0,5 mm</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
-          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Compliancia torácica</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">22–50 vs. 200</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">mL/cmH₂O (relativa muy alta en RN)</div>
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Compliancia pared torácica</div>
+          <div class="text-lg font-black mt-0.5">22–50 vs. 200 mL/cmH₂O</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Casi 3× la pulmonar en 1er año • se igualan recién a los 2 años</div>
         </div>
-        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
-          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Volumen de cierre</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">~60% vs. ~30% CPT</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Exige hiperinsuflación dinámica en bebé</div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Volumen de cierre (Vc)</div>
+          <div class="text-lg font-black mt-0.5">~60% vs. ~30% CPT</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Obliga a hiperinsuflación fisiológica y frenado laríngeo para sostener CRF</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Fibras tipo I diafragma</div>
+          <div class="text-lg font-black mt-0.5">~25% vs. ~55%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">RN (Recién Nacido) de término vs. &gt;2 años y adulto (Keens et al.)</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
-          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Alvéolos / CRF</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">~3 m² / 80 mL</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Vs. 75–80 m² / 3.000 mL adulto</div>
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Grosor pared bronquial</div>
+          <div class="text-lg font-black mt-0.5">30% vs. 15% del área</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Mayor densidad de glándulas mucosas y escaso músculo liso distal</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Resistencia y trabajo neonatal</div>
+          <div class="text-lg font-black mt-0.5">50–70 cmH₂O/L/s (15×)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Trabajo respiratorio 2–3× adulto • V̇A 100–150 vs. 60 mL/kg/min</div>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- PESTAÑAS -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-      <button onclick="switchTab('comparador')" id="tab-comparador" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚖️ Comparador Anatómico</button>
-      <button onclick="switchTab('laboratorio')" id="tab-laboratorio" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Edema Poiseuille • Línea Madurativa • Decúbito)</button>
-      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 SOCHINEP, Contraindicaciones y Casos</button>
-      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (9 Preguntas)</button>
+      <button onclick="switchTab('arquitectura')" id="tab-arquitectura" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Flujo, Comparador y Transición Neonatal</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Maduración • Maniobras KTR • Tubo ET/Fiebre)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 SOCHINEP, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
     </div>
 
-    <!-- TAB 1: COMPARADOR -->
-    <section id="panel-comparador" class="tab-panel fade-in space-y-6">
+    <!-- ==================== TAB 1: FLUJO, COMPARADOR Y TRANSICIÓN ==================== -->
+    <section id="panel-arquitectura" class="tab-panel fade-in space-y-6">
+      <!-- FLUJO 5 NODOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Cadena de Vulnerabilidad Pediátrica (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo para integrar anatomía, compensación dinámica y conducta kinésica</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- COMPARADOR 3 ETAPAS -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
         <div>
-          <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Comparación Interactiva Punto a Punto</span>
-          <h2 class="text-lg font-extrabold">Selecciona un sistema para contrastar Lactante vs. Adulto</h2>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Comparador Morfofuncional Completo</span>
+          <h2 class="text-lg font-extrabold">Contrasta RN/Lactante (&lt;2 años) • Preescolar/Escolar (3–12 años) • Adulto</h2>
         </div>
         <div class="flex flex-wrap gap-2" id="sysButtons"></div>
         <div id="sysCompareBox" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- TABLA FR POR EDAD -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-base font-extrabold">Frecuencia respiratoria normal y umbrales de taquipnea</h3>
-          <span class="px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold">Fiebre: +5 a 7 rpm por cada +1 °C sobre 37 °C</span>
+      <!-- ETAPAS EMBRIOLÓGICAS Y TRANSICIÓN NEONATAL -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3 text-xs sm:text-sm">
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Desarrollo Prenatal y Posnatal (Egan's Tabla 9.2 • Bertrand)</span>
+          <h3 class="text-base font-extrabold">Etapas Embriológicas y Maduración Costal</h3>
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Pseudoglandular (sem 5–17):</strong> se completa todo el árbol bronquial de conducción (hacia sem 16 existen bronquiolos terminales).</li>
+            <li>• <strong>Canalicular (sem 16–26):</strong> bronquiolos respiratorios, capilares superficiales, neumocitos I y II (sem 20–24) y surfactante inmaduro; membrana viable desde sem 24–26.</li>
+            <li>• <strong>Sacular (sem 24/26–38):</strong> sáculos terminales y maduración del surfactante (~sem 35).</li>
+            <li>• <strong>Alveolar (sem 32–40 y posnatal):</strong> ~50 millones al nacer; fusión capilar hasta 2–3 años; neoalveolarización activa hasta los <strong>15–21 años</strong> (Helio-3).</li>
+            <li>• <strong>Caja torácica:</strong> 2 años «asa de cubo» y compliancia parietal = pulmonar → 3 años costillas oblicuas → 10 años geometría adulta → <strong>25 años osificación esternocostal completa</strong>.</li>
+          </ul>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center text-xs">
-          <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900"><div class="font-bold text-amber-800 dark:text-amber-300">Recién Nacido</div><div class="text-lg font-black mt-1">20–50 rpm</div><div class="text-[11px] text-rose-600 font-bold">Taquipnea &gt;50</div></div>
-          <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900"><div class="font-bold text-amber-800 dark:text-amber-300">Lactante</div><div class="text-lg font-black mt-1">30–40 rpm</div><div class="text-[11px] text-rose-600 font-bold">Taquipnea &gt;40</div></div>
-          <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900"><div class="font-bold text-sky-800 dark:text-sky-300">Preescolar</div><div class="text-lg font-black mt-1">20–30 rpm</div><div class="text-[11px] text-slate-500">En reposo</div></div>
-          <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900"><div class="font-bold text-sky-800 dark:text-sky-300">Escolar</div><div class="text-lg font-black mt-1">16–20 rpm</div><div class="text-[11px] text-rose-600 font-bold">Taquipnea &gt;30</div></div>
-          <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="font-bold">Adulto</div><div class="text-lg font-black mt-1">12–20 rpm</div><div class="text-[11px] text-rose-600 font-bold">&gt;20 taq. / &lt;12 brad.</div></div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3 text-xs sm:text-sm">
+          <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Transición Neonatal vs. Envejecimiento (West • Egan's • Levitzky)</span>
+          <h3 class="text-base font-extrabold">Del Primer Llanto al Extremo Adulto Mayor</h3>
+          <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Aclaramiento líquido fetal:</strong> primeras respiraciones generan <strong>−40 a −70 cmH₂O</strong>, activan canales epiteliales de Na⁺ (potenciados por cortisol, catecolaminas y hormonas tiroideas) y establecen la CRF (Capacidad Residual Funcional).</li>
+            <li>• <strong>Transición circulatoria:</strong> el alza de PaO₂ (Presión Arterial de Oxígeno) y pH desploma la RVP (Resistencia Vascular Pulmonar), cerrando funcionalmente foramen oval y conducto arterioso. La gruesa musculatura arterial neonatal facilita recaer en hipertensión pulmonar ante hipoxemia/acidosis.</li>
+            <li>• <strong>Respuesta neonatal a hipoxemia:</strong> patrón bifásico paradójico (breve hiperventilación seguida de depresión respiratoria central; sin fase estimulatoria en prematuros extremos) + tendencia a <strong>bradicardia</strong>.</li>
+            <li>• <strong>Envejecimiento adulto (Levitzky):</strong> pérdida de retroceso elástico pulmonar + leve rigidez parietal → suben volumen de cierre, CRF y VR (Volumen Residual), mientras caen VRE (Volumen de Reserva Espiratoria) y CV (Capacidad Vital).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ECUACIONES Y VOLÚMENES RELATIVOS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Fórmulas y Rangos Relativos Clave (Postiaux • Egan's • Bertrand)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700 space-y-1">
+            <div class="font-mono font-bold text-sky-300">R = 8ηL / πr⁴ • Sgaw</div>
+            <p class="text-slate-300">Poiseuille: reducir el radio a la mitad multiplica R ×16. La Sgaw (Conductancia Específica) depende de la talla y mejora marcadamente &gt;5 años.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700 space-y-1">
+            <div class="font-mono font-bold text-emerald-300">Cesp = CL / CRF • τ = R × C</div>
+            <p class="text-slate-300">La distensibilidad específica se mantiene estable con la edad pese a que CL absoluta sube de 5,2 a 200 mL/cmH₂O.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700 space-y-1">
+            <div class="font-mono font-bold text-amber-300">Volúmenes Bebé vs. Adulto</div>
+            <p class="text-slate-300">CPT: 63 vs. 86 mL/kg • CV: 33 vs. 52 mL/kg • VC: 6–8 vs. 7 mL/kg • V̇A: 100–150 vs. 60 mL/kg/min (2.300 vs. 2.400 mL/m²/min).</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: LABORATORIO VISUAL -->
-    <section id="panel-laboratorio" class="hidden tab-panel fade-in space-y-6">
-      <!-- SIMULADOR 1: EDEMA DE MUCOSA BEBÉ VS ADULTO -->
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: MADURACIÓN RESPIRATORIA (0m -> 25a) + EDEMA 1 mm -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 1 • Ley de Poiseuille (R ∝ 1/r⁴)</span>
-            <h2 class="text-lg font-extrabold">Mismo edema mucoso: Lactante (r = 2 mm) vs. Adulto (r = 4 mm)</h2>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Evolución Morfométrica y Ley de Poiseuille</span>
+            <h2 class="text-lg font-extrabold">Maduración Respiratoria (RN → 2 años → 5 años → 10 años → 25 años)</h2>
           </div>
-          <span id="edemaBadge" class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-mono font-bold">Edema: 0,5 mm</span>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-bold cursor-pointer">
+            <input id="chkEdema1mm" type="checkbox" checked onchange="updateStageSim()" class="accent-rose-600 w-4 h-4" />
+            Simular edema mucoso de 1 mm
+          </label>
         </div>
 
-        <div>
-          <input id="edemaSlider" type="range" min="0" max="10" step="1" value="5" oninput="updateEdemaSim()" class="w-full accent-rose-600 cursor-pointer" />
-          <div class="flex justify-between text-[11px] text-slate-500"><span>0,0 mm (Sin edema)</span><span>0,5 mm (Edema leve)</span><span>1,0 mm (Edema severo)</span></div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-sm font-bold">
+            <span>Etapa evolutiva seleccionada:</span>
+            <span id="stageTitleTxt" class="font-mono text-sky-600 dark:text-sky-400">0 meses (RN de término)</span>
+          </div>
+          <input id="stageSlider" type="range" min="0" max="4" step="1" value="0" oninput="updateStageSim()" class="w-full accent-sky-600 cursor-pointer" />
+          <div class="flex justify-between text-[10px] font-bold text-slate-500">
+            <span>RN (0 m)</span><span>2 años</span><span>5 años</span><span>10 años</span><span>25 años</span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 flex items-center gap-4">
-            <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0">
-              <circle cx="60" cy="60" r="32" fill="#f59e0b" opacity="0.35" stroke="#d97706" stroke-width="2"/>
-              <circle id="babyAirway" cx="60" cy="60" r="24" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
-              <text x="60" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Bronquio infantil (2 mm)</text>
-            </svg>
-            <div class="space-y-1">
-              <div class="text-xs font-bold uppercase text-amber-700 dark:text-amber-400">Lactante</div>
-              <div id="babyRes" class="text-2xl font-black font-mono text-rose-600 dark:text-rose-400">3,2× R</div>
-              <div id="babyRad" class="text-xs text-slate-600 dark:text-slate-400">Radio útil: 1,5 mm</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-900 flex items-center gap-4">
-            <svg viewBox="0 0 120 120" class="w-28 h-28 shrink-0">
-              <circle cx="60" cy="60" r="50" fill="#0284c7" opacity="0.25" stroke="#0284c7" stroke-width="2"/>
-              <circle id="adultAirway" cx="60" cy="60" r="44" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
-              <text x="60" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#075985">Bronquio adulto (4 mm)</text>
-            </svg>
-            <div class="space-y-1">
-              <div class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Adulto</div>
-              <div id="adultRes" class="text-2xl font-black font-mono text-sky-700 dark:text-sky-400">1,7× R</div>
-              <div id="adultRad" class="text-xs text-slate-600 dark:text-slate-400">Radio útil: 3,5 mm</div>
-            </div>
-          </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3" id="stageSvgBox"></div>
+          <div class="lg:col-span-7 space-y-3" id="stageDetailsBox"></div>
         </div>
       </div>
 
-      <!-- SIMULADOR 2: LÍNEA MADURATIVA E HITOS KINÉSICOS -->
+      <!-- SIMULADOR 2: MANIOBRAS KINÉSICAS EN BRONQUIOLITIS (<24 MESES) — CURVAS DE POSTIAUX -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
-        <div>
-          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Hitos del Desarrollo y Técnica Kinésica</span>
-          <h2 class="text-lg font-extrabold">Toca cada etapa de maduración (RN → 21 años)</h2>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Curvas de Postiaux y Consenso Chileno SOCHINEP</span>
+            <h2 class="text-lg font-extrabold">Respuesta Mecánica a Maniobras Kinésicas en Lactante (&lt;24 meses)</h2>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-xs font-bold cursor-pointer">
+            <input id="chkCry" type="checkbox" onchange="updateManeuverSim()" class="accent-amber-600 w-4 h-4" />
+            Simular Llanto / Cierre Glótico
+          </label>
         </div>
-        <div class="flex flex-wrap gap-2" id="milestoneButtons"></div>
-        <div id="milestoneCard" class="p-5 rounded-2xl border-2"></div>
+
+        <div class="flex flex-wrap gap-2" id="maneuverButtons"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3" id="maneuverSvgBox"></div>
+          <div class="lg:col-span-6 space-y-3" id="maneuverFeedbackBox"></div>
+        </div>
       </div>
 
-      <!-- SIMULADOR 3: DECÚBITO EN PATOLOGÍA UNILATERAL -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <!-- SIMULADOR 3: CALCULADORA TUBO ENDOTRAQUEAL (EGAN'S) + FIEBRE EN FR -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
           <div>
-            <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Simulador Visual 3 • Gravedad Inversa</span>
-            <h2 class="text-lg font-extrabold">Posicionamiento prolongado en patología pulmonar unilateral</h2>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Calculadora Pediátrica • Egan's Cap. 54</span>
+            <h3 class="text-base font-extrabold">Tubo Endotraqueal por Edad (1 a 12 años)</h3>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
-            <button id="btnPosBaby" onclick="setPosMode('baby')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold">Lactante / Niño pequeño</button>
-            <button id="btnPosAdult" onclick="setPosMode('adult')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold">Niño mayor / Adulto</button>
+          <div class="text-xs space-y-1.5">
+            <div class="flex justify-between font-bold"><span>Edad del paciente:</span><span id="etAgeTxt" class="font-mono text-violet-600 dark:text-violet-400">4 años</span></div>
+            <input id="etAgeSlider" type="range" min="1" max="12" value="4" oninput="updateEtCalc()" class="w-full accent-violet-600 cursor-pointer" />
           </div>
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Diámetro Interno</div>
+              <div id="etDiam" class="text-lg font-black font-mono text-violet-600 dark:text-violet-400">5,0 mm</div>
+              <div class="text-[10px] text-slate-400">(Edad+16)/4</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Longitud Oral</div>
+              <div id="etOral" class="text-lg font-black font-mono text-sky-600 dark:text-sky-400">14,0 cm</div>
+              <div class="text-[10px] text-slate-400">12 + Edad/2</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] font-bold uppercase text-slate-500">Longitud Nasal</div>
+              <div id="etNasal" class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">17,0 cm</div>
+              <div class="text-[10px] text-slate-400">15 + Edad/2</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Fórmula alternativa de diámetro interno: Talla (cm) / 20. Recordar que la alineación más vertical del bronquio fuente derecho favorece la intubación selectiva derecha.</p>
         </div>
-        <div id="posVisualBox" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center"></div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Ajuste Semiológico • Fiebre y FR (Frecuencia Respiratoria)</span>
+            <h3 class="text-base font-extrabold">Efecto Térmico sobre la Frecuencia Respiratoria Pediátrica</h3>
+          </div>
+          <div class="text-xs space-y-1.5">
+            <div class="flex justify-between font-bold"><span>Temperatura corporal:</span><span id="tempTxt" class="font-mono text-rose-600 dark:text-rose-400">38,5 °C</span></div>
+            <input id="tempSlider" type="range" min="370" max="400" step="5" value="385" oninput="updateTempCalc()" class="w-full accent-rose-600 cursor-pointer" />
+          </div>
+          <div id="tempBox" class="p-3.5 rounded-2xl border text-xs leading-relaxed"></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Rangos basales: RN (Recién Nacido) 20–50 rpm (media 40) • Adulto 12–20 rpm. En fiebre se esperan +5 a 7 rpm por cada +1 °C sobre 37 °C.</div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 3: SOCHINEP, CONTRAINDICACIONES, CIF Y CASOS -->
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnóstico Diferencial Crítico: Obstrucción Alta vs. Subglótica vs. Distal en Pediatría</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cuadro</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Nivel Anatómico</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Presentación Clínica y Escala</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-400">Laringomalacia</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Extratorácica supraglótica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Causa más frecuente de <strong>estridor inspiratorio crónico</strong> en el lactante (colapso de epiglotis tubular/pliegues aritenoepiglóticos; mejora hacia los 12–24 meses)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-400">LTB (Laringotraqueobronquitis / Croup)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Subglótica (6 meses–6 años)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Tos perruna, disfonía y <strong>estridor agudo inspiratorio o bifásico</strong>. Puntaje de laringitis &gt;7 puntos por 30 min exige mayor soporte de vía aérea</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-700 dark:text-rose-400">Bronquiolitis aguda</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Vía aérea distal (&lt;2 mm)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Taquipnea, sibilancias/crepitaciones finas, retracciones y atrapamiento aéreo. Evaluar con <strong>Score de Tal modificado (MINSAL 2024)</strong>: ≤5 leve, 6–8 moderada, ≥9 severa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">6 Discrepancias entre Autores (Fisiología vs. Conducta Pediátrica Chilena)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA CHILENA, SOCHINEP, CIF Y 4 CASOS ==================== -->
     <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5">
-          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Semiología y Evaluación Pediátrica</h3>
-          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            <li>• <strong>Signos de dificultad respiratoria (SDR):</strong> impresión general, taquipnea (medir 30–60 s en reposo), aleteo nasal, retracción subcostal, quejido espiratorio (frenado laríngeo para sostener CRF), cianosis y apneas.</li>
-            <li>• <strong>Auscultación:</strong> decúbito dorsal en pequeños (lateral desde 8–12 años). Murmullo «pueril» intenso puede enmascarar adventicios; en &lt;4 años predominan crujidos protofásicos de baja frecuencia (alta frecuencia solo en suspiros).</li>
-            <li>• <strong>Oximetría (SpO₂):</strong> pierde precisión bajo 75–80% (subestimación por algoritmos adultos). Desaturaciones aisladas de 3–4% pueden ser fisiológicas en &lt;3 meses, pero en racimos en escolares sugieren SAHOS.</li>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación, Auscultación y Pruebas por Edad</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Valoración primaria y gravedad:</strong> triángulo cardiopulmonar (aspecto, trabajo respiratorio, color) + ABCDE. Score de Tal modificado (MINSAL 2024): ≤5 leve, 6–8 moderada, ≥9 severa (FR diferenciada &lt;6 m y ≥6 m; nunca sustituye la clínica). Laringitis: &gt;7 pts por 30 min = mayor soporte.</li>
+            <li>• <strong>Auscultación pediátrica:</strong> ruidos normales con timbre claro/bronquial; auscultar boca confirma vía abierta sin secuestro aéreo. En &lt;24 m predominan crujidos protofásicos (&lt;30 ms) de baja frecuencia; distinguir vía media vs. periférica por inspiración profunda recién desde 3–4 años.</li>
+            <li>• <strong>Pruebas no colaboradores:</strong> CRF (Capacidad Residual Funcional) por helio (~26 mL/kg) o pletismografía corporal (<strong>32–35 mL/kg</strong> en RN de término; mide VTG [Volumen Torácico Gaseoso]), VmáxFRC (Flujo Máximo a CRF), oscilometría y PCwheeze.</li>
+            <li>• <strong>Pruebas colaboradores y oximetría:</strong> 3 curvas aceptables y 2 repetibles (&lt;5% en CVF y VEF₁); CPT 80–130%, VR ≤130%, VR/CPT ≤30%; asma: VEF₁/CVF &lt;70% predicho + BD o test de ejercicio (&gt;15% PEF / &gt;10% VEF₁). SpO₂ esperada &gt;95%; intervenir con O₂ si SpO₂ &lt;90%, PaO₂ &lt;60 o PaCO₂ &gt;50 mmHg. Prematuros con SDR: meta estricta <strong>90%–95%</strong>.</li>
           </ul>
         </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5">
-          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">⚡ Consenso Chileno SOCHINEP (2018) y Lyon</h3>
-          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            <li>• <strong>Menores de 24 meses:</strong> reemplazar drenaje postural y clapping por técnicas de variación de flujo: <strong>ELPr</strong> (supino Fowler 35°, compresión torácica lenta craneocaudal + contrapresión abdominal por 2–3 ciclos), <strong>Drenaje Autógeno Asistido</strong>, <strong>Tos Provocada</strong> (reflejo activo hasta 3–4 años) y <strong>DRR</strong> para vía alta. Actúan sobre todo en generaciones 1–6.</li>
-            <li>• <strong>De 8 a 12 años en adelante:</strong> transición de ELPr (supino) a <strong>ELTGOL</strong> (decúbito lateral), Drenaje Autógeno activo (desde ~6 años) y técnicas espiratorias forzadas activas.</li>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Consenso SOCHINEP, Soporte Neonatal y Red MINSAL</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>SOCHINEP / Postiaux (variación de flujo desde Lyon 1994):</strong> extratorácica (&lt;24 m) → <strong>DRR</strong> (suero fisiológico, aprovecha Hering-Breuer); medias/periféricas (&lt;24 m hasta 8–10 a) → <strong>ELPr</strong> en Fowler 35° (2–3 ciclos lentos hacia VR, genera suspiros +100% VC) o <strong>DAA</strong>; proximal (&lt;3–4 a) → <strong>TP</strong> (dos dedos sobre escotadura esternal); 6 años → <strong>DA</strong> activo; 8–12 años → transición a <strong>ELTGOL</strong>.</li>
+            <li>• <strong>Soporte neonatal:</strong> en prematuro con SDR (Síndrome de Dificultad Respiratoria) priorizar CPAP nasal desde el nacimiento y surfactante si FiO₂ &gt;0,50; ventilación con volumen garantizado 4–6 mL/kg y PIP (Presión Inspiratoria Máxima) &lt;30 cmH₂O. En reanimación manual evitar ≥10 mL/kg (limitar PIP a 20–25 en pretérmino y 30 en término; mantener cabeza neutra / sniffing position).</li>
+            <li>• <strong>Normativa MINSAL y GES:</strong> Salas IRA en APS articuladas con SAPU/SUR/SAR/UEH (IRA baja &lt;5 años y asma GES), score de riesgo de morir por neumonía hasta los 6 meses, Programa de Prematuros con inmunoprofilaxis <strong>Palivizumab</strong> contra VRS (Virus Respiratorio Sincicial) en DBP (Displasia Broncopulmonar), <strong>PedQL</strong> al ingreso y programas <strong>AVNI-AVI</strong> / oxígeno domiciliario (≥2 visitas anuales).</li>
           </ul>
         </div>
       </div>
 
-      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-2.5">
-        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Neonatos y &lt;24 meses</strong>Contraindicados de rutina: drenaje postural, percusiones y TEF (riesgo de colapso traqueobronquial, bloqueo espiratorio, atrapamiento aéreo, RGE, deterioro gasométrico y bradicardia).</div>
-          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Precauciones ELPr y TP</strong>Evitar ELPr en atresia esofágica operada, cardiopatías graves, tumores/síndromes abdominales y RGE severo. No aplicar TP a bajo volumen, con vómitos sistemáticos o patología laríngea.</div>
-          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Alarma neurológica</strong>Respiración periódica persistente en lactantes mayores de 3 meses sugiere patología neurológica.</div>
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Contraindicaciones e Iatrogenia Pediátrica</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Derivación urgente</strong>Silencio auscultatorio, FR &gt;60 rpm, SpO₂ &lt;90%, tiraje universal, apneas, somnolencia/letargo, cianosis o rechazo alimentario contraindican KTR ambulatoria. Respiración periódica &gt;3 m = alarma neurológica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">TEF y Trendelenburg/clapping</strong>TEF/AFE contraindicada de rutina en neonatos y &lt;24 m obstruidos (salvo ausencia de tos o atresia esofágica/discinesia grave). Percusiones y Trendelenburg prohibidos en prematuros (hemorragia intraventricular).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">ELPr, DRR, TP y EMH</strong>Sin ELPr en tumores/síndromes abdominales (cautela en atresia esofágica, cardiopatías, RGE). DRR: nunca agua destilada ni ante estridor/sin tos. TP: no en laringe, vómitos ni bajo volumen. En EMH: aspiración superficial sin desconexión.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Vulnerabilidad e iatrogenia</strong>Hiperoxia (&gt;95%) causa retinopatía/DBP; VM prolongada induce traqueomegalia (VD sube de 2 a 4–5 mL/kg); mascarilla &gt;10–12 cmH₂O insufla estómago. &gt;3 episodios obstructivos en &lt;2 a aumentan riesgo de asma/EPOC adulta.</div>
         </div>
       </div>
 
       <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
-        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF</h3>
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Alza exponencial de Raw por edema/moco, inestabilidad parietal, microatelectasias por falta de colateralidad y fatiga diafragmática precoz → hipoxemia, taquipnea, tiraje y quejido.</p></div>
-          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Rechazo alimentario (descoordinación succión-deglución-respiración por obstrucción nasal), limitación de llanto/habla/juego y restricción de AVD y deporte en cuadros crónicos.</p></div>
-          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Exclusión escolar, deportiva y social (hiperreactividad ante ejercicio/frío o sobreprotección familiar), abordada mediante rehabilitación respiratoria pediátrica interdisciplinaria.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Calibre estrecho (Poiseuille), pared 30%, escasez de Köhn/Lambert, tórax horizontal cartilaginoso y ~25% fibras tipo I → R 50–70 cmH₂O/L/s, hiperinsuflación dinámica (Vc 60% CPT), atelectasias y fatiga precoz.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación para succionar y alimentarse (respirador nasal obligado), dificultad en el juego, tolerancia al ejercicio (evaluada con TM6M [Test de Marcha de 6 Minutos]) y AVD (Actividades de la Vida Diaria).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción escolar, deportiva, recreativa y familiar por hospitalizaciones o soporte crónico; MINSAL exige medir calidad de vida al ingreso de Sala IRA con <strong>PedQL (Inventario de Calidad de Vida Pediátrica)</strong>.</p></div>
         </div>
       </div>
 
       <div class="space-y-4">
-        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (3 Casos Clínicos)</h3>
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
         <div id="casesContainer" class="space-y-4"></div>
       </div>
     </section>
 
-    <!-- TAB 4: EXAMEN -->
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
     <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold">Examen Teórico — Punto 3.1.3 (9 preguntas)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo y Banco de Errores de tu Portal Maestro.</p>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.1.3 (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
         </div>
-        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/9 respondidas</span>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
     </section>
   </div>
 
-<script id="quiz-data" type="application/json">[{"q": "Según estudios tomográficos dinámicos (Wani et al.) en población pediátrica sin patología de vía aérea, ¿cuál es la región más estrecha y la forma real de la vía aérea superior infantil?", "options": ["Cartílago cricoides y forma cónica en embudo.", "Región subglótica (diámetro transverso) y forma más bien cilíndrica.", "Epiglotis en 'U' y forma piramidal invertida.", "Carina traqueal y forma elíptica constante."], "correct": 1, "exp": "Wani et al. demostraron que el diámetro transverso más estrecho está en la región subglótica (7,5 ± 1,6 mm vs. 8,3 ± 1,5 mm en cricoides) con área seccional similar, otorgando forma más bien cilíndrica."}, {"q": "¿Cuál es el valor aproximado del volumen de cierre (Vc) en el lactante pequeño y qué adaptación mecánica le impone?", "options": ["30% de la CPT; permite una CRF pasiva estable en espiración.", "60% de la CPT; lo obliga a mantener hiperinsuflación dinámica mediante actividad tónica y frenado laríngeo.", "15% de la CPT; facilita la espiración pasiva prolongada sin riesgo de colapso.", "85% de la CPT; impide por completo la ventilación alveolar basal."], "correct": 1, "exp": "En el niño pequeño el Vc ronda el 60% de la CPT (vs. 30% en adultos), lo que junto al tórax complaciente obliga a sostener dinámicamente la CRF por encima del volumen de relajación."}, {"q": "¿Cuál de las siguientes afirmaciones explica la elevada vulnerabilidad del lactante menor a desarrollar atelectasias periféricas?", "options": ["Exceso de fibras tipo I en el diafragma que impiden la tos refleja.", "Presencia de canales de Martin hiperdesarrollados que colapsan el acino.", "Escasez o ausencia funcional de poros de Köhn y canales de Lambert en los primeros años de vida.", "Compliancia torácica extremadamente baja (5,2 mL/cmH₂O) que rigidiza la parrilla costal."], "correct": 2, "exp": "La ausencia o escasez de canales de ventilación colateral (poros de Köhn y canales de Lambert) en lactantes impide reairear unidades distales a una obstrucción bronquial."}, {"q": "En un lactante de 6 meses con compromiso pulmonar unilateral prolongado, ¿cómo se debe posicionar respecto al adulto para optimizar el intercambio gaseoso?", "options": ["En decúbito lateral sobre el lado sano, igual que en el adulto.", "En decúbito lateral sobre el lado afectado (opuesto al adulto, que va sobre el lado sano).", "Estrictamente en decúbito prono con Trendelenburg de 30°.", "En decúbito lateral derecho independiente del pulmón lesionado."], "correct": 1, "exp": "El efecto gravitacional en patología unilateral prolongada es inverso al del adulto: el niño pequeño optimiza el intercambio gaseoso sobre su lado afectado, mientras el niño mayor y adulto lo hacen sobre el lado sano."}, {"q": "Según el Consenso Chileno SOCHINEP (2018) y la fisiología en <24 meses, ¿por qué se prefiere la ELPr sobre las Técnicas de Espiración Forzada (TEF) en un lactante obstruido?", "options": ["Porque la TEF en <24 meses puede colapsar la vía aérea inestable y bloquear el flujo espiratorio, mientras la ELPr logra mayor desinsuflación sin acelerar bruscamente el flujo.", "Porque la ELPr actúa exclusivamente mediante la contracción voluntaria de los músculos abdominales del lactante.", "Porque la TEF solo actúa en las generaciones 20–23.", "Porque la ELPr reemplaza el reflejo de Hering-Breuer eliminando los suspiros."], "correct": 0, "exp": "En lactantes obstructivos, la ELPr en Fowler 35° es una compresión lenta sin aceleración brusca que desinsufla eficazmente sin inducir el colapso traqueobronquial y bloqueo de flujo observados con la TEF."}, {"q": "¿Por qué en la obstrucción bronquial del lactante pequeño la respuesta a broncodilatadores suele ser variable?", "options": ["Porque su pared bronquial representa el 30% del área con abundantes glándulas mucosas y escaso músculo liso distal, predominando hipersecreción e inflamación sobre broncoespasmo.", "Porque carece completamente de receptores vasculares en la nariz.", "Porque la ramificación bronquial recién comienza después de los 2 años de edad.", "Porque el bronquiolo terminal mide 0,5 mm al nacer y no puede contraerse."], "correct": 0, "exp": "La pared bronquial del lactante ocupa el 30% del área total (vs. 15% adulto) con alta densidad glandular y escaso o ausente músculo liso en vías pequeñas, por lo que predomina hipersecreción e inflamación."}, {"q": "¿Cuál de los siguientes hallazgos constituye una señal neurológica de alarma en el control respiratorio del lactante?", "options": ["Frecuencia respiratoria de 35 rpm en reposo en un lactante de 6 meses.", "Persistencia de respiración periódica en lactantes mayores de 3 meses.", "Desaturación aislada transitoria de 3% durante el sueño en un recién nacido sano de 1 mes.", "Aumento de 6 rpm en la frecuencia respiratoria al subir la temperatura 1 °C sobre 37 °C."], "correct": 1, "exp": "La respiración periódica puede presentarse hasta en el 20% del tiempo en el recién nacido, pero su persistencia en lactantes mayores de 3 meses es patológica y sugiere alteración neurológica."}, {"q": "¿En cuál de las siguientes condiciones clínicas está contraindicada la Espiración Lenta Prolongada (ELPr) en lactantes?", "options": ["Bronquiolitis aguda por VRS con hipersecreción en Fowler 35°.", "Atresia esofágica operada, cardiopatías graves, síndromes/tumores abdominales y RGE severo.", "Lactante de 8 meses con obstrucción bronquial moderada y tos productiva.", "Presencia de crujidos protofásicos de baja frecuencia a la auscultación dorsal."], "correct": 1, "exp": "Las fuentes contraindican ELPr en atresia esofágica operada, malformaciones cardíacas graves, síndromes/tumores abdominales y RGE severo."}, {"q": "¿A qué edad aproximada se produce el hito madurativo clave que justifica transicionar de ELPr en decúbito dorsal a ELTGOL en decúbito lateral?", "options": ["Entre los 3 y 4 meses (al ceder la respiración nasal obligada).", "Al cumplir los 12 meses (al iniciar la marcha).", "Entre los 8 y 12 años (maduración de ventilación colateral y mecánica torácica adulta).", "Recién después de los 21 años (al finalizar la neoalveolarización)."], "correct": 2, "exp": "Entre los 8 y 12 años maduran los canales colaterales (Köhn/Lambert), culmina la multiplicación alveolar rápida (~280M) y el tórax adopta geometría ovoide, haciendo eficaz el decúbito lateral con ELTGOL."}]</script>
+<script id="app-data" type="application/json">{"topicId": "3.1.3", "topicTitle": "Diferencias anátomo-funcionales entre el niño y el adulto", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Anatomía Inicial", "sub": "C3–C4 • 0,1 mm • 50% R", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Anatomía Inicial y Alta Resistencia Basal", "bullets": ["Laringe alta y anterior (C3–C4 vs. C4–C7 adulto), epiglotis larga y horizontal (45°) próxima al paladar blando: impone respiración nasal obligada durante los primeros 3–4 meses (capacidad oral plena recién a los 4–5 meses), concentrando la nariz del 40% hasta ~80% de la resistencia total.", "Tráquea de 4 mm en RN (Recién Nacido) de término (2–3 mm en prematuros) y bronquiolo terminal de 0,1 mm al nacer (0,2 mm a los 2 años; 0,3 mm a los 4 años; 0,5 mm a los 18 años).", "La pared bronquial ocupa el 30% del área luminal (vs. 15% adulto) con abundantes glándulas mucosas y escaso músculo liso distal; en niños ≤5 años, la vía aérea <2 mm aporta hasta el 50% de la resistencia total (vs. 20% en adultos)."]}, {"id": "B", "short": "B. Inestabilidad", "sub": "Tórax 3× • Vc 60%", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Inestabilidad Mecánica y Escasez Colateral", "bullets": ["Costillas cartilaginosas horizontales (tórax circular en caja, sin «asa de cubo») con compliancia parietal de 22–50 mL/cmH₂O (casi 3× la compliancia pulmonar de 5,2 mL/cmH₂O; se igualan recién a los 2 años).", "Diafragma aplanado (menor zona de aposición), limitado por vísceras abdominales proporcionalmente grandes y con solo ~25% de fibras tipo I resistentes a la fatiga al nacer (maduran a ~55% a los 2 años según Keens et al.).", "Volumen de cierre elevado (~60% de la CPT [Capacidad Pulmonar Total] vs. ~30% adulto) y ausencia o escasez funcional de poros de Köhn (3 μm), canales de Lambert (30 μm) y Martin → altísimo riesgo de colapso bronquial y microatelectasias."]}, {"id": "C", "short": "C. Compensación", "sub": "CRF dinámica • FR 40", "fill": "#dbeafe", "stroke": "#2563eb", "boxCls": "border-blue-300 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/30", "title": "Nodo C: Hiperinsuflación Fisiológica y Sostenimiento Activo de la CRF", "bullets": ["Si el lactante se relajara pasivamente al final de la espiración, el volumen caería bajo su alto volumen de cierre (~60% CPT [Capacidad Pulmonar Total]); por ello mantiene una hiperinsuflación fisiológica dinámica.", "Tres mecanismos activos sostienen la CRF (Capacidad Residual Funcional): (1) actividad tónica continua de intercostales y diafragma en espiración, (2) FR (Frecuencia Respiratoria) alta (~40 rpm) que acorta el tiempo espiratorio respecto a su constante de tiempo, y (3) frenado laríngeo (cierre parcial glótico espiratorio, audible como quejido en distrés)."]}, {"id": "D", "short": "D. Descompensación", "sub": "Poiseuille • Bradicardia", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo D: Noxa Aguda, Sobrecarga y Respuesta Paradójica", "bullets": ["Por la ley de Poiseuille (R ∝ 1/r⁴), un edema mucoso de apenas 1 mm o hipersecreción dispara la resistencia (basal ya 15× la del adulto: 50–70 cmH₂O/L/s) y eleva el trabajo respiratorio a 2–3× el del adulto.", "Sin capacidad para aumentar el VC (Volumen Corriente), depende de elevar la FR (Frecuencia Respiratoria) y se fatiga precozmente; ante hipoxemia, el RN (Recién Nacido) exhibe respuesta bifásica paradójica (depresión respiratoria central tras breve hiperventilación) y tendencia a bradicardia por inmadurez miocárdica."]}, {"id": "E", "short": "E. Conducta Segura", "sub": "ELPr <24m • ELTGOL 8–12a", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo E: Selección Kinésica Segura por Hito Madurativo (SOCHINEP)", "bullets": ["Menores de 24 meses (Consenso Chileno SOCHINEP [Sociedad Chilena de Neumología Pediátrica] / Postiaux): prohibidos Trendelenburg, clapping y TEF (Técnica de Espiración Forzada) rutinaria. Aplicar DRR (Desobstrucción Rinofaríngea Retrógrada) + ELPr (Espiración Lenta Prolongada) en Fowler 35° (o DAA [Drenaje Autógeno Asistido]) + TP (Tos Provocada, activa hasta 3–4 años).", "Transición madurativa: DA (Drenaje Autógeno) activo desde ~6 años y cambio de ELPr (supino) a ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral) entre los 8 y 12 años al madurar la colateralidad y la mecánica torácica adulta."]}], "systems": [{"id": "vas", "label": "Vía aérea superior", "baby": "Respirador nasal obligado (3–4 m; nariz aporta 40% hasta ~80% de R); laringe alta y anterior (C3–C4), epiglotis larga en U/V a 45°. Wani et al. (TC [Tomografía Computarizada] dinámica): morfología cilíndrica con diámetro transverso más estrecho en subglotis (7,5 vs. 8,3 mm en cricoides) y área seccional equivalente.", "child": "Descenso laríngeo iniciado a los 2,5–3 meses; competencia oral plena desde 4–5 meses; crecimiento de tejido adenoideo-amigdaliano en preescolares/escolares; estrechez máxima en glotis desde etapa escolar.", "adult": "Laringe en C4–C5 (o C6–C7), epiglotis ancha/perpendicular; nariz aporta ~50% de R; vía supraglótica ocupa 1/4–1/5 de la longitud total (vs. 1/2–1/3 en el niño pequeño); estrechez máxima en la glotis (rima glottidis)."}, {"id": "vai", "label": "Árbol bronquial y resistencia", "baby": "Tráquea 4 mm (2–3 mm prematuros), bronquiolo terminal 0,1 mm; pared = 30% del área; vía <2 mm aporta hasta 50% de R (≤5 años); escaso músculo liso distal y muchas glándulas mucosas → predomina edema/moco sobre broncoespasmo (respuesta variable a BD [Broncodilatador]).", "child": "Bronquiolo terminal 0,2 mm (2 años) y 0,3 mm (4 años); conductancia específica (Sgaw) mejora marcadamente tras los 5 años; disanapsis hasta los 8 años (mejores flujos prepúberes en niñas, igualándose a los 12 años).", "adult": "Tráquea 15–16 mm, bronquiolo terminal 0,5–0,6 mm (0,2 mm interno); pared = 15% del área; vía <2 mm = 20% de R («zona silenciosa»); músculo liso y cartílago maduros."}, {"id": "alv", "label": "Alvéolos y colateralidad", "baby": "~50 millones de alvéolos al nacer (20% adulto; 3–4 m²; peso 50–60 g). Fusión de doble red capilar y maduración microvascular hasta 2–3 años. Poros de Köhn y canales de Lambert ausentes o muy escasos → alto riesgo de atelectasias.", "child": "Multiplicación acelerada hasta los 8 años (~280 millones); apertura de poros de Köhn desde 3–6 años y maduración colateral plena hacia los 12–13 años; transición ELPr → ELTGOL (8–12 años).", "adult": "296–480 millones de alvéolos (64–80 m²; peso 750–800 g); neoalveolarización activa demostrada hasta los 15–21 años (RM [Resonancia Magnética] Helio-3); canales de Köhn (3 μm), Lambert (30 μm) y Martin maduros."}, {"id": "bomba", "label": "Pared torácica, diafragma y CRF", "baby": "Costillas horizontales cartilaginosas; compliancia torácica 22–50 mL/cmH₂O (3× pulmonar de 5,2); diafragma con ~25% fibras tipo I; Vc (Volumen de Cierre) ~60% CPT (Capacidad Pulmonar Total) → CRF sostenida activamente (tono + FR alta + frenado laríngeo).", "child": "A los 2 años: movimiento «asa de cubo», compliancia torácica = pulmonar y ~55% fibras tipo I; costillas oblicuas a los 3 años; geometría torácica adulta hacia los 10 años.", "adult": "Tórax ovoide rígido (osificación esternocostal completa a los 25 años); compliancia torácica y pulmonar 200 mL/cmH₂O; Vc ~30% CPT; CRF por equilibrio elástico pasivo (el envejecimiento eleva de nuevo Vc, CRF y VR)."}, {"id": "ctrl", "label": "Control neural y transición", "baby": "Primeras respiraciones a −40 a −70 cmH₂O aclaran líquido fetal (canales Na⁺) y bajan RVP (Resistencia Vascular Pulmonar). Respiración periódica hasta 20% del tiempo (patológica >3 m); Hering-Breuer y Head muy activos; respuesta bifásica paradójica y bradicardia ante hipoxemia.", "child": "Reflejo de TP (Tos Provocada) activo hasta los 3–4 años; maduración progresiva de cooperación para espirometría (3–6 años), DA (Drenaje Autógeno) desde 6 años y tos dirigida.", "adult": "Estímulo hipercápnico central dominante; Hering-Breuer solo a VC (Volumen Corriente) ≥800–1.000 mL; respuesta taquicárdica sostenida ante hipoxemia."}], "stages": [{"ageLabel": "0 meses (RN de término)", "tracheaMm": 4.0, "bronchioleMm": 0.1, "distalShare": "50% R (<2 mm)", "type1Pct": 25, "vcPct": 60, "ribAngle": 0, "compRatio": "3× pulmonar (22–50 vs. 5,2)", "collateral": "Ausentes / inmaduros (alto riesgo de atelectasias)", "alveoli": "~50 millones (20% adulto • 3–4 m²)", "ktr": "DRR (Desobstrucción Rinofaríngea Retrógrada) + ELPr (Espiración Lenta Prolongada) a 35° + TP (Tos Provocada). Prohibido Trendelenburg, clapping y TEF (Técnica de Espiración Forzada)."}, {"ageLabel": "2 años (Hito de la marcha)", "tracheaMm": 6.0, "bronchioleMm": 0.2, "distalShare": "50% R (<2 mm)", "type1Pct": 55, "vcPct": 50, "ribAngle": 14, "compRatio": "1× (Pared = Pulmón; inicia «asa de cubo»)", "collateral": "Aún muy escasos (en transición temprana)", "alveoli": "Multiplicación rápida + fin de maduración microvascular (2–3 años)", "ktr": "ELPr (Espiración Lenta Prolongada) / DAA (Drenaje Autógeno Asistido) + TP (Tos Provocada, activa hasta 3–4 años). A los 24 meses cede la contraindicación absoluta neonatal de TEF, pero siguen prefiriéndose técnicas lentas."}, {"ageLabel": "5 años (Preescolar)", "tracheaMm": 8.5, "bronchioleMm": 0.3, "distalShare": "Mejora conductancia (>5 a)", "type1Pct": 55, "vcPct": 42, "ribAngle": 24, "compRatio": "Pared más estable (costillas oblicuas desde 3 años)", "collateral": "Inicio de apertura de poros de Köhn (3–6 años)", "alveoli": "En fase de disanapsis (mejores flujos en niñas hasta pubertad)", "ktr": "ELPr (hasta 8–10 años), DAA, EDIC (Ejercicios de Débito Inspiratorio Controlado en >3–4 años) y preparación para DA (Drenaje Autógeno) activo a partir de los 6 años."}, {"ageLabel": "10 años (Hito 8–12 años)", "tracheaMm": 11.5, "bronchioleMm": 0.4, "distalShare": "20% R (<2 mm)", "type1Pct": 55, "vcPct": 34, "ribAngle": 32, "compRatio": "Geometría torácica adulta establecida", "collateral": "Canales de Köhn y Lambert casi maduros (madurez plena 12–13 años)", "alveoli": "~280 millones + neoalveolarización activa continua hasta 15–21 años (Helio-3)", "ktr": "Transición completada: ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral), DA (Drenaje Autógeno) activo y técnicas espiratorias forzadas activas."}, {"ageLabel": "25 años (Adulto maduro)", "tracheaMm": 16.0, "bronchioleMm": 0.5, "distalShare": "20% R («zona silenciosa»)", "type1Pct": 55, "vcPct": 30, "ribAngle": 36, "compRatio": "200 vs. 200 mL/cmH₂O (osificación completa)", "collateral": "Plenamente desarrollados (Köhn 3 μm, Lambert 30 μm, Martin)", "alveoli": "296–480 millones (64–80 m²); fin de neoalveolarización (~21 años)", "ktr": "Técnicas activas adultas completas (ELTGOL, DA, ciclo activo, TEF dirigida). En el adulto mayor vuelve a elevarse el volumen de cierre, CRF y VR."}], "traps": [{"myth": "«El lactante tiene siempre una vía aérea en embudo con su punto más estrecho en el cricoides»", "truth": "Trampa clásica frente a evidencia reciente. La TC (Tomografía Computarizada) dinámica in vivo (Wani et al., 130 niños) demostró morfología cilíndrica con diámetro transverso más estrecho en la subglotis (7,5 vs. 8,3 mm en cricoides) y áreas seccionales equivalentes."}, {"myth": "«La multiplicación alveolar termina estrictamente a los 8 años»", "truth": "Superado. La RM (Resonancia Magnética) con Helio-3 hiperpolarizado (Narayanan et al.) y la estereología demuestran neoalveolarización activa hasta los 15–21 años, otorgando recuperación parenquimatosa tardía."}, {"myth": "«La TEF (Técnica de Espiración Forzada / huffing) es lo más eficaz para desobstruir a un lactante con bronquiolitis»", "truth": "Falso y peligroso. En <24 meses con broncoobstrucción, los débitos espontáneos ya son máximos; la TEF colapsa la tráquea complaciente y secuestra aire (contraindicada de rutina). Usar ELPr + TP."}, {"myth": "«Un lactante con sibilancias responde igual al broncodilatador porque tiene broncoespasmo»", "truth": "Error fisiopatológico. El músculo liso es escaso o ausente en pequeñas vías neonatales; predominan edema e hipersecreción mucosa por alta densidad glandular, explicando la respuesta variable a broncodilatadores."}, {"myth": "«En el lactante, la CRF (Capacidad Residual Funcional) al final de la espiración es pasiva igual que en el adulto»", "truth": "Falso. Por su alto volumen de cierre (~60% de CPT [Capacidad Pulmonar Total]) y pared blanda, el lactante sostiene activamente su CRF mediante hiperinsuflación fisiológica (tono continuo, FR elevada y frenado laríngeo)."}, {"myth": "«El Score de Tal modificado por sí solo define el alta o la gravedad definitiva en bronquiolitis»", "truth": "Falso. La orientación técnica MINSAL (Ministerio de Salud) 2024 establece que es un complemento y nunca reemplaza la valoración clínica; signos como apneas, desaturación, rechazo alimentario o somnolencia escalan la gravedad."}], "discrepancies": [{"title": "1. Forma laríngea y zona más estrecha de la vía aérea superior pediátrica", "detail": "Egan's (Cap. 9), Bertrand y Sánchez (IV) y descripción clásica (cono/embudo con estrechez en el cartílago cricoides) vs. Wani et al. (Sánchez y Concha 2018, TC dinámica en 130 niños): forma cilíndrica con diámetro transverso más estrecho en subglotis (7,5 vs. 8,3 mm) y área seccional equivalente.", "rule": "Jerarquía: prevalece Wani et al. (Sánchez y Concha 2018) para anatomía funcional in vivo, conservando la advertencia clínica sobre la rigidez del anillo cricoideo en intubación/edema."}, {"title": "2. Edad de aparición y maduración de la ventilación colateral (Köhn y Lambert)", "detail": "Hough (2–3 años) vs. Sánchez y Concha (3–4 años) vs. Postiaux (Köhn abren a los 6 años, visibles a los 7 y maduros a los 12–13 años) vs. XI (Köhn posibles desde RN; Lambert a los 7–8 años).", "rule": "Jerarquía clínica chilena: escasez funcional en el lactante (<3–4 años) y maduración tardía (6–12 años), fundamento del alto riesgo de atelectasias y transición ELPr → ELTGOL (8–12 años)."}, {"title": "3. Límite etario de la alveolarización (neoalveolarización)", "detail": "Egan's (Cap. 9 y 54) y Postiaux (multiplicación hasta 5–8/10 años y luego solo agrandamiento hasta 22 años) vs. Sánchez y Concha (Narayanan et al., RM Helio-3) y XI (neoalveolarización activa hasta los 15–21 años).", "rule": "Jerarquía: prevalece la evidencia contemporánea con Helio-3 hiperpolarizado (neoalveolarización hasta los 15–21 años)."}, {"title": "4. Aporte nasal a la resistencia total en el niño pequeño", "detail": "Postiaux reporta 40% de la resistencia total en el estrecho nasofaríngeo vs. Sánchez y Concha (2018) y Bertrand y Sánchez (IV): hasta ~80% de la resistencia total en el RN (Recién Nacido) (frente a ~50% adulto).", "rule": "Jerarquía chilena: hasta ~80% en el RN respirador nasal obligado, descendiendo hacia 40–50% conforme madura el niño."}, {"title": "5. CRF (Capacidad Residual Funcional) y espacio muerto neonatal", "detail": "Bertrand (IV): CRF ~21 mL/kg y espacio muerto ~50% del VC (Volumen Corriente) vs. Postiaux (II): CRF pletismográfica 32–35 mL/kg (30 mL/kg en cuadro; ~26 mL/kg por helio) vs. Egan's: espacio muerto 1,5–2 mL/kg (sube a 4–5 mL/kg con traqueomegalia).", "rule": "Jerarquía: reportar rangos según método (dilución de helio vs. pletismografía que incluye gas atrapado), destacando la alta proporción de espacio muerto neonatal."}, {"title": "6. Peso pulmonar y superficie alveolar al nacer vs. adulto", "detail": "Postiaux (Cuadro de Fisher): peso al nacer 50 g (adulto 800 g), superficie 2,8–4 m² (adulto 64–75 m²) vs. XI: peso 60 g (adulto 750 g), superficie ~3 m² (adulto 75–80 m²).", "rule": "Referencia práctica de examen: al nacer ~50 millones de alvéolos (~3–4 m², 50–60 g) frente a 64–80 m² y 750–800 g en el adulto."}], "cases": [{"q": "Lactante de 3 meses hospitalizado por bronquiolitis moderada (Score de Tal modificado: 7 pts, FR [Frecuencia Respiratoria] 58 rpm, tiraje subcostal, SpO₂ [Saturación Periférica de Oxígeno] 91%, ruidos nasofaríngeos y crujidos de frecuencia media). Un estudiante propone clapping en Trendelenburg seguido de TEF (Técnica de Espiración Forzada) vigorosa. ¿Por qué es errónea su propuesta y cuál es la secuencia correcta según SOCHINEP (Sociedad Chilena de Neumología Pediátrica)?", "hint": "Recuerda la respiración nasal obligada (<4 meses), los riesgos del Trendelenburg/clapping y el colapso dinámico de la vía aérea infantil ante TEF.", "a": "El clapping y el drenaje postural en Trendelenburg están contraindicados por riesgo de hipoxemia, RGE (Reflujo Gastroesofágico) y fluctuaciones de presión intracraneal; además, en <24 meses la TEF (Técnica de Espiración Forzada) colapsa la tráquea complaciente causando bloqueo espiratorio y atrapamiento aéreo. Secuencia correcta SOCHINEP: (1) DRR (Desobstrucción Rinofaríngea Retrógrada) con suero fisiológico si requiere (despejando la nariz, que aporta hasta 80% de la resistencia), (2) ELPr (Espiración Lenta Prolongada) en Fowler a 35° para desinsuflar lentamente y movilizar secreciones medias, y (3) TP (Tos Provocada) sobre la escotadura esternal."}, {"q": "RN (Recién Nacido) prematuro de 27 semanas con SDR (Síndrome de Dificultad Respiratoria) intubado en ventilación mecánica tras surfactante exógeno. El oxímetro marca SpO₂ (Saturación Periférica de Oxígeno) de 99% con FiO₂ (Fracción Inspirada de Oxígeno) de 0,60 y requiere aspiración endotraqueal. ¿Qué ajuste inmediato de FiO₂ y qué precauciones estrictas de aspiración/kinesiterapia se exigen?", "hint": "Considera la meta protectora contra retinopatía del prematuro/DBP (Displasia Broncopulmonar) y la ausencia de autorregulación cerebral.", "a": "Descender rápidamente la FiO₂ (Fracción Inspirada de Oxígeno) para titular una SpO₂ (Saturación Periférica de Oxígeno) objetivo entre 90% y 95%, previniendo hiperoxia, retinopatía del prematuro y DBP (Displasia Broncopulmonar). Como el prematuro no autorregula su flujo sanguíneo cerebral y pierde calor fácilmente, están prohibidas percusiones y Trendelenburg; la aspiración debe ser superficial (sin sobrepasar el tubo, idealmente sin desconexión) con manipulaciones muy breves para evitar bradicardia, hipoxemia, hipotermia y hemorragia intraventricular."}, {"q": "Niño de 10 años con fibrosis quística que recibía ELPr (Espiración Lenta Prolongada) en decúbito supino desde los 4 años tolera bien el decúbito lateral y presenta secreciones en zonas medias y periféricas basales. ¿Qué hitos anatomo-funcionales entre los 8 y 12 años justifican cambiar a ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral)?", "hint": "Analiza geometría costal, ventilación colateral y distribución gravitacional infralateral.", "a": "Entre los 8 y 12 años la parrilla costal ha adquirido la inclinación oblicua adulta, los canales de ventilación colateral (poros de Köhn y canales de Lambert) se acercan a su madurez plena y se consolida el patrón ventilatorio infralateral preferente del adulto por gravedad. Esto permite que la ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral) y el DA (Drenaje Autógeno) desinsuflen selectivamente el pulmón infralateral y limpien vías medias/periféricas con mayor eficacia que la ELPr."}, {"q": "Lactante de 4 meses previamente sano consulta por pausas respiratorias >15 segundos acompañadas de respiración periódica persistente en el registro domiciliario. ¿Es normal a los 4 meses y hacia qué orienta?", "hint": "Revisa el límite cronológico de maduración del centro respiratorio neonatal.", "a": "No es normal. Aunque la respiración periódica puede presentarse hasta en el 20% del tiempo en el RN (Recién Nacido) por inmadurez del centro respiratorio, su persistencia sobre los 3 meses de edad es patológica y obliga a investigar una enfermedad neurológica subyacente."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Según estudios tomográficos dinámicos en niños sanos de 1 mes a 10 años en ventilación espontánea (Wani et al.), ¿cuál es la morfología real y el punto transverso más estrecho de la vía aérea superior pediátrica?", "options": ["Forma estrictamente cónica con máxima estrechez exclusiva en la glotis.", "Forma cilíndrica similar al adulto, con el diámetro transverso más estrecho a nivel de la región subglótica y área seccional equivalente a la del cricoides.", "Forma piramidal invertida con estrechez máxima en los bronquiolos terminales.", "Forma cónica rígida donde el cricoides mide la mitad del área subglótica."], "correct": 1, "exp": "Frente a los moldes cadavéricos clásicos (cono cricoideo), Wani et al. demostraron in vivo una morfología cilíndrica con diámetro transverso menor en la subglotis (7,5 ± 1,6 vs. 8,3 ± 1,5 mm) pero áreas seccionales prácticamente idénticas (55,9 vs. 57,1 mm²)."}, {"q": "¿Por qué un lactante sano mantiene su CRF (Capacidad Residual Funcional) por encima del volumen de relajación elástica pasiva mediante hiperinsuflación fisiológica?", "options": ["Porque su volumen de cierre se ubica en torno al 60% de la CPT (Capacidad Pulmonar Total) y su pared torácica muy complaciente no frena el colapso bronquial pasivo.", "Porque sus poros de Köhn están sobredesarrollados y atrapan aire en los vértices.", "Porque posee 55% de fibras diafragmáticas tipo I desde el nacimiento que impiden la espiración completa.", "Porque su compliancia torácica es tres veces menor que la compliancia pulmonar."], "correct": 0, "exp": "En el niño pequeño, la alta compliancia parietal (casi 3× la pulmonar) y un volumen de cierre elevado (~60% de la CPT [Capacidad Pulmonar Total] vs. ~30% adulto) obligan a sostener dinámicamente la CRF mediante actividad tónica muscular, alta FR (Frecuencia Respiratoria) y frenado laríngeo."}, {"q": "Según el Consenso Chileno de Kinesiología Respiratoria en Pediatría (SOCHINEP [Sociedad Chilena de Neumología Pediátrica]) y Postiaux, ¿qué técnica está contraindicada de rutina en lactantes <24 meses con broncoobstrucción y por qué?", "options": ["ELPr (Espiración Lenta Prolongada), porque aumenta el volumen corriente.", "DRR (Desobstrucción Rinofaríngea Retrógrada), porque despeja la nasofaringe.", "TEF (Técnica de Espiración Forzada), porque induce colapso dinámico de la vía aérea complaciente, bloqueo espiratorio y secuestro aéreo.", "TP (Tos Provocada), porque solo actúa en vías proximales."], "correct": 2, "exp": "En <24 meses con obstrucción bronquial, el flujo espontáneo ya es máximo; la TEF (Técnica de Espiración Forzada) acelera bruscamente la compresión sobre vías muy complacientes provocando colapso, curva cóncava y atrapamiento aéreo, debiendo sustituirse por ELPr (Espiración Lenta Prolongada) + TP (Tos Provocada)."}, {"q": "¿A qué edad se iguala la compliancia de la pared torácica con la compliancia pulmonar permitiendo desarrollar el movimiento costal en «asa de cubo», y hasta qué edad continúa activa la neoalveolarización según estudios con Helio-3?", "options": ["A los 2 años se igualan las compliancias; la neoalveolarización persiste hasta los 15–21 años.", "A los 6 meses se igualan las compliancias; la neoalveolarización cesa al nacer.", "A los 12 años se igualan las compliancias; la neoalveolarización cesa a los 4 años.", "A los 25 años se igualan las compliancias; la neoalveolarización cesa a los 8 años."], "correct": 0, "exp": "Hacia los 2 años se igualan las compliancias parietal y pulmonar (desarrollando el movimiento en «asa de cubo») y maduran las fibras tipo I (~55%); la RM (Resonancia Magnética) con Helio-3 hiperpolarizado y la estereología demuestran neoalveolarización hasta los 15–21 años."}, {"q": "En la evaluación pletismográfica de un RN (Recién Nacido) de término sano (aplicando la ley de Boyle-Mariotte), ¿cuál es el rango normal esperado de la CRF (Capacidad Residual Funcional) / VTG (Volumen Torácico Gaseoso)?", "options": ["10 a 15 mL/kg.", "32 a 35 mL/kg.", "60 a 75 mL/kg.", "85 a 100 mL/kg."], "correct": 1, "exp": "La CRF (Capacidad Residual Funcional) pletismográfica normal en el RN (Recién Nacido) de término es de 32 a 35 mL/kg (frente a ~26 mL/kg por dilución de helio)."}, {"q": "En un lactante de 4 meses con bronquiolitis evaluado mediante el Score de Tal modificado (MINSAL [Ministerio de Salud] 2024), presenta FR (Frecuencia Respiratoria) de 62 rpm (2 pts), sibilancias inspiratorias y espiratorias con estetoscopio (2 pts), SpO₂ (Saturación Periférica de Oxígeno) de 90% (2 pts) y retracción moderada (2 pts), además de episodios de apnea. ¿Cómo debe clasificarse y manejarse?", "options": ["Puntaje 8 (moderada); manejo ambulatorio exclusivo con TEF (Técnica de Espiración Forzada).", "Puntaje 8 (moderada según tabla), pero la presencia de apneas es un signo de gravedad extrema que obliga a reevaluar por sobre el puntaje y derivar/hospitalizar de urgencia.", "Puntaje 4 (leve); control en Sala IRA (Infección Respiratoria Aguda) en 7 días.", "Puntaje 11 (severa); observar en domicilio sin oxígeno."], "correct": 1, "exp": "La suma aritmética da 8 puntos (categoría moderada: 6–8), pero la orientación técnica MINSAL (Ministerio de Salud) 2024 advierte que el Score es solo un complemento y que apneas, desaturación, somnolencia o rechazo alimentario obligan a escalar la gravedad y hospitalizar."}, {"q": "¿Cuál es la razón fisiológica principal por la cual la obstrucción bronquial del lactante responde de manera variable a los broncodilatadores en comparación con el escolar o adulto?", "options": ["El músculo liso bronquial está poco desarrollado o ausente en las pequeñas vías aéreas del RN (Recién Nacido), predominando el edema y la hipersecreción mucosa.", "Los receptores beta-2 adrenérgicos no existen hasta los 12 años.", "El lactante carece de glándulas mucosas en la submucosa bronquial.", "El 100% de la resistencia pediátrica reside en el parénquima alveolar."], "correct": 0, "exp": "El músculo liso bronquial es muy escaso o ausente en las pequeñas vías aéreas neonatales y el grosor parietal (30%) con alta densidad de glándulas mucosas hace que predominen secreciones e inflamación sobre el broncoespasmo."}, {"q": "¿Entre qué edades se recomienda realizar la transición clínica desde la ELPr (Espiración Lenta Prolongada) en decúbito dorsal hacia la ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral)?", "options": ["Entre los 6 y 12 meses.", "Entre los 2 y 3 años.", "Entre los 8 y 12 años.", "Solo después de los 25 años."], "correct": 2, "exp": "Entre los 8 y 12 años madura la ventilación colateral (poros de Köhn y canales de Lambert) y se establece el patrón ventilatorio infralateral preferente del adulto, justificando pasar de ELPr a ELTGOL."}, {"q": "En neonatología, ¿por qué están absolutamente contraindicadas las percusiones torácicas y la posición de Trendelenburg en el RN (Recién Nacido) prematuro?", "options": ["Porque aceleran el cierre prematuro del conducto arterioso.", "Porque el prematuro es incapaz de autorregular su flujo sanguíneo cerebral y los cambios bruscos de presión pueden provocar hemorragia intraventricular e hipoxemia.", "Porque estimulan excesivamente la neoalveolarización.", "Porque bloquean la absorción de suero fisiológico nasal."], "correct": 1, "exp": "El prematuro carece de autorregulación del débito sanguíneo cerebral, por lo que aumentos de presión arterial e intracraneal inducidos por percusiones o Trendelenburg pueden romper vasos inmaduros y causar hemorragia intraventricular e hipoxemia."}, {"q": "¿Qué herramienta estandarizada exige el Manual Operativo de Programas de Salud Respiratoria del MINSAL (Ministerio de Salud) aplicar para evaluar la calidad de vida de los pacientes pediátricos que ingresan al programa IRA (Infección Respiratoria Aguda)?", "options": ["Índice BODE.", "Cuestionario PedQL (Inventario de Calidad de Vida Pediátrica).", "Escala de Borg modificada únicamente.", "Test de metacolina."], "correct": 1, "exp": "El Manual Operativo MINSAL (Ministerio de Salud) establece explícitamente la evaluación sistemática de calidad de vida al ingreso a la Sala IRA (Infección Respiratoria Aguda) mediante el instrumento estandarizado PedQL (Inventario de Calidad de Vida Pediátrica)."}]</script>
 <script>
-const TOPIC_ID = '3.1.3';
-const TOPIC_TITLE = 'Diferencias anátomo-funcionales entre el niño y el adulto';
-const AREA_ID = 'a3';
-const STORAGE_KEY = 'revalida_kine_progress_v1';
+const APP = JSON.parse(document.getElementById('app-data').textContent);
 const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
 
 function loadProgress() {
   try {
@@ -298,7 +447,7 @@ function renderHeaderState() {
 }
 
 function switchTab(tab) {
-  ['comparador', 'laboratorio', 'clinica', 'examen'].forEach(t => {
+  ['arquitectura', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
     document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
     const b = document.getElementById('tab-' + t);
     b.className = t === tab
@@ -307,104 +456,216 @@ function switchTab(tab) {
   });
 }
 
-// TAB 1: COMPARADOR SISTEMAS
-const SYSTEMS = [
-  { id: 'vas', label: 'Vía aérea superior', baby: 'Laringe alta y anterior (C3–C4), epiglotis junto al velo del paladar → respirador nasal obligado (3–4 m). Supraglótica = 1/3 a 1/2 de longitud. Wani et al. (TC): forma cilíndrica con estrechez transversa en subglotis (7,5 vs. 8,3 mm en cricoides).', adult: 'Laringe baja (C4–C7), respiración oronasal libre. Supraglótica = 1/4 a 1/5 de longitud. Forma cilíndrica con estrechez máxima en la glotis.', impact: 'Cualquier congestión nasal neonatal precipita tiraje costal inmediato y rechazo alimentario.' },
-  { id: 'vai', label: 'Bronquios e histología', baby: 'Tráquea 4 mm (26 mm²); bronquiolo terminal 0,1 mm (Raw 42). Pared = 30% del área total, escaso cartílago/elastina, abundantes glándulas mucosas y escaso músculo liso distal.', adult: 'Tráquea 15–16 mm (200–250 mm²); bronquiolo terminal 0,2–0,5 mm (Raw 1,6). Pared = 15% del área, cartílago y músculo liso maduros.', impact: 'En el lactante predominan hipersecreción e inflamación sobre broncoespasmo → respuesta variable a broncodilatadores.' },
-  { id: 'alv', label: 'Alvéolos y colateralidad', baby: '~50 millones de alvéolos al nacer (20% del adulto; ~2,8–4 m²; peso 50–60 g). Poros de Köhn y canales de Lambert ausentes o escasos. Disanapsis hasta ~8 años.', adult: '~296 millones de alvéolos (64–80 m²; peso 750–800 g). Poros de Köhn (3 μm), canales de Lambert (30 μm) y Martin desarrollados.', impact: 'Alta incidencia de atelectasias periféricas en lactantes; neoalveolarización continúa hasta los 21 años (Helio-3).' },
-  { id: 'bomba', label: 'Tórax, bomba y mecánica', baby: 'Costillas horizontales cartilaginosas (tórax circular), pérdida de zona de aposición, menos fibras tipo I. Compliancia torácica relativa muy alta (22–50 vs. pulmonar 5,2); Vc ~60% CPT; V̇A 100–150 mL/kg/min.', adult: 'Costillas oblicuas (tórax ovoide), zona de aposición 1/3, ~55% fibras tipo I. Compliancia torácica 200 mL/cmH₂O; Vc ~30% CPT; V̇A 60 mL/kg/min.', impact: 'El lactante debe sostener hiperinsuflación dinámica fisiológica (tono continuo + FR alta + frenado laríngeo) y se fatiga antes.' },
-  { id: 'ctrl', label: 'Control neural y circulación', baby: 'Centro respiratorio inmaduro: respiración periódica hasta 20% del tiempo (patológica >3 m), respuesta paradójica a hipoxemia, Hering-Breuer activo. Al nacer, el alza de PO₂ reduce RVP y cierra el ductus.', adult: 'Control ventilatorio maduro; desaturaciones en racimos son siempre patológicas. En patología unilateral prolongada mejora sobre lado sano (el lactante sobre lado afectado).', impact: 'Las apneas, respiración periódica >3 m y quejido espiratorio son marcadores críticos de alarma pediátrica.' }
-];
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: COMPARADOR 3 ETAPAS
 let activeSys = 'vas';
 function renderSystems() {
-  document.getElementById('sysButtons').innerHTML = SYSTEMS.map(s => `<button onclick="activeSys='${s.id}'; renderSystems();" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${s.id===activeSys ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${s.label}</button>`).join('');
-  const s = SYSTEMS.find(x => x.id === activeSys);
+  document.getElementById('sysButtons').innerHTML = APP.systems.map(s => `<button onclick="activeSys='${s.id}'; renderSystems();" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${s.id===activeSys ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${s.label}</button>`).join('');
+  const s = APP.systems.find(x => x.id === activeSys);
   document.getElementById('sysCompareBox').innerHTML = `
     <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 space-y-1.5">
-      <span class="text-xs font-extrabold uppercase text-amber-800 dark:text-amber-300">Recién Nacido / Lactante</span>
-      <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${s.baby}</p>
+      <span class="text-xs font-extrabold uppercase text-amber-800 dark:text-amber-300">RN y Lactante (&lt;2 años)</span>
+      <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${s.baby}</p>
+    </div>
+    <div class="p-4 rounded-2xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 space-y-1.5">
+      <span class="text-xs font-extrabold uppercase text-violet-800 dark:text-violet-300">Preescolar / Escolar (3–12 años)</span>
+      <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${s.child}</p>
     </div>
     <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 space-y-1.5">
       <span class="text-xs font-extrabold uppercase text-sky-800 dark:text-sky-300">Adulto</span>
-      <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${s.adult}</p>
-    </div>
-    <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 space-y-1.5">
-      <span class="text-xs font-extrabold uppercase text-rose-800 dark:text-rose-300">Implicancia Clínica / Kinésica</span>
-      <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${s.impact}</p>
+      <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${s.adult}</p>
     </div>
   `;
 }
 
-// TAB 2: SIMULADOR EDEMA POISEUILLE
-function updateEdemaSim() {
-  const ed = Number(document.getElementById('edemaSlider').value) / 10; // 0.0 to 1.0 mm
-  document.getElementById('edemaBadge').textContent = `Edema: ${ed.toFixed(1).replace('.', ',')} mm`;
-  const rb = Math.max(0.5, 2.0 - ed);
-  const ra = Math.max(1.0, 4.0 - ed);
-  const facB = Math.pow(2.0 / rb, 4);
-  const facA = Math.pow(4.0 / ra, 4);
-  document.getElementById('babyAirway').setAttribute('r', Math.max(6, Math.round(32 * (rb / 2.0))));
-  document.getElementById('adultAirway').setAttribute('r', Math.max(12, Math.round(50 * (ra / 4.0))));
-  document.getElementById('babyRes').textContent = facB.toFixed(1).replace('.', ',') + '× R';
-  document.getElementById('adultRes').textContent = facA.toFixed(1).replace('.', ',') + '× R';
-  document.getElementById('babyRad').textContent = `Radio útil: ${rb.toFixed(1).replace('.', ',')} mm (de 2,0 mm)`;
-  document.getElementById('adultRad').textContent = `Radio útil: ${ra.toFixed(1).replace('.', ',')} mm (de 4,0 mm)`;
-}
+// TAB 2: SIMULADOR 1 (MADURACIÓN + EDEMA 1 mm)
+function updateStageSim() {
+  const idx = Number(document.getElementById('stageSlider').value);
+  const edemaOn = document.getElementById('chkEdema1mm').checked;
+  const st = APP.stages[idx];
+  document.getElementById('stageTitleTxt').textContent = st.ageLabel;
 
-// TAB 2: LÍNEA MADURATIVA
-const MILESTONES = [
-  { id: 'rn', label: '0–4 meses', cls: 'border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30', title: 'Recién nacido y lactante menor (0–4 meses)', items: ['Respirador nasal obligado por laringe en C3–C4; desaturaciones aisladas de 3–4% pueden ser fisiológicas (<3 m).', 'Bronquiolo terminal 0,1 mm; ~50 millones alvéolos (~3 m²); sin canales colaterales.', 'KTR: evitar drenaje postural, clapping y TEF; usar DRR, ELPr (Fowler 35°) y Tos Provocada si aplica.'] },
-  { id: '2a', label: '1,5–2 años', cls: 'border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30', title: 'Hito de los 2 años (descenso laríngeo y marcha)', items: ['La laringe desciende hacia los 1,5–2 años y la bipedestación/marcha comienza a descender las costillas hacia forma ovoide.', 'Bronquiolo terminal alcanza ~0,2 mm. Hasta los 24 meses las técnicas lentas actúan principalmente en generaciones 1–6 y la TEF sigue evitándose de rutina.'] },
-  { id: '4a', label: '3–6 años', cls: 'border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30', title: 'Preescolar (3–6 años)', items: ['A los 4 años se alcanza la mitad de las unidades periféricas (bronquiolo terminal 0,3 mm) y empiezan a aparecer poros de Köhn/canales de Lambert (3–4 años según Sánchez y Concha).', 'El reflejo de Tos Provocada (TP) se mantiene activo hasta los 3–4 años; desde ~6 años puede iniciarse Drenaje Autógeno activo.'] },
-  { id: '8a', label: '8–12 años', cls: 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30', title: 'Hito de transición kinésica (8–12 años)', items: ['Alrededor de los 8 años existen ~280 millones de alvéolos (32 m²), finaliza la disanapsis y madura progresivamente la ventilación colateral (madurez plena ~12–13 años).', 'Transición clave: pasar de decúbito dorsal (ELPr) a decúbito lateral (ELTGOL) y técnicas espiratorias forzadas activas / ciclo activo.'] },
-  { id: '21a', label: 'Hasta 21 años', cls: 'border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30', title: 'Neoalveolarización tardía (hasta los 21 años)', items: ['Estudios con RM de Helio-3 hiperpolarizado (Narayanan et al.) y estereología demuestran que siguen formándose nuevos alvéolos hasta la adolescencia y los 21 años.', 'Otorga capacidad de recuperación parenquimatosa mucho más tardía que el dogma clásico de los 8 años.'] }
-];
-let activeMs = 'rn';
-function renderMilestones() {
-  document.getElementById('milestoneButtons').innerHTML = MILESTONES.map(m => `<button onclick="activeMs='${m.id}'; renderMilestones();" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${m.id===activeMs ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${m.label}</button>`).join('');
-  const m = MILESTONES.find(x => x.id === activeMs);
-  const c = document.getElementById('milestoneCard');
-  c.className = `p-5 rounded-2xl border-2 space-y-2 ${m.cls}`;
-  c.innerHTML = `<h3 class="text-base font-extrabold">${m.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${m.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
-}
+  const rOrig = st.tracheaMm / 2; // radio traqueal en mm
+  const rAfter = edemaOn ? Math.max(0.5, rOrig - 1.0) : rOrig;
+  const resMult = Math.pow(rOrig / rAfter, 4);
+  const areaRemPct = Math.round(Math.pow(rAfter / rOrig, 2) * 100);
 
-// TAB 2: DECÚBITO UNILATERAL
-function setPosMode(mode) {
-  const b = mode === 'baby';
-  document.getElementById('btnPosBaby').className = b ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
-  document.getElementById('btnPosAdult').className = !b ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
-  document.getElementById('posVisualBox').innerHTML = b ? `
-    <div class="md:col-span-5 bg-amber-50/60 dark:bg-amber-950/20 rounded-2xl p-4 border border-amber-200 dark:border-amber-900">
-      <svg viewBox="0 0 260 130" class="w-full h-auto">
-        <rect x="20" y="102" width="220" height="12" rx="6" fill="#94a3b8"/>
-        <ellipse cx="130" cy="40" rx="72" ry="22" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-        <text x="130" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Pulmón SANO (Arriba)</text>
-        <ellipse cx="130" cy="82" rx="72" ry="18" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
-        <text x="130" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Pulmón AFECTADO (Abajo)</text>
-      </svg>
+  const outerPx = Math.round(16 + (st.tracheaMm / 16) * 34);
+  const innerPx = Math.max(5, Math.round(outerPx * (rAfter / rOrig)));
+  const ribDrop = Math.round((st.ribAngle / 36) * 24);
+
+  document.getElementById('stageSvgBox').innerHTML = `
+    <svg viewBox="0 0 320 190" class="w-full h-auto">
+      <text x="82" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">Tráquea (Ø ${st.tracheaMm} mm)</text>
+      <circle cx="82" cy="96" r="${outerPx}" fill="${edemaOn ? '#fda4af' : '#cbd5e1'}" stroke="#64748b" stroke-width="2.5"/>
+      <circle cx="82" cy="96" r="${innerPx}" fill="${resMult >= 5 ? '#e11d48' : '#0ea5e9'}" stroke="#0369a1" stroke-width="2"/>
+      <text x="82" y="166" text-anchor="middle" font-size="10.5" font-weight="900" fill="${resMult >= 5 ? '#e11d48' : '#0284c7'}">${edemaOn ? 'R ×' + resMult.toFixed(1).replace('.', ',') + ' (' + areaRemPct + '% área)' : 'Luz 100% (R ×1,0)'}</text>
+
+      <line x1="168" y1="22" x2="168" y2="172" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="244" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">Inclinación Costal (${st.ribAngle}°)</text>
+      <line x1="200" y1="42" x2="200" y2="148" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+      <line x1="202" y1="58" x2="288" y2="${58 + ribDrop}" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+      <line x1="202" y1="86" x2="288" y2="${86 + ribDrop}" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+      <line x1="202" y1="114" x2="288" y2="${114 + ribDrop}" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+      <text x="244" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">Fibras tipo I: ${st.type1Pct}% • Vc: ${st.vcPct}% CPT</text>
+    </svg>
+  `;
+
+  document.getElementById('stageDetailsBox').innerHTML = `
+    <div class="grid grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="text-[10px] font-bold uppercase text-slate-500">Bronquiolo terminal / Vía &lt;2 mm</div>
+        <div class="font-extrabold mt-0.5">${st.bronchioleMm.toFixed(1).replace('.', ',')} mm • ${st.distalShare}</div>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="text-[10px] font-bold uppercase text-slate-500">Relación Compliancia Pared/Pulmón</div>
+        <div class="font-extrabold mt-0.5">${st.compRatio}</div>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="text-[10px] font-bold uppercase text-slate-500">Ventilación Colateral</div>
+        <div class="font-semibold mt-0.5">${st.collateral}</div>
+      </div>
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="text-[10px] font-bold uppercase text-slate-500">Alveolarización</div>
+        <div class="font-semibold mt-0.5">${st.alveoli}</div>
+      </div>
     </div>
-    <div class="md:col-span-7 text-sm space-y-1.5"><div class="font-extrabold text-amber-800 dark:text-amber-300">Lactante / Niño pequeño: sobre el lado AFECTADO</div><p class="text-slate-700 dark:text-slate-300">En períodos prolongados de patología pulmonar unilateral, la distribución gravitacional del intercambio gaseoso es opuesta al adulto: el niño pequeño optimiza su intercambio apoyado sobre el <strong>lado afectado</strong> (monitorizando siempre SpO₂).</p></div>` : `
-    <div class="md:col-span-5 bg-sky-50/60 dark:bg-sky-950/20 rounded-2xl p-4 border border-sky-200 dark:border-sky-900">
-      <svg viewBox="0 0 260 130" class="w-full h-auto">
-        <rect x="20" y="102" width="220" height="12" rx="6" fill="#94a3b8"/>
-        <ellipse cx="130" cy="40" rx="72" ry="20" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5"/>
-        <text x="130" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">Pulmón AFECTADO (Arriba)</text>
-        <ellipse cx="130" cy="82" rx="72" ry="20" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
-        <text x="130" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Pulmón SANO (Abajo)</text>
-      </svg>
+    <div class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${idx === 0 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800' : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900'}">
+      <strong>Conducta kinésica recomendada:</strong> ${st.ktr}
     </div>
-    <div class="md:col-span-7 text-sm space-y-1.5"><div class="font-extrabold text-sky-800 dark:text-sky-300">Niño mayor y Adulto: sobre el lado SANO</div><p class="text-slate-700 dark:text-slate-300">Por el gradiente gravitacional maduro, el pulmón infralateral recibe mayor ventilación y perfusión; por eso el niño mayor y el adulto mejoran su oxigenación apoyados sobre el <strong>lado sano</strong>.</p></div>`;
+  `;
 }
 
-// TAB 3: CASOS
-const CASES = [
-  { q: 'Recién nacido de 3 semanas con rinitis aguda e intensa congestión nasal ingresa por rechazo alimentario y retracción subcostal. ¿Qué tres factores anatómicos explican este compromiso?', hint: 'Posición laríngea, resistencia nasal y compliancia de la pared torácica.', a: '1) Laringe alta (C3–C4) aproxima epiglotis y lengua al paladar imponiendo respiración nasal obligada (hasta 3–4 m); 2) la nariz es el punto de mayor resistencia de la vía aérea neonatal; 3) la alta distensibilidad relativa de su caja torácica cartilaginosa favorece retracción subcostal inmediata.' },
-  { q: 'Lactante de 5 meses con bronquiolitis por VRS presenta hiperinsuflación en Rx, atelectasia laminar derecha y escasa respuesta a salbutamol. ¿Cómo se explican ambos fenómenos y qué técnica kinésica indica SOCHINEP?', hint: 'Histología parietal bronquial, canales colaterales y Consenso Chileno <24 meses.', a: 'El lactante tiene escaso músculo liso distal y abundantes glándulas mucosas (predomina hipersecreción e inflamación sobre broncoespasmo). La atelectasia aparece por ausencia/escasez de poros de Köhn y canales de Lambert. Según SOCHINEP/Postiaux: evitar TEF y clapping, indicar ELPr en Fowler 35° + Tos Provocada.' },
-  { q: 'Niño de 10 años con fibrosis quística realizaba ELPr en decúbito dorsal y requiere actualizar su pauta. ¿Por qué el hito de 8–12 años justifica cambiar a ELTGOL en decúbito lateral?', hint: 'Piensa en alvéolos, colateralidad y geometría torácica.', a: 'Hacia los 8–12 años culmina la fase rápida de multiplicación alveolar (~280M), maduran poros de Köhn y canales de Lambert y la caja torácica adquiere geometría ovoide adulta, permitiendo desinsuflar selectivamente el pulmón infralateral con ELTGOL.' }
+// TAB 2: SIMULADOR 2 (MANIOBRAS KTR EN BRONQUIOLITIS <24m)
+let activeManeuver = 'elpr';
+const MANEUVERS = [
+  { id: 'spont', label: 'Respiración Espontánea' },
+  { id: 'elpr', label: 'ELPr (Lenta Prolongada)' },
+  { id: 'tef', label: 'TEF (Espiración Forzada)' },
+  { id: 'tp', label: 'TP (Tos Provocada)' }
 ];
+function updateManeuverSim() {
+  document.getElementById('maneuverButtons').innerHTML = MANEUVERS.map(m => `<button onclick="activeManeuver='${m.id}'; updateManeuverSim();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${m.id===activeManeuver ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${m.label}</button>`).join('');
+  const cry = document.getElementById('chkCry').checked;
+
+  let pathCurve = '', col = '#0284c7', titleSvg = '', volCurve = '', fbCls = '', fbHtml = '';
+  if (cry || activeManeuver === 'tef') {
+    col = '#e11d48';
+    titleSvg = cry ? 'Bloqueo por Llanto / Cierre Glótico (Valsalva pasiva)' : 'TEF en <24m: Curva Cóncava y Colapso Dinámico';
+    pathCurve = 'M55 125 L80 42 Q125 112 245 118 L345 125';
+    volCurve = 'M55 162 Q130 164 210 154 Q280 152 345 156';
+    fbCls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    fbHtml = cry
+      ? '<strong>🚨 Bloqueo espiratorio por llanto / cierre glótico:</strong> la presión intratorácica se eleva sin salida de aire (maniobra de Valsalva pasiva), atrapando gas y deteriorando los gases sanguíneos. Auscultar la boca verifica si la vía aérea superior permanece abierta.'
+      : '<strong>🚨 CONTRAINDICADO DE RUTINA EN &lt;24 MESES (SOCHINEP / Postiaux):</strong> el lactante obstruido ya ventila a débitos máximos; la compresión rápida de la TEF (Técnica de Espiración Forzada) sobre una tráquea altamente complaciente colapsa la vía aérea (curva flujo-volumen cóncava), cae el flujo por debajo del basal y genera atrapamiento aéreo.';
+  } else if (activeManeuver === 'elpr') {
+    col = '#059669';
+    titleSvg = 'ELPr (Fowler 35°): Vaciamiento Lento + Suspiro Hering-Breuer';
+    pathCurve = 'M55 125 Q95 62 175 72 Q255 88 345 125';
+    volCurve = 'M55 148 Q165 178 245 178 Q295 115 345 142';
+    fbCls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+    fbHtml = '<strong>✓ Técnica de elección en &lt;24 meses (SOCHINEP):</strong> compresión toracoabdominal lenta y prolongada al final de la espiración hacia el VR (Volumen Residual) durante 2–3 ciclos sin acelerar el flujo. Desinsufla sin colapsar la vía y gatilla suspiros reflejos (+100% VC [Volumen Corriente] vía Hering-Breuer).';
+  } else if (activeManeuver === 'tp') {
+    col = '#7c3aed';
+    titleSvg = 'TP (Tos Provocada): Limpieza Proximal (Activo hasta 3–4 años)';
+    pathCurve = 'M55 125 L90 36 L125 125 L165 44 L210 125 L345 125';
+    volCurve = 'M55 140 L125 162 L210 166 L345 152';
+    fbCls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+    fbHtml = '<strong>✓ Complemento proximal en &lt;3–4 años:</strong> presión breve con dos dedos sobre la tráquea extratorácica encima de la escotadura esternal tras movilizar secreciones con ELPr. <strong>Nunca aplicar a bajo volumen pulmonar</strong>, ante afecciones laríngeas ni con vómitos sistemáticos.';
+  } else {
+    col = '#0284c7';
+    titleSvg = 'Respiración Espontánea en Lactante Obstruido';
+    pathCurve = 'M55 125 Q110 72 195 88 Q275 104 345 125';
+    volCurve = 'M55 145 Q135 155 215 145 Q285 155 345 145';
+    fbCls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800';
+    fbHtml = '<strong>Estado basal obstruido:</strong> el lactante respira en hiperinsuflación dinámica fisiológica (sosteniendo CRF sobre Vc ~60% CPT) con flujos espiratorios cercanos a su máximo espontáneo. Prueba seleccionar <strong>ELPr</strong> vs. <strong>TEF</strong> arriba.';
+  }
+
+  document.getElementById('maneuverSvgBox').innerHTML = `
+    <svg viewBox="0 0 380 198" class="w-full h-auto">
+      <text x="190" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="${col}">${titleSvg}</text>
+      <line x1="48" y1="125" x2="358" y2="125" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="48" y1="28" x2="48" y2="125" stroke="#64748b" stroke-width="1.5"/>
+      <path d="${pathCurve}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="16" y="78" text-anchor="middle" transform="rotate(-90 16 78)" font-size="9.5" font-weight="700" fill="#64748b">Flujo Esp.</text>
+      <path d="${volCurve}" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4,2"/>
+      <text x="200" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Volumen pulmonar (línea punteada: descenso hacia VR / suspiro)</text>
+    </svg>
+  `;
+  document.getElementById('maneuverFeedbackBox').innerHTML = `<div class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed ${fbCls}">${fbHtml}</div>`;
+}
+
+// TAB 2: SIMULADOR 3 (TUBO ET Y FIEBRE)
+function updateEtCalc() {
+  const age = Number(document.getElementById('etAgeSlider').value);
+  document.getElementById('etAgeTxt').textContent = age + (age === 1 ? ' año' : ' años');
+  document.getElementById('etDiam').textContent = ((age + 16) / 4).toFixed(2).replace('.', ',') + ' mm';
+  document.getElementById('etOral').textContent = (12 + age / 2).toFixed(1).replace('.', ',') + ' cm';
+  document.getElementById('etNasal').textContent = (15 + age / 2).toFixed(1).replace('.', ',') + ' cm';
+}
+function updateTempCalc() {
+  const t = Number(document.getElementById('tempSlider').value) / 10;
+  document.getElementById('tempTxt').textContent = t.toFixed(1).replace('.', ',') + ' °C';
+  const diff = Math.max(0, t - 37.0);
+  const minInc = Math.round(diff * 5);
+  const maxInc = Math.round(diff * 7);
+  const box = document.getElementById('tempBox');
+  if (diff === 0) {
+    box.className = 'p-3.5 rounded-2xl border text-xs leading-relaxed bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900';
+    box.innerHTML = '<strong>Afebril (37,0 °C):</strong> sin incremento térmico esperado sobre la FR (Frecuencia Respiratoria) basal.';
+  } else {
+    box.className = 'p-3.5 rounded-2xl border text-xs leading-relaxed bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    box.innerHTML = `<strong>+${diff.toFixed(1).replace('.', ',')} °C sobre 37 °C:</strong> la fiebre eleva fisiológicamente la FR (Frecuencia Respiratoria) en <strong>+${minInc} a +${maxInc} rpm</strong> (5–7 rpm por cada grado). Recuerda descontar el efecto febril o reevaluar tras antipirético al interpretar taquipnea.`;
+  }
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
 let openCases = {};
 function renderCases() {
-  document.getElementById('casesContainer').innerHTML = CASES.map((c, idx) => `
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
       <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
       <div class="flex flex-wrap gap-2">
@@ -417,7 +678,7 @@ function renderCases() {
   `).join('');
 }
 
-// TAB 4: QUIZ
+// TAB 5: EXAMEN 10 PREGUNTAS
 let answers = {}, submitted = false;
 function renderQuiz() {
   const answered = Object.keys(answers).length;
@@ -484,13 +745,18 @@ function submitQuiz() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ARRANQUE
 applyTheme();
 markAppVisited();
-switchTab('comparador');
+switchTab('arquitectura');
+renderFlow();
 renderSystems();
-updateEdemaSim();
-renderMilestones();
-setPosMode('baby');
+updateStageSim();
+updateManeuverSim();
+updateEtCalc();
+updateTempCalc();
+renderTraps();
+renderDiscrepancies();
 renderCases();
 renderQuiz();
 </script>
