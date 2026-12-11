@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.1 Asma Bronquial — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.1</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • GINA • GEMA 5.0 • Levitzky • West • Hough • Cruz Mena • Bertrand • MINSAL [Ministerio de Salud])</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Asma bronquial: etiopatogenia, fisiopatología y clínica</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Trastorno inflamatorio crónico y heterogéneo de las vías aéreas —predominantemente eosinofílico y mediado por linfocitos Th2 e IgE (Inmunoglobulina E) en el fenotipo alérgico— caracterizado por hiperreactividad bronquial y obstrucción variable y habitualmente reversible del flujo espiratorio, que sin control antiinflamatorio puede progresar hacia remodelación parietal y obstrucción fija.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Reversibilidad BD (GINA / GEMA)</div>
+          <div class="text-lg font-black mt-0.5">VEF₁ ≥12% y ≥200 mL</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Niños ≥12% sin exigir 200 mL • Cruz Mena ≥15% histórico</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Provocación Metacolina (PC₂₀)</div>
+          <div class="text-lg font-black mt-0.5">PC₂₀ &lt;8 mg/mL</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Caída VEF₁ ≥20% confirma HRB • negativa descarta asma</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Variabilidad PEF y FeNO</div>
+          <div class="text-lg font-black mt-0.5">PEF ≥20% • FeNO ≥40 ppb</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Sanos ~6% PEF vs. ~30% mal control • FeNO = inflam. eosinofílica</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Respuesta Temprana vs. Tardía</div>
+          <div class="text-lg font-black mt-0.5">&lt;30 min vs. 3–8 h (≥24 h)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Tardía en ~50% (eosinófilos): NO prevenida por agonistas β₂</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Alarma Gasométrica en Crisis</div>
+          <div class="text-lg font-black mt-0.5">VEF₁ 30% (N) • &lt;25% (↑CO₂)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Normocapnia = fatiga inminente • Pulso paradójico &gt;25 mmHg</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Criterios Tuxen (Mal Asmático)</div>
+          <div class="text-lg font-black mt-0.5">VT 5–7 • FR 6–10 • Te 3–5 s</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Flujo 80–100 L/min • PEEP 0 • vigilar Pplat (auto-PEEP)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🧬 Inmunopatología, Flujo y Remodelación</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Crisis/Tuxen • Algoritmo GINA/GEMA • Control)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Urgencia, KTR, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: INMUNOPATOLOGÍA, FLUJO Y REMODELACIÓN ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Integral del Asma Bronquial (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la cascada Th2–IgE hasta el manejo en Salas IRA-ERA</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Fisiopatológicos y Clínicos</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (IgE–Th2 • HRB/Remodelación • Mecánica/Status • Diagnóstico/API • Manejo GINA)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE CRITERIOS CUANTITATIVOS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Puntos de Corte Funcionales y de Gravedad en Asma Bronquial</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Diagnóstico Funcional</div>
+            <div>• <strong>Obstrucción:</strong> VEF₁/CVF &lt;0,70 (o &lt;percentil 5 / Z &lt;−1,64 GLI).</div>
+            <div>• <strong>Prueba BD:</strong> ΔVEF₁ ≥12% y ≥200 mL (400 µg salbutamol, 15 min).</div>
+            <div>• <strong>Ejercicio:</strong> ↓VEF₁ &gt;10% (+&gt;200 mL) o ↓PEF &gt;15%.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Gravedad de Crisis (Urgencia)</div>
+            <div>• <strong>PEF:</strong> Leve &gt;70–80% • Moderada 50–70% • Grave &lt;50% (&lt;60% niños).</div>
+            <div>• <strong>Tal modificado:</strong> 0–4 leve • 5–8 moderado • 9–12 severo.</div>
+            <div>• <strong>Pulso paradójico:</strong> 10–25 moderada • &gt;25 mmHg grave.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Esteroides y Pediatría (API)</div>
+            <div>• <strong>Prueba esteroidal:</strong> prednisona 0,5 mg/kg/d (1–2 sem) o 40 mg/d (14–21 d).</div>
+            <div>• <strong>API positivo:</strong> LR+ 7,3 (&gt;3 episodios/año = 77% certeza de asma escolar).</div>
+            <div>• <strong>Atopia:</strong> prick test negativo no descarta (30% no atópicos).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: CRISIS ASMÁTICA, GASOMETRÍA Y TUXEN EN VM -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 1 • Cascada de Crisis Asmática y Status Asthmaticus (Tuxen)</span>
+            <h2 class="text-lg font-extrabold">Desliza el VEF₁ (% predicho) y verifica Gasometría, Curva Flujo-Volumen y VM</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setCrisisPreset(72,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Crisis Leve</button>
+            <button onclick="setCrisisPreset(30,false,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">VEF₁ 30% (Alarma)</button>
+            <button onclick="setCrisisPreset(20,false,true)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Status + VM</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>VEF₁ (% del predicho)</span><span id="cFevTxt" class="font-mono text-rose-600">55%</span></div>
+                <input id="cFev" type="range" min="15" max="85" value="55" oninput="updateCrisisSim()" class="w-full accent-rose-600" />
+                <div class="flex justify-between text-[10px] text-slate-500"><span>15% (Status)</span><span class="text-rose-600 font-bold">25–30% Crítico</span><span>85% (Leve)</span></div>
+              </div>
+              <div class="space-y-1.5 pt-1">
+                <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="chkPerc" type="checkbox" onchange="updateCrisisSim()" class="accent-rose-600 w-4 h-4" /> Aplicar percusión torácica / TEF vigorosa</label>
+                <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="chkVmTuxen" type="checkbox" onchange="updateCrisisSim()" class="accent-violet-600 w-4 h-4" /> Paciente intubado en VM (Probar Tuxen)</label>
+              </div>
+            </div>
+
+            <div id="tuxenControls" class="hidden p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 space-y-2">
+              <div class="font-extrabold text-violet-800 dark:text-violet-300">Programación VM en Status Asthmaticus</div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FR (Tuxen: 6–10 rpm)</span><span id="tFrTxt" class="font-mono">8 rpm</span></div>
+                <input id="tFr" type="range" min="6" max="24" value="8" oninput="updateCrisisSim()" class="w-full accent-violet-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>VT (Tuxen: 5–7 mL/kg)</span><span id="tVtTxt" class="font-mono">6 mL/kg</span></div>
+                <input id="tVt" type="range" min="5" max="10" value="6" oninput="updateCrisisSim()" class="w-full accent-violet-600" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 420 165" class="w-full h-auto" id="crisisSvg"></svg>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaCO₂ est.</div><div id="outCco2" class="text-base font-black font-mono">32 mmHg</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">pH est.</div><div id="outCph" class="text-base font-black font-mono">7,46</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Auscultación</div><div id="outCausc" class="text-xs font-extrabold mt-0.5">Sibilancias</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Pulso Paradój.</div><div id="outCpulso" class="text-xs font-extrabold mt-0.5">12 mmHg</div></div>
+            </div>
+            <div id="crisisFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: ALGORITMO DIAGNÓSTICO FUNCIONAL (GINA / GEMA 5.0 / CRUZ MENA) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 2 • Algoritmo Diagnóstico Funcional</span>
+          <h2 class="text-lg font-extrabold">Clasificador Automático (Asma • Bronquitis Eosinofílica • EPOC / Remodelación)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div class="flex justify-between font-bold"><span>VEF₁/CVF basal:</span><span id="algRatioTxt" class="font-mono text-sky-600">0,64</span></div>
+            <input id="algRatio" type="range" min="45" max="85" value="64" oninput="updateDiagAlg()" class="w-full accent-sky-600" />
+            <div class="flex justify-between font-bold"><span>ΔVEF₁ post-BD (%):</span><span id="algBdTxt" class="font-mono text-emerald-600">+14%</span></div>
+            <input id="algBd" type="range" min="0" max="30" value="14" oninput="updateDiagAlg()" class="w-full accent-emerald-600" />
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div class="flex justify-between font-bold"><span>Variabilidad PEF (%):</span><span id="algPefTxt" class="font-mono text-amber-600">12%</span></div>
+            <input id="algPef" type="range" min="5" max="35" value="12" oninput="updateDiagAlg()" class="w-full accent-amber-600" />
+            <div class="flex justify-between font-bold"><span>FeNO (ppb):</span><span id="algFenoTxt" class="font-mono text-violet-600">45 ppb</span></div>
+            <input id="algFeno" type="range" min="10" max="80" value="45" oninput="updateDiagAlg()" class="w-full accent-violet-600" />
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div>
+              <label class="font-bold block mb-1">Metacolina (PC₂₀):</label>
+              <select id="algMeta" onchange="updateDiagAlg()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                <option value="none">No realizada</option>
+                <option value="pos">Positiva (PC₂₀ &lt;8 mg/mL)</option>
+                <option value="neg">Negativa (PC₂₀ ≥8 mg/mL)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold block mb-1">Prueba esteroidal (1–3 sem):</label>
+              <select id="algSteroid" onchange="updateDiagAlg()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                <option value="none">No realizada</option>
+                <option value="pos">Normaliza / Revierte</option>
+                <option value="neg">Persiste obstrucción fija</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="diagAlgOut" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Asma vs. EPOC vs. ACOS vs. Fenotipos Pediátricos</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Dimensión</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Asma Bronquial</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">EPOC</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">ACOS (Superposición)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Fenotipos Pediátricos (ERS/Tucson)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Inicio / Antecedentes</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Temprana (80% &lt;4–5 a); atopia, rinitis, eccema</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Edad media; tabaquismo o biomasa</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Asma larga data + tabaco o EPOC con HRB</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Transitorios, virales (EVW) vs. multigatillados (MTW) / API+</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Inflamación</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Mastocitos, Th2, eosinófilos, IgE (↑FeNO)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Neutrófilos, macrófagos, CD8+</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Mixta con HRB persistente</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">&lt;3 años tienen menor componente eosinofílico</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Espirometría</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Obstrucción variable reversible (≥12% + 200 mL)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">VEF₁/CVF &lt;0,70 post-BD no totalmente reversible</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Parcialmente reversible sin normalizar</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Espirometría escolar; lactantes clínica/flujos pasivos</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Manejo base</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">ICS / ICS-formoterol (GINA) + control ambiental</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Broncodilatadores (SABA/LABA/LAMA)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Antiinflamatorio + BD prolongados</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">MTW: ICS o antileucotrienos (LABA NO aprobado)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">3 Discrepancias entre Autores (GINA / GEMA / Cruz Mena / Bertrand)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: URGENCIA, KTR, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Manejo Médico de Urgencia y Status Asthmaticus</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Primera hora:</strong> O₂ (SaO₂ &gt;90% adultos / ≥93% pediatría) + salbutamol (IDM 2–8 puff c/10 min × 3 o NBZ 2,5–5 mg/continua) + bromuro de ipratropio (moderada-grave: 2–6 puff o 0,25–0,5 mg NBZ).</li>
+            <li>• <strong>Corticoides sistémicos (&lt;1 h, evidencia A):</strong> VO tan efectiva como IV salvo gravedad extrema — prednisona 2 mg/kg VO (máx. 40 mg niños; 20–60 mg adultos) o metilprednisolona 1–2 mg/kg IV / hidrocortisona 5–7 mg/kg IV por 3–7 días. En refractaria: MgSO₄ IV 50 mg/kg.</li>
+            <li>• <strong>GSA y VM (Tuxen):</strong> pedir GSA si no mejora en 1 h o a los 30 min de O₂ en graves. VNI solo en colaboradores sin retrasar intubación. En VM invasiva: VT 5–7 mL/kg, FR 6–10 rpm, flujo 80–100 L/min desacelerante, Te 3–5 s (I:E 1:3–1:4), PEEP 0, vigilar Pplat (pediatría: presión limitada con PIM &lt;40 cmH₂O).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Rol Kinesiológico y Red MINSAL / GES</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Crisis vs. fase estable:</strong> KTR NO indicada en crisis aguda (prohibida percusión/compresiones forzadas). En estabilidad: educación inhalatoria con <strong>aerocámara</strong> (↓ depósito faríngeo y candidiasis), control ambiental, reeducación ventilatoria y <strong>ejercicio físico supervisado</strong> (mejora capacidad aeróbica y calidad de vida, aunque no baja directamente la HRB; usar calentamiento + BD profiláctico en asma por ejercicio).</li>
+            <li>• <strong>Lactantes (&lt;2–3 años):</strong> descartar bronquiolitis viral, traqueobroncomalacia (los BD pueden causar respuesta paradójica), FQ (test del sudor), anillos vasculares, fístula TE, aspiración y cuerpo extraño.</li>
+            <li>• <strong>Salas IRA-ERA (Manual Operativo MINSAL):</strong> atención dentro de plazos GES, puntaje de Tal, flujometría pre/post BD, hospitalización abreviada, espirometría periódica, test de ejercicio y calidad de vida (<strong>PedQL</strong> y <strong>EQ5D</strong>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Falla inminente / VM</strong>Tórax silencioso, palabras sueltas, cianosis, pulso paradójico &gt;25 mmHg, caída paradójica de FR con asincronía, PaCO₂ normalizando o &gt;45 mmHg, bradicardia/hipotensión o sin respuesta en 2 h.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Fármacos prohibidos</strong>β-bloqueadores (incluido timolol oftálmico), agonistas colinérgicos, aspirina/AINEs en sensibles. En crisis/VM evitar morfina y codeína (degranulan mastocitos y deprimen SNC), BNM, sedantes, mucolíticos y ATB de rutina.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">KTR y LABA</strong>Prohibidas percusión, compresiones forzadas y TEF en crisis/obstrucción severa. LABA jamás en monoterapia sin ICS (↑ mortalidad) ni aprobados en preescolares.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Poblaciones vulnerables</strong>Lactantes &lt;2 años (escaso músculo liso distal, muchas glándulas), preescolares con sensibilización precoz y alto consumo de rescate (&gt;1 IDM salbutamol/mes o &gt;12 puff/día).</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Inflamación crónica, broncoespasmo, edema, hipersecreción y remodelación de vías periféricas (patrón adicional de vía aérea, patrón C y patrón F APTA).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación al esfuerzo físico (invierno/aire frío), disrupción del sueño nocturno e incapacidad transitoria para autocuidado o alimentación en lactantes.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción escolar, laboral y deportiva (agravada por sobreprotección familiar); mejora con control farmacológico, Salas IRA-ERA (PedQL/EQ5D) y ejercicio supervisado.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.1 Asma (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.1", "topicTitle": "Asma bronquial: etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Th2–IgE / Remod.", "sub": "<30 m • 3–8 h • Colágeno", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Inmunopatología Th2–IgE, Respuesta Bifásica y Remodelación", "bullets": ["Sensibilización (interacción genética en >100 genes y ambiente; 80% debuta antes de los 4–5 años): CPA (Célula Presentadora de Antígeno) diferencia linfocitos T CD4+ hacia Th2 (IL-4, IL-5, IL-9, IL-13), induciendo síntesis de IgE (Inmunoglobulina E, hasta 5× sobre controles) fijada en receptores FcεRI de mastocitos y eosinófilos.", "Respuesta temprana (<30 min, dura 30–60 min): degranulación de histamina, leucotrienos (LTC₄/D₄/E₄) y prostaglandinas → broncoespasmo agudo. Respuesta tardía (3–8 h, dura ≥24 h en ~50% de pacientes): reclutamiento eosinofílico (IL-5), más severa y NO prevenida por agonistas β₂.", "Remodelación crónica: fibrosis subepitelial (depósito de colágeno en lámina reticular), hipertrofia/hiperplasia de músculo liso, hiperplasia glandular mucosa y neovascularización → mayor rigidez y obstrucción parcialmente irreversible."]}, {"id": "B", "short": "B. Diagnóstico Func.", "sub": "BD ≥12%+200 • FeNO 40", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo B: Confirmación Funcional Escalonada (GINA / GEMA / Cruz Mena)", "bullets": ["Espirometría obstructiva (VEF₁/CVF [Volumen Espiratorio Forzado en el Primer Segundo / Capacidad Vital Forzada] <0,70) con prueba broncodilatadora positiva: adultos ≥12% y ≥200 mL tras 400 µg de salbutamol (niños ≥12%; Cruz Mena ≥15% histórico; Bertrand ≥12% VEF₁ o ≥30% FEF₂₅₋₇₅).", "Si la espirometría basal es normal: variabilidad diaria de PEF (Flujo Espiratorio Máximo) ≥20% (sanos ~6% vs. ~30% mal control), provocación con metacolina (PC₂₀ <8 mg/mL) o ejercicio (caída VEF₁ >10% y >200 mL o PEF >15%) y FeNO (Fracción Exhalada de Óxido Nítrico) ≥40 ppb.", "Si existe obstrucción fija con BD negativa: prueba esteroidal con prednisona oral (0,5 mg/kg/día por 1–2 semanas o 40 mg/día por 14–21 días) y repetir espirometría antes de etiquetar como EPOC."]}, {"id": "C", "short": "C. Crisis y Alarmas", "sub": "VEF₁ 30% • Silencio", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo C: Graduación de Crisis Aguda y Progresión Gasométrica", "bullets": ["PEF en urgencia: >70–80% leve, 50–70% (60–80% niños) moderada, <50% (<60% niños) grave. En lactantes/preescolares aplicar puntaje de Tal modificado (0–4 leve, 5–8 moderado, 9–12 severo) y API (Índice Predictivo de Asma, LR+ 7,3 → 77% certeza de asma escolar).", "Progresión gasométrica: inicio con hipoxemia + hipocapnia (alcalosis respiratoria); al caer VEF₁ al 30% predicho la PaCO₂ se normaliza (alarma de fatiga); bajo 25% aparece hipercapnia (PaCO₂ >45 mmHg) y acidosis mixta.", "Banderas rojas: tórax silencioso, palabras sueltas, cianosis, pulso paradójico >25 mmHg (10–25 en moderada), caída paradójica de FR con asincronía, bradicardia/hipotensión o compromiso de conciencia."]}, {"id": "D", "short": "D. Terapia y Tuxen", "sub": "Cortic. <1 h • Te 3–5 s", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Manejo de Crisis, Status Asthmaticus (Tuxen) y Control GINA", "bullets": ["Crisis aguda: O₂ (SaO₂ >90% adultos / ≥93% pediatría) + salbutamol (IDM 2–8 puff c/10 min × 3 o NBZ 2,5–5 mg/continua) + ipratropio (moderada-grave) + corticoides sistémicos en la primera hora (evidencia A: prednisona 2 mg/kg VO máx. 40 mg niños / 20–60 mg adultos, o metilprednisolona 1–2 mg/kg / hidrocortisona 5–7 mg/kg IV por 3–7 d) ± MgSO₄ IV (50 mg/kg) en refractaria.", "Status asthmaticus en VM (criterios de Tuxen): A/C volumen, VT 5–7 mL/kg, FR 6–10 rpm, flujo alto 80–100 L/min desacelerante, Te largo 3–5 s (I:E 1:3–1:4), FiO₂ 100% inicial y PEEP 0, vigilando Pplat contra hiperinsuflación dinámica.", "Control crónico (GINA Steps 1–5): rescate preferido ICS-formoterol baja dosis en todos los escalones (nunca LABA solo sin ICS); biológicos anti-IL-5 / anti-IL-4Rα en paso 5."]}, {"id": "E", "short": "E. KTR y Red MINSAL", "sub": "Sin percusión • IRA/ERA", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Rol Kinesiológico Seguro y Salas IRA-ERA (MINSAL / GES)", "bullets": ["Crisis aguda: NO existe evidencia para KTR durante la crisis; prohibidas percusiones torácicas, compresiones forzadas y TEF en obstrucción severa o fatiga. En lactantes fuera de broncoespasmo puro con hipersecreción tras aerosolterapia, monitorear sibilancias y aplicar ELPr + TP si corresponde.", "Fase estable: educación en técnica inhalatoria con aerocámara (reduce depósito faríngeo y candidiasis), control ambiental, reeducación ventilatoria y ejercicio físico supervisado con calentamiento + BD profiláctico si hay asma inducida por ejercicio.", "Red chilena MINSAL / GES: Salas IRA-ERA en APS realizan puntaje de Tal, flujometría pre/post BD, hospitalización abreviada, espirometría periódica, test de ejercicio y calidad de vida (PedQL / EQ5D)."]}], "pillars": [{"id": "inmuno", "label": "1. Inmunopatología IgE–Th2 y Respuesta Bifásica", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Genética, Sensibilización Atópica, Fase Temprana y Tardía", "items": ["Base genético-ambiental: ≥18 regiones genómicas y >100 genes (5q31-32, 6q21-28, 11q13, 12q, 13q, 14q). 80% de casos pediátricos inicia antes de los 4–5 años; la sensibilización temprana a aeroalérgenos deteriora la función pulmonar en los primeros 6 años.", "Diferenciación Th2: CPA presenta el alérgeno (MHC II) a linfocitos T CD4+ → IL-4 induce perfil Th2 (IL-4, IL-5, IL-9, IL-13; mínimo IFN-γ). IL-4/IL-13 inducen IgE específica en linfocitos B (hasta 5× normal), fijada a FcεRI (mastocitos/eosinófilos) y FcεRII/CD23. Virus (VRS) activan además ILC2 y células NKT.", "Fase temprana (<30 min, dura 30–60 min): entrecruzamiento de IgE libera histamina, leucotrienos (LTC₄/D₄/E₄), prostaglandinas y PAF → broncoespasmo inmediato reversible con β₂.", "Fase tardía (3–8 h, dura ≥24 h en ~50%): reclutamiento eosinofílico (IL-5), linfocitos y neutrófilos → inflamación prolongada NO prevenida por agonistas β₂ (requiere corticoides)."]}, {"id": "hrb", "label": "2. Hiperreactividad (HRB) y Remodelación Parietal", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Denudación Epitelial, Reflejo Vagal y Evolución a Obstrucción Fija", "items": ["HRB (Hiperreactividad Bronquial): respuesta broncoconstrictora exagerada ante estímulos inocuos (aire frío, ejercicio, humo, metacolina). Su curva dosis-respuesta se desplaza marcadamente a la izquierda (PC₂₀ <8 mg/mL).", "Mecanismo neurogénico: mediadores eosinofílicos/mastocitarios denudan el epitelio exponiendo terminaciones sensitivas subepiteliales → estimulación de RAR (receptores irritantes) dispara broncoconstricción refleja vagal colinérgica e hiperpnea.", "Remodelación de la vía aérea: (1) fibrosis subepitelial (colágeno en lámina reticular de membrana basal), (2) hipertrofia/hiperplasia de músculo liso, (3) hiperplasia de glándulas submucosas y (4) neovascularización.", "Efecto mecánico: engrosamiento y rigidez parietal reducen el calibre y la tracción elástica, haciendo la obstrucción parcialmente irreversible. En lactantes (<2 años) el músculo liso distal es escaso y predominan edema y secreciones."]}, {"id": "mecanica", "label": "3. Mecánica, Gasometría y Status Asthmaticus", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Atrapamiento Aéreo, Progresión Gasométrica y Mal Asmático", "items": ["Estrechamiento periférico (broncoespasmo + edema + moco) dispara Raw = ΔP / V̇, desplaza distalmente el PIP (Punto de Igual Presión) y produce curva flujo-volumen cóncava, atrapamiento aéreo (↑VR) e hiperinsuflación dinámica (↑CRF) con aplanamiento diafragmático (signo de Hoover).", "Pulso paradójico >10 mmHg (10–25 moderada; >25 o 20–40 grave) refleja la intensa oscilación de presión intratorácica afectando el llenado ventricular izquierdo.", "Progresión gasométrica: VEF₁ >30% → hipoxemia V/Q + hipocapnia (alcalosis respiratoria); VEF₁ ~30% → PaCO₂ se normaliza (bandera roja de fatiga); VEF₁ <25% → hipercapnia (PaCO₂ >45 mmHg) + acidosis mixta (respiratoria y láctica).", "Status asthmaticus: crisis prolongada refractaria a β₂ y teofilina con silencio auscultatorio, falla ventilatoria e incluso alza de PIC (Presión Intracraneal) por hipercapnia y compresión venosa."]}, {"id": "diagnostico", "label": "4. Diagnóstico Funcional, Fenotipos y API", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Espirometría, Prueba Esteroidal, FeNO y Fenotipos Pediátricos", "items": ["Adultos (GINA 2026 / GEMA 5.0): VEF₁/CVF <0,70 + respuesta BD ≥12% y ≥200 mL tras 400 µg salbutamol (15 min). Niños: ≥12% VEF₁ (Bertrand: o ≥30% FEF₂₅₋₇₅ si CVF no varía >10%).", "Alternativas confirmatorias: variabilidad PEF ≥20% (sanos ~6%), metacolina PC₂₀ <8 mg/mL, test de ejercicio (↓VEF₁ >10% y >200 mL o ↓PEF >15%), FeNO ≥40 ppb y prueba esteroidal oral (prednisona 0,5 mg/kg × 1–2 sem o 40 mg/d × 14–21 d).", "Atopia: prick test apoya fenotipo alérgico, pero 30% de los asmáticos no demuestra atopia (resultado negativo no descarta asma).", "Pediatría: fenotipos ERS (EVW [sibilancias solo virales] vs. MTW [múltiple gatillante]) y Tucson. API (Índice Predictivo de Asma, LR+ 7,3): positivo con >3 episodios/año otorga 77% de certeza de asma escolar."]}, {"id": "manejo", "label": "5. Manejo Escalonado GINA, Crisis y Tuxen", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Control Crónico (Steps 1–5), Urgencia y Ventilación Protectora", "items": ["GINA (Egan's Tabla 25.2): terapia de rescate preferida en Steps 1–5 = ICS-formoterol baja dosis (en lugar de SABA aislado); controladores progresivos con ICS baja/media/alta dosis + LABA, tiotropio (LAMA) y biológicos anti-IL-5 / anti-IL-4Rα en paso 5. Nunca LABA en monoterapia.", "Evaluación de control: síntomas diurnos (>2/sem), nocturnos, limitación de actividad, rescate (>2/sem), función pulmonar (<80%) y exacerbaciones → controlado, parcialmente controlado o no controlado.", "Urgencia primera hora: O₂ (SaO₂ >90% / ≥93% pediatría) + salbutamol + ipratropio (moderada-grave) + corticoide sistémico (<1 h, evidencia A: VO tan efectiva como IV salvo gravedad extrema) ± MgSO₄ IV 50 mg/kg.", "VM en status asthmaticus (Tuxen): VT 5–7 mL/kg, FR 6–10 rpm, flujo 80–100 L/min desacelerante, Te 3–5 s (I:E 1:3–1:4), PEEP 0, monitorear Pplat (en pediatría presión controlada con PIM <40 cmH₂O)."]}], "traps": [{"myth": "«La ausencia de sibilancias en una crisis asmática indica mejoría del broncoespasmo»", "truth": "Falso y mortal. En obstrucción crítica, el flujo aéreo cae tanto que desaparecen las sibilancias generando un tórax silencioso, signo de hipoventilación extrema y paro respiratorio inminente."}, {"myth": "«Una PaCO₂ de 41 mmHg y pH 7,36 en un asmático en crisis aguda significan ventilación normal»", "truth": "Trampa clásica. En crisis aguda se espera hipocapnia por hiperventilación; la normocapnia (VEF₁ ~30%) con taquipnea persistente señala fatiga muscular inspiratoria y preludio de hipercapnia."}, {"myth": "«Una prueba broncodilatadora negativa en una única espirometría descarta asma»", "truth": "Falso. En obstrucción con edema o tapones mucosos se debe realizar una prueba esteroidal (prednisona 1–3 semanas) o estudiar FeNO / variabilidad PEF / metacolina antes de diagnosticar EPOC."}, {"myth": "«Todo paciente obstructivo que sube >15% el VEF₁ tras salbutamol es asmático»", "truth": "Falso (Cruz Mena). Pacientes con EPOC pueden elevar su VEF₁ >15% (incluso hasta 40% desde un basal muy bajo) sin acercarse a la normalidad espirométrica."}, {"myth": "«Los agonistas β₂ de acción corta previenen tanto la respuesta asmática temprana como la tardía»", "truth": "Falso. Relajan el músculo liso en la fase temprana (<30 min), pero NO previenen la fase tardía (3–8 h) mediada por inflamación eosinofílica."}, {"myth": "«La percusión torácica y las compresiones aceleran la resolución de una crisis asmática aguda»", "truth": "Falso. No existe evidencia para KTR durante la crisis aguda de asma y la percusión/compresiones forzadas están contraindicadas."}], "discrepancies": [{"title": "1. Criterio de reversibilidad broncodilatadora significativa en espirometría", "detail": "GINA 2026 / GEMA 5.0 (adultos: VEF₁ ≥12% y ≥200 mL; niños: ≥12%) vs. Bertrand y Sánchez (≥12% VEF₁ y/o ≥30% FEF₂₅₋₇₅ si CVF varía ≤10%) vs. Cruz Mena (criterio histórico ≥15% VEF₁).", "rule": "Jerarquía clínica actualizada: prevalece GINA/GEMA (≥12% y ≥200 mL en adultos; ≥12% en niños), manteniendo ≥15% como referencia histórica chilena."}, {"title": "2. Manejo del escalón 1 (asma leve/intermitente): SABA aislado vs. ICS-formoterol", "detail": "Cruz Mena (Tablas 35-5 y 35-6) clasifica en intermitente/persistente indicando SABA aislado según necesidad en escalón 1 vs. GINA (Egan's Tabla 25.2, Steps 1–5): recomienda ICS-formoterol baja dosis como rescate preferido en todos los pasos para reducir exacerbaciones graves.", "rule": "Jerarquía terapéutica contemporánea: prevalece GINA (ICS-formoterol y nunca LABA en monoterapia)."}, {"title": "3. Relación directa entre remodelación de la vía aérea y gravedad clínica", "detail": "Cruz Mena, Cristancho y Bertrand señalan que la remodelación explica la obstrucción fija y mayor severidad, pero el propio Cap. 41 de Bertrand y Sánchez advierte que aún se debate su correlación directa con la gravedad de la afección.", "rule": "Síntesis de examen: la remodelación explica el componente de obstrucción fija/irreversible, aunque su correlación lineal con la gravedad clínica sigue en estudio."}], "cases": [{"q": "Mujer de 29 años con rinitis alérgica consulta en Sala ERA por tos seca nocturna y sibilancias tras ejercicio al aire libre. Su espirometría basal muestra VEF₁/CVF 0,78, VEF₁ 94% predicho y cambio post-salbutamol +4%. ¿Descarta asma y qué pruebas confirmatorias corresponden?", "hint": "Revisa el algoritmo ante síntomas compatibles con espirometría basal normal (VEF₁/CVF >0,70).", "a": "No descarta asma porque en fase intercrítica la espirometría puede ser normal. Corresponde objetivar hiperreactividad bronquial e inflamación: variabilidad domiciliaria de PEF (≥20% confirma HRB), provocación con metacolina (PC₂₀ <8 mg/mL) o test de ejercicio (↓VEF₁ >10% y >200 mL o ↓PEF >15%) y/o FeNO (≥40 ppb)."}, {"q": "Varón de 53 años (25 paquetes-año) presenta espirometría con VEF₁/CVF 0,46, VEF₁ 35% (1,14 L) y cambio post-BD de solo +3,7%. Tras 1 semana de prednisona 30 mg/día + broncodilatadores, su VEF₁ sube a 61% basal (2,03 L) y 71% post-BD (2,34 L). ¿Por qué se modifica el diagnóstico inicial de EPOC?", "hint": "Analiza el rol del edema/inflamación en la falta de respuesta inmediata al BD y el valor de la prueba esteroidal.", "a": "Tenía obstrucción asmática severa temporalmente refractaria al BD agudo por predominio de edema mucoso, infiltración inflamatoria y tapones mucosos. La gran mejoría tras el ciclo corto de prednisona demuestra reversibilidad potencial de la obstrucción, descartando EPOC pura y obligando a tratarlo con antiinflamatorios inhalados."}, {"q": "Escolar de 10 años en crisis asmática grave: sentado apoyado en sus manos, pronuncia palabras sueltas, SaO₂ 87% ambiental, PEF <50%, sibilancias escasas y murmullo muy disminuido. El residente propone percusión torácica inmediata y esperar antes de dar corticoides. ¿Qué errores críticos hay y cuál es la conducta en la primera hora?", "hint": "Evalúa sibilancias escasas en crisis grave, contraindicación kinésica y ventana de corticoides sistémicos.", "a": "Las sibilancias escasas con SaO₂ 87% y PEF <50% indican obstrucción crítica cercana al tórax silencioso (NO mejoría). La percusión está contraindicada en crisis aguda y retrasar corticoides eleva hospitalizaciones. Conducta inmediata (<1 h): O₂ para SaO₂ ≥93%, salbutamol nebulizado continuo (o IDM seriados) + bromuro de ipratropio, corticoide sistémico precoz (metilprednisolona 1–2 mg/kg o hidrocortisona 5–7 mg/kg IV) y considerar MgSO₄ IV (50 mg/kg) si demora el traslado a UTI."}, {"q": "Paciente de 31 años en status asthmaticus intubado por fatiga y PaCO₂ 58 mmHg. Al programar VM volumen A/C con FR 22 rpm y VT 9 mL/kg, presenta hipotensión súbita y Pplat de 38 cmH₂O. ¿Qué mecanismo produjo la hipotensión y qué ajustes de Tuxen la corrigen?", "hint": "Relaciona tiempo espiratorio corto, auto-PEEP, retorno venoso y criterios de Tuxen.", "a": "La FR alta (22 rpm) con VT elevado impide el vaciamiento completo generando hiperinsuflación dinámica y auto-PEEP que eleva la Pplat (38 cmH₂O), comprime el retorno venoso causando hipotensión y arriesga barotrauma. Ajustes de Tuxen: bajar VT a 5–7 mL/kg, reducir FR a 6–10 rpm, usar flujo inspiratorio alto (80–100 L/min desacelerante) logrando Te largo (3–5 s; I:E 1:3–1:4) con PEEP 0, monitorizando la caída de Pplat."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente asmático acude a urgencias con crisis aguda intensa y presenta PaO₂ (Presión Arterial de Oxígeno) de 56 mmHg, PaCO₂ (Presión Arterial de Dióxido de Carbono) de 42 mmHg y pH de 7,35 respirando aire ambiente. ¿Cómo se interpreta este resultado gasométrico?", "options": ["Crisis leve sin riesgo ventilatorio porque la PaCO₂ está dentro del rango normal.", "Signo de gravedad e indicación de hospitalización, ya que en crisis se espera hipocapnia y el paso a normocapnia traduce fatiga muscular e hipoventilación inminente.", "Alcalosis respiratoria crónica compensada sin alteración V/Q (Relación Ventilación/Perfusión).", "Respuesta terapéutica favorable que permite el alta inmediata."], "correct": 1, "exp": "En fases iniciales de una crisis asmática hay hiperventilación con hipocapnia; encontrar PaCO₂ normal (42 mmHg) cuando el VEF₁ cae hacia ~30% es indicador de fatiga muscular grave que requiere hospitalización."}, {"q": "Según los criterios funcionales aceptados por GINA (Iniciativa Global para el Asma) y GEMA (Guía Española para el Manejo del Asma) 5.0 en adultos, ¿qué cambio espirométrico tras broncodilatador confirma una prueba broncodilatadora positiva?", "options": ["Aumento de CVF (Capacidad Vital Forzada) ≥5% y ≥50 mL.", "Aumento de VEF₁ (Volumen Espiratorio Forzado en el Primer Segundo) ≥12% y ≥200 mL respecto al valor basal.", "Caída de VEF₁ ≥10% respecto al basal.", "Aumento aislado de FEF₂₅₋₇₅ (Flujo Espiratorio Forzado entre el 25% y el 75% de la CVF) ≥10%."], "correct": 1, "exp": "En adultos, la respuesta broncodilatadora positiva se define por un incremento del VEF₁ ≥12% y ≥200 mL tras 400 µg de salbutamol (en niños basta ≥12%)."}, {"q": "En un paciente con síntomas sugerentes de asma, espirometría obstructiva con prueba broncodilatadora negativa y FeNO (Fracción Exhalada de Óxido Nítrico) de 48 ppb, ¿qué conducta diagnóstica recomienda el algoritmo GEMA 5.0 / Cruz Mena?", "options": ["Descartar asma definitivamente e iniciar antibióticos.", "Realizar un ciclo de prueba con corticoide sistémico oral (prednisona por 1–3 semanas) y repetir la espirometría para evaluar reversibilidad.", "Indicar LABA (Agonista Beta-2 de Acción Prolongada) en monoterapia sin corticoide inhalado.", "Solicitar test del sudor como única prueba diagnóstica en adultos."], "correct": 1, "exp": "Cuando la obstrucción es inflamatoria y no revierte al broncodilatador agudo, una prueba esteroidal oral (prednisona 0,5 mg/kg × 1–2 semanas o 40 mg/día × 14–21 días) permite demostrar reversibilidad."}, {"q": "¿Qué hallazgo diferencia a la bronquitis eosinofílica del asma bronquial en el estudio funcional respiratorio?", "options": ["La bronquitis eosinofílica presenta FeNO (Fracción Exhalada de Óxido Nítrico) ≥40 ppb pero prueba de broncoconstricción negativa.", "La bronquitis eosinofílica presenta siempre PC₂₀ <1 mg/mL.", "El asma bronquial cursa siempre con prueba de metacolina negativa.", "La bronquitis eosinofílica se diagnostica únicamente por radiografía de tórax."], "correct": 0, "exp": "En el algoritmo GEMA 5.0, un FeNO ≥40 ppb (inflamación eosinofílica) con prueba de broncoconstricción negativa (sin hiperreactividad ni obstrucción variable) orienta a bronquitis eosinofílica."}, {"q": "Respecto a las respuestas inmunológicas temprana y tardía tras exposición alergénica en el asma, ¿cuál afirmación es correcta?", "options": ["La respuesta tardía ocurre en los primeros 10 minutos y es prevenida por salbutamol.", "La respuesta tardía aparece entre 3 y 8 horas después en ~50% de los pacientes, es más severa/prolongada y no es prevenida por agonistas β₂ adrenérgicos.", "La respuesta temprana depende exclusivamente de neutrófilos y colágeno subepitelial.", "La IgE (Inmunoglobulina E) se une únicamente a los eritrocitos circulantes."], "correct": 1, "exp": "La respuesta temprana por degranulación mastocitaria ocurre en <30 min, mientras que la respuesta tardía (3–8 h) mediada por reclutamiento eosinofílico es más severa y los agonistas β₂ no la previenen."}, {"q": "¿Qué medicamentos deben contraindicarse o evitarse estrictamente en pacientes con asma bronquial por riesgo de desencadenar broncoespasmo grave o depresión fatal?", "options": ["Corticoides inhalados y bromuro de ipratropio.", "Bloqueadores beta-adrenérgicos (incluido timolol oftálmico), AINEs (Antiinflamatorios No Esteroideos)/aspirina en sensibles, y morfina/codeína en crisis graves.", "Sulfato de magnesio en crisis refractaria.", "Montelukast en asma inducida por ejercicio."], "correct": 1, "exp": "Los β-bloqueadores favorecen broncoconstricción, aspirina/AINEs gatillan crisis en susceptibles, y morfina/codeína inducen degranulación mastocitaria y depresión respiratoria central."}, {"q": "¿Cuál es la conducta kinesiológica correcta frente a un paciente hospitalizado cursando una crisis asmática aguda moderada-grave?", "options": ["Realizar percusión torácica vigorosa y compresiones torácicas espiratorias forzadas para expulsar tapones mucosos.", "No aplicar kinesioterapia de limpieza ni percusión/compresiones forzadas durante la crisis aguda; priorizar la terapia médica broncodilatadora/antiinflamatoria y educación inhalatoria tras estabilización.", "Indicar ejercicio aeróbico máximo en bicicleta estática durante la crisis.", "Administrar soluciones hipertónicas al 7% sin broncodilatador previo."], "correct": 1, "exp": "No existe evidencia que avale la kinesioterapia durante la crisis aguda de asma, y las maniobras de percusión o compresión forzada están contraindicadas."}, {"q": "Según los criterios de Tuxen para VM (Ventilación Mecánica) invasiva en status asthmaticus (estado de mal asmático), ¿qué combinación de parámetros busca prevenir la hiperinsuflación dinámica y el barotrauma?", "options": ["VT (Volumen Corriente) 12 mL/kg, FR (Frecuencia Respiratoria) 24 rpm y PEEP (Presión Positiva al Final de la Espiración) 15 cmH₂O.", "VT 5–7 mL/kg, FR 6–10 rpm, flujo inspiratorio alto (80–100 L/min), tiempo espiratorio prolongado (3–5 s) y PEEP 0.", "Flujo inspiratorio muy lento (15 L/min) con relación I:E invertida 2:1.", "Monitorizar únicamente la PIM (Presión Inspiratoria Máxima) ignorando la Pplat (Presión de Meseta)."], "correct": 1, "exp": "Los criterios de Tuxen limitan el atrapamiento aéreo y maximizan el tiempo espiratorio (3–5 s, I:E 1:3–1:4), vigilando la Pplat como mejor indicador de hiperinsuflación dinámica."}, {"q": "En un preescolar de 3 años con sibilancias multigatilladas (MTW), ¿qué afirmación terapéutica es correcta según Bertrand y Sánchez?", "options": ["Se debe iniciar un LABA (Agonista Beta-2 de Acción Prolongada) en monoterapia como primera línea.", "Puede considerarse tratamiento profiláctico con corticoides inhalados o antileucotrienos por período definido, pero el uso de LABA no está aprobado para este grupo etario.", "Todos los lactantes con sibilancias por virus deben recibir prednisona oral en domicilio.", "No es necesario descartar fibrosis quística ni anomalías anatómicas en sibilancias recurrentes."], "correct": 1, "exp": "En preescolares con sibilancias multigatilladas puede ensayarse corticoide inhalado o antileucotrieno, pero los LABA no están aprobados en preescolares (ni deben usarse nunca sin ICS)."}, {"q": "En el marco del Manual Operativo de Programas de Salud Respiratoria del MINSAL (Ministerio de Salud), ¿qué actividades corresponden al equipo de Salas IRA-ERA (Infección Respiratoria Aguda / Enfermedad Respiratoria del Adulto) en pacientes con asma bronquial?", "options": ["Exclusivamente derivar a nivel terciario sin realizar flujometría ni educación.", "Atención dentro de plazos GES (Garantías Explícitas en Salud), aplicación de puntaje de Tal en agudos, flujometría pre y post broncodilatador, hospitalización abreviada, evaluación de calidad de vida (PedQL/EQ5D) y educación en técnica inhalatoria.", "Realizar percusión torácica en toda crisis asmática como único tratamiento.", "Suspender los controles periódicos una vez entregado el inhalador de rescate."], "correct": 1, "exp": "El manual operativo MINSAL asigna a las Salas IRA-ERA la atención GES oportuna, puntaje de Tal, flujometría pre/post BD, hospitalización abreviada, evaluación de calidad de vida (PedQL/EQ5D) y educación continua."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'inmuno';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (CRISIS ASMÁTICA + TUXEN)
+function setCrisisPreset(fev, perc, vm) {
+  document.getElementById('cFev').value = fev;
+  document.getElementById('chkPerc').checked = perc;
+  document.getElementById('chkVmTuxen').checked = vm;
+  updateCrisisSim();
+}
+function updateCrisisSim() {
+  const fev = Number(document.getElementById('cFev').value);
+  const perc = document.getElementById('chkPerc').checked;
+  const vmOn = document.getElementById('chkVmTuxen').checked;
+  document.getElementById('cFevTxt').textContent = fev + '% predicho';
+  document.getElementById('tuxenControls').classList.toggle('hidden', !vmOn);
+
+  // Modelo gasométrico de Egan's según caída del VEF1
+  let co2 = 30, ausc = 'Sibilancias espiratorias', pulso = '<10 mmHg';
+  if (fev >= 70) { co2 = 33; ausc = 'Sibilancias fin espir.'; pulso = '<10 mmHg'; }
+  else if (fev >= 45) { co2 = 30; ausc = 'Sibilancias bifásicas'; pulso = '10–20 mmHg'; }
+  else if (fev >= 28) { co2 = Math.round(32 + ((45 - fev) / 17) * 10); ausc = 'Sibilancias agudas / ↓MP'; pulso = '20–25 mmHg'; }
+  else { co2 = Math.round(44 + ((28 - fev) / 13) * 24); ausc = 'TÓRAX SILENCIOSO'; pulso = '>25–40 mmHg'; }
+
+  const hco3 = fev < 25 ? 21 : 23.5;
+  const ph = 6.1 + Math.log10(hco3 / (co2 * 0.03));
+
+  document.getElementById('outCco2').textContent = co2 + ' mmHg';
+  document.getElementById('outCph').textContent = ph.toFixed(2).replace('.', ',');
+  document.getElementById('outCausc').textContent = ausc;
+  document.getElementById('outCpulso').textContent = pulso;
+
+  // Curva Flujo-Volumen cóncava según VEF1
+  const peakY = Math.round(28 + (85 - fev) * 0.92);
+  const scoopY = Math.round(52 + (85 - fev) * 0.92);
+  const col = fev <= 30 ? '#e11d48' : (fev < 60 ? '#d97706' : '#059669');
+  document.getElementById('crisisSvg').innerHTML = `
+    <line x1="45" y1="125" x2="390" y2="125" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="45" y1="18" x2="45" y2="150" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M55 125 L95 25 Q210 62 365 125" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M55 125 L92 ${peakY} Q160 ${Math.min(122, scoopY)} 365 125" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="385" y="30" text-anchor="end" font-size="10" font-weight="800" fill="${col}">Concavidad espiratoria (VEF₁ ${fev}%)</text>
+    <text x="385" y="46" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">Línea punteada: flujo-volumen normal</text>
+    <text x="55" y="142" font-size="9.5" fill="#64748b">CPT (Atrapamiento ↑CRF / ↑VR)</text>
+    <text x="360" y="142" text-anchor="end" font-size="9.5" fill="#64748b">VR</text>
+  `;
+
+  let msgs = [], cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  if (fev < 25) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 Status Asthmaticus / Falla Ventilatoria (VEF₁ ${fev}% &lt;25%):</strong> retención de CO₂ (${co2} mmHg), acidosis mixta (pH ${ph.toFixed(2).replace('.', ',')}), tórax silencioso y pulso paradójico &gt;25 mmHg. O₂ alta concentración + salbutamol continuo + ipratropio + corticoide IV + MgSO₄ IV (50 mg/kg) y preparar VM.`);
+  } else if (fev <= 35) {
+    cls = 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>⚠ Alarma Crítica (VEF₁ ~30%):</strong> la PaCO₂ se está <strong>normalizando (${co2} mmHg)</strong> — trampa clásica de fatiga muscular inspiratoria inminente. Hospitalización urgente y corticoides sistémicos dentro de la primera hora.`);
+  } else if (fev < 70) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>Crisis Moderada (VEF₁ ${fev}%):</strong> cursa con hipocapnia compensatoria (${co2} mmHg). Indicar O₂ (SaO₂ &gt;90% / ≥93% niños) + salbutamol + ipratropio + corticoide sistémico precoz (&lt;1 h).`);
+  } else {
+    msgs.push(`<strong>Crisis Leve (VEF₁ ${fev}%):</strong> broncodilatador con aerocámara y seguimiento de PEF en Sala IRA-ERA.`);
+  }
+
+  if (perc) {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    msgs.push('<strong>🚫 CONTRAINDICACIÓN KTR:</strong> la percusión torácica y compresiones forzadas (TEF) están contraindicadas durante la crisis aguda de asma (empeoran broncoespasmo, colapso y desaturación).');
+  }
+
+  if (vmOn) {
+    const fr = Number(document.getElementById('tFr').value);
+    const vt = Number(document.getElementById('tVt').value);
+    document.getElementById('tFrTxt').textContent = fr + ' rpm';
+    document.getElementById('tVtTxt').textContent = vt + ' mL/kg';
+    const te = Math.max(0.8, (60 / fr) - 0.7).toFixed(1);
+    const tuxenOk = fr <= 10 && vt <= 7;
+    const pplatEst = tuxenOk ? 24 : Math.min(46, Math.round(24 + (fr - 10) * 1.1 + (vt - 7) * 3.5));
+    msgs.push(tuxenOk
+      ? `<strong>✓ Criterios de Tuxen cumplidos (FR ${fr} rpm • VT ${vt} mL/kg • Te ${te} s • PEEP 0):</strong> Pplat estimada ~${pplatEst} cmH₂O (minimiza auto-PEEP e hipotensión).`
+      : `<strong>🚨 Riesgo de Auto-PEEP, Hipotensión y Barotrauma en VM:</strong> con FR ${fr} rpm y VT ${vt} mL/kg el Te cae a ${te} s y la Pplat sube a ~${pplatEst} cmH₂O. Ajustar a Tuxen: FR 6–10 rpm, VT 5–7 mL/kg, flujo 80–100 L/min y PEEP 0.`);
+  }
+  const fb = document.getElementById('crisisFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1.5 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (ALGORITMO DIAGNÓSTICO GINA / GEMA / CRUZ MENA)
+function updateDiagAlg() {
+  const ratio = Number(document.getElementById('algRatio').value) / 100;
+  const bd = Number(document.getElementById('algBd').value);
+  const pef = Number(document.getElementById('algPef').value);
+  const feno = Number(document.getElementById('algFeno').value);
+  const meta = document.getElementById('algMeta').value;
+  const ster = document.getElementById('algSteroid').value;
+
+  document.getElementById('algRatioTxt').textContent = ratio.toFixed(2).replace('.', ',');
+  document.getElementById('algBdTxt').textContent = `+${bd}%`;
+  document.getElementById('algPefTxt').textContent = `${pef}%`;
+  document.getElementById('algFenoTxt').textContent = `${feno} ppb`;
+
+  const out = document.getElementById('diagAlgOut');
+  let title = '', detail = '', cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+
+  if (ratio < 0.70) {
+    if (bd >= 12) {
+      cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      title = '✓ Asma Bronquial Confirmada (Patrón Obstructivo Reversible)';
+      detail = `VEF₁/CVF ${ratio.toFixed(2)} (&lt;0,70) con respuesta BD positiva (+${bd}% ≥12%, asumiendo ≥200 mL en adulto). Recordar trampa de Cruz Mena: si hay tabaquismo intenso y el VEF₁ post-BD sigue muy lejos de lo normal, evaluar EPOC o ACOS.`;
+    } else if (ster === 'pos') {
+      cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      title = '✓ Asma Bronquial Confirmada por Prueba Esteroidal';
+      detail = 'La reversibilidad diferida tras prednisona oral (1–3 semanas) demuestra componente inflamatorio reversible que inicialmente no respondió al BD agudo.';
+    } else if (ster === 'neg') {
+      cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+      title = '⚠ Obstrucción Fija (Considerar EPOC o Remodelación Asmática Avanzada)';
+      detail = 'Persiste VEF₁/CVF &lt;0,70 sin reversibilidad al BD ni tras ciclo esteroidal. Correlacionar con tabaquismo/biomasa, edad de inicio y DLCO.';
+    } else {
+      cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+      title = 'Obstrucción con BD Negativa → Indicar Prueba Esteroidal (y evaluar FeNO / PEF)';
+      detail = `Una única BD negativa (+${bd}%) NO descarta asma. Con FeNO ${feno} ppb (${feno >= 40 ? 'elevado ≥40 ppb' : 'normal'}), realizar ciclo con prednisona oral (0,5 mg/kg × 1–2 sem o 40 mg/d × 14–21 d) y repetir espirometría.`;
+    }
+  } else {
+    if (pef >= 20 || meta === 'pos') {
+      cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      title = '✓ Asma Confirmada con Espirometría Intercrítica Normal';
+      detail = `La espirometría basal normal no descarta asma; se confirma hiperreactividad bronquial por ${pef >= 20 ? 'variabilidad PEF ≥20% (' + pef + '%)' : ''}${pef >= 20 && meta === 'pos' ? ' y ' : ''}${meta === 'pos' ? 'metacolina PC₂₀ <8 mg/mL' : ''}.`;
+    } else if (feno >= 40 && meta === 'neg') {
+      cls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+      title = '🔎 Diagnóstico Diferencial Clave: Bronquitis Eosinofílica';
+      detail = `Inflamación eosinofílica presente (FeNO ${feno} ppb ≥40) pero prueba de broncoconstricción negativa (sin hiperreactividad bronquial ni obstrucción variable).`;
+    } else if (meta === 'neg' && pef < 20 && feno < 40) {
+      cls = 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700';
+      title = 'Asma Razonablemente Descartada';
+      detail = 'Espirometría normal, PEF estable, FeNO &lt;40 ppb y provocación con metacolina negativa alejan razonablemente el diagnóstico de asma; buscar diagnósticos alternativos.';
+    } else {
+      title = 'Espirometría Normal → Estudiar Variabilidad PEF, Metacolina / Ejercicio o FeNO';
+      detail = `En fase intercrítica la función pulmonar puede ser normal. Solicitar registro de variabilidad PEF (≥20%), prueba de metacolina (PC₂₀ &lt;8 mg/mL) o ejercicio y FeNO (actual: ${feno} ppb).`;
+    }
+  }
+  out.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed ${cls}`;
+  out.innerHTML = `<div class="font-extrabold mb-1">${title}</div><div>${detail}</div>`;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.1 Asma Bronquial</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateCrisisSim();
+updateDiagAlg();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
