@@ -16,130 +16,167 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
 
+  <!-- BARRA SUPERIOR FIJA -->
   <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">← Respiratoria</a>
-        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">Portal</a>
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
       </div>
       <div class="flex items-center gap-2">
         <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
-        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🌙</button>
-        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition"></button>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
       </div>
     </div>
   </nav>
 
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
   <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
       <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
         <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.2</span>
         <span>Área 3 • Cuidados Respiratorios</span>
         <span>•</span>
-        <span>11 fuentes integradas</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky 8ª • West • Hough • Cruz Mena • MINSAL [Ministerio de Salud] • SOCHINEP [Sociedad Chilena de Neumología Pediátrica])</span>
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Anatomía funcional de la bomba respiratoria</h1>
       <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-        La bomba respiratoria integra centros neurales, vías nerviosas (frénicos C3–C5 e intercostales), músculos respiratorios —los únicos músculos esqueléticos vitales— y el soporte mecánico de la caja torácica y el abdomen. Cuando la carga mecánica supera la fuerza muscular ocurre falla de bomba con hipoventilación e hipercapnia.
+        La bomba ventilatoria es el motor mecánico que genera los gradientes de presión para movilizar aire hacia y desde los alvéolos; integra centros neurales, nervios motores periféricos, músculos respiratorios y el soporte de la caja torácica y el abdomen. La hiperinsuflación, la sobrecarga mecánica, la inactividad en CMV (Ventilación Mecánica Controlada) o la lesión medular alteran su relación longitud-tensión precipitando fatiga e insuficiencia ventilatoria hipercápnica.
       </p>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
         <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
-          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Diafragma adulto</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">~55% fibras tipo I</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">45% tipo II • resistentes a fatiga</div>
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Aporte del diafragma</div>
+          <div class="text-lg font-black mt-0.5">~75% VC (2/3 CV)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Desciende 1–2 cm en reposo y hasta 10 cm en esfuerzo máximo</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
           <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Zona de aposición</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">1/3 endotorácico</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Bípedo • acopla Pabd a costillas</div>
+          <div class="text-lg font-black mt-0.5">1/3 endotorácico</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">En bipedestación a CRF (Capacidad Residual Funcional); desaparece en CPT</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
-          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Aporte mecánico</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">2/3 CV • 70% VC</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Supino • desplaza vísceras 1–10 cm</div>
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Fibras tipo I diafragmáticas</div>
+          <div class="text-lg font-black mt-0.5">~55% adulto / ~25% RN</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Oxidativas resistentes a fatiga; maduran al 55% hacia los 2 años (Keens)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Reposo elástico tórax vs. sistema</div>
+          <div class="text-lg font-black mt-0.5">60% CV vs. 30% CV</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">CRF (Capacidad Residual Funcional) = ~40% CPT (Capacidad Pulmonar Total)</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
-          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Umbral crítico</div>
-          <div class="text-lg sm:text-xl font-black mt-0.5">≥40% Pdi máx.</div>
-          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Fatiga &lt;50 • EMI/VMNI &lt;60 cmH₂O</div>
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Fatiga y atrofia en CMV</div>
+          <div class="text-lg font-black mt-0.5">≥40% Pdi • 18–69 h</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">TTdi &gt;0,18 fatiga &lt;40 min; proteólisis desde 6 h de CMV controlada</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">TFdi (Fracción Engrosamiento)</div>
+          <div class="text-lg font-black mt-0.5">15% a 30% óptimo</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Variación de Tdi (Espesor Diafragmático) &gt;10% prolonga VM</div>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- PESTAÑAS -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-      <button onclick="switchTab('mapa')" id="tab-mapa" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Mapa Anatómico Interactivo</button>
-      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Hoover • Fatiga • Médula)</button>
-      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica, CIF y Casos</button>
-      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (9 Preguntas)</button>
+      <button onclick="switchTab('mapa')" id="tab-mapa" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Mapa Anatómico y Flujo</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Médula • DFVM/TTdi • Hoover/PIM)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica Chilena, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
     </div>
 
+    <!-- ==================== TAB 1: MAPA ANATÓMICO Y FLUJO ==================== -->
     <section id="panel-mapa" class="tab-panel fade-in space-y-6">
+      <!-- FLUJO 5 NODOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Cadena Fisiológica y Clínica de la Bomba (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo para recorrer del impulso neural al manejo terapéutico</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- MAPA ANATÓMICO DE 7 ESTRUCTURAS -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-lg font-extrabold">Toca cada estructura de la bomba respiratoria</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Dos compartimentos en paralelo (parrilla costal y abdomen) separados por el diafragma.</p>
+            <h2 class="text-lg font-extrabold">Mapa Anatómico Clicable de la Bomba Ventilatoria</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Dos compartimentos elásticos en paralelo (parrilla costal y abdomen) separados por el diafragma.</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">Interactivo • 8 estructuras</span>
+          <span class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold border border-rose-200 dark:border-rose-800">7 grupos clicables</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
-            <svg viewBox="0 0 500 430" class="w-full h-auto" role="img" aria-label="Mapa anatómico interactivo de la bomba respiratoria">
-              <path d="M180 28 L320 28 L355 82 L390 155 L385 305 L368 410 L132 410 L115 305 L110 155 L145 82 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-              <g class="svg-part" onclick="selectPart('bulbar')">
-                <rect x="218" y="16" width="64" height="46" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5" />
-                <text x="250" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">VÍA SUP.</text>
-                <text x="250" y="50" text-anchor="middle" font-size="9" fill="#6d28d9">Bulbares</text>
-              </g>
+            <svg viewBox="0 0 500 415" class="w-full h-auto" role="img" aria-label="Mapa anatómico interactivo de la bomba respiratoria">
+              <path d="M180 22 L320 22 L355 76 L390 148 L385 295 L368 400 L132 400 L115 295 L110 148 L145 76 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
               <g class="svg-part" onclick="selectPart('accesorios')">
-                <path d="M214 58 L168 106 L186 112 L222 68 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-                <path d="M286 58 L332 106 L314 112 L278 68 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-                <text x="150" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Escalenos</text>
-                <text x="352" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">ECM</text>
+                <path d="M214 38 L166 96 L186 102 L224 48 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <path d="M286 38 L334 96 L314 102 L276 48 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <text x="136" y="76" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Escalenos</text>
+                <text x="366" y="76" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">ECOM / Pect.</text>
               </g>
-              <path d="M236 62 C232 120 226 175 215 215" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4,3" />
-              <path d="M264 62 C268 120 274 175 285 215" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4,3" />
-              <text x="250" y="86" text-anchor="middle" font-size="9" font-weight="800" fill="#a16207">Frénicos C3–C5</text>
+              <path d="M236 44 C232 108 226 162 215 204" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4,3" />
+              <path d="M264 44 C268 108 274 162 285 204" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="4,3" />
+              <text x="250" y="74" text-anchor="middle" font-size="9.5" font-weight="800" fill="#a16207">Frénicos C3–C5</text>
+
               <g class="svg-part" onclick="selectPart('sup')">
-                <path d="M150 112 Q250 96 350 112 L362 158 Q250 146 138 158 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" />
-                <line x1="152" y1="128" x2="348" y2="128" stroke="#38bdf8" stroke-width="1.5" />
-                <line x1="145" y1="143" x2="355" y2="143" stroke="#38bdf8" stroke-width="1.5" />
-                <text x="250" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">Costillas Superiores (1ª–7ª)</text>
-                <text x="250" y="147" text-anchor="middle" font-size="9.5" fill="#0369a1">Manillar de bomba (↑ Diámetro AP)</text>
+                <path d="M150 100 Q250 84 350 100 L362 146 Q250 134 138 146 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" />
+                <line x1="152" y1="116" x2="348" y2="116" stroke="#38bdf8" stroke-width="1.5" />
+                <line x1="145" y1="131" x2="355" y2="131" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="250" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">Costillas Superiores (1ª–7ª)</text>
+                <text x="250" y="135" text-anchor="middle" font-size="9.5" fill="#0369a1">Manillar de bomba (↑ Diámetro AP)</text>
               </g>
+
               <g class="svg-part" onclick="selectPart('inf')">
-                <path d="M138 164 Q250 152 362 164 L374 252 Q250 236 126 252 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
-                <line x1="134" y1="184" x2="366" y2="184" stroke="#60a5fa" stroke-width="1.5" />
-                <line x1="130" y1="205" x2="370" y2="205" stroke="#60a5fa" stroke-width="1.5" />
-                <text x="250" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Costillas Medias e Inferiores</text>
-                <text x="250" y="198" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Asa de balde (transversal) • Caliper (lateral)</text>
+                <path d="M138 152 Q250 140 362 152 L374 240 Q250 224 126 240 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+                <line x1="134" y1="172" x2="366" y2="172" stroke="#60a5fa" stroke-width="1.5" />
+                <line x1="130" y1="193" x2="370" y2="193" stroke="#60a5fa" stroke-width="1.5" />
+                <text x="250" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Costillas Medias e Inferiores (8ª–12ª)</text>
+                <text x="250" y="186" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Asa de cubo (transversal) • Caliper (lateral)</text>
               </g>
+
               <g class="svg-part" onclick="selectPart('intercostales')">
-                <rect x="20" y="148" width="102" height="44" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2" />
-                <text x="71" y="167" text-anchor="middle" font-size="9.5" font-weight="800" fill="#155e75">Intercostales</text>
-                <text x="71" y="180" text-anchor="middle" font-size="9" fill="#0e7490">Ext. (Fijadores)</text>
-                <line x1="122" y1="170" x2="140" y2="176" stroke="#0891b2" stroke-width="2" />
+                <rect x="16" y="136" width="106" height="44" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2" />
+                <text x="69" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="#155e75">Intercostales</text>
+                <text x="69" y="168" text-anchor="middle" font-size="9" fill="#0e7490">Ext / Paraest / Int</text>
+                <line x1="122" y1="158" x2="140" y2="164" stroke="#0891b2" stroke-width="2" />
               </g>
+
               <g class="svg-part" onclick="selectPart('diafragma')">
-                <path d="M134 254 C146 198 205 198 250 212 C295 198 354 198 366 254 L366 272 C350 222 295 220 250 232 C205 220 150 222 134 272 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.5" />
-                <text x="250" y="227" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">DIAFRAGMA (Costal + Crural)</text>
+                <path d="M134 242 C146 186 205 186 250 200 C295 186 354 186 366 242 L366 260 C350 210 295 208 250 220 C205 208 150 210 134 260 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.5" />
+                <text x="250" y="215" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">DIAFRAGMA (Costal + Crural)</text>
               </g>
+
               <g class="svg-part" onclick="selectPart('aposicion')">
-                <rect x="124" y="232" width="16" height="54" rx="6" fill="#10b981" stroke="#065f46" stroke-width="2" />
-                <rect x="360" y="232" width="16" height="54" rx="6" fill="#10b981" stroke="#065f46" stroke-width="2" />
-                <rect x="386" y="236" width="104" height="46" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2" />
-                <text x="438" y="256" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Zona Aposición</text>
-                <text x="438" y="270" text-anchor="middle" font-size="9" fill="#047857">1/3 endotorácico</text>
-                <line x1="386" y1="258" x2="376" y2="258" stroke="#059669" stroke-width="2" />
+                <rect x="124" y="220" width="16" height="54" rx="6" fill="#10b981" stroke="#065f46" stroke-width="2" />
+                <rect x="360" y="220" width="16" height="54" rx="6" fill="#10b981" stroke="#065f46" stroke-width="2" />
+                <rect x="386" y="224" width="104" height="46" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+                <text x="438" y="244" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Zona Aposición</text>
+                <text x="438" y="258" text-anchor="middle" font-size="9" fill="#047857">1/3 endotorácico</text>
+                <line x1="386" y1="246" x2="376" y2="246" stroke="#059669" stroke-width="2" />
               </g>
+
               <g class="svg-part" onclick="selectPart('abdominales')">
-                <path d="M142 288 L358 288 L348 394 L152 394 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
-                <text x="250" y="328" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Pared Abdominal e Intercostales Int.</text>
-                <text x="250" y="346" text-anchor="middle" font-size="9.5" fill="#c2410c">Rectos • Oblicuos ext/int • Transverso</text>
-                <text x="250" y="365" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">Fulcro visceral + Espiración activa y tos</text>
+                <path d="M142 276 L358 276 L348 384 L152 384 Z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+                <text x="250" y="318" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Pared Abdominal (T7–L1)</text>
+                <text x="250" y="336" text-anchor="middle" font-size="9.5" fill="#c2410c">Rectos • Oblicuos Ext/Int • Transverso</text>
+                <text x="250" y="355" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">Fulcro visceral + Espiración forzada y tos</text>
               </g>
             </svg>
           </div>
@@ -153,138 +190,273 @@
         </div>
       </div>
 
-      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800">
-        <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">Mecánica esencial (referencia rápida)</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700"><div class="font-mono font-bold text-sky-300">P = (R × F) + (V / D)</div><p class="text-xs text-slate-300 mt-1">La bomba vence carga resistiva (R × F) y elástica (V × Els = V / D).</p></div>
-          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700"><div class="font-mono font-bold text-amber-300">W = Presión × Volumen</div><p class="text-xs text-slate-300 mt-1">Trabajo respiratorio mecánico. En reposo la espiración es pasiva.</p></div>
-          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700"><div class="font-mono font-bold text-emerald-300">Ptp = Pboca − Ppl</div><p class="text-xs text-slate-300 mt-1">En estática = Pel. En espiración forzada: Palv = Prebote + Ppl.</p></div>
+      <!-- ECUACIONES ESENCIALES -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones y Parámetros Cuantitativos (Egan's • Levitzky • Cruz Mena)</div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-sky-300">Pvent + Pmus = E·V + R·V̇</div>
+            <p class="text-slate-300 mt-1">Ecuación de movimiento: la bomba y/o el ventilador vencen elastancia (E·V) y resistencia (R·V̇).</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-rose-300">Pdi = Pgástrica − Pesofágica</div>
+            <p class="text-slate-300 mt-1">Presión transdiafragmática. Fatiga al sostener ≥40% de Pdi máx. o TTdi (Índice Tensión-Tiempo) &gt;0,18.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-emerald-300">TFdi = (Tdi_insp − Tdi_esp)/Tdi_esp</div>
+            <p class="text-slate-300 mt-1">Fracción de engrosamiento diafragmático por ecografía: óptimo 15%–30%; TFmax &lt;20% sin soporte = disfunción severa.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-amber-300">Compliancia Sistema: 60–100</div>
+            <p class="text-slate-300 mt-1">mL/cmH₂O en adulto (~50 en VM). Pared torácica = ~20% distensibilidad total (≥50% en UCI); bebé 22–50 vs. 200 adulto.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
     <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+
+      <!-- SIMULADOR 1: NIVEL DE LESIÓN MEDULAR + POSTURA + VENDAJE ABDOMINAL -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 1 • Biomecánica del Diafragma</span>
-            <h2 class="text-lg font-extrabold">Zona de Aposición Normal vs. Signo de Hoover</h2>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 1 • Lesión Medular, Postura y Paradoja Invertida</span>
+            <h2 class="text-lg font-extrabold">Efecto del nivel medular, postura y vendaje abdominal</h2>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
-            <button id="btnHooverNormal" onclick="setHooverMode('normal')" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">Tórax Normal (CRF)</button>
-            <button id="btnHooverPath" onclick="setHooverMode('hoover')" class="px-3.5 py-2 rounded-lg text-xs font-bold transition">Hiperinsuflación (Hoover)</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div class="lg:col-span-6 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3" id="hooverSvgBox"></div>
-          <div class="lg:col-span-6 space-y-3" id="hooverTextBox"></div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-        <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 2 • Desbalance Carga / Capacidad</span>
-        <h2 class="text-lg font-extrabold mb-4">Umbrales de fatiga (Pdi) y fuerza inspiratoria (PIM)</h2>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-            <div class="flex items-center justify-between"><label class="text-sm font-bold">Uso de Pdi máxima (%)</label><span id="pdiVal" class="font-mono text-lg font-black text-sky-600 dark:text-sky-400">25%</span></div>
-            <input type="range" id="pdiSlider" min="10" max="75" value="25" oninput="updateFatigueSim()" class="w-full accent-sky-600 cursor-pointer" />
-            <div class="w-full h-3 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-600 relative"><div class="absolute top-0 bottom-0 w-0.5 bg-slate-900 dark:bg-white" style="left:46%"></div></div>
-            <div class="flex justify-between text-[10px] font-bold text-slate-500"><span>10%</span><span class="text-rose-600">40% (Umbral Fatiga)</span><span>75%</span></div>
-            <div id="pdiFeedback" class="p-3.5 rounded-xl text-xs leading-relaxed border"></div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-            <div class="flex items-center justify-between"><label class="text-sm font-bold">PIM medida en boca (cmH₂O)</label><span id="pimVal" class="font-mono text-lg font-black text-sky-600 dark:text-sky-400">−70 cmH₂O</span></div>
-            <input type="range" id="pimSlider" min="10" max="90" value="70" oninput="updatePimSim()" class="w-full accent-rose-600 cursor-pointer" />
-            <div class="flex justify-between text-[10px] font-bold text-slate-500"><span class="text-rose-600">≤20 Crítico</span><span class="text-orange-600">&lt;30 Hipovent.</span><span class="text-amber-600">&lt;60 EMI/VMNI</span><span class="text-emerald-600">90</span></div>
-            <div id="pimFeedback" class="p-3.5 rounded-xl text-xs leading-relaxed border"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-          <div><span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 3 • Inervación</span><h2 class="text-lg font-extrabold">Compromiso por Nivel de Lesión Medular</h2></div>
-          <div class="flex flex-wrap gap-2" id="spineButtons"></div>
-          <div id="spineResult" class="p-4 rounded-2xl border-2"></div>
-        </div>
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Comparador Visual</span><h2 class="text-lg font-extrabold">Bomba: Lactante vs. Adulto</h2></div>
+          <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
-              <button id="btnAgeBaby" onclick="setAgeMode('baby')" class="px-3 py-1.5 rounded-lg text-xs font-bold">Lactante / RN</button>
-              <button id="btnAgeAdult" onclick="setAgeMode('adult')" class="px-3 py-1.5 rounded-lg text-xs font-bold">Adulto</button>
+              <button id="btnPostSupino" onclick="setSpinePosture('supino')" class="px-3 py-1.5 rounded-lg text-xs font-bold">Decúbito supino</button>
+              <button id="btnPostBipedo" onclick="setSpinePosture('bipedo')" class="px-3 py-1.5 rounded-lg text-xs font-bold">Sedente / Bipedestación</button>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-xs font-bold cursor-pointer">
+              <input id="chkBinder" type="checkbox" onchange="renderSpineSim()" class="accent-emerald-600 w-4 h-4" />
+              Vendaje abdominal
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="spineButtons"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3" id="spineSvgBox"></div>
+          <div class="lg:col-span-7 space-y-3" id="spineResultBox"></div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: FATIGA DIAFRAGMÁTICA (TTdi) Y DFVM/VIDD EN UCI -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Ventilación Protectora Muscular en UCI (Unidad de Cuidados Intensivos)</span>
+          <h2 class="text-lg font-extrabold">Balance Sobreasistencia (DFVM / VIDD) vs. Subasistencia (Fatiga TTdi)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-4 text-xs">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>Nivel de soporte ventilatorio</span><span id="vmSupportTxt" class="font-mono text-sky-600 dark:text-sky-400">50% (Asistido)</span></div>
+              <input id="vmSupport" type="range" min="0" max="100" value="50" oninput="updateVmSim()" class="w-full accent-sky-600 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-500"><span>0% (Sobrecarga)</span><span class="text-emerald-600 font-bold">40–65% Óptimo</span><span>100% (CMV pasiva)</span></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>Horas en ventilación mecánica</span><span id="vmHoursTxt" class="font-mono text-rose-600 dark:text-rose-400">24 h</span></div>
+              <input id="vmHours" type="range" min="0" max="72" value="24" oninput="updateVmSim()" class="w-full accent-rose-600 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-500"><span>0 h</span><span>6 h (−65% miosina)</span><span>18–69 h (Atrofia)</span><span>72 h</span></div>
             </div>
           </div>
-          <div id="ageVisualBox"></div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="text-[10px] font-bold uppercase text-slate-500">TFdi (Engrosamiento)</div>
+                <div id="vmTfdi" class="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400">22%</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="text-[10px] font-bold uppercase text-slate-500">TTdi (Tensión-Tiempo)</div>
+                <div id="vmTtdi" class="text-2xl font-black font-mono text-sky-600 dark:text-sky-400">0,11</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="text-[10px] font-bold uppercase text-slate-500">Síntesis / Miosina</div>
+                <div id="vmMyosin" class="text-lg font-black font-mono text-emerald-600 dark:text-emerald-400">Conservada</div>
+              </div>
+            </div>
+            <div id="vmFeedback" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 3: HOOVER + CALCULADORA PIM (BLACK & HYATT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 3 • Geometría Costal</span>
+              <h3 class="text-base font-extrabold">Normal (CRF) vs. Signo de Hoover</h3>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700">
+              <button id="btnHooverNormal" onclick="setHooverMode('normal')" class="px-3 py-1 rounded-lg text-xs font-bold">Normal</button>
+              <button id="btnHooverPath" onclick="setHooverMode('hoover')" class="px-3 py-1 rounded-lg text-xs font-bold">Hoover</button>
+            </div>
+          </div>
+          <div id="hooverSvgBox" class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-2"></div>
+          <div id="hooverTextBox" class="text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Calculadora Clínica • Black y Hyatt</span>
+            <h3 class="text-base font-extrabold">PIM (Presión Inspiratoria Máxima) Predicha y Puntos de Corte</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="font-bold block mb-1">Sexo adulto</label>
+              <select id="bhSex" onchange="updatePimCalc()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="M">Hombre (143 − 0,55×edad)</option>
+                <option value="F">Mujer (104 − 0,51×edad)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold block mb-1">Edad: <span id="bhAgeTxt" class="font-mono text-sky-600">50 años</span></label>
+              <input id="bhAge" type="range" min="18" max="85" value="50" oninput="updatePimCalc()" class="w-full accent-sky-600 mt-2" />
+            </div>
+          </div>
+          <div class="text-xs space-y-1.5">
+            <div class="flex justify-between font-bold">
+              <span>PIM (Presión Inspiratoria Máxima) medida:</span>
+              <span id="pimValTxt" class="font-mono text-base text-rose-600 dark:text-rose-400">−55 cmH₂O</span>
+            </div>
+            <input id="pimSlider" type="range" min="10" max="120" value="55" oninput="updatePimCalc()" class="w-full accent-rose-600" />
+          </div>
+          <div id="pimCalcResult" class="p-3.5 rounded-2xl border text-xs leading-relaxed"></div>
         </div>
       </div>
     </section>
 
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnóstico Diferencial Crítico de la Disfunción Diafragmática y Fatiga</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cuadro</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Hallazgo Clínico / Postural</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Prueba Clave / Criterio Diferenciador</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-700 dark:text-rose-400">Parálisis diafragmática bilateral</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ortopnea severa y paradoja abdominal marcada en decúbito supino</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Caída de CVF (Capacidad Vital Forzada) ≥25% en niños o 30–50% en adultos al acostarse</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-400">Hemiparálisis unilateral</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Habitualmente asintomática en pulmón sano</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hemidiafragma elevado en Rx y ascenso paradójico unilateral al olfateo rápido (sniff test)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-400">Fatiga central</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Falla del impulso nervioso desde el sistema nervioso central</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Al estimular eléctricamente el nervio frénico, <strong>preserva la respuesta contráctil</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-violet-700 dark:text-violet-400">Fatiga periférica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Falla en unión neuromuscular o aparato contráctil</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Al estimular eléctricamente el nervio frénico, <strong>mantiene la caída de fuerza</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Fisiología: West/Levitzky/Egan's • Conducta: Guías Chilenas)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA CHILENA, CIF Y 4 CASOS ==================== -->
     <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5">
-          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación Clínica y Funcional</h3>
-          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            <li>• <strong>Inspección:</strong> sincronía toracoabdominal, ECM/escalenos, aleteo nasal, tiraje supraesternal (vía alta) vs. subcostal (tórax complaciente), postura de trípode y signo de Hoover.</li>
-            <li>• <strong>Manovacuometría:</strong> PIM desde VR (Müller; suma hasta −30 cmH₂O elásticos) y PEM desde CPT (Valsalva; suma hasta +40 cmH₂O elásticos).</li>
-            <li>• <strong>Espirometría postural:</strong> caída de CVF <strong>&gt;7%</strong> en supino sugiere debilidad diafragmática selectiva; <strong>≥25%</strong> confirma disfunción grave e hipoxemia nocturna. CVF &lt;55% predice hipercapnia; &lt;30 mL/kg deterioro grave (normal 60–70 mL/kg).</li>
-            <li>• <strong>Imagenología:</strong> Rx tórax (altura cúpula &lt;1,5 cm sugiere aplanamiento en EPOC) y radioscopia (movimiento paradójico en parálisis unilateral; puede dar falso negativo en bilateral).</li>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación Funcional y Puntos de Corte</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Manovacuometría estandarizada:</strong> PIM (Presión Inspiratoria Máxima) con maniobra de Müller desde VR (Volumen Residual) o CRF (Capacidad Residual Funcional) (1–2 s); PEM (Presión Espiratoria Máxima) con Valsalva desde CPT (Capacidad Pulmonar Total) sosteniendo mejillas. En pediatría: dos operadores, válvula con orificio de fuga de 2 mm, 3 maniobras con variabilidad &lt;10% (&lt;5% adultos), referencia Szeinberg (niños) y Black y Hyatt (adultos).</li>
+            <li>• <strong>Fuerza y resistencia:</strong> PIM &gt;80 cmH₂O excluye compromiso relevante en niños; PEM &gt;100 (varones) / &gt;80 (mujeres) excluye disfunción espiratoria; SNIP (Presión Nasal durante una Inhalación Máxima) &gt;70 cmH₂O excluye disfunción inspiratoria. Índice PIMS/PIM (Presión Inspiratoria Máxima Sostenida / PIM, prueba de Nickerson y Keens) &gt;65% = adecuada resistencia (tiempo límite 60–80%, o 35–40% en DMD [Distrofia Muscular de Duchenne]).</li>
+            <li>• <strong>UCI (Unidad de Cuidados Intensivos) y tos:</strong> TTdi / PTI &lt;0,15 tolerable &gt;1 h vs. &gt;0,18 fatiga &lt;40 min; P0,1 (Presión de Oclusión a 100 ms) &gt;5 cmH₂O = impulso excesivo; TFdi 15%–30% óptimo (TFmax &lt;20% sin soporte = disfunción severa). PFT (Flujo Pico de Tos): &gt;300 normal, ≤270 riesgo/educar tos asistida, ≤160 tos inefectiva. Desaturación nocturna &lt;88% por &gt;5 min indica VMNI nocturna.</li>
           </ul>
         </div>
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5">
-          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">⚡ Criterios de Intervención (Incluye MINSAL)</h3>
-          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            <li>• <strong>EMI en EPOC:</strong> añadir a rehabilitación si PIM &lt;60 cmH₂O (evidencia 1B). En UCI: sobrecarga, especificidad y reversibilidad (evidencia 1++, recomendación A).</li>
-            <li>• <strong>Asistencia de tos:</strong> si PCF &lt;160 L/min o CV &lt;80% → compresión abdominal manual, <em>air stacking</em>, respiración glosofaríngea o In-Exsufflator (+30–40 / −30–40 cmH₂O).</li>
-            <li>• <strong>Descarga y VNI:</strong> PSV + PEEP reduce deflexiones de Pes y Pdi. En Chile, MINSAL gestiona programas <strong>AVNI-AVI / AVNIA-AVIA</strong>.</li>
-            <li>• <strong>Prevención DFVM en UCI:</strong> la VM controlada induce atrofia diafragmática en <strong>18–69 h</strong>; preferir modos asistidos precozmente.</li>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Intervención Kinésica y Normativa Chilena</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>EMR (Entrenamiento de los Músculos Respiratorios) — Guía Chilena Niños:</strong> válvulas umbral cuando PIM o PEM &lt;60 cmH₂O (o bajo Szeinberg). Si PIM ≤30 → iniciar al <strong>20%</strong> (subir a 30% al pasar 30 cmH₂O); si PIM &gt;30 → iniciar al <strong>30%</strong>. Esquema intervalado de 3×3 min a 4×5 min (20 min totales, descansos ≤2 min), reevaluar semana 2 y mensualmente, mínimo 10 semanas (se pierde a los ~3 meses de suspender).</li>
+            <li>• <strong>EMI (Entrenamiento Muscular Inspiratorio) — Adultos EPOC (SEPAR):</strong> con PIM &lt;60 cmH₂O, añadir EMI al entrenamiento general (recomendación 1B) con válvula umbral (Threshold®, Powerbreathe®, Orygen Dual®), 2×/día por 15 min al ≥30% PIM/PEM.</li>
+            <li>• <strong>Tos asistida y destete:</strong> con PFT ≤270 y CVF ≤80% → AS (Apilamiento de Aire) o RGF (Respiración Glosofaríngea ≥80 mL/insuflación) + compresión manual o Cough Assist® (+40/−40 cmH₂O; sube éxito de extubación de 17% a 48%). En UCI: modos asistidos precoces (PSV, PAV, NAVA guiada por Edi [Actividad Eléctrica Diafragmática]) y destete por SBT (Prueba de Respiración Espontánea) diaria de 30–120 min (superior a SIMV).</li>
+            <li>• <strong>Red MINSAL (Ministerio de Salud):</strong> programas AVNI-AVI (niños) y AVNIA-AVIA (adultos) articulando nivel secundario, APS (Salas IRA/ERA) y SAMU (respiratorio.minsal.cl). En &lt;24 meses: SOCHINEP prioriza ELPr + TP sobre TEF.</li>
           </ul>
         </div>
       </div>
 
-      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-2.5">
-        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Falla ventilatoria inminente</strong>Respiración paradójica (Pdi = 0), alternancia costal-abdominal, FR &gt;35 rpm con uso intenso de accesorios, CV &lt;15 mL/kg, PIM ≤20 cmH₂O o paso de hipocapnia a normo/hipercapnia.</div>
-          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Contraindicación de EMR</strong>Evitar entrenamiento muscular respiratorio ante hipercapnia, FVC &lt;25% del predicho o rápida progresión de la enfermedad.</div>
-          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Vulnerabilidad &lt;24 meses</strong>Las técnicas de espiración forzada (TEF) pueden provocar compresión extrínseca, colapso traqueobronquial y atrapamiento aéreo.</div>
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Contraindicaciones y Poblaciones Vulnerables</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Agotamiento y O₂ aislado</strong>Transición taquipnea → bradipnea + paradoja abdominal + somnolencia = emergencia (reposo ≥24 h tras fatiga en SBT). Nunca dar O₂ aislado sin tos asistida/VMNI en ENM.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Contraindicaciones EMR y PIM/PEM</strong>No entrenar músculos fatigados (atrofia por sobreuso), hipercapnia, CVF &lt;25%, progresión rápida, acidosis no compensada, neumotórax o HTP grave. Sin PIM/PEM en neumotórax &lt;1 mes, parálisis facial sin sello o cirugía ocular/ótica/abdominal reciente.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Tos asistida, TEF y TP</strong>Sin Cough Assist® en barotrauma/bulas. Sin TEF en &lt;24 m broncoobstruidos, fatiga respiratoria, fracturas costales o hipertensión craneal. Sin TP en coqueluche agudo, obstrucción severa o RGE no tratado.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Vulnerabilidad medular y RN</strong>60% de tetraplejías completas tienen trastornos respiratorios del sueño (81% AOS [Apnea Obstructiva del Sueño], 28% hipercapnia nocturna). RN tiene solo ~25% fibras tipo I.</div>
         </div>
       </div>
 
       <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
-        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF</h3>
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Debilidad/fatiga muscular (caída PIM/PEM), rigidez torácica, pérdida de zona de aposición o parálisis frénica/medular → patrón restrictivo hipodinámico, caída de CV e hipercapnia.</p></div>
-          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación al esfuerzo y marcha; disnea exagerada al elevar EESS; ortopnea en debilidad diafragmática grave y dificultad para aclarar secreciones.</p></div>
-          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción en reintegración familiar, escolar y laboral en insuficiencia respiratoria crónica dependiente de bomba (foco de programas MINSAL AVNI-AVI / AVNIA-AVIA).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia en músculos respiratorios y caja torácica (cifoescoliosis, DFVM, denervación medular, pérdida de zona de aposición) → ↓ PIM/PEM/PIMS/CVF, ↑ trabajo por auto-PEEP, hipoventilación nocturna e ineficacia tusígena.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación en transferencias, esfuerzo y AVD (Actividades de la Vida Diaria) por disnea (exacerbada al elevar brazos sin apoyo o en bipedestación por platipnea-ortodeoxia), fatiga y retención de secreciones.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción familiar, educacional, recreativa y laboral por dependencia ventilatoria prolongada; los programas MINSAL AVNI-AVI / AVNIA-AVIA y rehabilitación pediátrica buscan restituir la reinserción social.</p></div>
         </div>
       </div>
 
       <div class="space-y-4">
-        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (3 Casos Clínicos)</h3>
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
         <div id="casesContainer" class="space-y-4"></div>
       </div>
     </section>
 
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
     <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold">Examen Teórico — Punto 3.1.2 (9 preguntas)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo y Banco de Errores de tu Portal Maestro.</p>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.1.2 (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
         </div>
-        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/9 respondidas</span>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
       </div>
       <div id="quizContainer" class="space-y-4"></div>
     </section>
   </div>
 
-<script id="quiz-data" type="application/json">[{"q": "¿Cuál es el mecanismo principal por el cual los músculos intercostales externos optimizan la ventilación en reposo?", "options": ["Empujan las vísceras abdominales hacia craneal durante la espiración.", "Estabilizan la pared torácica evitando que se hunda al contraerse el diafragma.", "Constituyen los únicos músculos responsables de la fase expulsiva de la tos.", "Generan el 70% del volumen corriente en decúbito supino en lactantes."], "correct": 1, "exp": "Según Cruz Mena (Tabla 2-1), los intercostales externos actúan fundamentalmente como fijadores de la pared torácica para impedir su hundimiento ante la presión negativa diafragmática."}, {"q": "Un paciente con lesión medular a nivel de C4 presenta ausencia de contracción diafragmática y depresión abdominal durante la inspiración. ¿Cuál es el comportamiento esperado de la Pdi y la Pga?", "options": ["Pdi elevada y aumento marcado de Pga.", "Pdi = 0 y caída de la Pga durante la inspiración.", "Pdi normal y caída aislada de la presión esofágica (Pes).", "Pdi = 0 con elevación paradójica de Pga al inspirar."], "correct": 1, "exp": "En la parálisis diafragmática bilateral, la presión negativa generada por intercostales y accesorios se transmite por el diafragma flácido al abdomen, causando caída de Pga, respiración paradójica y Pdi = 0."}, {"q": "¿A partir de qué porcentaje de uso de la presión transdiafragmática máxima (Pdi máx.) aparece riesgo demostrado de fatiga diafragmática?", "options": ["15% o más.", "25% o más.", "40% o más.", "75% o más."], "correct": 2, "exp": "La fatiga diafragmática aparece al utilizar ≥40% de la Pdi máxima (y existe riesgo clínico cuando la PIM medida en boca es <50 cmH₂O)."}, {"q": "En un paciente adulto con enfermedad respiratoria crónica, ¿cuándo está contraindicado indicar entrenamiento específico de los músculos respiratorios (EMR)?", "options": ["Cuando la PIM es menor a 60 cmH₂O y presenta disnea de esfuerzo.", "Cuando existe hipercapnia, FVC <25% del predicho o rápida progresión de la enfermedad.", "Cuando la relación I:E en reposo se mantiene en 1:2.", "Cuando presenta tórax ovoide y ~55% de fibras tipo I en el diafragma."], "correct": 1, "exp": "El EMR debe evitarse ante hipercapnia, FVC <25% del predicho o progresión rápida de la enfermedad neuromuscular/respiratoria."}, {"q": "¿Por qué en pacientes con anemia de células falciformes suele observarse una PEM reducida con preservación relativa de la PIM?", "options": ["Porque el diafragma posee mayor cantidad de fibras tipo II glucolíticas.", "Porque abdominales e intercostales internos carecen de colaterales arteriales extensas, a diferencia del diafragma.", "Porque las costillas superiores pierden su movimiento en manillar de bomba.", "Porque los nervios frénicos se originan por debajo de T7–T8."], "correct": 1, "exp": "Abdominales e intercostales internos dependen de arterias epigástricas e intercostales sin colaterales extensas, mientras el diafragma recibe irrigación múltiple siendo más resistente a la isquemia."}, {"q": "¿Qué combinación de hallazgos explica el signo de Hoover en un paciente con EPOC grave hiperinsuflado?", "options": ["Aumento de la zona de aposición a 2/3 endotorácicos y apertura costal exagerada.", "Aplanamiento diafragmático, desaparición de la zona de aposición y tracción centrípeta del reborde costal inferior hacia adentro.", "Parálisis de los músculos escalenos con elevación paradójica del esternón.", "Aumento de la compliancia torácica a 200 mL/cmH₂O con retracción supraesternal."], "correct": 1, "exp": "En hiperinsuflación cercana a CPT desaparece la zona de aposición y las fibras diafragmáticas quedan horizontales/perpendiculares, traccionando las costillas inferiores hacia adentro (Rx: altura cúpula <1,5 cm)."}, {"q": "En la espirometría postural (sentado vs. decúbito supino) de un paciente con sospecha de debilidad diafragmática, ¿qué caídas de la CVF orientan a debilidad selectiva y disfunción grave respectivamente?", "options": [">2% y ≥10%.", ">7% y ≥25%.", ">20% y ≥60%.", ">40% y ≥75%."], "correct": 1, "exp": "Una caída de CVF >7% al pasar a supino sugiere debilidad diafragmática desproporcionada y ≥25% confirma disfunción diafragmática importante con probable hipoxemia nocturna."}, {"q": "En un paciente de UCI bajo ventilación mecánica controlada, ¿en qué rango de tiempo puede inducirse atrofia marcada de miofibrillas diafragmáticas (DFVM)?", "options": ["Después de 3 a 4 semanas de ventilación.", "Tras solo 18 a 69 horas de ventilación mecánica controlada.", "Exclusivamente si la PIM inicial era superior a 80 cmH₂O.", "Solo en presencia de lesión medular sobre C5."], "correct": 1, "exp": "La Disfunción Diafragmática Inducida por VM (DFVM) produce atrofia marcada de miofibrillas tras solo 18–69 horas de VM controlada, agravada por corticosteroides, bloqueadores NM y malnutrición."}, {"q": "Respecto a la biomecánica costal, ¿qué par relaciona correctamente el grupo de costillas con su movimiento principal y el diámetro torácico que expande?", "options": ["Costillas superiores → movimiento en asa de balde → diámetro transversal.", "Costillas superiores → movimiento en manillar de bomba → diámetro anteroposterior.", "Costillas flotantes → movimiento en manillar de bomba → eje longitudinal.", "Costillas medias → movimiento en caliper → diámetro anteroposterior."], "correct": 1, "exp": "Costillas superiores: manillar de bomba (↑ diámetro anteroposterior); medias e inferiores: asa de balde (↑ diámetro transversal); más inferiores: caliper (desplazamiento lateral)."}]</script>
+<script id="app-data" type="application/json">{"topicId": "3.1.2", "topicTitle": "Anatomía funcional de la bomba respiratoria", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Impulso Neural", "sub": "C3–C5 • T1–L1", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo A: Impulso Neural y Distribución Medular", "bullets": ["Centros bulbares envían la orden motora hacia los nervios frénicos (raíces C3–C5, inervación exclusiva del diafragma), plexo cervical/accesorio (C1–C8 para escalenos y ECOM [Esternocleidomastoideo]), nervios intercostales (T1–T11) y pared abdominal (T7–L1 / T1–L1).", "El diafragma posee relativamente pocos husos musculares pero abundantes órganos tendinosos para regular la presión con precisión; los intercostales y abdominales son ricos en husos musculares para el arco reflejo miotático compensatorio de carga."]}, {"id": "B", "short": "B. Zona Aposición", "sub": "1/3 • Fulcro visceral", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo B: Geometría Toracopulmonar y Zona de Aposición", "bullets": ["En CRF (Capacidad Residual Funcional, ~40% de CPT [Capacidad Pulmonar Total] / ~30% de CV [Capacidad Vital]), las fibras costales del diafragma ascienden paralelas a las 6 costillas inferiores cubriendo 1/3 de la superficie endotorácica.", "El punto de reposo elástico de la pared torácica aislada está en ~60% de la CV (Capacidad Vital): entre la CRF (Capacidad Residual Funcional) y el 60% de la CV, el retroceso expansivo torácico asiste la inspiración.", "El tono abdominal actúa como fulcro visceral permitiendo la fuerza de inserción (elevación en «asa de cubo») y la fuerza aposicional (transmisión de la presión intraabdominal a las costillas inferiores)."]}, {"id": "C", "short": "C. Sobrecarga/Desuso", "sub": "Hoover • DFVM", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo C: Hiperinsuflación, Fatiga o Desuso en Ventilación Mecánica", "bullets": ["En hiperinsuflación severa (EPOC [Enfermedad Pulmonar Obstructiva Crónica]), el diafragma se aplana y pierde su zona de aposición → fibras horizontales traccionan el reborde costal inferior hacia adentro (signo de Hoover).", "Cuando el esfuerzo supera ≥40% de la Pdi (Presión Transdiafragmática) máxima o TTdi (Índice Tensión-Tiempo Diafragmático) >0,18, aparece fatiga muscular en <40 min.", "En CMV (Ventilación Mecánica Controlada) pasiva, a las 6 h cae 30% la síntesis proteica y 65% la cadena pesada de miosina (estrés oxidativo, calpaína, caspasa-3), produciendo atrofia miofibrilar (DFVM [Disfunción Diafragmática Inducida por la Ventilación Mecánica] / VIDD [Disfunción Diafragmática Inducida por el Ventilador]) en 18–69 horas."]}, {"id": "D", "short": "D. Evaluación", "sub": "PIM • TFdi • PFT", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo D: Evaluación Funcional Cuantitativa de la Bomba", "bullets": ["Fuerza: PIM (Presión Inspiratoria Máxima) (<60 cmH₂O debilidad entrenable / apoyo VMNI [Ventilación Mecánica No Invasiva]; <50 fatiga; ≤30 hipoventilación; ≤20 falla aguda), PEM (Presión Espiratoria Máxima) (<40 tos ineficaz) y SNIP (Presión Nasal durante una Inhalación Máxima) (>70 excluye disfunción).", "Resistencia y ecografía: índice PIMS/PIM (Presión Inspiratoria Máxima Sostenida / PIM) >65% normal en niños; ecografía en UCI (Unidad de Cuidados Intensivos) busca TFdi (Fracción de Engrosamiento Diafragmático) óptima de 15% a 30% y variación de Tdi (Espesor Diafragmático) ≤10%.", "Tos y postura: caída de CVF (Capacidad Vital Forzada) ≥25% en supino (30–50% adultos) confirma debilidad diafragmática; PFT (Flujo Pico de Tos) ≤270 L/min exige protocolo de tos asistida y ≤160 L/min indica tos inefectiva."]}, {"id": "E", "short": "E. Desenlace / KTR", "sub": "EMR • VNI • SBT", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Evolución Clínica o Intervención Protectora", "bullets": ["Sin descarga, progresa de taquipnea → respiración alternante → paradoja abdominal → bradipnea preagónica con hipercapnia (PaCO₂ [Presión Arterial de Dióxido de Carbono] >45 mmHg y DA-aO₂ [Diferencia Alvéolo-Arterial de Oxígeno] normal).", "Intervenciones: transición precoz a PSV (Ventilación con Presión de Soporte), PAV (Ventilación Asistida Proporcional) o NAVA (Asistencia Ventilatoria Ajustada Neuronalmente), destete por SBT (Prueba de Respiración Espontánea) de 30–120 min, EMR (Entrenamiento de los Músculos Respiratorios) al 20–30% de la PIM (Presión Inspiratoria Máxima) solo en músculos no fatigados, tos asistida (AS [Apilamiento de Aire] / Cough Assist® +40/−40 cmH₂O) y programas MINSAL (Ministerio de Salud) AVNI-AVI / AVNIA-AVIA."]}], "parts": {"diafragma": {"label": "Diafragma (Costal/Crural)", "color": "border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/30", "badge": "bg-rose-600 text-white", "title": "Diafragma: Porción Costal y Porción Crural", "role": "Motor inspiratorio principal (~75% del cambio de volumen torácico en reposo; 2/3 de la CV [Capacidad Vital]). Desciende 1–2 cm en reposo y hasta 10 cm en esfuerzo máximo.", "details": ["Porción costal (delgada/plana): insertada en 6 costillas inferiores y esternón. Porción crural (gruesa/cruzada): insertada en vértebras lumbares alrededor de hiatos aórtico y esofágico.", "Inervación exclusiva por nervios frénicos (raíces C3–C5).", "Histología: ~55% fibras tipo I (oxidativas, resistentes a fatiga) y ~45% tipo II (IIa rápidas resistentes, IIb glucolíticas fatigables) en adultos y >2 años; solo ~25% tipo I en RN (Recién Nacido) de término (Keens).", "Irrigación anastomótica múltiple (mamaria interna, intercostales y frénicas inferiores): aumenta flujo 5–6× ante sobrecarga (muy resistente a isquemia)."]}, "aposicion": {"label": "Zona de aposición", "color": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30", "badge": "bg-emerald-600 text-white", "title": "Zona de Aposición (1/3 de la superficie endotorácica)", "role": "Porción vertical del diafragma costal adosada a la cara interna de las costillas inferiores en bipedestación a nivel de CRF (Capacidad Residual Funcional).", "details": ["Fuerza de inserción: apoyándose en el fulcro visceral abdominal, tracciona hacia arriba las costillas inferiores abriéndolas en «asa de cubo».", "Fuerza aposicional: transmite el alza de presión intraabdominal directamente hacia afuera sobre la pared costal inferior.", "Disminuye al aumentar el volumen pulmonar y desaparece cerca de la CPT (Capacidad Pulmonar Total) → signo de Hoover."]}, "sup": {"label": "Costillas sup. (2ª–7ª)", "color": "border-sky-300 dark:border-sky-800 bg-sky-50/50 dark:bg-sky-950/30", "badge": "bg-sky-600 text-white", "title": "Costillas Verdaderas (1ª–7ª) — Eje «Manillar de Bomba»", "role": "Articulan directamente con el esternón; la 1ª costilla moviliza levemente el esternón solo en ventilación profunda.", "details": ["Las costillas 2ª a 7ª rotan elevando el esternón hacia arriba y adelante, ampliando el diámetro anteroposterior del tórax.", "La pared torácica aislada tiene su punto de reposo en ~60% de la CV (Capacidad Vital), asistiendo la inspiración desde la CRF (Capacidad Residual Funcional)."]}, "inf": {"label": "Costillas inf. (8ª–12ª)", "color": "border-blue-300 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30", "badge": "bg-blue-600 text-white", "title": "Costillas Falsas (8ª–10ª) y Flotantes (11ª–12ª)", "role": "Cartílagos 8–10 se unen al cartílago suprayacente; costillas 11–12 quedan libres.", "details": ["Movimiento en «asa de cubo» / «manilla de balde»: desplaza arcos laterales hacia afuera y arriba aumentando el diámetro transversal.", "Costillas más bajas: apertura lateral en «caliper»."]}, "intercostales": {"label": "Intercostales (Ext/Int)", "color": "border-cyan-300 dark:border-cyan-800 bg-cyan-50/50 dark:bg-cyan-950/30", "badge": "bg-cyan-700 text-white", "title": "Músculos Intercostales Externos, Paraesternales e Internos", "role": "Inervados por nervios intercostales (T1–T11); ricos en husos musculares para reflejo miotático compensatorio.", "details": ["Teoría clásica de Hamberger (West, Levitzky, Egan's): externos y porción intercondral (paraesternales) elevan costillas y evitan retracción paradójica intercostal; internos deprimen costillas en espiración forzada y estabilizan al final de inspiración profunda.", "Matiz de De Troyer (2005): aisladamente, tanto externos como internos elevan costillas a bajo volumen y las descienden a volúmenes altos.", "Parálisis aislada intercostal no compromete gravemente el reposo si el diafragma está indemne."]}, "accesorios": {"label": "Accesorios (ECOM/Esc.)", "color": "border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30", "badge": "bg-amber-600 text-white", "title": "Músculos Accesorios (Escalenos, ECOM [Esternocleidomastoideo], Pectorales)", "role": "Inactivos o con mínima actividad en reposo; se reclutan secuencialmente ante sobrecarga, ejercicio, hiperinsuflación o parálisis diafragmática.", "details": ["Escalenos: elevan y estabilizan 1ª–2ª costilla; se acortan solo ~4,5% en toda una CV (Capacidad Vital), preservando su relación longitud-tensión a volúmenes altos.", "ECOM (Esternocleidomastoideo): eleva el esternón cuando el trapecio fija la cabeza.", "Pectorales mayor y menor: elevan costillas al fijar los brazos; usar extremidades superiores sin apoyo interfiere con su función ventilatoria provocando disnea desproporcionada."]}, "abdominales": {"label": "Abdominales (Esp./Fulcro)", "color": "border-orange-300 dark:border-orange-800 bg-orange-50/50 dark:bg-orange-950/30", "badge": "bg-orange-600 text-white", "title": "Pared Abdominal (Oblicuos Ext/Int, Transverso, Recto)", "role": "Espiratorios más potentes (espiración forzada y tos), con doble función crítica como facilitadores de la inspiración.", "details": ["Inervados por T7–L1 (pared toracoabdominal T1–L1); PEM (Presión Espiratoria Máxima) <40 cmH₂O anula espigas de tos efectiva.", "Rol inspiratorio: mantienen el fulcro hidrostático abdominal para la zona de aposición y al final de la espiración devuelven al diafragma a su longitud óptima en la curva tensión-longitud.", "Su parálisis en lesión cervical baja genera platipnea-ortodeoxia en bipedestación (mejora con vendaje abdominal)."]}}, "spineLevels": {"C2": {"label": "C1–C2", "cvfDrop": 50, "pft": "<80 L/min (ausente)", "pattern": "Apnea / Parálisis total", "cls": "bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800", "title": "Lesión cervical alta (C1–C2 / C2–C3)", "desc": "Parálisis diafragmática (C3–C5), intercostal (T1–T11) y abdominal (T7–L1). Caída de CVF (Capacidad Vital Forzada) hasta 50% y pérdida del 75% de los suspiros (Lin et al., Spungen). Requiere ventilación mecánica inmediata y protocolo completo de tos asistida.", "platipnea": false, "svgMode": "apnea"}, "C4": {"label": "C3–C5", "cvfDrop": 45, "pft": "80–120 L/min (inefectiva)", "pattern": "Compromiso diafragmático parcial / severo", "cls": "bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900", "title": "Lesión a nivel frénico (C3–C5)", "desc": "Caída severa de PIM (Presión Inspiratoria Máxima), PEM (Presión Espiratoria Máxima) y CVF (Capacidad Vital Forzada). Sin embargo, ~80% de los pacientes con lesión C3–C5 logra liberarse eventualmente del ventilador reclutando escalenos y ECOM (Esternocleidomastoideo).", "platipnea": false, "svgMode": "paradox_classic"}, "C6": {"label": "C6–C7", "cvfDrop": 35, "pft": "110–160 L/min (crítica)", "pattern": "Respiración paradójica INVERTIDA", "cls": "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800", "title": "Lesión cervical baja (C6) — Diafragma intacto, tórax y abdomen paralizados", "desc": "Diafragma (C3–C5) preservado, pero parálisis de intercostales (T1–T11) y abdominales (T7–L1). Al inspirar, el abdomen protruye normalmente pero la presión negativa diafragmática succiona hacia adentro la parrilla costal superior paralizada (paradoja invertida).", "platipnea": true, "svgMode": "paradox_inverted"}, "T7": {"label": "T7–T8", "cvfDrop": 20, "pft": "180–240 L/min (riesgo)", "pattern": "Diafragma e intercostales sup. intactos", "cls": "bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800", "title": "Lesión torácica media (T7–T8)", "desc": "Punto crítico donde la CVF (Capacidad Vital Forzada) cae ~20% por pérdida de intercostales inferiores y musculatura abdominal superior. Con PFT (Flujo Pico de Tos) ≤270 L/min ingresar a protocolo de tos asistida (AS [Apilamiento de Aire] + compresión abdominal manual).", "platipnea": false, "svgMode": "normal_weak_cough"}, "T12": {"label": "T11–T12", "cvfDrop": 10, "pft": "230–270 L/min (límite)", "pattern": "Intercostales internos inf. / abdominales afectados", "cls": "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900", "title": "Lesión torácica baja (T11–T12)", "desc": "Diafragma e intercostales superiores intactos; compromiso de intercostales internos inferiores y porción inferior de la pared abdominal, reduciendo la PEM (Presión Espiratoria Máxima) y fuerza tusígena en esfuerzo.", "platipnea": false, "svgMode": "normal_weak_cough"}, "L4": {"label": "Bajo L3", "cvfDrop": 0, "pft": ">300 L/min (conservada)", "pattern": "Bomba ventilatoria intacta", "cls": "bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700", "title": "Lesión lumbar baja (bajo L3)", "desc": "Diafragma (C3–C5), intercostales (T1–T11) y pared abdominal (T7–L1) completamente preservados. Mecánica ventilatoria y tos normales.", "platipnea": false, "svgMode": "normal"}}, "traps": [{"myth": "«Debilidad y fatiga muscular son equivalentes y ambas se tratan con entrenamiento de carga»", "truth": "Error grave (Egan's). La debilidad es incapacidad en reposo (no revierte con reposo); la fatiga es pérdida contráctil tras esfuerzo (SÍ revierte con reposo). Entrenar un músculo fatigado induce rotura fibrilar y «atrofia por sobreuso»."}, {"myth": "«Una PaCO₂ (Presión Arterial de Dióxido de Carbono) normal de 40 mmHg garantiza una SBT (Prueba de Respiración Espontánea) exitosa»", "truth": "Trampa clásica de Egan's. Si el paciente presenta respiración rápida superficial, paradoja abdominal, taquicardia o hipertensión, reprobó la SBT por sobrecarga inminente y requiere ≥24 horas de descanso muscular si hubo fatiga."}, {"myth": "«Una CVF (Capacidad Vital Forzada) normal o casi normal descarta compromiso muscular inicial en ENM (Enfermedad Neuromuscular)»", "truth": "Falso. La PIM (Presión Inspiratoria Máxima) es mucho más sensible y precoz: se requiere perder ~75% de la PIM (o bajar a ~30% del predicho) para observar una caída marcada de la CVF."}, {"myth": "«La respiración paradójica siempre significa hundimiento abdominal en inspiración»", "truth": "Falso en lesión medular cervical baja (ej. C6): allí el diafragma está intacto y el abdomen sale normalmente, mientras la parrilla costal superior paralizada se hunde hacia adentro (respiración paradójica invertida)."}, {"myth": "«El signo de Hoover ocurre por parálisis flácida del diafragma»", "truth": "Falso. Ocurre por contracción ACTIVA de un diafragma aplanado por hiperinsuflación que perdió su zona de aposición y tracciona centrípetamente las costillas inferiores hacia adentro."}, {"myth": "«La CMV (Ventilación Mecánica Controlada) pasiva protege al diafragma y el O₂ aislado corrige la hipoventilación neuromuscular»", "truth": "Doble error crítico: la CMV pasiva produce proteólisis desde las 6 h y atrofia en 18–69 h (DFVM [Disfunción Diafragmática Inducida por la Ventilación Mecánica]); y el O₂ aislado sin tos asistida ni VMNI (Ventilación Mecánica No Invasiva) en ENM enmascara y agrava la hipercapnia."}], "discrepancies": [{"title": "1. Función inspiratoria vs. espiratoria de los músculos intercostales", "detail": "West, Levitzky, Egan's y Sánchez y Concha (teoría clásica de Hamberger: externos y paraesternales inspiratorios; internos espiratorios y estabilizadores al final de inspiración profunda) vs. De Troyer (2005, citado en XI): aisladamente ambos elevan costillas a bajo volumen y las descienden a volúmenes altos.", "rule": "Jerarquía fisiológica: prevalecen West, Levitzky y Egan's para la sinergia global, integrando el matiz volumen-dependiente de De Troyer en hiperinsuflación."}, {"title": "2. Excursión diafragmática en reposo y aporte al volumen corriente", "detail": "West (~1 cm en reposo, hasta 10 cm forzado) y Egan's (1–2 cm tranquilo, ~10 cm máximo, ~75% del cambio de volumen torácico) vs. Hough (desplazamiento visceral de 5–7 cm y aporte de 2/3 [66%] de la CV [Capacidad Vital]).", "rule": "Jerarquía fisiológica: prevalecen West y Egan's (1–2 cm en respiración corriente, hasta 10 cm máximo y ~75% del volumen corriente basal)."}, {"title": "3. Expresión porcentual de la CRF (Capacidad Residual Funcional)", "detail": "Egan's la sitúa en ~40% de la CPT (Capacidad Pulmonar Total), mientras Cruz Mena la expresa en ~30% de la CV (Capacidad Vital) (con reposo de pared torácica aislada en ~60% de la CV).", "rule": "Jerarquía: ambos valores son matemáticamente equivalentes sobre denominadores distintos (CPT vs. CV); recordar ambos para no caer en distractores."}, {"title": "4. Umbrales de PIM (Presión Inspiratoria Máxima) para fatiga, entrenamiento y VM (Ventilación Mecánica)", "detail": "Cruz Mena (<50 cmH₂O riesgo de fatiga; <20 cmH₂O + CV <15 mL/kg → VM) vs. Cristancho (mínimo normal −40, alerta −20 a −40, deterioro franco ≤20) vs. XI (<30 cmH₂O hipoventilación; <60 cmH₂O criterio de VMNI nocturna).", "rule": "Jerarquía clínica chilena: prevalecen Guía de Rehabilitación Respiratoria en Niños y Cruz Mena (PIM <60 cmH₂O para entrenamiento/VMNI en ENM crónicas; ≤20 cmH₂O en falla aguda para VM)."}], "cases": [{"q": "Varón de 26 años con lesión medular traumática completa a nivel C6. En decúbito supino ventila sin disnea, pero al sentarlo en silla de ruedas refiere ahogo progresivo con caída de SpO₂ (Saturación Periférica de Oxígeno) de 96% a 87% y hundimiento inspiratorio de la parrilla costal superior mientras el abdomen protruye. ¿Qué mecanismos explican el patrón y la desaturación, y qué intervención mecánica simple lo mejora?", "hint": "Analiza las raíces nerviosas preservadas (C3–C5) frente a las denervadas (T1–L1) y el rol gravitacional del abdomen en la espiración.", "a": "C6 preserva el diafragma (C3–C5) pero paraliza intercostales (T1–T11) y abdominales (T7–L1). Sin estabilización intercostal, la presión negativa diafragmática succiona hacia adentro el tórax superior mientras el abdomen protruye (respiración paradójica invertida). En supino el peso abdominal asiste pasivamente la espiración; al sentarse la pared abdominal flácida cede causando disnea e hipoxemia posicional (síndrome de platipnea-ortodeoxia), que mejora aplicando vendaje abdominal (abdominal binding)."}, {"q": "Mujer de 68 años con EPOC (Enfermedad Pulmonar Obstructiva Crónica) grave e hiperinsuflación marcada ingresa por exacerbación aguda con contracción visible de ambos ECOM (Esternocleidomastoideo) y retracción inspiratoria hacia adentro del reborde costal inferior bilateral. ¿Cuál es el mecanismo del hallazgo costal y por qué está contraindicado entrenarla de inmediato con válvula umbral?", "hint": "Relaciona la zona de aposición en hiperinsuflación con la diferencia terapéutica entre debilidad estable y fatiga aguda.", "a": "Es el signo de Hoover: la hiperinsuflación aplana el diafragma y elimina su zona de aposición, orientando las fibras horizontalmente para traccionar centrípetamente las costillas inferiores hacia adentro al contraerse. En plena exacerbación existe fatiga o sobrecarga inminente; entrenar un músculo fatigado está contraindicado porque induce rotura de fibras y «atrofia por sobreuso». Debe descargarse la bomba con VMNI (Ventilación Mecánica No Invasiva) para contrarrestar la auto-PEEP (Presión Positiva al Final de la Espiración Intrínseca)."}, {"q": "Paciente de 58 años en UCI (Unidad de Cuidados Intensivos) por choque séptico bajo sedoanalgesia profunda y bloqueo neuromuscular en CMV (Ventilación Mecánica Controlada) por 48 h. Al intentar destete, la ecografía muestra adelgazamiento >12% del Tdi (Espesor Diafragmático) basal y TFdi (Fracción de Engrosamiento Diafragmático) de 9%. ¿Qué condición desarrolló, qué ocurre a nivel celular y cómo ajustar el soporte?", "hint": "Revisa plazos de proteólisis/atrofia en CMV y rango ecográfico de ventilación protectora muscular.", "a": "Desarrolló DFVM (Disfunción Diafragmática Inducida por la Ventilación Mecánica) / VIDD (Disfunción Diafragmática Inducida por el Ventilador) por sobreasistencia pasiva. Desde las 6 h cae 30% la síntesis proteica y 65% la cadena pesada de miosina (estrés oxidativo, calpaína, caspasa-3 y ubiquitina-proteasoma), con atrofia miofibrilar evidente entre 18 y 69 h. Una TFdi de 9% (<15%) y adelgazamiento >10% predicen destete prolongado: debe transicionarse a modos asistidos (PSV [Ventilación con Presión de Soporte] o NAVA [Asistencia Ventilatoria Ajustada Neuronalmente]) buscando TFdi óptima de 15% a 30%."}, {"q": "Adolescente de 13 años con DMD (Distrofia Muscular de Duchenne) consulta por cefalea matutina y somnolencia diurna. Presenta CVF (Capacidad Vital Forzada) sentada de 68%, PIM (Presión Inspiratoria Máxima) de 38 cmH₂O, PEM (Presión Espiratoria Máxima) de 34 cmH₂O y PFT (Flujo Pico de Tos) de 175 L/min. ¿Qué síndrome explican sus síntomas y qué conductas integradas indican las guías chilenas?", "hint": "Cruza los puntos de corte de PIM, PEM, PFT y la Guía de Rehabilitación Respiratoria en Niños.", "a": "Presenta hipoventilación alveolar nocturna inicial pese a una CVF >65% (la PIM cae mucho antes que la CVF). Con PIM de 38 cmH₂O (<60 cmH₂O) y síntomas matutinos se indica estudio nocturno (desaturación <88% por >5 min indica VMNI [Ventilación Mecánica No Invasiva] nocturna) y EMR (Entrenamiento de los Músculos Respiratorios) con válvula umbral al 30% de la PIM (al ser >30 y <60 cmH₂O; progresando hasta 4×5 min por ≥10 semanas, salvo hipercapnia descompensada o CVF <25%). Con PEM <40 cmH₂O y PFT de 175 L/min (≤270 L/min), debe iniciar protocolo de tos asistida (AS [Apilamiento de Aire] + compresión manual o Cough Assist® +40/−40 cmH₂O) antes de caer bajo 160 L/min."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con EPOC (Enfermedad Pulmonar Obstructiva Crónica) grave e hiperinsuflación pulmonar presenta depresión inspiratoria bilateral del reborde costal inferior al examen físico (signo de Hoover). ¿Cuál es la explicación biomecánica exacta de este signo?", "options": ["Parálisis flácida de ambos nervios frénicos con aspiración pasiva del diafragma.", "Pérdida de la zona de aposición por aplanamiento diafragmático, por lo que su contracción tracciona centrípetamente hacia adentro las inserciones costales inferiores.", "Contracción espástica de los músculos intercostales internos durante la fase inspiratoria.", "Desacople pleural por neumotórax bilateral con inversión de la presión transpulmonar."], "correct": 1, "exp": "En hiperinsuflación severa el diafragma desciende, se aplana y pierde su zona de aposición; sus fibras horizontales traccionan radialmente hacia el centro frénico deprimiendo el reborde costal inferior durante la inspiración."}, {"q": "Un paciente en UCI (Unidad de Cuidados Intensivos) sometido a una SBT (Prueba de Respiración Espontánea) de 45 minutos mantiene una PaCO₂ (Presión Arterial de Dióxido de Carbono) de 40 mmHg, pero desarrolla respiración rápida y superficial, taquicardia y movimiento paradójico abdominal. ¿Cuál es la interpretación y conducta correcta?", "options": ["La prueba es exitosa porque la PaCO₂ (Presión Arterial de Dióxido de Carbono) permanece en rango normal; debe extubarse de inmediato.", "El paciente ha fracasado en la prueba por sobrecarga y fatiga diafragmática inminente; debe reconectarse al ventilador y recibir al menos 24 horas de descanso muscular.", "Debe iniciarse EMR (Entrenamiento de los Músculos Respiratorios) con válvula umbral al 60% de la PIM (Presión Inspiratoria Máxima) durante la misma prueba.", "Debe cambiarse inmediatamente a CMV (Ventilación Mecánica Controlada) con bloqueo neuromuscular por 7 días."], "correct": 1, "exp": "La tolerancia a una SBT (Prueba de Respiración Espontánea) se juzga por la presentación clínica y no solo por la PaCO₂; la respiración rápida superficial y la paradoja abdominal indican fracaso de la prueba, requiriendo reposo mínimo de 24 horas si hubo fatiga."}, {"q": "Respecto a la evaluación ecográfica del diafragma en un paciente conectado a ventilación mecánica, ¿qué rango de TFdi (Fracción de Engrosamiento Diafragmático) representa el esfuerzo inspiratorio óptimo para prevenir tanto atrofia por sobreasistencia como lesión por sobrecarga?", "options": ["Menor al 10%.", "Entre 15% y 30%.", "Entre 50% y 75%.", "Mayor al 80%."], "correct": 1, "exp": "Una TFdi (Fracción de Engrosamiento Diafragmático) entre 15% y 30% refleja un esfuerzo inspiratorio óptimo («ventilación protectora muscular»), mientras que valores inferiores (atrofia) o superiores (sobrecarga), así como cambios >10% del Tdi (Espesor Diafragmático) basal, se asocian a VM (Ventilación Mecánica) prolongada."}, {"q": "Un joven sufre una sección medular completa a nivel de C6. ¿Qué patrón respiratorio y déficit funcional característico presentará?", "options": ["Parálisis completa del diafragma con apnea inmediata y preservación de los músculos abdominales.", "Diafragma preservado con respiración paradójica invertida (el abdomen sale hacia afuera y la parrilla costal se hunde en inspiración), tos ineficaz y riesgo de platipnea-ortodeoxia en bipedestación.", "Preservación total de la tos por indemnidad de los nervios intercostales T1–T12.", "Aumento de la CVF (Capacidad Vital Forzada) al pasar de decúbito supino a bipedestación."], "correct": 1, "exp": "Una lesión en C6 preserva el diafragma (C3–C5) pero paraliza intercostales (T1–T11) y abdominales (T7–L1), provocando hundimiento inspiratorio costal superior con salida abdominal, tos ineficaz y disnea/hipoxemia en posición erguida (platipnea-ortodeoxia)."}, {"q": "Según la Guía de Rehabilitación Respiratoria en Niños de Chile, ¿qué carga inicial y esquema de entrenamiento se recomienda en un niño con ENM (Enfermedad Neuromuscular) cuya PIM (Presión Inspiratoria Máxima) basal es de 26 cmH₂O?", "options": ["Iniciar al 60% de la PIM (Presión Inspiratoria Máxima) de forma continua durante 45 minutos diarios.", "Iniciar con válvula umbral al 20% de la PIM (Presión Inspiratoria Máxima) (aumentando al 30% cuando supere los 30 cmH₂O), en series progresivas hasta completar 4 series de 5 minutos por al menos 10 semanas.", "Contraindicar absolutamente cualquier ejercicio y prescribir TEF (Técnica de Espiración Forzada) vigorosa.", "Entrenar exclusivamente con espirómetro incentivo de débito al 80% de la CPT (Capacidad Pulmonar Total)."], "correct": 1, "exp": "La guía chilena indica que en niños con PIM (Presión Inspiratoria Máxima) ≤30 cmH₂O se inicia con cargas del 20% de la PIM y se sube al 30% al superar ese umbral, progresando desde 3×3 min hasta 4×5 min (20 min totales, descansos ≤2 min) durante un mínimo de 10 semanas."}, {"q": "En la evaluación secuencial de un paciente con ENM (Enfermedad Neuromuscular) progresiva, ¿qué parámetro detecta más precozmente el deterioro de la bomba ventilatoria?", "options": ["La caída de la PIM (Presión Inspiratoria Máxima), que precede significativamente a la reducción de la CVF (Capacidad Vital Forzada).", "La disminución de la DLCO (Capacidad de Difusión de Monóxido de Carbono) por engrosamiento septal.", "El aumento de la relación VEF₁/CVF (Volumen Espiratorio Forzado en el primer segundo / Capacidad Vital Forzada) bajo 0,50.", "La aparición de sibilancias espiratorias de alta frecuencia."], "correct": 0, "exp": "La PIM (Presión Inspiratoria Máxima) es mucho más sensible que la CVF (Capacidad Vital Forzada) en estadios iniciales; se requiere perder ~75% de la PIM para observar una caída marcada de la CVF."}, {"q": "¿A partir de qué tiempo de CMV (Ventilación Mecánica Controlada) pasiva se ha demostrado atrofia marcada de las miofibrillas diafragmáticas humanas y qué alteración molecular ocurre desde las primeras 6 horas?", "options": ["Atrofia recién después de 14 días; aumento de síntesis proteica a las 6 horas.", "Atrofia miofibrilar marcada tras 18 a 69 horas; a las 6 horas cae 30% la síntesis proteica y 65% la de cadena pesada de miosina por activación de calpaína, caspasa-3 y estrés oxidativo.", "Atrofia exclusiva de los músculos escalenos a las 72 horas sin compromiso diafragmático.", "Hipertrofia compensatoria de fibras tipo I en las primeras 12 horas de bloqueo neuromuscular."], "correct": 1, "exp": "Levin et al. demostraron atrofia miofibrilar marcada tras 18–69 horas de CMV (Ventilación Mecánica Controlada), y desde las 6 horas ya cae la síntesis proteica (−30%) y la cadena pesada de miosina (−65%) por proteólisis oxidativa."}, {"q": "Un paciente adulto con patología neuromuscular presenta un PFT (Flujo Pico de Tos) de 145 L/min. ¿Cuál es la implicancia clínica exacta de este valor?", "options": ["Tos plenamente efectiva que no requiere intervención kinésica.", "Tos inefectiva (bajo el umbral crítico de 160 L/min) incapaz de eliminar secreciones, con alto riesgo de atelectasia, neumonía e insuficiencia respiratoria; requiere asistencia manual y/o mecánica de la tos.", "Valor normal en adultos jóvenes que solo requiere seguimiento anual.", "Contraindicación absoluta de técnicas de AS (Apilamiento de Aire)."], "correct": 1, "exp": "Un PFT (Flujo Pico de Tos) ≤160 L/min indica tos inefectiva para aclarar secreciones y alto riesgo de atelectasia y neumonía, requiriendo asistencia manual (AS [Apilamiento de Aire] + compresión abdominal/torácica) o mecánica (Cough Assist® +40/−40 cmH₂O)."}, {"q": "¿Qué prueba funcional y qué punto de corte permiten diferenciar específicamente una debilidad diafragmática bilateral de otras causas de restricción torácica?", "options": ["Medición de la CVF (Capacidad Vital Forzada) en sedestación y luego en decúbito supino, observando una caída ≥25% (o 30–50% en adultos) al acostarse.", "Espirometría simple en bipedestación con respuesta a broncodilatador.", "Determinación del índice de Tiffeneau tras inhalación de aire frío.", "Medición de proteínas en el líquido pleural tras toracocentesis."], "correct": 0, "exp": "En decúbito supino el peso visceral abdominal empuja cefálicamente al diafragma debilitado; una caída postural de la CVF (Capacidad Vital Forzada) ≥25% en niños o 30–50% en adultos respecto a sedestación demuestra disfunción diafragmática."}, {"q": "¿Qué parámetro en UCI (Unidad de Cuidados Intensivos) indica que la carga impuesta sobre el diafragma supera el umbral de resistencia sostenible y conducirá a fatiga en menos de 40 minutos?", "options": ["TTdi (Índice Tensión-Tiempo Diafragmático) o PTI (Índice Presión-Tiempo) superior a 0,18.", "TTdi (Índice Tensión-Tiempo Diafragmático) inferior a 0,10.", "PIM (Presión Inspiratoria Máxima) de −85 cmH₂O con SNIP (Presión Nasal durante una Inhalación Máxima) de 75 cmH₂O.", "Índice PIMS/PIM (Presión Inspiratoria Máxima Sostenida / PIM) superior al 75%."], "correct": 0, "exp": "Un TTdi (Índice Tensión-Tiempo Diafragmático) o PTI (Índice Presión-Tiempo) <0,15 se tolera >1 hora sin fatiga, mientras que valores >0,18 precipitan fatiga y falla respiratoria en menos de 40 minutos."}]</script>
 <script>
-const TOPIC_ID = '3.1.2';
-const TOPIC_TITLE = 'Anatomía funcional de la bomba respiratoria';
-const AREA_ID = 'a3';
-const STORAGE_KEY = 'revalida_kine_progress_v1';
+const APP = JSON.parse(document.getElementById('app-data').textContent);
 const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
 
 function loadProgress() {
   try {
@@ -346,7 +518,7 @@ function renderHeaderState() {
 }
 
 function switchTab(tab) {
-  ['mapa', 'lab', 'clinica', 'examen'].forEach(t => {
+  ['mapa', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
     document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
     const b = document.getElementById('tab-' + t);
     b.className = t === tab
@@ -355,106 +527,253 @@ function switchTab(tab) {
   });
 }
 
-const PARTS = {
-  diafragma: { label: 'Diafragma', color: 'border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/30', badge: 'bg-rose-600 text-white', title: 'Diafragma (Porción costal y crural)', role: 'Principal motor inspiratorio: aporta 2/3 de la CV y 70% del VC en supino. Desplaza vísceras 1 cm en reposo, 5–7 cm promedio y hasta 10 cm en esfuerzo.', details: ['Inervación: nervios frénicos (raíces C3 a C5).', 'Histología: ~55% fibras tipo I (lentas, oxidativas, resistentes a fatiga) y 45% tipo II.', 'Control sensorial: escasos husos musculares, abundantes órganos tendinosos.', 'Irrigación múltiple (más resistente a la isquemia que abdominales/intercostales internos).'] },
-  aposicion: { label: 'Zona de aposición', color: 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30', badge: 'bg-emerald-600 text-white', title: 'Zona de Aposición (1/3 endotorácico)', role: 'Fibras verticales adosadas a la cara interna de las costillas inferiores en bipedestación.', details: ['Acción insercional: acortamiento cráneo-caudal eleva y abre costillas inferiores en asa de balde apoyándose en el fulcro visceral.', 'Transmisión de Pabd: el alza de presión abdominal se transmite expandiendo el tercio costal inferior hacia afuera.', 'En hiperinsuflación grave (EPOC) o en el lactante (costillas horizontales) desaparece.'] },
-  sup: { label: 'Costillas sup. (AP)', color: 'border-sky-300 dark:border-sky-800 bg-sky-50/50 dark:bg-sky-950/30', badge: 'bg-sky-600 text-white', title: 'Costillas Superiores (1ª a 7ª verdaderas)', role: 'Articulan directamente con el esternón con movimiento en «manillar de bomba».', details: ['El extremo anterior asciende y se proyecta hacia adelante, aumentando el diámetro anteroposterior.', 'En CRF, la pared torácica elástica tiende a expandirse hacia afuera contrarrestando el colapso pulmonar.'] },
-  inf: { label: 'Costillas med./inf.', color: 'border-blue-300 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30', badge: 'bg-blue-600 text-white', title: 'Costillas Medias (8ª–10ª) e Inferiores (11ª–12ª)', role: 'Falsas (8ª–10ª, al cartílago suprayacente) y flotantes (11ª–12ª, libres).', details: ['Medias e inferiores: «asa de balde» (rotación lateral/superior → ↑ diámetro transversal).', 'Más inferiores: «caliper» (desplazamiento lateral).'] },
-  intercostales: { label: 'Intercostales ext.', color: 'border-cyan-300 dark:border-cyan-800 bg-cyan-50/50 dark:bg-cyan-950/30', badge: 'bg-cyan-700 text-white', title: 'Intercostales Externos y Paraesternales', role: 'Elevan costillas y actúan sobre todo como fijadores parietales.', details: ['Evitan el hundimiento torácico ante la presión negativa diafragmática (crítico en RN).', 'Los paraesternales participan en respiración tranquila.', 'Cambian acción según volumen: inspiratorios a bajos volúmenes, espiratorios a altos volúmenes.'] },
-  accesorios: { label: 'Accesorios', color: 'border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30', badge: 'bg-amber-600 text-white', title: 'Accesorios (Escalenos, ECM, Trapecio, Pectorales)', role: 'Reclutados ante aumento del trabajo respiratorio, ejercicio u obstrucción.', details: ['Escalenos elevan 1ª y 2ª costilla; ECM eleva el esternón.', 'Elevar EESS sin apoyo empeora la disnea; la postura de trípode fija la cintura escapular.'] },
-  abdominales: { label: 'Abdominales / Esp.', color: 'border-orange-300 dark:border-orange-800 bg-orange-50/50 dark:bg-orange-950/30', badge: 'bg-orange-600 text-white', title: 'Pared Abdominal e Intercostales Internos', role: 'Motores de la espiración activa (esfuerzo, tos, hiperventilación); reposo = pasivo.', details: ['Rectos, oblicuos ext/int y transverso: elevan Pabd, empujan diafragma cranealmente y sirven de fulcro.', 'Sin colaterales arteriales extensas (más vulnerables a isquemia en anemia falciforme → ↓ PEM).'] },
-  bulbar: { label: 'Bulbares', color: 'border-violet-300 dark:border-violet-800 bg-violet-50/50 dark:bg-violet-950/30', badge: 'bg-violet-600 text-white', title: 'Musculatura Bulbar y Faríngea', role: 'Crítica en enfermedades neuromusculares.', details: ['Mantiene permeable la vía aérea superior durante la inspiración.', 'Protege contra la aspiración en deglución y cierra la glotis en la tos.'] }
-};
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: MAPA ANATÓMICO
 function selectPart(id) {
-  const p = PARTS[id];
+  const p = APP.parts[id];
   const card = document.getElementById('partDetailCard');
   card.className = `rounded-2xl border-2 p-5 space-y-3 transition ${p.color}`;
   card.innerHTML = `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${p.badge}">${p.label}</span><h3 class="text-lg font-extrabold">${p.title}</h3><p class="text-sm font-medium leading-relaxed">${p.role}</p><ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 pt-2 border-t border-slate-200/70 dark:border-slate-700">${p.details.map(d => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${d}</span></li>`).join('')}</ul>`;
-  document.getElementById('partButtons').innerHTML = Object.keys(PARTS).map(k => `<button onclick="selectPart('${k}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${k === id ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${PARTS[k].label}</button>`).join('');
+  document.getElementById('partButtons').innerHTML = Object.keys(APP.parts).map(k => `<button onclick="selectPart('${k}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${k === id ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${APP.parts[k].label}</button>`).join('');
 }
 
+// TAB 2: SIMULADOR 1 (LESIÓN MEDULAR + POSTURA + VENDAJE)
+let activeSpine = 'C6';
+let spinePosture = 'bipedo';
+function setSpinePosture(p) {
+  spinePosture = p;
+  document.getElementById('btnPostSupino').className = p === 'supino' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnPostBipedo').className = p === 'bipedo' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+  renderSpineSim();
+}
+function selectSpine(id) {
+  activeSpine = id;
+  renderSpineSim();
+}
+function renderSpineSim() {
+  const keys = ['C2', 'C4', 'C6', 'T7', 'T12', 'L4'];
+  document.getElementById('spineButtons').innerHTML = keys.map(k => {
+    const item = APP.spineLevels[k];
+    return `<button onclick="selectSpine('${k}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${k === activeSpine ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${item.label}</button>`;
+  }).join('');
+
+  const s = APP.spineLevels[activeSpine];
+  const binder = document.getElementById('chkBinder').checked;
+  const platipneaActive = s.platipnea && spinePosture === 'bipedo' && !binder;
+
+  const ribArrowL = s.svgMode === 'paradox_inverted' ? 'M76 92 L106 92' : (s.svgMode === 'apnea' ? '' : 'M96 92 L66 92');
+  const ribArrowR = s.svgMode === 'paradox_inverted' ? 'M224 92 L194 92' : (s.svgMode === 'apnea' ? '' : 'M204 92 L234 92');
+  const abdArrowL = s.svgMode === 'paradox_classic' ? 'M82 162 L112 162' : (s.svgMode === 'apnea' ? '' : 'M102 162 L72 162');
+  const abdArrowR = s.svgMode === 'paradox_classic' ? 'M218 162 L188 162' : (s.svgMode === 'apnea' ? '' : 'M198 162 L228 162');
+  const ribColor = s.svgMode === 'paradox_inverted' || s.svgMode === 'apnea' ? '#e11d48' : '#0284c7';
+  const abdColor = s.svgMode === 'paradox_classic' || s.svgMode === 'apnea' ? '#e11d48' : '#059669';
+
+  document.getElementById('spineSvgBox').innerHTML = `
+    <svg viewBox="0 0 300 220" class="w-full h-auto">
+      <defs>
+        <marker id="aRed" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e11d48"/></marker>
+        <marker id="aBlue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#0284c7"/></marker>
+        <marker id="aGrn" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#059669"/></marker>
+      </defs>
+      <text x="150" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#475569">Inspiración • Nivel ${s.label} (${spinePosture === 'supino' ? 'Supino' : 'Erguido'})</text>
+      <rect x="96" y="42" width="108" height="82" rx="14" fill="#e0f2fe" stroke="${ribColor}" stroke-width="2.5"/>
+      <text x="150" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Parrilla Costal</text>
+      <text x="150" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="${ribColor}">${s.svgMode === 'paradox_inverted' ? 'Se HUNDE (paralizada)' : (s.svgMode === 'apnea' ? 'Sin expansión' : 'Expande normal')}</text>
+      <path d="M98 124 Q150 102 202 124" fill="none" stroke="${s.svgMode === 'apnea' || s.svgMode === 'paradox_classic' ? '#e11d48' : '#059669'}" stroke-width="5"/>
+      <rect x="102" y="130" width="96" height="68" rx="12" fill="${binder ? '#d1fae5' : '#ffedd5'}" stroke="${binder ? '#059669' : abdColor}" stroke-width="2.5"/>
+      <text x="150" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Abdomen</text>
+      <text x="150" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="${abdColor}">${s.svgMode === 'paradox_classic' ? 'Se DEPRIME' : (s.svgMode === 'apnea' ? 'Flácido' : 'Protruye')}</text>
+      ${binder ? `<rect x="98" y="144" width="104" height="34" rx="6" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="6,3"/><text x="150" y="212" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">Vendaje abdominal activo (restituye fulcro)</text>` : `<text x="150" y="212" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">${s.pattern}</text>`}
+      ${ribArrowL ? `<path d="${ribArrowL}" stroke="${ribColor}" stroke-width="3" marker-end="url(#${ribColor === '#e11d48' ? 'aRed' : 'aBlue'})"/>` : ''}
+      ${ribArrowR ? `<path d="${ribArrowR}" stroke="${ribColor}" stroke-width="3" marker-end="url(#${ribColor === '#e11d48' ? 'aRed' : 'aBlue'})"/>` : ''}
+      ${abdArrowL ? `<path d="${abdArrowL}" stroke="${abdColor}" stroke-width="3" marker-end="url(#${abdColor === '#e11d48' ? 'aRed' : 'aGrn'})"/>` : ''}
+      ${abdArrowR ? `<path d="${abdArrowR}" stroke="${abdColor}" stroke-width="3" marker-end="url(#${abdColor === '#e11d48' ? 'aRed' : 'aGrn'})"/>` : ''}
+    </svg>
+  `;
+
+  document.getElementById('spineResultBox').innerHTML = `
+    <div class="p-4 rounded-2xl border-2 space-y-2 ${s.cls}">
+      <div class="font-extrabold text-base">${s.title}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <div class="text-[10px] font-bold uppercase text-slate-500">Caída estimada CVF</div>
+          <div class="text-lg font-black font-mono text-rose-600 dark:text-rose-400">−${s.cvfDrop}%</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <div class="text-[10px] font-bold uppercase text-slate-500">PFT (Flujo Pico de Tos)</div>
+          <div class="text-sm font-black mt-0.5">${s.pft}</div>
+        </div>
+      </div>
+      ${platipneaActive ? `<div class="p-3 rounded-xl bg-rose-100 dark:bg-rose-950/70 border border-rose-400 dark:border-rose-700 text-xs font-bold text-rose-900 dark:text-rose-200">⚠ Alerta de Platipnea-Ortodeoxia: al incorporarse sin pared abdominal activa, cae la mecánica espiratoria y desatura (SpO₂ baja). Activa el <strong>Vendaje abdominal</strong> arriba para corregir el fulcro visceral.</div>` : ''}
+      ${s.platipnea && spinePosture === 'bipedo' && binder ? `<div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-400 dark:border-emerald-700 text-xs font-bold text-emerald-900 dark:text-emerald-200">✓ Vendaje abdominal activo: restituye el fulcro visceral, eleva la posición diafragmática al final de la espiración y corrige la platipnea-ortodeoxia.</div>` : ''}
+    </div>
+  `;
+}
+
+// TAB 2: SIMULADOR 2 (DFVM / TTdi EN UCI)
+function updateVmSim() {
+  const sup = Number(document.getElementById('vmSupport').value);
+  const hrs = Number(document.getElementById('vmHours').value);
+  document.getElementById('vmSupportTxt').textContent = sup >= 80 ? `${sup}% (CMV pasiva / sobreasistencia)` : (sup <= 25 ? `${sup}% (Subasistencia / sobrecarga)` : `${sup}% (Soporte asistido óptimo)`);
+  document.getElementById('vmHoursTxt').textContent = hrs + ' h';
+
+  const tfdi = Math.max(4, Math.round(44 - sup * 0.40));
+  const ttdi = Math.max(0.02, Number((0.24 - sup * 0.0022).toFixed(2)));
+
+  const tfdiEl = document.getElementById('vmTfdi');
+  const ttdiEl = document.getElementById('vmTtdi');
+  const myoEl = document.getElementById('vmMyosin');
+  const fb = document.getElementById('vmFeedback');
+
+  tfdiEl.textContent = tfdi + '%';
+  ttdiEl.textContent = ttdi.toFixed(2).replace('.', ',');
+
+  if (sup >= 75) {
+    tfdiEl.className = 'text-2xl font-black font-mono text-rose-600 dark:text-rose-400';
+    ttdiEl.className = 'text-2xl font-black font-mono text-slate-500';
+    if (hrs >= 18) {
+      myoEl.textContent = 'Atrofia DFVM';
+      myoEl.className = 'text-lg font-black font-mono text-rose-600 dark:text-rose-400';
+      fb.className = 'p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+      fb.innerHTML = `<strong>🚨 DFVM (Disfunción Diafragmática Inducida por la Ventilación Mecánica) establecida (${hrs} h de CMV pasiva):</strong> TFdi de ${tfdi}% (&lt;15%) refleja sobreasistencia. Ya ocurrió caída de −30% síntesis proteica y −65% cadena pesada de miosina (desde las 6 h) con <strong>atrofia miofibrilar (18–69 h)</strong>. Conducta: transicionar a <strong>PSV (Ventilación con Presión de Soporte), PAV o NAVA</strong> buscando TFdi 15%–30%.`;
+    } else if (hrs >= 6) {
+      myoEl.textContent = '−65% miosina';
+      myoEl.className = 'text-lg font-black font-mono text-amber-600 dark:text-amber-400';
+      fb.className = 'p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800';
+      fb.innerHTML = `<strong>⚠ Proteólisis oxidativa iniciada (${hrs} h de CMV pasiva):</strong> desde las 6 horas cae 30% la síntesis proteica y 65% la cadena pesada de miosina por calpaína y caspasa-3. Reducir soporte pasivo antes de alcanzar la ventana de atrofia (18–69 h).`;
+    } else {
+      myoEl.textContent = 'Riesgo temprano';
+      myoEl.className = 'text-lg font-black font-mono text-amber-600 dark:text-amber-400';
+      fb.className = 'p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800';
+      fb.innerHTML = `<strong>Sobreasistencia (TFdi ${tfdi}% &lt;15%):</strong> mantener CMV controlada pasiva iniciará procesos de DFVM dentro de las primeras 24 horas.`;
+    }
+  } else if (sup <= 30) {
+    tfdiEl.className = 'text-2xl font-black font-mono text-rose-600 dark:text-rose-400';
+    ttdiEl.className = 'text-2xl font-black font-mono text-rose-600 dark:text-rose-400';
+    myoEl.textContent = 'Sobrecarga';
+    myoEl.className = 'text-lg font-black font-mono text-rose-600 dark:text-rose-400';
+    fb.className = 'p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    fb.innerHTML = `<strong>🚨 Subasistencia y Fatiga Inminente (TFdi ${tfdi}% &gt;30% • TTdi ${ttdi.toFixed(2).replace('.', ',')} &gt;0,18):</strong> el diafragma superó el umbral sostenible (&lt;0,15) y entrará en fatiga en &lt;40 minutos (lesión por sobrecarga y engrosamiento excesivo). Aumentar soporte ventilatorio y otorgar ≥24 horas de reposo muscular si hubo fracaso de SBT (Prueba de Respiración Espontánea).`;
+  } else {
+    tfdiEl.className = 'text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400';
+    ttdiEl.className = 'text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400';
+    myoEl.textContent = 'Protegida';
+    myoEl.className = 'text-lg font-black font-mono text-emerald-600 dark:text-emerald-400';
+    fb.className = 'p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800';
+    fb.innerHTML = `<strong>✓ Ventilación Protectora Muscular Óptima (TFdi ${tfdi}% en rango 15%–30% • TTdi ${ttdi.toFixed(2).replace('.', ',')} &lt;0,15):</strong> evita tanto la atrofia por desuso como la lesión por sobrecarga. Evaluar destete mediante SBT (Prueba de Respiración Espontánea) diaria de 30–120 min.`;
+  }
+}
+
+// TAB 2: HOOVER + BLACK & HYATT
 function setHooverMode(mode) {
   const isN = mode === 'normal';
-  document.getElementById('btnHooverNormal').className = isN ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm' : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
-  document.getElementById('btnHooverPath').className = !isN ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-sm' : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnHooverNormal').className = isN ? 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnHooverPath').className = !isN ? 'px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
   document.getElementById('hooverSvgBox').innerHTML = isN ? `
-    <svg viewBox="0 0 380 230" class="w-full h-auto">
-      <text x="190" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">Mecánica Normal en CRF (Zona de Aposición Intacta)</text>
-      <path d="M85 45 L75 185 M295 45 L305 185" stroke="#0284c7" stroke-width="7" stroke-linecap="round"/>
-      <rect x="78" y="128" width="12" height="54" rx="4" fill="#10b981"/><rect x="290" y="128" width="12" height="54" rx="4" fill="#10b981"/>
-      <path d="M88 180 C95 85 150 75 190 95 C230 75 285 85 292 180" fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
-      <path d="M72 155 L34 142" stroke="#059669" stroke-width="4" marker-end="url(#arrG)"/><path d="M308 155 L346 142" stroke="#059669" stroke-width="4" marker-end="url(#arrG)"/>
-      <defs><marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#059669"/></marker></defs>
-      <text x="190" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">↑ Pabd expande costillas</text>
-      <text x="190" y="212" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">← Expansión en asa de balde (hacia afuera) →</text>
+    <svg viewBox="0 0 360 190" class="w-full h-auto">
+      <text x="180" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">Normal en CRF (Zona de Aposición = 1/3)</text>
+      <path d="M85 36 L75 156 M275 36 L285 156" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+      <rect x="78" y="108" width="10" height="46" rx="4" fill="#10b981"/><rect x="272" y="108" width="10" height="46" rx="4" fill="#10b981"/>
+      <path d="M88 152 C95 72 142 64 180 82 C218 64 265 72 272 152" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+      <path d="M72 132 L36 120" stroke="#059669" stroke-width="3.5" marker-end="url(#hG)"/><path d="M288 132 L324 120" stroke="#059669" stroke-width="3.5" marker-end="url(#hG)"/>
+      <defs><marker id="hG" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#059669"/></marker></defs>
+      <text x="180" y="178" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">← Expansión en asa de cubo (fuerza insercional + aposicional) →</text>
     </svg>` : `
-    <svg viewBox="0 0 380 230" class="w-full h-auto">
-      <text x="190" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">Hiperinsuflación Grave (Signo de Hoover)</text>
-      <path d="M75 45 L88 185 M305 45 L292 185" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
-      <path d="M90 165 Q190 156 290 165" fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>
-      <path d="M115 162 L152 162" stroke="#e11d48" stroke-width="4" marker-end="url(#arrR)"/><path d="M265 162 L228 162" stroke="#e11d48" stroke-width="4" marker-end="url(#arrR)"/>
-      <defs><marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#e11d48"/></marker></defs>
-      <text x="190" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">Pulmón hiperinsuflado (CPT)</text>
-      <text x="190" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">Zona de aposición desaparece • fibras horizontales</text>
-      <text x="190" y="212" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e11d48">→ Tracción centrípeta costal hacia ADENTRO ←</text>
+    <svg viewBox="0 0 360 190" class="w-full h-auto">
+      <text x="180" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e11d48">Hiperinsuflación Severa → Signo de Hoover</text>
+      <path d="M75 36 L88 156 M285 36 L272 156" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M90 142 Q180 134 270 142" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+      <path d="M112 140 L146 140" stroke="#e11d48" stroke-width="3.5" marker-end="url(#hR)"/><path d="M248 140 L214 140" stroke="#e11d48" stroke-width="3.5" marker-end="url(#hR)"/>
+      <defs><marker id="hR" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#e11d48"/></marker></defs>
+      <text x="180" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">Zona de aposición desaparece (CPT)</text>
+      <text x="180" y="178" text-anchor="middle" font-size="10" font-weight="800" fill="#e11d48">→ Tracción centrípeta costal hacia ADENTRO ←</text>
     </svg>`;
   document.getElementById('hooverTextBox').innerHTML = isN
-    ? `<div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 space-y-2 text-sm"><div class="font-extrabold text-emerald-800 dark:text-emerald-300">1. Zona de aposición conservada</div><p class="text-slate-700 dark:text-slate-300">Fibras costales verticales en 1/3 endotorácico. Al contraerse, el diafragma desciende y la Pabd positiva abre las costillas inferiores hacia afuera.</p><div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Rx: altura de cúpula &gt;1,5 cm.</div></div>`
-    : `<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 space-y-2 text-sm"><div class="font-extrabold text-rose-800 dark:text-rose-300">2. Pérdida de zona de aposición → Signo de Hoover</div><p class="text-slate-700 dark:text-slate-300">La hiperinsuflación aplana el diafragma y horizontaliza sus fibras; al contraerse tracciona el reborde costal inferior <strong>hacia adentro</strong>.</p><div class="text-xs font-bold text-rose-700 dark:text-rose-400">Rx: altura &lt;1,5 cm. Sin evidencia contundente para reeducación diafragmática en EPOC.</div></div>`;
+    ? '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">En CRF (Capacidad Residual Funcional), la zona de aposición permite que la contracción diafragmática y la presión abdominal positiva abran las costillas inferiores hacia afuera.</div>'
+    : '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">Ojo de examen: el signo de Hoover es producido por la <strong>contracción activa</strong> de un diafragma aplanado sin zona de aposición (NO por parálisis flácida).</div>';
 }
 
-function updateFatigueSim() {
-  const v = Number(document.getElementById('pdiSlider').value);
-  document.getElementById('pdiVal').textContent = v + '%';
-  const box = document.getElementById('pdiFeedback');
-  if (v < 30) { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'; box.innerHTML = '<strong>Zona sostenible:</strong> sin fatiga. Recuerda: <em>fatiga</em> revierte con reposo; <em>debilidad</em> es fija.'; }
-  else if (v < 40) { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800'; box.innerHTML = '<strong>Sobrecarga creciente:</strong> reclutamiento de accesorios (ECM, escalenos). Cerca del umbral de fatiga.'; }
-  else { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; box.innerHTML = '<strong>⚠ UMBRAL DE FATIGA (≥40% Pdi máx.):</strong> evoluciona a taquipnea (&gt;35 rpm), alternancia, respiración paradójica (Pdi = 0) e hipercapnia.'; }
-}
-function updatePimSim() {
-  const v = Number(document.getElementById('pimSlider').value);
-  document.getElementById('pimVal').textContent = `−${v} cmH₂O`;
-  const box = document.getElementById('pimFeedback');
-  if (v <= 20) { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700'; box.innerHTML = '<strong>🚨 DETERIORO FRANCO (≤20 cmH₂O):</strong> alto riesgo de falla ventilatoria e intubación.'; }
-  else if (v < 30) { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; box.innerHTML = '<strong>⚠ HIPOVENTILACIÓN (&lt;30 cmH₂O):</strong> predice hipoventilación alveolar (también PEM &lt;40).'; }
-  else if (v < 40) { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-orange-50 dark:bg-orange-950/40 border-orange-300 dark:border-orange-800'; box.innerHTML = '<strong>Alerta UCI (−20 a −40 cmH₂O):</strong> bajo el mínimo normal UCI (−40). Riesgo de fatiga (&lt;50).'; }
-  else if (v < 60) { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800'; box.innerHTML = '<strong>Criterio de debilidad (&lt;60 cmH₂O):</strong> indica EMI en EPOC (1B) y apoyo de VMNI nocturna en ENM (&lt;50 riesgo de fatiga).'; }
-  else { box.className = 'p-3.5 rounded-xl text-xs leading-relaxed border bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'; box.innerHTML = '<strong>Fuerza inspiratoria conservada (≥60 cmH₂O).</strong>'; }
-}
-
-const SPINE_LEVELS = [
-  { id: 'c2c3', label: 'C2–C3', cls: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800', title: 'Lesión cervical alta (C2–C3)', impact: 'Compromiso completo del diafragma (C3–C5), accesorios inferiores, intercostales y abdominales. Caída de CVF hasta 50%.' },
-  { id: 'c4c5', label: '> C5', cls: 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900', title: 'Lesión sobre C5', impact: 'Compromete frénicos (diafragma), escalenos, intercostales y abdominales. En parálisis bilateral: Pdi = 0, caída de Pga y respiración paradójica.' },
-  { id: 'c8', label: '> C8', cls: 'bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-900', title: 'Lesión sobre C8', impact: 'Diafragma preservado; compromete escalenos, intercostales y abdominales.' },
-  { id: 't7t8', label: '> T7–T8', cls: 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900', title: 'Lesión sobre T7–T8', impact: 'Compromete intercostales inferiores y abdominales; reduce CVF ~20%.' },
-  { id: 't11', label: '> T11', cls: 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-900', title: 'Lesión sobre T11', impact: 'Afecta intercostales internos inferiores y pared abdominal (↓ PEM y tos).' },
-  { id: 'l3', label: '> L3', cls: 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700', title: 'Lesión sobre L3', impact: 'Afecta musculatura abdominal y espiración activa; diafragma e intercostales intactos.' }
-];
-function selectSpine(id) {
-  const s = SPINE_LEVELS.find(x => x.id === id);
-  document.getElementById('spineButtons').innerHTML = SPINE_LEVELS.map(x => `<button onclick="selectSpine('${x.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${x.id === id ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${x.label}</button>`).join('');
-  const box = document.getElementById('spineResult');
-  box.className = `p-4 rounded-2xl border-2 text-sm space-y-1.5 ${s.cls}`;
-  box.innerHTML = `<div class="font-extrabold">${s.title}</div><p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">${s.impact}</p>`;
+function updatePimCalc() {
+  const sex = document.getElementById('bhSex').value;
+  const age = Number(document.getElementById('bhAge').value);
+  const meas = Number(document.getElementById('pimSlider').value);
+  document.getElementById('bhAgeTxt').textContent = age + ' años';
+  document.getElementById('pimValTxt').textContent = `−${meas} cmH₂O`;
+  const pred = sex === 'M' ? (143 - 0.55 * age) : (104 - 0.51 * age);
+  const pctPred = Math.round((meas / pred) * 100);
+  const box = document.getElementById('pimCalcResult');
+  let status = '', cls = '';
+  if (meas <= 20) {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    status = '<strong>🚨 Deterioro franco (≤20 cmH₂O):</strong> alto riesgo de falla ventilatoria e indicación de VM (Ventilación Mecánica) (especialmente si CV &lt;15 mL/kg).';
+  } else if (meas <= 30) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    status = '<strong>⚠ Hipoventilación alveolar (≤30 cmH₂O):</strong> alto riesgo de fracaso respiratorio. En niños con PIM ≤30 cmH₂O que entrenan, iniciar válvula umbral al 20% PIM.';
+  } else if (meas < 50) {
+    cls = 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800';
+    status = '<strong>Riesgo de fatiga (&lt;50 cmH₂O) y criterio de EMR/VMNI (&lt;60 cmH₂O):</strong> iniciar entrenamiento umbral al 30% PIM solo si el músculo NO está fatigado ni hay hipercapnia descompensada.';
+  } else if (meas < 60) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800';
+    status = '<strong>Debilidad entrenable (&lt;60 cmH₂O):</strong> criterio de EMI (Entrenamiento Muscular Inspiratorio) en EPOC (1B) y apoyo para VMNI nocturna en ENM.';
+  } else if (pctPred < 80) {
+    cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800';
+    status = '<strong>Bajo 80% del predicho (Black y Hyatt):</strong> indica debilidad relativa tributaria de entrenamiento específico en adultos.';
+  } else {
+    cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800';
+    status = '<strong>Fuerza inspiratoria conservada (≥80% del predicho y ≥60 cmH₂O).</strong>';
+  }
+  box.className = `p-3.5 rounded-2xl border text-xs leading-relaxed space-y-1 ${cls}`;
+  box.innerHTML = `<div class="font-mono font-bold">Predicho Black &amp; Hyatt: −${pred.toFixed(0)} cmH₂O • Tu valor: ${pctPred}% del predicho</div><div>${status}</div>`;
 }
 
-function setAgeMode(mode) {
-  const b = mode === 'baby';
-  document.getElementById('btnAgeBaby').className = b ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
-  document.getElementById('btnAgeAdult').className = !b ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
-  document.getElementById('ageVisualBox').innerHTML = b
-    ? `<div class="bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-2xl p-3.5 text-xs space-y-1.5"><div><strong>Tórax circular/horizontal:</strong> costillas cartilaginosas → pérdida de zona de aposición.</div><div><strong>Compliancia torácica:</strong> 22–50 mL/cmH₂O (relativa muy alta → retracción fácil).</div><div><strong>Volumen de cierre:</strong> ~60% CPT → hiperinsuflación dinámica tónica y frenado laríngeo.</div><div><strong>Fibras tipo I:</strong> menor proporción → fatiga precoz (supino desventajoso).</div></div>`
-    : `<div class="bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 rounded-2xl p-3.5 text-xs space-y-1.5"><div><strong>Tórax ovoide/oblicuo:</strong> desciende por gravedad al caminar → zona de aposición de 1/3.</div><div><strong>Compliancia torácica:</strong> 200 mL/cmH₂O (pared estable frente al pulmón).</div><div><strong>Volumen de cierre:</strong> ~30% CPT → CRF pasiva estable.</div><div><strong>Fibras tipo I:</strong> ~55% (45% tipo II) → diafragma 70% VC en supino.</div></div>`;
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
 }
 
-const CASES = [
-  { q: 'Paciente con Enfermedad Neuromuscular consulta por ortopnea y cefalea matutina. ¿Cómo objetivas debilidad diafragmática selectiva y qué umbrales confirman riesgo de hipoventilación nocturna?', hint: 'Compara CVF postural y PIM precoz.', a: 'CVF sedente vs. supino: caída >7% orienta a debilidad diafragmática selectiva y ≥25% confirma compromiso grave. La PIM es más sensible precozmente: PIM <60 cmH₂O respalda VMNI nocturna y PIM <30 cmH₂O (o PEM <40) se asocian a hipoventilación alveolar.' },
-  { q: 'Paciente con EPOC grave hiperinsuflado muestra retracción hacia adentro del reborde costal inferior al inspirar. ¿Nombre del signo, biomecánica exacta y evidencia de reeducación diafragmática?', hint: 'Relaciona CPT con zona de aposición.', a: 'Signo de Hoover: el aplanamiento diafragmático (<1,5 cm en Rx) elimina la zona de aposición y horizontaliza las fibras, traccionando las costillas inferiores hacia adentro. No existe evidencia contundente que apoye la reeducación diafragmática en la EPOC.' },
-  { q: 'Lactante de 4 meses con bronquiolitis aguda y tiraje subcostal marcado en supino. ¿Qué tres características anatómicas/histológicas explican su rápida fatiga frente a un adulto?', hint: 'Geometría costal, fibras tipo I y volumen de cierre.', a: '1) Costillas horizontales cartilaginosas con alta distensibilidad relativa y pérdida de zona de aposición; 2) menor proporción de fibras diafragmáticas tipo I; 3) dependencia diafragmática en supino con Vc ~60% CPT que exige hiperinsuflación tónica continua.' }
-];
+// TAB 4: 4 CASOS CLÍNICOS
 let openCases = {};
 function renderCases() {
-  document.getElementById('casesContainer').innerHTML = CASES.map((c, idx) => `
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
       <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
       <div class="flex flex-wrap gap-2">
@@ -467,6 +786,7 @@ function renderCases() {
   `).join('');
 }
 
+// TAB 5: EXAMEN 10 PREGUNTAS
 let answers = {}, submitted = false;
 function renderQuiz() {
   const answered = Object.keys(answers).length;
@@ -533,15 +853,18 @@ function submitQuiz() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ARRANQUE
 applyTheme();
 markAppVisited();
 switchTab('mapa');
+renderFlow();
 selectPart('diafragma');
+setSpinePosture('bipedo');
+updateVmSim();
 setHooverMode('normal');
-updateFatigueSim();
-updatePimSim();
-selectSpine('c4c5');
-setAgeMode('baby');
+updatePimCalc();
+renderTraps();
+renderDiscrepancies();
 renderCases();
 renderQuiz();
 </script>
