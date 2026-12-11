@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.5 Fibrosis Quística (FQ) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.5</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • CFF • Levitzky • Hough • Fielbaum CLC • Bertrand • Postiaux • SOCHINEP)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Fibrosis quística (FQ): etiopatogenia, fisiopatología y clínica</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Enfermedad genética autosómica recesiva multisistémica causada por mutaciones en el canal de cloro CFTR (cromosoma 7q31.2). La deshidratación del líquido de superficie epitelial genera moco hiperviscoso e instaura desde las primeras semanas de vida un círculo vicioso de estasis mucociliar, inflamación neutrofílica (ADN libre), colonización por Pseudomonas aeruginosa (biofilm) y bronquiectasias progresivas.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Mutación F508del (Chile vs. Mundo)</div>
+          <div class="text-lg font-black mt-0.5">29–34% Chile (~66% mundo)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">60–80 casos/año est. en Chile (~25% diagnosticados)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Test del Sudor (Gibson y Cooke)</div>
+          <div class="text-lg font-black mt-0.5">Cl⁻ ≥60 mmol/L (×2 muestras)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Normal ≤29 (&lt;6 m) / ≤39 (&gt;6 m) • mínimo ≥75 mg sudor</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Mortalidad y Compromiso Sistémico</div>
+          <div class="text-lg font-black mt-0.5">&gt;90% pulmonar • 85–90% pánc.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">95% azoospermia • 10–15% íleo meconial • &gt;25% pólipos</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Pseudomonas aeruginosa</div>
+          <div class="text-lg font-black mt-0.5">~80% colonización crónica</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Crónica: &gt;50% en ≥4 cultivos/año • erradicación &gt;80%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Mucoactivos y Secuencia</div>
+          <div class="text-lg font-black mt-0.5">DNasa +6% VEF₁ • NaCl 7%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Orden: BD → Mucoactivo → KTR (1–3×/d) → ATB inhalado</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Seguridad y Exacerbación</div>
+          <div class="text-lg font-black mt-0.5">Distancia ≥1 m • Dosis +50%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ATB 14–21 d • neumotórax 16–20% (&gt;18 a) • Kerem VEF₁ &lt;30%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🧬 Genética CFTR, Flujo y Fisiopatología</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Secuenciador/KTR • Epitelio vs. Sudor y Biofilm)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y 6 Clases CFTR</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica, Erradicación, KTR/SOCHINEP, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: GENÉTICA CFTR, FLUJO Y FISIOPATOLOGÍA ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Integrada de la Fibrosis Quística (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la mutación CFTR hasta la secuencia terapéutica diaria</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Moleculares y Clínicos de la FQ</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Genética I–VI • Epitelio vs. Sudor • Biofilm • Sistémico • Manejo Secuencial)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE CRITERIOS CUANTITATIVOS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Criterios Diagnósticos, Tamizaje IRT y Esquemas Cuantitativos en FQ</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Tamizaje IRT y Test del Sudor</div>
+            <div>• <strong>IRT neonatal:</strong> talón 48–72 h (7 d premat.) • corte &gt;60 ng/mL.</div>
+            <div>• <strong>Gibson y Cooke:</strong> ≥75 mg sudor, tasa &gt;1 g/m²/min, ΔNa⁺/Cl⁻ ≤15.</div>
+            <div>• <strong>Cortes (Chile):</strong> &lt;6 m ≤29 N • &gt;6 m ≤39 N • <strong>≥60 mmol/L (×2)</strong> = FQ.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Mucoactivos y Erradicación (28 d)</div>
+            <div>• <strong>Dornasa alfa:</strong> 2,5 mg NBZ c/24 h (previo BD).</div>
+            <div>• <strong>NaCl 7%:</strong> 4 mL NBZ c/12 h (previo BD; broncoespasmo &lt;10%).</div>
+            <div>• <strong>P. aeruginosa 1ª vez:</strong> Tobra 300 c/12 h, Aztreonam 75 c/8 h o Colistina 1M c/12 h (+ Cipro 20 mg/kg/d × 14 d).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Exacerbación, Azitromicina y PCF</div>
+            <div>• <strong>Exacerbación:</strong> dosis ATB ~50% mayores por 14–21 d (doble IV en P.a.).</div>
+            <div>• <strong>Azitromicina día por medio:</strong> 500 mg (&gt;40 kg), 250 mg (&lt;40 kg), 5 mg/kg.</div>
+            <div>• <strong>PCF (&gt;12 años):</strong> &lt;270 L/min riesgo • &lt;160 L/min tos muy inefectiva.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: SECUENCIADOR TERAPÉUTICO Y SELECTOR KINÉSICO POR EDAD Y COMPLICACIONES -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Gestión Clínica y Kinésica en FQ</span>
+            <h2 class="text-lg font-extrabold">Secuenciador Terapéutico Diario, Selección KTR por Edad y Banderas Rojas</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setFqPreset('child8','primo','ok',false,false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Caso 2 (Primoinf. 8 a)</button>
+            <button onclick="setFqPreset('adol15','exac','ok',true,false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 3 (Hemoptisis)</button>
+            <button onclick="setFqPreset('adult22','cron','ok',false,false,true,true,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 4 (Trasplante/B.c.)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Grupo de edad del paciente:</label>
+                <select id="fqAge" onchange="updateFqSeq()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="lt3">Lactante / Preescolar &lt;3 años</option>
+                  <option value="3to6">Preescolar 3–6 años</option>
+                  <option value="child8" selected>Escolar 6–12 años</option>
+                  <option value="adol15">Adolescente 13–17 años</option>
+                  <option value="adult22">Adulto ≥18 años</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Escenario microbiológico / clínico:</label>
+                <select id="fqState" onchange="updateFqSeq()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="estable">Estable sin P. aeruginosa</option>
+                  <option value="primo" selected>Primoinfección P. aeruginosa (1er cultivo)</option>
+                  <option value="cron">Colonización crónica P. aeruginosa (VEF₁ &lt;70%)</option>
+                  <option value="exac">Exacerbación pulmonar aguda (sin fiebre)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Orden de administración elegido:</label>
+                <select id="fqOrder" onchange="updateFqSeq()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="ok" selected>BD → Mucoactivo (DNasa/NaCl 7%) → KTR → ATB inhalado</option>
+                  <option value="bad_atb">ATB inhalado → KTR → Mucoactivo → BD</option>
+                  <option value="bad_bd">NaCl 7% / DNasa sin BD previo → KTR → ATB</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="fqHemo" type="checkbox" onchange="updateFqSeq()" class="accent-rose-600" /> Hemoptisis activa</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="fqNeumo" type="checkbox" onchange="updateFqSeq()" class="accent-rose-600" /> Neumotórax no tratado</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="fqFev30" type="checkbox" onchange="updateFqSeq()" class="accent-violet-600" /> VEF₁ &lt;30% + PaO₂ &lt;60</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="fqBcep" type="checkbox" onchange="updateFqSeq()" class="accent-rose-600" /> B. cenocepacia III</label>
+              <label class="flex items-center gap-1.5 cursor-pointer col-span-2"><input id="fqMnt" type="checkbox" onchange="updateFqSeq()" class="accent-amber-600" /> Aislamiento de Micobacterias No Tuberculosas (MNT)</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3" id="fqSeqOutput"></div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: EPITELIO BRONQUIAL VS GLÁNDULA SUDORÍPARA + MUTACIONES CFTR + BIOFILM -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Biología Celular CFTR y Evolución del Biofilm</span>
+            <h2 class="text-lg font-extrabold">Epitelio Bronquial vs. Glándula Sudorípara + Efecto de Moduladores y Mucoactivos</h2>
+          </div>
+          <div class="flex flex-wrap gap-1" id="cftrClassBtns"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>Meses sin erradicar P. aeruginosa:</span><span id="bioMesTxt" class="font-mono text-rose-600">2 meses</span></div>
+                <input id="bioMes" type="range" min="0" max="18" value="2" oninput="updateBioSim()" class="w-full accent-rose-600" />
+                <div class="flex justify-between text-[10px] text-slate-500"><span>0–3 m (Planctónica &gt;80%)</span><span>12–18 m (Biofilm alginato)</span></div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 pt-1 font-bold">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="bioIva" type="checkbox" onchange="updateBioSim()" class="accent-violet-600" /> Ivacaftor</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="bioDnasa" type="checkbox" checked onchange="updateBioSim()" class="accent-sky-600" /> Dornasa alfa</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="bioNacl" type="checkbox" onchange="updateBioSim()" class="accent-emerald-600" /> NaCl 7%</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="bioAzitro" type="checkbox" onchange="updateBioSim()" class="accent-amber-600" /> Azitromicina</label>
+              </div>
+            </div>
+            <div id="bioDetailBox" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 460 185" class="w-full h-auto" id="bioSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y 6 CLASES CFTR ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Clasificación Molecular de las 6 Clases de Mutaciones CFTR</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Defecto Molecular</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mutaciones Clave</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Implicancia Clínica / Terapéutica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase I</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">No síntesis (nonsense / paro)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-mono">G542X (~5%), W1282X, R553X</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ausencia total de CFTR; fenotipo grave; no responde a potenciador solo</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase II</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Bloqueo de plegamiento y tráfico</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-mono">F508del (29–34% Chile), N1303K</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Degradada en retículo; requiere corrector (lumacaftor) + potenciador (ivacaftor)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase III</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Bloqueo de regulación (gating)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-mono">G551D, S549N, G178R</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Blanco de ivacaftor</strong> (+12% VEF₁ y −50% cloro en sudor)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase IV</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Reducción de conducción iónica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-mono">R117H, R347P, R334W</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Función residual; test del sudor frecuentemente en rango intermedio</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase V</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Síntesis reducida (splicing)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-mono">3849+10kbC→T, IVS8-5T</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Menor densidad proteica; riesgo de <strong>falsos negativos</strong> en test del sudor</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clase VI</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Vida media reducida en membrana</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-mono">4326delTC, Q1412X, 4279insA</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Recambio acelerado e inestabilidad apical del canal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (CFF / Bertrand / Fielbaum / Postiaux / Hough)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA, ERRADICACIÓN, KTR/SOCHINEP, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Vigilancia, Erradicación y Farmacoterapia</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Vigilancia activa:</strong> cultivos cada 3 meses (leves) o mensuales (severos); IgE sérica c/6–8 sem para ABPA; TCAR detecta bronquiectasias en lóbulos superiores; ISWT/MSWT y TECP (VO₂max &gt;82%, RER &gt;1,03 niños / &gt;1,05 adultos) validados en pediatría chilena.</li>
+            <li>• <strong>Erradicación P. aeruginosa (ambulatoria, &gt;80% éxito):</strong> tobramicina 300 mg c/12 h × 28 d, aztreonam 75 mg c/8 h × 28 d, o colistina 1M UI c/12 h × 28 d + ciprofloxacino VO 20 mg/kg/d × 14 d (2° ciclo de 3 meses si persiste). En colonización crónica (VEF₁ &lt;70%): ciclos 28 d on / 28 d off.</li>
+            <li>• <strong>Antiinflamatorios y soporte:</strong> azitromicina día por medio (suspender monoterapia si hay MNT) o ibuprofeno altas dosis (6–17 años, VEF₁ &gt;60%); enzimas pancreáticas, vitaminas ADEK y suplemento de sal en lactantes en climas cálidos.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Kinesiología (SOCHINEP), Ejercicio y Enfoque Chileno</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Secuencia e intensidad:</strong> iniciar desde el diagnóstico, 1–3 veces/día (mínimo 2 al levantarse y acostarse). <strong>BD → DNasa / NaCl 7% → KTR → ATB inhalado</strong>. En Chile (Fielbaum/CLC) los mucoactivos se inician precozmente en lactantes/preescolares sintomáticos.</li>
+            <li>• <strong>Técnicas (SOCHINEP):</strong> individualizar para combatir la baja adherencia (&lt;50%). <strong>PEP</strong> (10–20 cmH₂O, &gt;3 años) demostró ser superior a HFCWO (menos exacerbaciones); OPEP (10–25 Hz); ELPr en &lt;3 a; DA en 3 fases y ELTGOL + TEF/huffing desde edad escolar.</li>
+            <li>• <strong>Ejercicio aeróbico:</strong> moderado-vigoroso ≥30 min/d, 3–4×/sem previo a KTR (↓VR, atenúa caída de VEF₁ y previene osteoporosis). Control estricto de infecciones cruzadas: <strong>distancia ≥1 metro</strong> entre pacientes con FQ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Contraindicaciones y Trasplante</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Neumotórax (16–20% &gt;18 a)</strong>Mal pronóstico. Colapso &lt;10% estable: observar; ≥10% o disnea: drenaje pleural (VTC si ≥3 recidivas o sin reexpansión al día 8). Prohibidos PEP, OPEP, MIE e IPPB.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Hemoptisis y Técnicas KTR</strong>Hemoptisis activa contraindica absolutamente TEF, PEP/OPEP, DA y ELTGOL. ELTGOL prohibido en cavidades/abscesos y &lt;10 a; MIE prohibida en bullas/neumotórax previo.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Trasplante (Kerem)</strong>Evaluar si VEF₁ &lt;30%, PaO₂ &lt;60, ↑PaCO₂, hospitalizaciones frecuentes e HTP (mediana sobrevida 7,5 a). <strong>Contraindicación absoluta:</strong> B. cenocepacia (genomovar III) / M. abscessus.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Lactantes y Diferenciales</strong>&lt;6 m con edema, anemia e hipoproteinemia = FQ hasta demostrar lo contrario (recuperar nutrición antes del test del sudor). Diferenciar de asma refractaria y discinesia ciliar primaria.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Bronquiectasias difusas, impactación mucosa, patrón obstructivo/mixto, shunt, hipoxemia/hipercapnia, insuficiencia pancreática, debilidad muscular periférica/inspiratoria y baja densidad mineral ósea.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación progresiva de la tolerancia al esfuerzo, disnea en actividades físicas y alta carga cotidiana de tiempo en nebulizaciones y 1–3 sesiones diarias de limpieza bronquial.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción recreativa, escolar y laboral durante exacerbaciones, impacto psicosocial (ansiedad/depresión) y segregación obligatoria (≥1 m frente a pares con FQ).</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.5 FQ (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.5", "topicTitle": "Fibrosis quística (FQ): etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Gen CFTR / Iones", "sub": "Cr 7 • Clases I–VI", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Defecto Genético CFTR y Transporte Iónico Epitelial", "bullets": ["Trastorno autosómico recesivo (riesgo 1/4 si ambos padres son portadores) por mutaciones en el gen CFTR (Regulador de la Conductancia Transmembrana de la Fibrosis Quística, cromosoma 7q31.2, 27 exones, 1.480 aminoácidos). F508del (clase II) representa 29–34% en Chile frente a ~66% mundial.", "En el epitelio bronquial bloquea la secreción apical de Cl⁻ y HCO₃⁻ e incrementa la reabsorción de Na⁺/H₂O (potencial bioeléctrico transepitelial basal −50 mV vs. −20 mV normal).", "Mecanismo inverso en la glándula sudorípara: impide reabsorber Cl⁻ (y secundariamente Na⁺), multiplicando por 5 el cloro en sudor (≥60 mmol/L) y predisponiendo a deshidratación hiponatrémica-hipoclorémica con alcalosis metabólica."]}, {"id": "B", "short": "B. Capa Sol y Biofilm", "sub": "ADN • P. aeruginosa", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Depleción Periciliar, Inflamación Neutrofílica y Biofilm", "bullets": ["La deshidratación de la capa sol periciliar (pese a motilidad ciliar intrínseca normal) y la alteración de fosfolípidos tensioactivos vuelven al moco hiperviscoso y adherente, deteniendo el transporte mucociliar.", "Inflamación neutrofílica crónica desde las primeras semanas de vida (incluso antes de cultivos positivos): la lisis masiva de neutrófilos libera largas hebras de ADN (Ácido Desoxirribonucleico) extracelular y actina-F que disparan la viscosidad del esputo.", "Secuencia microbiológica: S. aureus / H. influenzae → Pseudomonas aeruginosa (~80% de pacientes; muta a fenotipo mucoide con biofilm de alginato que resiste fagocitosis y antibióticos), además de SARM y Burkholderia cepacia."]}, {"id": "C", "short": "C. Bronquiect. / Gases", "sub": "Mixto • Shunt • Cor P.", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Remodelación Estructural, Intercambio y Compromiso Sistémico", "bullets": ["Progresión desde bronquiolitis obstructiva periférica y tapones mucosos hacia bronquiectasias difusas (predominio en lóbulos superiores, patrón en mosaico y «árbol en brote» en TCAR [Tomografía Computarizada de Alta Resolución]).", "Función pulmonar: patrón obstructivo que evoluciona a mixto obstructivo-restrictivo (enfermedad moderada-severa con VEF₁ <70%), desequilibrio V/Q, shunt por tapones mucosos, hipoxemia, hipercapnia compensada, hipertensión pulmonar y cor pulmonale (>90% mortalidad pulmonar).", "Extrapulmonar: insuficiencia pancreática exocrina (85–90%, déficit ADEK), diabetes relacionada a FQ (21–75%), íleo meconial (10–15%), azoospermia obstructiva (95% varones), pansinusitis crónica y pólipos nasales (>25%)."]}, {"id": "D", "short": "D. Diagnóstico / Vig.", "sub": "Sudor ≥60 • Cultivos", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Tamizaje Neonatal, Test del Sudor y Vigilancia Clínica", "bullets": ["Tamizaje neonatal con IRT (Tripsinógeno Inmunorreactivo >60 ng/mL a las 48–72 h). Diagnóstico CFF: ≥1 criterio fenotípico + cloro en sudor ≥60 mmol/L en 2 muestras (Gibson y Cooke, ≥75 mg sudor), 2 mutaciones patogénicas CFTR o NPD (Diferencia de Potencial Nasal) anormal.", "Cultivos bronquiales cada 3 meses en formas leves y mensuales en severas (colonización crónica = mismo germen en >50% de ≥4 controles anuales); IgE sérica periódica para tamizaje de ABPA.", "Evaluación funcional: espirometría, TM6M, ISWT/MSWT (correlacionado con VO₂peak), TECP y PCF (<270 L/min riesgo; <160 L/min tos muy inefectiva en >12 años)."]}, {"id": "E", "short": "E. Secuencia y KTR", "sub": "BD→Muc→KTR→ATB", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Secuencia Diaria Obligatoria, Erradicación y Seguridad", "bullets": ["Orden estricto diario: 1° Broncodilatador → 2° Mucoactivos (dornasa alfa 2,5 mg/24 h y/o NaCl 7% 4 mL c/12 h) → 3° Kinesiología de limpieza bronquial (1–3×/día; PEP [superior a HFCWO], OPEP 10–25 Hz, DA, ELTGOL/ELPr) + ejercicio aeróbico (≥30 min, 3–4×/sem) → 4° Antibiótico inhalado sobre vía limpia.", "Erradicación ambulatoria en primoinfección por P. aeruginosa (>80% éxito): tobramicina, aztreonam o colistina inhalada (28 d) + ciprofloxacino VO (14 d). Azitromicina día por medio bloquea quorum sensing/biofilm; moduladores (ivacaftor en G551D clase III).", "Seguridad: distancia ≥1 m entre pacientes con FQ; suspender PEP/OPEP/DA/ELTGOL/TEF ante hemoptisis activa o neumotórax no tratado; Burkholderia cenocepacia contraindica el trasplante pulmonar."]}], "pillars": [{"id": "genetica", "label": "1. Genética CFTR y 6 Clases de Mutaciones", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Estructura del Canal CFTR, Epidemiología en Chile y Clases I–VI", "items": ["Gen CFTR en 7q31.2 (250 kb, 27 exones → proteína de 1.480 aa con 2 dominios transmembrana MSD1/MSD2, 2 dominios de unión a ATP NBD1/NBD2 y 1 dominio regulador R fosforilable). Más de 2.000–2.100 mutaciones descritas.", "Epidemiología: incidencia caucásica 1:3.000–3.500 RN; en Chile se estiman 60–80 casos nuevos/año (~25% diagnosticados) y la mutación F508del alcanza 29–34% de los alelos (vs. ~66% mundial y 56–60% en Argentina).", "Clases graves (I–III, suelen cursar con insuficiencia pancreática): Clase I sin síntesis (G542X, W1282X), Clase II fallo de plegamiento/tráfico (F508del → lumacaftor + ivacaftor), Clase III defecto de apertura/gating (G551D → excelente respuesta a ivacaftor: +12% VEF₁ y −50% cloro sudor).", "Clases con función residual (IV–VI): Clase IV menor conductancia (R117H), Clase V menor síntesis por splicing (3849+10kbC→T, IVS8-5T; pueden dar test del sudor limítrofe o falso negativo) y Clase VI vida media acortada en membrana."]}, {"id": "transporte", "label": "2. Transporte Iónico: Bronquio vs. Sudor", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Depleción de la Capa Sol Periciliar y Mecanismo Inverso Sudoral", "items": ["Epitelio respiratorio: falla del canal apical CFTR (regulado por AMPc/Ca²⁺) impide secretar Cl⁻ y HCO₃⁻ hacia el lumen y dispara la hiperabsorción de Na⁺ y agua → potencial transepitelial basal de −50 mV (vs. −20 mV normal).", "Alteración reológica: la deshidratación de la fase sol periciliar + disfunción de fosfolípidos tensioactivos sol-gel produce moco hiperviscoso, adherente e hipoelástico que aplasta los cilios y paraliza el clearance (aunque la motilidad ciliar intrínseca es normal, a diferencia de la discinesia ciliar).", "Glándula sudorípara (sentido opuesto): en el conducto sudoral el CFTR es el único canal encargado de reabsorber Cl⁻; su defecto impide reabsorber Cl⁻ y Na⁺, elevando 5× el cloro en sudor (diferencia Na⁺/Cl⁻ ≤15 mmol/L).", "Consecuencia pediátrica: lactantes expuestos al calor presentan alto riesgo de deshidratación hiponatrémica e hipoclorémica con alcalosis metabólica (requieren suplementación de sal)."]}, {"id": "biofilm", "label": "3. Inflamación Precoz, ADN y Biofilm de P. aeruginosa", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Círculo Vicioso Neutrofílico, Quorum Sensing y Erradicación", "items": ["El pulmón neonatal es estructuralmente sano al nacer, pero la inflamación bronquiolar neutrofílica comienza en las primeras semanas de vida (antes incluso de cultivos positivos) y persiste de por vida.", "Lisis masiva de neutrófilos libera largas cadenas de ADN extracelular y polímeros de actina-F que multiplican la viscoelasticidad del esputo → blanco directo de la dornasa alfa (2,5 mg/24 h).", "Sucesión microbiana: S. aureus y H. influenzae en infancia temprana → Pseudomonas aeruginosa (~80% a lo largo de la vida), SARM, S. maltophilia, A. fumigatus (ABPA), MNT y Burkholderia cepacia.", "Transición crítica de P. aeruginosa: en primoinfección es planctónica y erradicable en >80% (28 d tobramicina/aztreonam/colistina + 14 d ciprofloxacino). Si se cronifica, muta a fenotipo mucoide productor de alginato formando biofilm impenetrable; la azitromicina bloquea quorum sensing y alginato por acción inmunomoduladora (no bactericida)."]}, {"id": "pulmonar", "label": "4. Remodelación, Espirometría y Compromiso Sistémico", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Bronquiectasias, Patrón Mixto, Páncreas y Reproducción", "items": ["Lesión pulmonar progresiva: bronquiolitis obstructiva periférica → tapones mucosos y atelectasias → bronquiectasias difusas (cilíndricas en niños pequeños y predominio en lóbulos superiores en TCAR, con mosaico y árbol en brote).", "Espirometría y gases: inicia obstructiva (↓VEF₁/CVF, concavidad espiratoria) y en fase avanzada se torna mixta obstructivo-restrictiva (VEF₁ <70% = moderada-severa), con hipoxemia, hipercapnia crónica compensada, hipocratismo digital, HTP y cor pulmonale (>90% de la mortalidad).", "Páncreas e intestino: insuficiencia pancreática exocrina en 85–90% (malabsorción de grasas y vitaminas ADEK, desnutrición), diabetes relacionada a FQ (21–75%), íleo meconial neonatal (10–15%), cirrosis biliar y síndrome ascítico-edematoso (<6 meses: edema, anemia, hipoproteinemia).", "Reproducción y ORL: ausencia bilateral congénita de vasos deferentes con azoospermia obstructiva en 95% de varones; pansinusitis crónica en casi 100% y pólipos nasales en >25%."]}, {"id": "manejo", "label": "5. Manejo Secuencial, KTR, Ejercicio y Trasplante", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Pilares Terapéuticos, Adherencia y Criterios de Kerem", "items": ["Secuencia diaria: 1° Broncodilatador → 2° Mucoactivos (dornasa alfa 2,5 mg/24 h y/o NaCl 7% 4 mL c/12 h; manitol si fallan) → 3° KTR (1–3×/día, mín. 2 al levantarse y acostarse) → 4° Antibiótico inhalado (ciclos 28 d on / 28 d off en colonización crónica con VEF₁ <70%).", "Técnicas KTR: individualizar para mejorar adherencia (<50% en adolescentes). PEP (10–20 cmH₂O, >3 años con inspiración >10–12 mL/kg) demostró ser superior a HFCWO (menos exacerbaciones); OPEP (Flutter/Acapella/Aerobika 10–25 Hz); ELPr en <3 a; DA y ELTGOL + TEF/huffing en mayores.", "Ejercicio aeróbico moderado-vigoroso: ≥30 min/día, 3–4×/sem, preferentemente antes de KTR (mejora aclaramiento, ↓VR, atenúa caída de VEF₁ y previene osteoporosis).", "Exacerbaciones: NO esperar fiebre ni leucocitosis; P. aeruginosa exige doble antibiótico IV (β-lactámico + aminoglicósido) a dosis ~50% mayores por 14–21 d. Trasplante bilateral (mediana sobrevida 7,5 a): criterios de Kerem (VEF₁ <30%, PaO₂ <60, ↑PaCO₂, hospitalizaciones frecuentes), contraindicado si hay B. cenocepacia."]}], "cftrClasses": {"I": {"name": "Clase I — Sin síntesis", "mut": "G542X, W1282X, R553X", "defect": "Codón de paro prematuro (nonsense): ausencia total de proteína CFTR.", "fen": "Grave (insuficiencia pancreática)", "iva": false}, "II": {"name": "Clase II — Plegamiento / Tráfico", "mut": "F508del (29–34% Chile), N1303K", "defect": "Proteína mal plegada degradada en el retículo; no alcanza la membrana apical.", "fen": "Grave (requiere corrector lumacaftor + potenciador ivacaftor)", "iva": false}, "III": {"name": "Clase III — Regulación (Gating)", "mut": "G551D, S549N, G178R", "defect": "Llega a la membrana apical pero el canal no se abre ante AMPc/ATP.", "fen": "Grave — Blanco ideal del potenciador ivacaftor (+12% VEF₁, −50% Cl⁻ sudor)", "iva": true}, "IV": {"name": "Clase IV — Conducción reducida", "mut": "R117H, R347P, R334W", "defect": "El canal abre en la membrana pero transporta menos iones Cl⁻.", "fen": "Función residual; sudor frecuentemente en rango intermedio", "iva": true}, "V": {"name": "Clase V — Síntesis reducida", "mut": "3849+10kbC→T, IVS8-5T", "defect": "Defecto de empalme (splicing): menor cantidad de proteína CFTR normal.", "fen": "Puede cursar con test del sudor limítrofe o falsos negativos", "iva": false}, "VI": {"name": "Clase VI — Vida media corta", "mut": "4326delTC, Q1412X", "defect": "Inestabilidad y recambio acelerado del canal en la superficie apical.", "fen": "Pérdida progresiva de densidad funcional apical", "iva": false}}, "traps": [{"myth": "«Si no hay fiebre ni leucocitosis, el paciente con FQ no está cursando una exacerbación pulmonar»", "truth": "Falso. Fiebre y leucocitosis son raras y tardías en la FQ y nunca deben esperarse para iniciar antibióticos; mandan tos aumentada, cambio/volumen de esputo, ruidos pulmonares, caída del VEF₁, apetito y peso."}, {"myth": "«El antibiograma in vitro del esputo predice por sí solo el éxito clínico del tratamiento en FQ»", "truth": "Falso. La sensibilidad in vitro no se correlaciona bien con la respuesta clínica por formación de biofilm de alginato; en primoinfección o exacerbación por P. aeruginosa se usan esquemas estandarizados combinados."}, {"myth": "«Un test del sudor normal en un lactante <6 meses desnutrido y edematoso descarta definitivamente la FQ»", "truth": "Falso. El síndrome ascítico-edematoso (<6 meses: edema, anemia e hipoproteinemia) produce falsos negativos; debe recuperarse nutricionalmente antes de repetir el test (y mutaciones clase V también pueden dar falsos negativos)."}, {"myth": "«La dornasa alfa o NaCl 7% se nebulizan sin BD previo, y el antibiótico inhalado va antes de la KTR»", "truth": "Doble error. Ambos mucoactivos exigen broncodilatador previo (evitar broncoespasmo) y el orden obligatorio es BD → mucoactivos → KTR de drenaje → antibiótico inhalado sobre vía aérea limpia."}, {"myth": "«La espirometría de un paciente con FQ avanzada muestra siempre un patrón obstructivo puro»", "truth": "Falso. Aunque comienza obstructiva, la fibrosis y colapso/atelectasia progresivos generan un patrón mixto obstructivo-restrictivo (↓VEF₁/CVF junto a caída de CVF y volúmenes)."}, {"myth": "«La azitromicina mejora la FQ porque erradica directamente a Pseudomonas aeruginosa»", "truth": "Falso. Los macrólidos no son bactericidas contra P. aeruginosa; su efecto es antiinflamatorio e inmunomodulador (inhibe neutrófilos, bloquea quorum sensing y reduce el biofilm de alginato)."}], "discrepancies": [{"title": "1. Puntos de corte del Test del Sudor según edad", "detail": "Egan's (Tabla 35.7) y Fielbaum (12. FQ) usan corte único: ≤29 mmol/L normal, 30–59 intermedio, ≥60 diagnóstico vs. Bertrand y Sánchez (IV, Tabla 2): en <6 meses ≤29 normal y 30–59 dudoso (>30 sugestivo en <3 m), mientras en >6 meses ≤39 normal y 40–59 dudoso.", "rule": "Jerarquía pediátrica chilena: aplicar los rangos etarios de Bertrand (≤29 en <6 m y ≤39 en >6 m), manteniendo ≥60 mmol/L en 2 muestras separadas (Gibson y Cooke) como estándar confirmatorio universal."}, {"title": "2. Edad de inicio de Dornasa alfa y Solución salina hipertónica al 7%", "detail": "Egan's y guías internacionales recomiendan inicio diario desde ≥6 años (validación espirométrica) vs. centros chilenos (Fielbaum / Clínica Las Condes y Bertrand) que los inician precozmente desde los primeros síntomas respiratorios en lactantes y preescolares.", "rule": "Jerarquía clínica en Chile: inicio precoz en lactantes/preescolares sintomáticos con BD previo, dado que la inflamación y el atrapamiento comienzan en las primeras semanas de vida."}, {"title": "3. Selección de técnicas KTR (CPT convencional vs. PEP / DA / ELTGOL)", "detail": "Fielbaum describe percusión, bloqueos, vibraciones y drenaje postural en <3 años vs. Postiaux y Consenso Chileno SOCHINEP que critican drenaje postural y TEF en lactantes priorizando flujos lentos (ELPr, ELTGOL), DA y PEP (superior a HFCWO en tasa de exacerbaciones).", "rule": "Jerarquía práctica: individualizar sin dogmas gravitatorios, priorizando técnicas autónomas (PEP, OPEP, DA, ELTGOL) y ejercicio físico para mejorar la adherencia (<50% en adolescentes)."}, {"title": "4. Eficacia comparativa entre Solución salina hipertónica al 7% y Dornasa alfa", "detail": "Hough cita un estudio in vitro (King 1997) favorable a hipertónica vs. evidencia clínica en Fielbaum y Bertrand donde dornasa alfa demuestra sólida ganancia de VEF₁ (~6%) y menos exacerbaciones, mientras NaCl 7% reduce exacerbaciones en ≥6 años (con menor cambio en VEF₁ y sin reducir exacerbaciones en <6 años, aunque mejora LCI).", "rule": "Síntesis clínica: ambos mucoactivos son complementarios (dornasa degrada ADN; NaCl 7% hidrata capa sol) y siempre tras broncodilatador."}], "cases": [{"q": "Lactante de 4 meses con desnutrición severa, edema generalizado en extremidades, anemia, hipoproteinemia y tos húmeda persistente obtiene un test del sudor inmediato de 24 mmol/L. ¿Descarta este resultado la FQ y cuál es la conducta?", "hint": "Recuerda la tríada del síndrome ascítico-edematoso en <6 meses y la causa de falsos negativos del test del sudor.", "a": "No descarta FQ. La tríada edema, anemia e hipoproteinemia en menores de 6 meses (5% de los casos) es diagnóstica de FQ hasta demostrar lo contrario. La hipoproteinemia y el edema generan falsos negativos en el test del sudor; debe recuperarse nutricionalmente al lactante antes de repetir el test (y/o complementar con estudio genético del gen CFTR)."}, {"q": "Niña de 8 años con FQ estable (VEF₁ 78%) presenta su primer aislamiento en esputo de Pseudomonas aeruginosa (previamente solo S. aureus), sin fiebre ni disnea. ¿Debe observarse por estar asintomática o qué conducta específica corresponde?", "hint": "Diferencia la fase planctónica inicial del biofilm de alginato y revisa los 3 esquemas ambulatorios de erradicación.", "a": "Exige erradicación ambulatoria inmediata sin hospitalizar (en etapa planctónica se erradica en >80% antes de que el quorum sensing forme un biofilm de alginato impenetrable). Elegir uno de los 3 esquemas: tobramicina inhalada (300 mg c/12 h × 28 d), aztreonam lisina inhalado (75 mg c/8 h × 28 d) o colistina inhalada (1 millón UI c/12 h × 28 d) + ciprofloxacino VO (20 mg/kg/día × 14 d)."}, {"q": "Adolescente de 15 años con FQ (VEF₁ 52%) consulta por aumento de tos, esputo verdoso espeso y menor tolerancia al ejercicio (sin fiebre). Usa salbutamol, dornasa alfa, NaCl 7%, tobramicina inhalada y OPEP. Al día siguiente presenta hemoptisis franca rutilante. (a) ¿Qué orden diario corresponde? (b) ¿Qué técnicas deben suspenderse de inmediato?", "hint": "Aplica la secuencia obligatoria de fármacos/KTR y las contraindicaciones absolutas frente a hemoptisis activa.", "a": "(a) Orden diario obligatorio: 1° Salbutamol (BD) → 2° Dornasa alfa / NaCl 7% → 3° Kinesiología de limpieza bronquial (OPEP/DA/ELTGOL) → 4° Tobramicina inhalada sobre vía limpia. (b) Ante hemoptisis activa se suspenden de inmediato TEF, PEP/OPEP, DA y ELTGOL por contraindicación absoluta, derivando a evaluación médica urgente."}, {"q": "Adulto de 22 años con FQ, VEF₁ 26%, PaO₂ 54 mmHg, PaCO₂ 52 mmHg y 4 hospitalizaciones/año solicita evaluación para trasplante pulmonar bilateral. Su cultivo muestra colonización crónica por P. aeruginosa mucoide y Burkholderia cenocepacia (genomovar III). ¿Cumple indicación funcional y existe contraindicación microbiológica?", "hint": "Cruza los criterios de Kerem (VEF₁ <30%, PaO₂ <60, hipercapnia) con la tabla de contraindicaciones absolutas para trasplante.", "a": "Por gravedad funcional (VEF₁ <30%, PaO₂ <60 mmHg, hipercapnia y hospitalizaciones frecuentes) cumple criterios de evaluación de trasplante pulmonar; sin embargo, la infección crónica por Burkholderia cenocepacia (genomovar III) constituye una contraindicación absoluta para trasplante pulmonar en la mayoría de los centros por su pésimo pronóstico postrasplante."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un niño de 4 años con tos crónica, esteatorrea y regular progreso ponderal obtiene en dos test del sudor por iontoforesis con pilocarpina valores de cloro de 68 mmol/L y 72 mmol/L. ¿Cuál es la interpretación correcta según la CFF (Fundación de Fibrosis Quística)?", "options": ["Rango intermedio; requiere repetir en 1 año.", "Normal; descarta FQ (Fibrosis Quística).", "Anormal (≥60 mmol/L en dos muestras); confirma el diagnóstico de FQ al asociarse a clínica compatible.", "Falso positivo por edad preescolar."], "correct": 2, "exp": "Dos resultados de cloro en sudor ≥60 mmol/L (por Gibson y Cooke) asociados a manifestaciones fenotípicas compatibles confirman el diagnóstico de FQ."}, {"q": "¿Cuál es el mecanismo de acción exacto por el cual la dornasa alfa (DNasa I recombinante) reduce la viscosidad de las secreciones en la FQ?", "options": ["Hidrata osmóticamente la capa sol atrayendo agua desde el intersticio.", "Rompe las largas cadenas de ADN (Ácido Desoxirribonucleico) extracelular liberado por la lisis de neutrófilos en la vía aérea.", "Abre directamente el canal de cloro CFTR en mutaciones clase III.", "Inhibe el quorum sensing de Pseudomonas aeruginosa por vía sistémica."], "correct": 1, "exp": "La dornasa alfa es una endonucleasa que fragmenta el ADN liberado por neutrófilos muertos, disminuyendo la viscosidad del esputo, elevando el VEF₁ (~6%) y reduciendo exacerbaciones."}, {"q": "En un paciente con FQ que recibe broncodilatador, dornasa alfa, kinesiología respiratoria y tobramicina inhalada, ¿cuál es el orden correcto de administración?", "options": ["Tobramicina inhalada → Kinesiología → Dornasa alfa → Broncodilatador.", "Kinesiología → Tobramicina inhalada → Broncodilatador → Dornasa alfa.", "Broncodilatador → Dornasa alfa (y/o solución hipertónica) → Kinesiología de drenaje bronquial → Tobramicina inhalada.", "Dornasa alfa y tobramicina mezcladas simultáneamente antes del broncodilatador."], "correct": 2, "exp": "El broncodilatador precede a los mucoactivos (previene broncoespasmo) y a la fisioterapia, mientras que el antibiótico inhalado se administra al final sobre la vía aérea limpia."}, {"q": "¿Cómo se define operativamente la «colonización crónica» de la vía aérea en pacientes con FQ?", "options": ["Un único cultivo positivo de Staphylococcus aureus en la infancia.", "Aislamiento del mismo microorganismo en más del 50% de los controles realizados a lo largo de un año (al menos 4 controles anuales).", "Presencia de fiebre y leucocitosis durante 7 días.", "Dos radiografías consecutivas con bronquiectasias."], "correct": 1, "exp": "Se define colonización crónica cuando el mismo patógeno se aísla en >50% de al menos 4 cultivos de secreción bronquial realizados en un año."}, {"q": "¿Por qué el ivacaftor demostró resultados clínicos notables (+12% en VEF₁ y −50% cloro en sudor) específicamente en portadores de la mutación G551D?", "options": ["Porque G551D es una mutación clase I con ausencia total de síntesis proteica.", "Porque G551D es una mutación clase III (gating), donde la proteína CFTR llega a la membrana apical pero no se abre, y el ivacaftor actúa como potenciador de apertura del canal.", "Porque reemplaza el gen defectuoso mediante un vector adenoviral.", "Porque destruye el biofilm de alginato de Pseudomonas aeruginosa."], "correct": 1, "exp": "Ivacaftor es un potenciador que activa la apertura de canales CFTR presentes en membrana con defecto de regulación (gating, clase III como G551D)."}, {"q": "En relación con las técnicas de limpieza bronquial en pacientes con FQ, ¿qué demostró la evidencia comparativa respecto a la PEP (Presión Espiratoria Positiva) frente al chaleco HFCWO?", "options": ["El chaleco HFCWO redujo a la mitad las exacerbaciones frente a la PEP.", "La PEP demostró ser superior al chaleco HFCWO, asociándose este último a una mayor tasa de exacerbaciones pulmonares.", "La PEP está indicada exclusivamente en lactantes <1 año.", "La PEP requiere presiones espiratorias de 80–100 cmH₂O."], "correct": 1, "exp": "Aunque la elección debe individualizarse, el estudio comparativo citado demostró superioridad de la PEP (10–20 cmH₂O, >3 años) sobre HFCWO, con menor tasa de exacerbaciones."}, {"q": "¿Cuál de los siguientes gérmenes constituye una contraindicación ABSOLUTA para el trasplante pulmonar en la mayoría de los centros por su alto riesgo de mortalidad postrasplante?", "options": ["Staphylococcus aureus sensible a meticilina.", "Haemophilus influenzae no tipificable.", "Burkholderia cenocepacia (genomovar III) (y en algunos centros Mycobacterium abscessus).", "Pseudomonas aeruginosa sensible."], "correct": 2, "exp": "La infección crónica por Burkholderia cenocepacia (genomovar III) contraindica absolutamente el trasplante pulmonar en la mayoría de los centros."}, {"q": "Un paciente de 20 años con FQ presenta dolor torácico súbito y disnea tras tos intensa; la radiografía confirma un neumotórax espontáneo secundario con colapso del 18%. ¿Cuál es la conducta indicada?", "options": ["Continuar inmediatamente con OPEP y MIE (Insuflación-Exsuflación Mecánica).", "Observación domiciliaria sin reposo.", "Drenaje pleural urgente y suspensión inmediata de cualquier técnica con presión positiva o PEP/OPEP.", "Drenaje postural en Trendelenburg con percusión."], "correct": 2, "exp": "En neumotórax con colapso ≥10% o enfermedad pulmonar subyacente procede drenaje pleural, y el neumotórax no tratado contraindica absolutamente PEP, OPEP, MIE e IPPB."}, {"q": "¿Cuál es el objetivo y beneficio del uso crónico de azitromicina en pacientes con FQ e infección crónica por Pseudomonas aeruginosa?", "options": ["Erradicar el biofilm mediante acción bactericida directa contra bacilos Gram negativos.", "Efecto antiinflamatorio e inmunomodulador (bloqueo de quorum sensing y producción de alginato), mejorando el VEF₁ y reduciendo exacerbaciones.", "Reemplazar por completo el uso de enzimas pancreáticas.", "Prevenir la infección por micobacterias no tuberculosas."], "correct": 1, "exp": "Los macrólidos no son bactericidas contra P. aeruginosa; actúan como antiinflamatorios/inmunomoduladores bloqueando quorum sensing y alginato (suspender monoterapia si se aíslan MNT)."}, {"q": "En el manejo de exacerbaciones respiratorias agudas en la FQ, ¿qué consideración farmacocinética obliga a ajustar la dosificación antibiótica?", "options": ["Tienen aclaramiento renal reducido y requieren el 50% de la dosis habitual por 3 días.", "Presentan mayor depuración/aclaramiento de antibióticos, por lo que requieren dosis aproximadamente 50% mayores que personas sin FQ, durante 14–21 días.", "Solo responden a dosis únicas semanales de macrólidos orales.", "Los aminoglucósidos tienen excelente biodisponibilidad oral en FQ."], "correct": 1, "exp": "Por mayor clearance antibiótico en FQ, se indican dosis ~50% mayores durante 14–21 días (y en P. aeruginosa doble esquema IV con β-lactámico + aminoglicósido)."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'genetica';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (SECUENCIADOR TERAPÉUTICO Y KTR)
+function setFqPreset(age, st, ord, hemo, neumo, fev30, bcep, mnt) {
+  document.getElementById('fqAge').value = age;
+  document.getElementById('fqState').value = st;
+  document.getElementById('fqOrder').value = ord;
+  document.getElementById('fqHemo').checked = hemo;
+  document.getElementById('fqNeumo').checked = neumo;
+  document.getElementById('fqFev30').checked = fev30;
+  document.getElementById('fqBcep').checked = bcep;
+  document.getElementById('fqMnt').checked = mnt;
+  updateFqSeq();
+}
+function updateFqSeq() {
+  const age = document.getElementById('fqAge').value;
+  const st = document.getElementById('fqState').value;
+  const ord = document.getElementById('fqOrder').value;
+  const hemo = document.getElementById('fqHemo').checked;
+  const neumo = document.getElementById('fqNeumo').checked;
+  const fev30 = document.getElementById('fqFev30').checked;
+  const bcep = document.getElementById('fqBcep').checked;
+  const mnt = document.getElementById('fqMnt').checked;
+
+  const ktrMap = {
+    lt3: 'Maniobras pasivas lentas (ELPr / vibraciones) evitando PEP (<3 años) y drenaje postural en Trendelenburg. En Chile: inicio precoz de DNasa / NaCl 7% si hay síntomas.',
+    '3to6': 'Introducción de PEP (10–20 cmH₂O si inspira >10–12 mL/kg) + juegos espiratorios controlados y huffing guiado.',
+    child8: 'Técnicas autoadministradas: PEP (superior a HFCWO) u OPEP (10–25 Hz), DA en 3 fases + TEF/huffing y ejercicio aeróbico (≥30 min, 3–4×/sem) previo a KTR.',
+    adol15: 'Autonomía total (combatir adherencia <50%): PEP/OPEP, DA, ELTGOL (>10–12 a) + TEF + ejercicio aeróbico regular y vigilancia PCF (<270 riesgo).',
+    adult22: 'DA, ELTGOL, PEP/OPEP + entrenamiento aeróbico/fuerza (vigilar neumotórax: 16–20% en >18 años y PCF <160 L/min).'
+  };
+  const atbMap = {
+    estable: 'Cultivo bronquial cada 3 meses (o mensual si severo) + mucoactivos (DNasa 2,5 mg/24 h y/o NaCl 7% 4 mL c/12 h).',
+    primo: '🎯 <strong>Erradicación ambulatoria inmediata (&gt;80% éxito, etapa planctónica):</strong> Tobramicina 300 mg c/12 h × 28 d, Aztreonam 75 mg c/8 h × 28 d, o Colistina 1M UI c/12 h × 28 d + Ciprofloxacino VO 20 mg/kg/d × 14 d.',
+    cron: '<strong>Terapia supresora crónica (VEF₁ &lt;70%):</strong> Tobramicina o Aztreonam inhalados en ciclos 28 d ON / 28 d OFF + Azitromicina día por medio (efecto inmunomodulador/anti-biofilm).',
+    exac: '<strong>Exacerbación aguda (NO esperar fiebre ni leucocitosis):</strong> en P. aeruginosa usar doble ATB IV (β-lactámico + aminoglicósido) a dosis <strong>~50% mayores por 14–21 días</strong> e intensificar KTR.'
+  };
+
+  let seqHtml = ord === 'ok'
+    ? '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-xs"><strong>✓ Secuencia validada:</strong> 1° Broncodilatador → 2° Mucoactivo (DNasa / NaCl 7%) → 3° Kinesiología de limpieza (1–3×/día) → 4° Antibiótico inhalado sobre vía limpia.</div>'
+    : (ord === 'bad_atb'
+      ? '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200">🚫 ERROR DE SECUENCIA: el antibiótico inhalado NUNCA va antes de la KTR (el tapón mucoso impide el depósito bronquial y la KTR lo expulsa).</div>'
+      : '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200">🚫 ERROR DE SECUENCIA: tanto la dornasa alfa como el NaCl 7% exigen broncodilatador previo por riesgo de broncoespasmo (&lt;10%).</div>');
+
+  let alerts = [];
+  if (hemo) alerts.push('🚨 <strong>HEMOPTISIS ACTIVA:</strong> suspender inmediatamente TEF, PEP/OPEP, DA y ELTGOL (contraindicación absoluta) y derivar a evaluación médica urgente.');
+  if (neumo) alerts.push('🚨 <strong>NEUMOTÓRAX NO TRATADO:</strong> prohibidos PEP, OPEP, MIE e IPPB. Si colapso ≥10% o disnea → drenaje pleural urgente.');
+  if (fev30 && !bcep) alerts.push('⚠ <strong>Criterios de Kerem cumplidos (VEF₁ &lt;30% + PaO₂ &lt;60):</strong> referir a evaluación de trasplante pulmonar bilateral (mediana de supervivencia 7,5 años).');
+  if (bcep) alerts.push('🚫 <strong>BURKHOLDERIA CENOCEPACIA (Genomovar III):</strong> contraindicación ABSOLUTA para trasplante pulmonar en la mayoría de los centros por alta mortalidad postrasplante.');
+  if (mnt) alerts.push('⚠ <strong>MICOBACTERIAS NO TUBERCULOSAS (MNT):</strong> suspender monoterapia con azitromicina para evitar inducción de resistencia (M. abscessus además contraindica trasplante).');
+
+  document.getElementById('fqSeqOutput').innerHTML = `
+    ${seqHtml}
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-2">
+      <div><strong>Plan KTR sugerido:</strong> ${hemo || neumo ? '<span class="text-rose-600 font-bold">BLOQUEADO por bandera roja activa.</span>' : ktrMap[age]}</div>
+      <div><strong>Manejo Antimicrobiano / Mucoactivo:</strong> ${atbMap[st]}</div>
+      <div class="text-xs text-slate-600 dark:text-slate-400"><strong>Regla de bioseguridad:</strong> mantener siempre distancia ≥1 metro respecto a otros pacientes con FQ.</div>
+    </div>
+    ${alerts.length ? `<div class="p-3.5 rounded-2xl bg-rose-100/80 dark:bg-rose-950/60 border-2 border-rose-300 dark:border-rose-800 text-xs space-y-1.5">${alerts.map(a => `<div>${a}</div>`).join('')}</div>` : ''}
+  `;
+}
+
+// TAB 2: SIMULADOR 2 (EPITELIO VS SUDOR + CLASES CFTR + BIOFILM)
+let selClass = 'II';
+function setCftrClass(c) { selClass = c; updateBioSim(); }
+function updateBioSim() {
+  document.getElementById('cftrClassBtns').innerHTML = Object.keys(APP.cftrClasses).map(k => `<button onclick="setCftrClass('${k}')" class="px-2.5 py-1 rounded-xl text-xs font-bold border transition ${k===selClass ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">Clase ${k}</button>`).join('');
+  const mes = Number(document.getElementById('bioMes').value);
+  const iva = document.getElementById('bioIva').checked;
+  const dnasa = document.getElementById('bioDnasa').checked;
+  const nacl = document.getElementById('bioNacl').checked;
+  const azitro = document.getElementById('bioAzitro').checked;
+  document.getElementById('bioMesTxt').textContent = mes + (mes === 1 ? ' mes' : ' meses');
+
+  const clsObj = APP.cftrClasses[selClass];
+  const ivaWorks = iva && clsObj.iva;
+  const solH = ivaWorks ? 32 : (nacl ? 24 : 11);
+  const biofilm = mes >= 6;
+  const dnaVisible = !dnasa;
+  const sweatCl = ivaWorks ? '~42 mmol/L (↓50%)' : (selClass === 'IV' || selClass === 'V' ? '35–58 mmol/L (Dudoso)' : '≥65–110 mmol/L (FQ)');
+
+  document.getElementById('bioSvg').innerHTML = `
+    <!-- Panel izquierdo: Epitelio Bronquial -->
+    <rect x="10" y="24" width="215" height="145" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="117" y="17" text-anchor="middle" font-size="10" font-weight="900" fill="#0284c7">Epitelio Bronquial (Secreción Cl⁻)</text>
+    <!-- Moco / Biofilm -->
+    <rect x="20" y="34" width="195" height="${biofilm ? 42 : 24}" rx="8" fill="${biofilm ? (azitro ? '#fcd34d' : '#f59e0b') : '#fde68a'}" stroke="#d97706" stroke-width="1.5"/>
+    <text x="117" y="${biofilm ? 54 : 50}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">${biofilm ? (azitro ? 'Biofilm atenuado (Azitro)' : '⚠ Biofilm Alginato (Inerradic.)') : 'P. aeruginosa Planctónica (>80% err.)'}</text>
+    ${dnaVisible ? '<path d="M35 60 Q65 44 95 60 T155 60 T205 60" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="3,2"/>' : ''}
+    <!-- Capa Sol Periciliar -->
+    <rect x="20" y="${120 - solH}" width="195" height="${solH}" fill="#bae6fd" opacity="0.85"/>
+    <text x="117" y="${120 - solH / 2 + 3}" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Capa Sol (${ivaWorks ? 'Restaurada' : (nacl ? 'Hidratada NaCl 7%' : 'Deshidratada')})</text>
+    <!-- Célula epitelial -->
+    <rect x="20" y="120" width="195" height="40" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="117" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">CFTR Clase ${selClass}: ${ivaWorks ? '✓ Canal abierto' : '✗ Bloqueado'}</text>
+    <text x="117" y="153" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">${dnasa ? '✓ DNasa rompe ADN libre' : '⚠ ADN libre → alta viscosidad'}</text>
+
+    <!-- Panel derecho: Glándula Sudorípara -->
+    <rect x="238" y="24" width="212" height="145" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="344" y="17" text-anchor="middle" font-size="10" font-weight="900" fill="#7c3aed">Glándula Sudorípara (Reabsorción Cl⁻)</text>
+    <rect x="255" y="42" width="178" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="344" y="61" text-anchor="middle" font-size="10" font-weight="900" fill="#4c1d95">Lumen del Sudor</text>
+    <text x="344" y="77" text-anchor="middle" font-size="10" font-weight="900" fill="${ivaWorks ? '#059669' : '#e11d48'}">Cl⁻: ${sweatCl}</text>
+    <rect x="255" y="102" width="178" height="54" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="344" y="124" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">${ivaWorks ? '↑ Reabsorción Cl⁻ parcial' : '✗ Sin reabsorción Cl⁻ ni Na⁺'}</text>
+    <text x="344" y="142" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Mecanismo INVERSO al bronquio</text>
+  `;
+
+  const box = document.getElementById('bioDetailBox');
+  box.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${ivaWorks ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'}`;
+  box.innerHTML = `
+    <div class="font-extrabold">${clsObj.name} (${clsObj.mut})</div>
+    <div>${clsObj.defect}</div>
+    <div><strong>Respuesta terapéutica:</strong> ${iva ? (ivaWorks ? '✓ Ivacaftor potencia la apertura del canal en membrana (+12% VEF₁ y ↓50% Cl⁻ en sudor en G551D).' : '✗ Ivacaftor en monoterapia NO basta para Clase ' + selClass + ' (en Clase II F508del requiere corrector lumacaftor + ivacaftor).') : clsObj.fen}</div>
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.5 Fibrosis Quística</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateFqSeq();
+updateBioSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
