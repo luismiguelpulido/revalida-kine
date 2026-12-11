@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1.1 Estructura y Función del Aparato Respiratorio — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition"></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CABECERA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.1</span>
+        <span>Área 3 • Cuidados Respiratorios</span>
+        <span>•</span>
+        <span>11 fuentes integradas</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Conceptos básicos de estructura y función del aparato respiratorio</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        El aparato respiratorio garantiza la hematosis integrando ventilación, difusión y perfusión en la unidad acinar. Combina vías de conducción, barrera alveolocapilar ultradelgada, doble circulación vascular y espacio pleural, sumando funciones no respiratorias vitales (equilibrio ácido-base, fonación, defensa inmuno-mecánica y metabolismo endotelial).
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Generaciones (Weibel)</div>
+          <div class="text-lg sm:text-xl font-black mt-0.5">23 (0–16 / 17–23)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">~150 mL conducción • 2,5–3 L resp.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Membrana alveolocapilar</div>
+          <div class="text-lg sm:text-xl font-black mt-0.5">0,2–0,3 μm</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Equilibra PO₂ en 1/3 de 0,75 s</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">PAP media</div>
+          <div class="text-lg sm:text-xl font-black mt-0.5">15 mmHg (25/8)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Gradiente 10 mmHg • R ~1/10 sistémica</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Espacio pleural</div>
+          <div class="text-lg sm:text-xl font-black mt-0.5">7–14 mL / −5 cmH₂O</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Recambio 15 mL/día • capa 7–20 μm</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('arquitectura')" id="tab-arquitectura" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Arquitectura Clicable</button>
+      <button onclick="switchTab('laboratorio')" id="tab-laboratorio" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Poiseuille • Dalton • West • ECA)</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica, KTR, CIF y Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (9 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: ARQUITECTURA CLICABLE ==================== -->
+    <section id="panel-arquitectura" class="tab-panel fade-in space-y-6">
+      <!-- DIAGRAMA 1: 6 CAPAS MEMBRANA ALVEOLOCAPILAR -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Microarquitectura • Ley de Fick</span>
+            <h2 class="text-lg font-extrabold">Toca cada una de las 6 capas de la membrana alveolocapilar</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold border border-rose-200 dark:border-rose-800">50–100 m² • 300–500M alvéolos</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 760 190" class="w-full min-w-[540px] h-auto" id="membraneSvg"></svg>
+        </div>
+        <div id="layerInfoBox" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm"></div>
+      </div>
+
+      <!-- DIAGRAMA 2: MODELO DE WEIBEL Y COMPARTIMENTOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Árbol Bronquial, Pleura y Control Neural</span>
+          <h2 class="text-lg font-extrabold">Explora los 6 compartimentos morfofuncionales</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-2" id="compButtons"></div>
+          <div class="lg:col-span-7 p-5 rounded-2xl border-2" id="compDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-laboratorio" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: LEY DE POISEUILLE VISUAL -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Flujo Laminar (R ∝ 1/r⁴)</span>
+            <h2 class="text-lg font-extrabold">Efecto del estrechamiento bronquial sobre la resistencia</h2>
+          </div>
+          <code class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">R = 8ηL / πr⁴</code>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-5 flex flex-col items-center bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 200 170" class="w-44 h-40">
+              <circle cx="100" cy="82" r="68" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+              <circle id="poisLumen" cx="100" cy="82" r="56" fill="#0ea5e9" stroke="#0369a1" stroke-width="2"/>
+              <text id="poisSvgLabel" x="100" y="86" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">100%</text>
+              <text x="100" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Corte transversal bronquial</text>
+            </svg>
+          </div>
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>Radio interno efectivo:</span>
+                <span id="poisRadiusTxt" class="font-mono text-sky-600 dark:text-sky-400">100%</span>
+              </div>
+              <input id="poisSlider" type="range" min="35" max="100" value="100" oninput="updatePoiseuille()" class="w-full accent-sky-600 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>35% (Estenosis severa)</span>
+                <span class="font-bold text-rose-600">50% (R × 16)</span>
+                <span>100% (Normal)</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="text-[11px] font-bold uppercase text-slate-500">Resistencia relativa</div>
+                <div id="poisFactor" class="text-2xl font-black text-sky-700 dark:text-sky-400 font-mono">1,0×</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="text-[11px] font-bold uppercase text-slate-500">Impacto clínico</div>
+                <div id="poisStatus" class="text-xs font-bold mt-1 text-emerald-700 dark:text-emerald-400">Flujo laminar de baja carga</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">En adultos, el 80% de la resistencia reside en vías &gt;2 mm («zona silenciosa» distal = 20%); en niños &lt;5 años la vía distal aporta hasta el 50% (y la nariz hasta 80% en RN).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: ZONAS DE WEST + GRADIENTE PLEURAL -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Gravedad, Presión Pleural y Perfusión</span>
+          <h2 class="text-lg font-extrabold">Toca cada Zona de West en el pulmón bípedo</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3 border border-slate-200 dark:border-slate-700">
+            <svg viewBox="0 0 280 250" class="w-full h-auto">
+              <!-- Vértice / Zona 1 -->
+              <g class="svg-part" onclick="selectWestZone(1)">
+                <path d="M90 20 Q140 8 190 20 L212 88 L68 88 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                <text x="140" y="52" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">ZONA 1 (Vértice)</text>
+                <text x="140" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Ppl −10 cmH₂O • V̇/Q̇ ~3,0</text>
+              </g>
+              <!-- Medio / Zona 2 -->
+              <g class="svg-part" onclick="selectWestZone(2)">
+                <path d="M68 92 L212 92 L232 162 L48 162 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                <text x="140" y="124" text-anchor="middle" font-size="13" font-weight="900" fill="#075985">ZONA 2 (Media)</text>
+                <text x="140" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Efecto cascada • Pa &gt; PA &gt; Pv</text>
+              </g>
+              <!-- Base / Zona 3 -->
+              <g class="svg-part" onclick="selectWestZone(3)">
+                <path d="M48 166 L232 166 L246 232 Q140 220 34 232 Z" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+                <text x="140" y="196" text-anchor="middle" font-size="13" font-weight="900" fill="#881337">ZONA 3 (Base)</text>
+                <text x="140" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Ppl −2,5 cmH₂O • V̇/Q̇ ~0,6</text>
+              </g>
+            </svg>
+          </div>
+          <div class="md:col-span-7 space-y-4">
+            <div id="westZoneCard" class="p-4 rounded-2xl border-2 text-sm space-y-2"></div>
+            <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+              <div><strong>Vasoconstricción Pulmonar Hipóxica (VPH):</strong> si <code>PAO₂ &lt; 70 mmHg</code>, las arteriolas se contraen (canales K⁺ y entrada Ca²⁺) desviando sangre a zonas mejor ventiladas.</div>
+              <div><strong>Shunt anatómico fisiológico (2–4% GC):</strong> drenaje de venas bronquiales a venas pulmonares + venas de Tebesio.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 3: GAS ALVEOLAR + METABOLISMO ENDOTELIAL -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Calculadora Gas Alveolar -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Simulador Visual 3 • Gas Alveolar</span>
+            <h2 class="text-lg font-extrabold">Ecuación del Gas Alveolar (37 °C)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setGasPreset(760,21,40)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Nivel del mar</button>
+            <button onclick="setGasPreset(247,21,20)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Everest (247)</button>
+            <button onclick="setGasPreset(760,50,55)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Hipoventilación + O₂ 50%</button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between font-bold"><span>Presión barométrica (PB)</span><span id="gPbTxt" class="font-mono">760 mmHg</span></div>
+              <input id="gPb" type="range" min="240" max="780" value="760" oninput="updateGas()" class="w-full accent-sky-600"/>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>FiO₂ (%)</span><span id="gFio2Txt" class="font-mono">21%</span></div>
+              <input id="gFio2" type="range" min="21" max="100" value="21" oninput="updateGas()" class="w-full accent-emerald-600"/>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>PaCO₂ (R = 0,8)</span><span id="gCo2Txt" class="font-mono">40 mmHg</span></div>
+              <input id="gCo2" type="range" min="15" max="80" value="40" oninput="updateGas()" class="w-full accent-rose-600"/>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] font-bold uppercase text-slate-500">PIO₂ húmeda</div>
+              <div id="gPio2" class="text-xl font-black font-mono text-sky-700 dark:text-sky-400">149 mmHg</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] font-bold uppercase text-slate-500">PAO₂ estimada</div>
+              <div id="gPao2" class="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">99 mmHg</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">DA-aO₂ normal: 5–10 mmHg en jóvenes (hasta 20 mmHg con la edad). V̇A = (VT − VD) × FR = (500 − 150) × FR.</div>
+        </div>
+
+        <!-- Filtro Metabólico Endotelial -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Filtro Endotelial • Pregunta Clásica</span>
+            <h2 class="text-lg font-extrabold">Metabolismo Pulmonar de Sustancias Bioactivas</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="eca-act" onclick="setEcaFilter('act')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">Activada (ECA)</button>
+            <button id="eca-inact" onclick="setEcaFilter('inact')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">Inactivadas</button>
+            <button id="eca-none" onclick="setEcaFilter('none')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">Sin alteración</button>
+          </div>
+          <div id="ecaList" class="space-y-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLÍNICA, KTR, CIF Y CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación Clínica y Funcional</h3>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            <li>• <strong>PaCO₂ y DA-aO₂:</strong> PaCO₂ refleja ventilación alveolar (&lt;40 hiperventilación, &gt;40 hipoventilación); DA-aO₂ diferencia hipoventilación pura (normal) de V̇/Q̇, difusión o shunt (elevada).</li>
+            <li>• <strong>DLCO y volúmenes estáticos:</strong> DLCO usa CO (limitado por difusión) para medir membrana. CRF, VR y CPT requieren dilución de helio (subestima si hay gas atrapado) o pletismografía (ley de Boyle).</li>
+            <li>• <strong>Auscultación e imagen:</strong> en decúbito lateral, el pulmón infralateral se desinsufla y amplifica ruidos 3–4× (crujidos periféricos). En Rx, la cisura menor derecha se ve en frontal y lateral; las mayores en lateral.</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">⚡ Criterios Kinesiológicos (Flujos y Decúbitos)</h3>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            <li>• <strong>Inspiración lenta + pausa 5 s:</strong> iguala constantes de tiempo (R × C) en espacios periféricos colocando la zona afectada en <strong>supralateral</strong>.</li>
+            <li>• <strong>Espiración lenta (ELTGOL/ELPr):</strong> optimiza desinsuflación, transporte mucociliar y migración de surfactante en vías medias/distales colocando el pulmón objetivo en <strong>infralateral</strong>. Espiración forzada y tos actúan proximalmente en el EPP.</li>
+            <li>• <strong>Transporte mucociliar y PEEP:</strong> se potencia con ejercicio, hidratación, vibraciones, tos y β₂-agonistas (antibióticos y corticoides no modifican el batido ciliar). PEEP/CPAP eleva CRF; prono libera bases («pulmón esponja»).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-2.5">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Vulnerabilidades</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900">
+            <strong class="text-rose-700 dark:text-rose-400 block mb-1">Toracocentesis insegura</strong>
+            No extraer &gt;1.000 mL sin monitorizar Ppl ni bajar de −20 cmH₂O por riesgo de edema pulmonar ex-vacuo.
+          </div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900">
+            <strong class="text-rose-700 dark:text-rose-400 block mb-1">TEF en &lt;24 meses y FQ</strong>
+            Colapso traqueobronquial y atrapamiento aéreo en &lt;24 m; en fibrosis quística diferir espiración forzada hasta tráquea superior.
+          </div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900">
+            <strong class="text-rose-700 dark:text-rose-400 block mb-1">Insuficiencia por estrés capilar</strong>
+            Presión en cuña &gt;18 mmHg o sobredistensión lesionan la membrana (0,3 μm), inhiben surfactante y generan atelectrauma.
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800">
+            <span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span>
+            <p class="text-slate-700 dark:text-slate-300 mt-1">Aumento de Raw, pérdida de surfactante/atelectasia, engrosamiento de membrana, desbalance V̇/Q̇ o disrupción pleural → hipoxemia, hipercapnia y menor distensibilidad o flujos.</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800">
+            <span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span>
+            <p class="text-slate-700 dark:text-slate-300 mt-1">Disnea de esfuerzo (receptores J o V̇/Q̇), intolerancia al ejercicio por tránsito capilar &lt;0,25 s en trastornos de difusión, dificultad para aclarar secreciones y fatiga precoz.</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800">
+            <span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span>
+            <p class="text-slate-700 dark:text-slate-300 mt-1">Restricción en actividades escolares, deportivas y recreativas en niños con secuelas de daño pulmonar temprano (displasia broncopulmonar) o enfermedad crónica de vía aérea.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (3 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EXAMEN ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico — Punto 3.1.1 (9 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/9 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="quiz-data" type="application/json">[{"q": "En el modelo dicotómico de Weibel, ¿a partir de qué generación bronquial aparecen los primeros alvéolos y la difusión pasa a ser el mecanismo dominante de transporte gaseoso?", "options": ["Generación 10 (bronquiolos terminales).", "Generación 17 (bronquiolos respiratorios, zona de transición).", "Generación 5 (bronquios segmentarios).", "Generación 23 (exclusivamente en sacos alveolares)."], "correct": 1, "exp": "Las generaciones 0–16 corresponden a la zona de conducción (sin alvéolos, transporte por convección), mientras que las generaciones 17–19 son los bronquiolos respiratorios donde brotan los primeros alvéolos y el enorme aumento del área transversal hace predominar la difusión."}, {"q": "¿Qué sustancia vasoactiva es ACTIVADA biológicamente a una forma más potente al atravesar el endotelio capilar pulmonar?", "options": ["Bradicinina.", "Serotonina (5-HT).", "Angiotensina I.", "Prostaglandina E2."], "correct": 2, "exp": "La enzima convertidora de angiotensina (ECA) ubicada en el endotelio capilar pulmonar convierte angiotensina I en angiotensina II (hasta 50 veces más activa), mientras inactiva bradicinina (hasta 80%), serotonina y prostaglandinas E2/F2α."}, {"q": "Según los estudios tomográficos dinámicos recientes en población pediátrica (Wani et al.), ¿cuál es la verdadera morfología y zona más estrecha de la vía aérea superior en niños?", "options": ["Forma cónica en embudo con estrechez máxima en el cartílago cricoides.", "Forma cilíndrica con el diámetro transverso más estrecho en la región subglótica.", "Forma piramidal con estrechez máxima en la carina traqueal.", "Forma cónica invertida con estrechez máxima en la epiglotis."], "correct": 1, "exp": "Frente a la descripción clásica basada en moldes cadavéricos, Wani et al. demostraron por TC en ventilación espontánea que la región más estrecha es la subglotis (7,5 ± 1,6 mm vs. 8,3 ± 1,5 mm en cricoides) con morfología más cilíndrica."}, {"q": "¿Cuál es el gradiente hidrostático vertical fisiológico de la presión intrapleural desde el vértice hasta la base pulmonar en posición bípeda?", "options": ["0,25 cmH₂O por cada centímetro de altura (vértice más negativo que la base).", "1,0 cmH₂O por cada centímetro de altura (base más negativa que el vértice).", "Es completamente uniforme (−5 cmH₂O) en todo el pulmón por la ley de Pascal.", "2,5 cmH₂O por cada centímetro de altura exclusivamente en decúbito supino."], "correct": 0, "exp": "El peso pulmonar genera un gradiente de ~0,25 cmH₂O/cm, haciendo al vértice (−10 cmH₂O) más negativo que la base (−2,5 cmH₂O), por lo que los alvéolos basales están menos distendidos en reposo y ventilan más en inspiración."}, {"q": "¿Cuál de las siguientes afirmaciones sobre el desarrollo alveolar (neoalveolarización) está respaldada por estudios con RM de Helio-3 y estereología?", "options": ["El número definitivo de alvéolos se completa al nacimiento (semana 38).", "La formación de nuevos alvéolos cesa estrictamente a los 2 años de edad.", "La neoalveolarización continúa activamente hasta la adolescencia e incluso los 21 años.", "Los poros de Köhn están completamente desarrollados desde la semana 28 gestacional."], "correct": 2, "exp": "Narayanan et al. (RM Helio-3 en sujetos de 7–21 años) y Herring et al. (estereología hasta 15 años) demostraron formación activa de nuevos alvéolos hasta la adolescencia y los 21 años."}, {"q": "Según la ley de Poiseuille para flujo laminar (R = 8ηL / πr⁴), si el radio interno de una vía aérea se reduce a la mitad, ¿cuánto aumenta la resistencia al flujo?", "options": ["2 veces.", "4 veces.", "8 veces.", "16 veces."], "correct": 3, "exp": "Como la resistencia es inversamente proporcional a la cuarta potencia del radio (1/r⁴), reducir el radio a la mitad (1/2) multiplica la resistencia por 2⁴ = 16 veces."}, {"q": "Durante una toracocentesis terapéutica, ¿qué precaución de seguridad debe respetarse para evitar edema pulmonar ex-vacuo?", "options": ["No extraer más de 1.000 mL sin monitorizar presión intrapleural, evitando que descienda bajo −20 cmH₂O.", "Mantener presión intrapleural positiva sobre +15 cmH₂O durante todo el procedimiento.", "Aplicar técnicas de espiración forzada inmediatamente antes de la punción.", "Extraer siempre al menos 2.500 mL para normalizar el gradiente vertical pleural."], "correct": 0, "exp": "En toracocentesis terapéutica no se debe extraer más de 1.000 mL sin monitorizar presión intrapleural, evitando descensos bajo −20 cmH₂O por riesgo de edema pulmonar ex-vacuo."}, {"q": "¿Qué desencadena la vasoconstricción pulmonar hipóxica (VPH) en las arteriolas pulmonares y cuál es su finalidad fisiológica?", "options": ["Hipercapnia arterial >50 mmHg; aumenta el shunt anatómico bronquial.", "Hipoxia alveolar (PAO₂ < 70 mmHg); deriva el flujo sanguíneo hacia zonas mejor ventiladas.", "Aumento de la presión pleural sobre −2 cmH₂O; abre la Zona 1 de West.", "Activación de receptores J por edema intersticial; dilata los capilares alveolares."], "correct": 1, "exp": "Ante hipoxia alveolar (PAO₂ < 70 mmHg), las arteriolas pulmonares se contraen (vía canales de K⁺ y entrada de Ca²⁺) para desviar la sangre hacia unidades mejor ventiladas y preservar la relación V̇/Q̇."}, {"q": "En kinesiología respiratoria basada en la arquitectura broncopulmonar, ¿qué posicionamiento y tipo de flujo optimizan las técnicas de espiración lenta (ELTGOL/ELPr) frente a las inspiraciones lentas con pausa?", "options": ["Espiración lenta con pulmón objetivo en infralateral; inspiración lenta con pausa (5 s) con zona afectada en supralateral.", "Espiración lenta en supralateral; inspiración lenta sin pausa en infralateral.", "Espiración forzada precoz en fibrosis quística y lactantes <24 meses para reclutar poros de Köhn.", "Ambas técnicas actúan exclusivamente en la tráquea y vía aérea extratorácica."], "correct": 0, "exp": "Las inspiraciones lentas con pausa teleinspiratoria de 5 s igualan constantes de tiempo (R × C) en periferia colocando la zona afectada en supralateral; las espiraciones lentas (ELTGOL/ELPr) optimizan desinsuflación y transporte mucociliar en el pulmón infralateral."}]</script>
+<script>
+const TOPIC_ID = '3.1.1';
+const TOPIC_TITLE = 'Conceptos básicos de estructura y función del aparato respiratorio';
+const AREA_ID = 'a3';
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false, targetDate: '2027-05-15', showHorizon: true, decayDays: 14, layoutMode: 'list' },
+        updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['arquitectura', 'laboratorio', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: 6 CAPAS MEMBRANA
+const LAYERS = [
+  { name: '1. Capa de surfactante (DPPC)', short: 'Surfactante', fill: '#fef3c7', stroke: '#d97706', desc: 'Sintetizado por neumocitos tipo II (cuerpos lamelares). Reduce la tensión superficial aire-líquido (Ley de Laplace: P = 2T/r), eleva distensibilidad, evita colapso espiratorio y previene trasudación intersticial.' },
+  { name: '2. Epitelio alveolar (Neumocito I)', short: 'Epitelio I', fill: '#e0f2fe', stroke: '#0284c7', desc: 'Células planas (0,1–0,5 μm) que cubren el 90–95% de la superficie alveolar y ejecutan el intercambio gaseoso. Si se dañan, los neumocitos tipo II proliferan para repararlas.' },
+  { name: '3. Intersticio pulmonar', short: 'Intersticio', fill: '#f1f5f9', stroke: '#64748b', desc: 'Espacio mínimo en la cara delgada (membrana basal fusionada) con drenaje linfático que mantiene el alvéolo seco. Su engrosamiento por fibrosis o edema lentifica la difusión (Ley de Fick).' },
+  { name: '4. Endotelio capilar pulmonar', short: 'Endotelio', fill: '#ffe4e6', stroke: '#e11d48', desc: 'Reviste los ~280 billones de capilares (7–10 μm de diámetro, 85% de la pared alveolar). Metabólicamente muy activo: contiene ECA (activa Ang I→II e inactiva bradicinina).' },
+  { name: '5. Plasma sanguíneo', short: 'Plasma', fill: '#fff1f2', stroke: '#fb7185', desc: 'Fase líquida capilar donde el O₂ difunde disuelto según su gradiente de presión parcial antes de ingresar al eritrocito.' },
+  { name: '6. Membrana del hematíe → Hb', short: 'Hematíe', fill: '#fecdd3', stroke: '#be123c', desc: 'Última barrera antes de unirse a la hemoglobina. En reposo el hematíe tarda 0,75 s en el capilar y equilibra PO₂ en el primer tercio (0,25 s).' }
+];
+let activeLayer = 0;
+function renderMembrane() {
+  const svg = document.getElementById('membraneSvg');
+  svg.innerHTML = `
+    <rect x="8" y="16" width="96" height="126" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="56" y="72" text-anchor="middle" font-size="12" font-weight="900" fill="#0c4a6e">AIRE</text>
+    <text x="56" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">ALVEOLAR</text>
+    <text x="56" y="110" text-anchor="middle" font-size="9.5" fill="#0284c7">PAO₂ ~100</text>
+    ${LAYERS.map((l, i) => {
+      const x = 118 + i * 104;
+      const sel = i === activeLayer;
+      return `
+        <g class="svg-part" onclick="activeLayer=${i}; renderMembrane();">
+          <rect x="${x}" y="${sel ? 10 : 20}" width="94" height="${sel ? 138 : 118}" rx="10" fill="${l.fill}" stroke="${l.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <circle cx="${x + 47}" cy="44" r="12" fill="${l.stroke}"/>
+          <text x="${x + 47}" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${i + 1}</text>
+          <text x="${x + 47}" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${l.short}</text>
+        </g>`;
+    }).join('')}
+    <line x1="90" y1="166" x2="725" y2="166" stroke="#e11d48" stroke-width="3"/>
+    <polygon points="725,160 740,166 725,172" fill="#e11d48"/>
+    <text x="415" y="183" text-anchor="middle" font-size="11" font-weight="800" fill="#e11d48">Difusión pasiva de O₂ (Ley de Fick) • Cara delgada 0,2–0,3 μm</text>
+  `;
+  const l = LAYERS[activeLayer];
+  document.getElementById('layerInfoBox').innerHTML = `<div class="font-extrabold text-base mb-1">${l.name}</div><p class="text-slate-700 dark:text-slate-300 leading-relaxed">${l.desc}</p>`;
+}
+
+// TAB 1: COMPARTIMENTOS
+const COMPS = [
+  { id: 'vas', label: '1. Vía aérea superior y pediatría (Wani et al.)', style: 'border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30', title: 'Vía Aérea Superior: Clásico vs. Tomografía Dinámica', bullets: [
+    'El cartílago cricoides separa vía aérea alta y baja; funcionalmente se divide en extratorácica e intratorácica.',
+    'La nariz (a 90° respecto a tráquea) calienta, humecta (47 mmHg a 37 °C) y filtra partículas ≥11 μm. Aporta 50% de resistencia en adultos y hasta 80% en RN.',
+    'Wani et al. (TC en ventilación espontánea): en niños la zona más estrecha es la subglotis (7,5 ± 1,6 mm vs. 8,3 ± 1,5 mm en cricoides) con morfología más cilíndrica, cuestionando el modelo cónico cadavérico.'
+  ]},
+  { id: 'weibel', label: '2. Weibel (0–16 vs. 17–23) e Histología', style: 'border-blue-300 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/30', title: 'Conducción, Transición, Respiratoria y Epitelio', bullets: [
+    'Conducción (0–16): tráquea (10–11 cm, Ø 2 cm, anillos en C) hasta bronquiolos terminales (~150 mL, espacio muerto anatómico, convección).',
+    'Transición (17–19, bronquiolos respiratorios) y Respiratoria (20–23, conductos/sacos; 2,5–3 L): área transversal masiva → predomina la difusión.',
+    'Histología: cartílago desaparece en bronquiolos, predomina músculo liso helicoidal. Epitelio pasa de pseudoestratificado ciliado (~200 cilios/célula, 8–20 Hz, 21 mm/min) a cuboidal (células de Clara) y escamoso alveolar.'
+  ]},
+  { id: 'acino', label: '3. Unidades periféricas, Colateralidad y Neoalveolarización', style: 'border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30', title: 'Lobulillo, Acino, Canales Colaterales y Crecimiento hasta los 21 años', bullets: [
+    'Unidades: lobulillo primario (bronquiolo respiratorio), acino (distal a bronquiolo terminal) y lobulillo secundario (1–2,5 cm con tabiques y linfáticos).',
+    'Ventilación colateral: poros de Köhn (~3 μm), canales de Lambert (~30 μm) y Martin. Escasos/ausentes en lactantes (aparecen 3–4 años o apertura 6–8 años), predisponiendo a atelectasias.',
+    'Neoalveolarización: RM con Helio-3 (Narayanan et al.) y estereología (Herring et al.) demuestran formación activa de alvéolos hasta la adolescencia y los 21 años.'
+  ]},
+  { id: 'pleura', label: '4. Segmentación y Espacio Pleural', style: 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30', title: 'Cisuras, Inervación Pleural y Gradiente Vertical', bullets: [
+    'Fisura oblicua bilateral y cisura horizontal solo derecha (4° cartílago costal) → 3 lóbulos derechos y 2 izquierdos. Bronquio fuente derecho más corto, ancho y vertical (mayor riesgo de aspiración).',
+    'Pleura visceral: 5× más gruesa en tejido submesotelial, inervación autónoma indolora. Pleura parietal: inervada por intercostales y frénico («puntada de costado» y dolor referido al hombro).',
+    'Ppl de reposo −5 cmH₂O con gradiente vertical de 0,25 cmH₂O/cm (vértice −10 vs. base −2,5 cmH₂O en bípedo) → mayor distensibilidad y ventilación basal.'
+  ]},
+  { id: 'control', label: '5. Control Neural y Receptores Vagales', style: 'border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30', title: 'Centro Bulbar, Quimiorreceptores y Receptores J', bullets: [
+    'Ritmo basal en bulbo (complejo pre-Bötzinger; grupos dorsal inspiratorio y ventral espiratorio).',
+    'Quimiorreceptores centrales (superficie ventral bulbar): regulan minuto a minuto vía pH del LCR (PaCO₂; subir de 40 a 50 mmHg eleva ventilación a 30 L/min). Periféricos (IX y X): responden a PaO₂ < 60 mmHg.',
+    'Reflejos vagales: distensión (Hering-Breuer en RN/grandes volúmenes), irritación (tos, broncoconstricción, polipnea) y receptores J yuxtacapilares (fibras C ante edema intersticial → taquipnea y disnea).'
+  ]},
+  { id: 'defensa', label: '6. Depósito de Partículas y Defensa', style: 'border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30', title: 'Filtración de ~10.000 L de aire/día', bullets: [
+    'Impactación inercial: ≥11 μm en nasofaringe; 3,3–4,7 μm en tráquea/bronquios. Sedimentación/difusión: 0,65–1,1 μm en alvéolos.',
+    'Transporte mucociliar elimina 90% del moco cada 24 h (contiene IgA secretora, lisozima, lactoferrina y mucinas).',
+    'Alvéolos: macrófagos alveolares, inmunidad adaptativa (IgG1/IgG3 opsonizantes) y células dendríticas tolerogénicas.'
+  ]}
+];
+let activeComp = 'vas';
+function renderComps() {
+  document.getElementById('compButtons').innerHTML = COMPS.map(c => `
+    <button onclick="activeComp='${c.id}'; renderComps();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${c.id===activeComp ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100'}">${c.label}</button>
+  `).join('');
+  const c = COMPS.find(x => x.id === activeComp);
+  const d = document.getElementById('compDetail');
+  d.className = `lg:col-span-7 p-5 rounded-2xl border-2 space-y-3 ${c.style}`;
+  d.innerHTML = `<h3 class="text-lg font-extrabold">${c.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${c.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: POISEUILLE
+function updatePoiseuille() {
+  const pct = Number(document.getElementById('poisSlider').value);
+  const ratio = pct / 100;
+  const factor = (1 / Math.pow(ratio, 4)).toFixed(1).replace('.', ',');
+  document.getElementById('poisRadiusTxt').textContent = pct + '%';
+  document.getElementById('poisSvgLabel').textContent = pct + '%';
+  const r = Math.max(14, Math.round(56 * ratio));
+  const lumen = document.getElementById('poisLumen');
+  lumen.setAttribute('r', r);
+  lumen.setAttribute('fill', pct <= 55 ? '#e11d48' : (pct <= 75 ? '#f59e0b' : '#0ea5e9'));
+  document.getElementById('poisFactor').textContent = factor + '×';
+  const st = document.getElementById('poisStatus');
+  if (pct >= 85) { st.textContent = 'Flujo laminar de baja carga'; st.className = 'text-xs font-bold mt-1 text-emerald-700 dark:text-emerald-400'; }
+  else if (pct >= 65) { st.textContent = 'Aumento notable del trabajo resistivo'; st.className = 'text-xs font-bold mt-1 text-amber-700 dark:text-amber-400'; }
+  else { st.textContent = 'Disparo exponencial (R ≥ 5× a 66×) — riesgo crítico en lactantes'; st.className = 'text-xs font-bold mt-1 text-rose-700 dark:text-rose-400'; }
+}
+
+// TAB 2: ZONAS DE WEST
+const WEST_ZONES = {
+  1: { cls: 'border-amber-300 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/30', title: 'Zona 1 (PA > Pa > Pv) — Ausente en condiciones normales', text: 'La presión alveolar supera a la arterial y venosa colapsando capilares (espacio muerto alveolar). Puede aparecer ante hemorragia/hipotensión o presión positiva alveolar alta (PEEP excesiva). En el vértice normal: Ppl −10 cmH₂O y V̇/Q̇ ~3,0.' },
+  2: { cls: 'border-sky-300 dark:border-sky-800 bg-sky-50/50 dark:bg-sky-950/30', title: 'Zona 2 (Pa > PA > Pv) — Región media pulmonar', text: 'El flujo sanguíneo depende del gradiente entre presión arterial y presión alveolar (Pa − PA), funcionando como efecto cascada / resistor de Starling. La resistencia vascular pulmonar total es mínima a volumen de CRF.' },
+  3: { cls: 'border-rose-300 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-950/30', title: 'Zona 3 (Pa > Pv > PA) — Bases pulmonares', text: 'Los capilares permanecen continuamente distendidos y el flujo depende del gradiente arterio-venoso (Pa − Pv). En la base bípeda: Ppl −2,5 cmH₂O (alvéolos menos distendidos en reposo → mayor ventilación y perfusión; V̇/Q̇ ~0,6).' }
+};
+function selectWestZone(z) {
+  const d = WEST_ZONES[z];
+  const card = document.getElementById('westZoneCard');
+  card.className = `p-4 rounded-2xl border-2 text-sm space-y-1.5 ${d.cls}`;
+  card.innerHTML = `<div class="font-extrabold">${d.title}</div><p class="text-slate-700 dark:text-slate-300 leading-relaxed">${d.text}</p>`;
+}
+
+// TAB 2: GAS ALVEOLAR
+function setGasPreset(pb, fio2, co2) {
+  document.getElementById('gPb').value = pb;
+  document.getElementById('gFio2').value = fio2;
+  document.getElementById('gCo2').value = co2;
+  updateGas();
+}
+function updateGas() {
+  const pb = Number(document.getElementById('gPb').value);
+  const fio2 = Number(document.getElementById('gFio2').value);
+  const co2 = Number(document.getElementById('gCo2').value);
+  document.getElementById('gPbTxt').textContent = pb + ' mmHg';
+  document.getElementById('gFio2Txt').textContent = fio2 + '%';
+  document.getElementById('gCo2Txt').textContent = co2 + ' mmHg';
+  const pio2 = (fio2 / 100) * (pb - 47);
+  const pao2 = Math.max(0, pio2 - (co2 / 0.8));
+  document.getElementById('gPio2').textContent = pio2.toFixed(0) + ' mmHg';
+  document.getElementById('gPao2').textContent = pao2.toFixed(0) + ' mmHg';
+}
+
+// TAB 2: ECA
+const ECA_DATA = {
+  act: [{ name: 'Angiotensina I → Angiotensina II', note: 'Única activación biológica conocida en el endotelio pulmonar (mediada por ECA; vasoconstrictor hasta 50× más potente).' }],
+  inact: [
+    { name: 'Bradicinina', note: 'Inactivada hasta un 80% por la misma ECA.' },
+    { name: 'Serotonina (5-HT)', note: 'Captación e inactivación casi total.' },
+    { name: 'Noradrenalina', note: 'Inactivada hasta un 30%.' },
+    { name: 'Prostaglandinas E2, F2α y Leucotrienos', note: 'Inactivados al cruzar el lecho capilar.' }
+  ],
+  none: [
+    { name: 'Adrenalina y Dopamina', note: 'Atraviesan el pulmón sin alterarse.' },
+    { name: 'Angiotensina II y Vasopresina', note: 'Sin modificación en el endotelio pulmonar.' },
+    { name: 'Prostaciclina (PGI2)', note: 'No es inactivada por el pulmón.' }
+  ]
+};
+function setEcaFilter(key) {
+  ['act', 'inact', 'none'].forEach(k => {
+    document.getElementById('eca-' + k).className = k === key
+      ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-600 text-white shadow-sm'
+      : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+  });
+  document.getElementById('ecaList').innerHTML = ECA_DATA[key].map(x => `
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <div class="font-bold">${x.name}</div>
+      <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${x.note}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 3: CASOS
+const CASES = [
+  { q: 'Paciente con fibrosis pulmonar intersticial mantiene PaO₂ aceptable en reposo, pero desatura gravemente al caminar. ¿Qué componente de la ley de Fick falla, por qué el ejercicio desencadena hipoxemia y por qué la PaCO₂ suele permanecer normal o baja?', hint: 'Compara el tiempo de tránsito capilar en reposo (0,75 s) vs. ejercicio (0,25 s) y la difusibilidad del CO₂.', a: 'Aumenta el grosor (G) de la membrana alveolocapilar (normal 0,2–0,3 μm). En reposo los 0,75 s permiten equilibrar el O₂ (normalmente basta 0,25 s); en ejercicio el mayor GC acorta el tránsito a ~0,25 s impidiendo el equilibrio completo. La PaCO₂ no sube porque el CO₂ es 20–25 veces más difusible que el O₂ (y puede caer si la hipoxemia estimula quimiorreceptores periféricos).' },
+  { q: 'Lactante de 3 meses con obstrucción nasal e inflamación bronquiolar leve evoluciona rápido con tiraje costal y atelectasia basal. ¿Por qué un descenso pequeño del radio (0,5 mm) y la congestión nasal tienen un impacto mecánico tan desproporcionado?', hint: 'Aplica resistencia nasal en RN, Poiseuille (1/r⁴) y canales de ventilación colateral.', a: '1) La nariz aporta hasta 80% de la resistencia total en RN/lactantes (respiradores nasales preferentes); 2) por Poiseuille, perder 0,5 mm en un bronquio infantil de 2 mm multiplica la resistencia 3,2× (vs. 1,7× en adulto de 4 mm) y en <5 años la vía distal aporta 50% de la resistencia; 3) la escasez/ausencia de poros de Köhn y canales de Lambert impide reairear el parénquima distal, facilitando atelectasias.' },
+  { q: 'Compara una neumonía lobar extensa frente a un tromboembolismo pulmonar (TEP) agudo en el modelo tricompartimental V̇/Q̇ y explica cómo responde cada hipoxemia al O₂ al 100%.', hint: 'Piensa en los dos extremos: V̇/Q̇ = 0 vs. V̇/Q̇ = ∞.', a: 'En la neumonía con relleno alveolar completo la ventilación cae a cero con perfusión conservada: shunt intrapulmonar (V̇/Q̇ = 0) con escasa respuesta al O₂ al 100% porque la sangre no contacta gas alveolar. En el TEP se interrumpe la perfusión en unidades ventiladas: espacio muerto alveolar (V̇/Q̇ = ∞), aumentando VD/VT y exigiendo mayor ventilación total para sostener la PaCO₂.' }
+];
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = CASES.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 4: QUIZ CON SINCRONIZACIÓN PORTAL v2
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.1.1</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+applyTheme();
+markAppVisited();
+switchTab('arquitectura');
+renderMembrane();
+renderComps();
+updatePoiseuille();
+selectWestZone(3);
+updateGas();
+setEcaFilter('act');
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
