@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.3 Bronquitis Obstructiva Aguda, SBO y Bronquiolitis — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.3</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • AAP • Hough • Postiaux • Bertrand • Consenso Chileno SOCHINEP • MINSAL 2024)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bronquitis obstructiva aguda, SBO y Bronquiolitis</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Procesos inflamatorios agudos de las vías aéreas inferiores en menores de 2 años —desencadenados principalmente por el VRS (Virus Respiratorio Sincicial)— donde el calibre diminuto del bronquiolo terminal, la pared gruesa y la doble densidad glandular hacen que el edema y los tapones mucosos disparen la resistencia al flujo (Poiseuille), generando hiperinsuflación y atelectasias en parche.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Etiología VRS y Persistencia</div>
+          <div class="text-lg font-black mt-0.5">50%–90% (~75–80%)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Superficies 6 h • guantes 90 min • piel 20 min • incub. 2–8 d</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Bronquiolo y Pared Infantil</div>
+          <div class="text-lg font-black mt-0.5">0,1–0,2 mm • Pared 30%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">↓0,5 mm en r=2 mm → R ×3,2 • doble densidad glandular</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Resistencia y Trabajo (Bebé)</div>
+          <div class="text-lg font-black mt-0.5">Raw 42 • Rpt 50 • WOB ≥5×</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Adulto: Raw 1,6 • Rpt 4,5 cmH₂O·L⁻¹·s⁻¹ • nariz ~40% R</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Score de Tal (MINSAL 2024)</div>
+          <div class="text-lg font-black mt-0.5">≤5 Leve • 6–8 Mod. • ≥9 Sev.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Con SpO₂ aire ambiente • Wang SOCHINEP: 1–3 / 4–8 / 9–12</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Biomecánica KTR (HERES)</div>
+          <div class="text-lg font-black mt-0.5">TEF 73% colapso • ELPr 69% ↑V</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">TP: 100% volumen espirado con vía alta abierta</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Pronóstico SBOR y API</div>
+          <div class="text-lg font-black mt-0.5">~80% EVW • API+ = 77% asma</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">&gt;60% remite tras 3 años • API− = 68% certeza remisión</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🦠 Fisiopatología, Flujo y Escalas</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Calculadora Tal/SOCHINEP • Poiseuille/ELPr vs. TEF)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Soporte, SOCHINEP, Salas IRA, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO Y ESCALAS ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Integrada de Bronquiolitis y SBO (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la noxa viral hasta el seguimiento en Salas IRA</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos del Lactante Bronco-Obstructivo</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Anatomía/Poiseuille • VRS • Valvular • SBO/SBOR/API • HERES ELPr vs. TEF)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: FÓRMULAS Y SCORE DE TAL MODIFICADO MINSAL 2024 -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones, Valores Bebé vs. Adulto y Score de Tal Modificado (MINSAL 2024)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Poiseuille y Resistencias</div>
+            <div class="font-mono">R = 8ηL / πr⁴ (Sgaw ∝ r⁴)</div>
+            <div class="font-mono">Raw = (Palv − Pboca) / V̇</div>
+            <div class="font-mono">Rpt = (Ppl − Pboca) / V̇ = Raw + Rtis</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Bebé vs. Adulto (Postiaux Cuadro 2.1)</div>
+            <div>• FR: <strong>40</strong> vs. 20 rpm • VT: <strong>6</strong> vs. 7 mL/kg.</div>
+            <div>• Raw: <strong>42</strong> vs. 1,6 • Rpt: <strong>50</strong> vs. 4,5 cmH₂O·L⁻¹·s⁻¹.</div>
+            <div>• CRF: <strong>30</strong> vs. 34 mL/kg • VA: <strong>100–150</strong> vs. 60 mL/kg/min.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Score de Tal Modificado (MINSAL 2024)</div>
+            <div>• <strong>0 pts:</strong> FR ≤40/≤30, sin sib., SpO₂ ≥95%, sin acc.</div>
+            <div>• <strong>1 pt:</strong> FR 41–55/31–45, fin esp., 92–94%, leve.</div>
+            <div>• <strong>2 pts:</strong> FR 56–70/46–60, insp/esp est., 90–91%, mod.</div>
+            <div>• <strong>3 pts:</strong> FR ≥71/≥61, sin estet., ≤89%, marcada.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: CALCULADORA SCORE DE TAL MODIFICADO MINSAL 2024 + FLUJOGRAMA SOCHINEP -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Categorización MINSAL 2024 y Decisión SOCHINEP</span>
+            <h2 class="text-lg font-extrabold">Calculadora de Score de Tal Modificado + Banderas Rojas y Conducta KTR</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setTalPreset('lt6',46,1,93,1,false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Leve (4 pts)</button>
+            <button onclick="setTalPreset('lt6',58,2,91,2,false,false,true,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 1 (Mod. 8)</button>
+            <button onclick="setTalPreset('lt6',46,1,92,1,true,true,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 2 (&lt;3m+Apnea)</button>
+            <button onclick="setTalPreset('gt6',64,3,88,3,false,false,true,false)" class="px-2.5 py-1 rounded-lg bg-rose-200 dark:bg-rose-900 text-rose-900 dark:text-rose-200 text-xs font-bold">Severa (12 pts)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold">Grupo de edad (corte FR):</span>
+                <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-700">
+                  <button id="btnAgeLt6" onclick="setTalAge('lt6')" class="px-2.5 py-1 rounded-lg font-bold">&lt;6 meses</button>
+                  <button id="btnAgeGt6" onclick="setTalAge('gt6')" class="px-2.5 py-1 rounded-lg font-bold">&gt;6 meses</button>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FR (Frecuencia Respiratoria):</span><span id="talFrTxt" class="font-mono text-sky-600">58 rpm</span></div>
+                <input id="talFr" type="range" min="25" max="80" value="58" oninput="updateTalSim()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>SpO₂ aire ambiente (%):</span><span id="talSpo2Txt" class="font-mono text-rose-600">91%</span></div>
+                <input id="talSpo2" type="range" min="84" max="99" value="91" oninput="updateTalSim()" class="w-full accent-rose-600" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-1">Auscultación (Sibilancias/Crep.):</label>
+                  <select id="talAusc" onchange="updateTalSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="0">0: Ninguna</option>
+                    <option value="1">1: Solo espiratorias</option>
+                    <option value="2" selected>2: Insp/esp (estetoscopio)</option>
+                    <option value="3">3: Audibles sin estetoscopio</option>
+                    <option value="silent">🚨 Tórax silencioso (3+)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Musculatura accesoria:</label>
+                  <select id="talAcc" onchange="updateTalSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="0">0: Ninguna</option>
+                    <option value="1">1: Leve</option>
+                    <option value="2" selected>2: Moderada</option>
+                    <option value="3">3: Marcada / Universal</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 grid grid-cols-2 gap-2 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="rfLt3m" type="checkbox" onchange="updateTalSim()" class="accent-rose-600" /> Edad &lt;3 meses</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="rfApnea" type="checkbox" onchange="updateTalSim()" class="accent-rose-600" /> Apneas / Somnolencia</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="rfFeed" type="checkbox" checked onchange="updateTalSim()" class="accent-rose-600" /> Rechazo alimentario</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="rfRge" type="checkbox" onchange="updateTalSim()" class="accent-rose-600" /> RGE patológico sin tto.</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Puntaje Tal</div><div id="outTalNum" class="text-2xl font-black font-mono text-amber-600">8 / 12</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Categoría Tal</div><div id="outTalCat" class="text-sm font-black mt-1 text-amber-600">MODERADA</div></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">KTR SOCHINEP</div><div id="outTalKtr" class="text-xs font-extrabold mt-1">ELPr + TP</div></div>
+            </div>
+            <div id="talResultBox" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: LEY DE POISEUILLE + BIOMECÁNICA DE ELPR VS TEF (MÉTODO HERES) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Ley de Poiseuille (R ∝ 1/r⁴) y Curvas HERES en &lt;24 Meses</span>
+            <h2 class="text-lg font-extrabold">Impacto del Edema Luminal y Respuesta Mecánica a ELPr vs. TEF</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="ktrTechButtons"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>Edema / Moco (reducción de radio en r = 2,0 mm):</span><span id="pEdemaTxt" class="font-mono text-rose-600">0,5 mm</span></div>
+              <input id="pEdema" type="range" min="0" max="11" step="1" value="5" oninput="updatePoiseuilleSim()" class="w-full accent-rose-600" />
+              <div class="flex justify-between text-[10px] text-slate-500"><span>0,0 mm (Normal)</span><span>0,5 mm (R ×3,2)</span><span>1,0 mm (R ×16)</span></div>
+            </div>
+            <div id="poiseuilleStats" class="grid grid-cols-2 gap-2 text-center"></div>
+            <div id="poiseuilleFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 440 185" class="w-full h-auto" id="poiseuilleSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Espectro Bronco-Obstructivo del Lactante y Preescolar</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Característica</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Bronquiolitis Aguda</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Bronquitis Obstructiva (SBO)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">SBOR / Asma del Lactante</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Bronquiolitis Obliterante</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Definición</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">1er episodio agudo de sibilancias pos-viral en &lt;2 años</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Sibilancias, polipnea, tiraje y espiración prolongada aguda</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">≥3 episodios reversibles en &lt;3 años (EVW / MTW)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Obstrucción bronquiolar crónica fija pos-injuria grave</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Agente / Mecanismo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">VRS (50–90%): necrosis epitelial, edema, tapones</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Viral (rinovirus, VRS, parainfluenza): edema + espasmo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">HRB posviral y/o inflamación atópica (API+)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Adenovirus: colagenización submucosa y fibrosis</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Imágenes y BD</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hiperinsuflación + atelectasias; <strong>pobre respuesta BD</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hiperinsuflación; respuesta BD variable (ensayo clínico)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal intercrisis; <strong>buena respuesta a salbutamol</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>TC en mosaico</strong>; V'máxFRC fijo, <strong>respuesta BD nula</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">KTR SOCHINEP</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Leve: solo hipersecrec.; Mod.: ELPr+TP; Sev.: NO sin soporte</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">ELPr + TP según auscultación y tolerancia</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Educación inhalatoria; evitar forzadas en crisis</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Rehabilitación y limpieza bronquial adaptada</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">3 Discrepancias entre Autores (AAP / SOCHINEP / MINSAL 2024 / Postiaux)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SOPORTE, SOCHINEP, SALAS IRA, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Manejo de Soporte, Oxigenoterapia y Palivizumab</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Soporte basal:</strong> diagnóstico clínico (Rx solo si grave, complicaciones, VM o sospecha de cuerpo extraño). Hidratación moderada, alimentación fraccionada (o SNG fina), cabeza elevada (evitar hamacas en cubeta) y aseo nasal suave.</li>
+            <li>• <strong>Oxigenoterapia y escalamiento:</strong> AAP indica O₂ si SpO₂ &lt;90%; protocolos hospitalarios chilenos buscan <strong>SaO₂ ≥93%</strong> (cánula, mascarilla, reservorio o CNAF). Si satura &lt;90% persistente → VNI (CPAP/BiPAP) o VM (FR baja, Te largo).</li>
+            <li>• <strong>Fármacos y profilaxis:</strong> NO BD, adrenalina, corticoides ni ATB de rutina (ATB solo si sobreinfección/consolidación). <strong>Palivizumab:</strong> &lt;29 sem (&lt;12 m), DBP (&lt;32 sem + O₂ ≥28 d), cardiopatía significativa, ENM o inmunodeficiencia severa.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Flujograma SOCHINEP y Salas IRA (MINSAL / GES)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Flujograma SOCHINEP (Wang):</strong> Leve (1–3) → ambulatorio, KTR solo si hipersecreción; Moderada (4–8) → hospitalización + salina hipertónica (3–7%) + <strong>ELPr</strong> (Fowler, superficie semirrígida, 2–3 ciclos lentos hacia VR) + <strong>TP</strong> (2 dedos sobre escotadura esternal + contención abdominal) ± <strong>DRR</strong> con suero fisiológico; Severa (9–12) → UCI, <strong>KTR contraindicada sin soporte ventilatorio</strong>.</li>
+            <li>• <strong>Monitoreo acústico:</strong> tasa de sibilancias evalúa permeabilidad post-terapia y detecta respuestas paradójicas; auscultar la boca confirma vía aérea alta abierta.</li>
+            <li>• <strong>Salas IRA (GES IRA baja &lt;5 años):</strong> derivación desde SAPU/SUR/SAR/UEH para consulta aguda, hospitalización abreviada (60 min), educación individual (20 min) y seguimiento de prematuros con DBP (registro de palivizumab).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Contraindicaciones y Diagnósticos Secundarios</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Hospitalización inmediata</strong>Silencio auscultatorio, SaO₂ &lt;90% (&lt;93% Chile), FR &gt;50–60, respiración paradójica, tiraje generalizado, quejido, cianosis, rechazo alimentario, apneas, somnolencia/letargo o edad &lt;3 meses.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Contraindicaciones KTR</strong>CPT convencional y TEF prohibidas de rutina; KTR prohibida en Wang 9–12 sin soporte. ELPr: sin RGE patológico sin tto., cirugía anterior ni fracturas costales. TP: sin bajo volumen, vómitos ni laringe. DRR: sin agua destilada ni estridor.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Fármacos y aerosoles</strong>Prohibidos antitusivos y antihistamínicos en lactantes (↑ muerte súbita), teofilina, agua destilada y humidificadores ambientales. Nunca nebulizar mientras el niño llora.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Diferenciales secundarios</strong>Descartar cuerpo extraño (30% Rx normal), Crup/epiglotitis (estridor), FQ, RGE/trastorno deglutorio, DBP, cardiopatía, anillos vasculares/traqueomalacia y bronquiolitis obliterante.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Inflamación bronquiolar, necrosis ciliar, edema, tapones, hiperinsuflación, atelectasias, WOB ≥5× e hipoxemia (patrón C de limpieza/intercambio y patrón F de falla ventilatoria en APTA).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación moderada a grave para succionar y alimentarse (rechazo alimentario), disrupción del sueño y fatiga ante el llanto o esfuerzo mínimo.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción transitoria de sala cuna/jardín y vida familiar por aislamiento de contacto (VRS), hospitalización abreviada o internación (o prolongada si evoluciona a BO/SBOR).</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.3 Bronquiolitis / SBO (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.3", "topicTitle": "Bronquitis obstructiva aguda, SBO y Bronquiolitis", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Anatomía y VRS", "sub": "0,1 mm • Pared 30%", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Vulnerabilidad del Lactante y Noxa Viral (VRS)", "bullets": ["Anatomía vulnerable (<2 años): bronquiolo terminal de 0,1 mm al nacer (0,2 mm a los 2 años), pared bronquial de 30% del área luminal (vs. 15% adulto), doble densidad glandular mucosa y escaso/ausente músculo liso distal → por Poiseuille (R ∝ 1/r⁴), perder 0,5 mm en un radio de 2 mm multiplica la resistencia 3,2×.", "VRS (Virus Respiratorio Sincicial) causa el 50%–90% (~75%–80%) de bronquiolitis (seguido por parainfluenza 1/3, influenza, adenovirus y coronavirus). Incubación de 2–8 días; sobrevive hasta 6 h en superficies duras, 90 min en guantes y 20 min en piel.", "Lesión epitelial: necrosis de células ciliadas, pérdida del barrido mucociliar, infiltración linfocítica peribronquial, edema submucoso y tapones mucosos viscosos con detritus y fibrina."]}, {"id": "B", "short": "B. Mecánica / Clínica", "sub": "Válvula • WOB ≥5×", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Efecto Valvular, Atrapamiento Aéreo y Semiología", "bullets": ["Obstrucción parcial produce mecanismo valvular unidireccional → atrapamiento aéreo e hiperinsuflación (↑ VGT [Volumen Gaseoso Torácico], ↓ Cdyn [Distensibilidad Dinámica], aplanamiento diafragmático). Obstrucción completa + ausencia de ventilación colateral (Köhn/Lambert inmaduros) → atelectasias de resorción en parche.", "Aumento marcado de Rpt (Resistencia Pulmonar Total; basal 50 vs. 4,5 cmH₂O·L⁻¹·s⁻¹ adulto) y del trabajo respiratorio (≥5×), con desequilibrio V/Q, shunt en zonas atelectásicas, hipoxemia e hipercapnia en fatiga.", "Clínica: rinorrea y tos progresiva → taquipnea (35 a >60–65 rpm), aleteo nasal, tiraje, sibilancias espiratorias y crepitaciones finas (en <3 meses las crepitaciones suelen reemplazar a las sibilancias). El rechazo alimentario es un indicador crítico de gravedad."]}, {"id": "C", "short": "C. Gravedad (Tal/Wang)", "sub": "≤5 • 6–8 • ≥9 pts", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo C: Categorización de Gravedad y Banderas Rojas", "bullets": ["Score de Tal modificado (MINSAL [Ministerio de Salud] 2024): evalúa FR (<6 m y >6 m), sibilancias/crepitaciones, SpO₂ aire ambiente y musculatura accesoria → Leve ≤5, Moderado 6–8, Severo ≥9 puntos.", "Puntaje de Wang (Consenso Chileno SOCHINEP [Sociedad Chilena de Neumología Pediátrica]): Leve 1–3, Moderado 4–8, Severo 9–12 puntos.", "Banderas rojas que superan al puntaje numérico: edad <3 meses (riesgo de apnea/muerte súbita), apneas, rechazo alimentario/vómitos, somnolencia/letargo, silencio auscultatorio, quejido espiratorio, cianosis o SpO₂ <90% (<93% hospitalario chileno)."]}, {"id": "D", "short": "D. Terapia Escalonada", "sub": "Soporte • ELPr+TP", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Manejo de Soporte y Conducta Kinésica SOCHINEP", "bullets": ["Leve (Tal ≤5 / Wang 1–3): manejo ambulatorio de soporte (hidratación, alimentación fraccionada, cabeza elevada, aseo nasal con suero fisiológico). KTR (Kinesiterapia Respiratoria) no necesaria salvo hipersecreción.", "Moderada (Tal 6–8 / Wang 4–8): hospitalización/estabilización, O₂ (SaO₂ ≥93% Chile; ≥90% AAP [Academia Americana de Pediatría]), salina hipertónica 3%–7% + ELPr (Espiración Lenta Prolongada en Fowler, 2–3 ciclos hacia VR sin acelerar flujo) + TP (Tos Provocada) ± DRR (Desobstrucción Rinofaríngea Retrógrada). Contraindicadas percusión, drenaje postural y TEF (Técnica de Espiración Forzada).", "Severa (Tal ≥9 / Wang 9–12): UCI (Unidad de Cuidados Intensivos), CNAF (Cánula Nasal de Alto Flujo) / VNI (Ventilación No Invasiva) / VM (Ventilación Mecánica) (FR baja, Te largo). Contraindicada la KTR sin soporte ventilatorio."]}, {"id": "E", "short": "E. Prevención / Sala IRA", "sub": "Alcohol • Palivizumab", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Control de Infecciones, Palivizumab y Red MINSAL (GES)", "bullets": ["Medida preventiva principal contra VRS (AAP): higiene de manos con alcohol gel antes y después del contacto con el paciente y fómites. Prohibidos antitusivos, antihistamínicos (↑ riesgo muerte súbita), agua destilada y humidificadores ambientales.", "Palivizumab: prematuros <29 sem (<12 m al inicio de temporada VRS), DBP (<32 sem y O₂ >21% por ≥28 d), cardiopatía congénita hemodinámicamente significativa, ENM o inmunodeficiencia severa.", "Red MINSAL / GES (IRA baja <5 años): derivación desde SAPU/SUR/SAR/UEH a Salas IRA (hospitalización abreviada 60 min, educación 20 min, control de prematuros con DBP). Si recurre (≥3 episodios/año) evaluar API (positivo = 77% certeza de asma escolar)."]}], "pillars": [{"id": "anat", "label": "1. Anatomía del Lactante y Ley de Poiseuille", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Desproporción Dimensional, Músculo Liso Inmaduro y Volumen de Cierre", "items": ["Calibre bronquiolar crítico: el número de vías de conducción ya está completo al nacer, pero el bronquiolo terminal mide apenas 0,1 mm (RN), 0,2 mm (2 años), 0,3 mm (4 años) y 0,5 mm (18 años). Por la ley de Poiseuille (R = 8ηL / πr⁴), perder 0,5 mm en un radio de 2 mm multiplica la resistencia 3,2 veces.", "Histología: pared bronquial ocupa el 30% del área luminal (vs. 15% adulto), doble densidad de glándulas mucosas por unidad de superficie y músculo liso bronquiolar escaso o ausente en <2 años → predominan edema e hipersecreción sobre broncoespasmo (pobre respuesta rutinaria a BD).", "Mecánica basal: Raw (Resistencia de la Vía Aérea) = 42 vs. 1,6 cmH₂O·L⁻¹·s⁻¹ adulto; Rpt (Resistencia Pulmonar Total) = 50 vs. 4,5 cmH₂O·L⁻¹·s⁻¹; la nariz aporta ~40% de la resistencia total.", "Hiperinsuflación fisiológica: volumen de cierre ~60% de CPT (vs. 30% adulto) y pared torácica blanda obligan a sostener la CRF activamente (tono muscular, FR 40 rpm y frenado laríngeo). La falta de poros de Köhn y canales de Lambert facilita atelectasias."]}, {"id": "vrs", "label": "2. Etiopatogenia Viral (VRS) y Lesión Bronquiolar", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Transmisión, Replicación y Necrosis Epitelial por VRS", "items": ["Agentes: VRS (Virus Respiratorio Sincicial, virus ARN encapsulado) explica 50%–90% (~75%–80%) de los casos en <2 años, seguido de parainfluenza (1 y 3), influenza, adenovirus y coronavirus.", "Contagio y persistencia ambiental: contacto directo con secreciones, gotas grandes en mucosa nasal/ocular o fómites. Sobrevive hasta 6 horas en superficies duras, 90 minutos en guantes y 20 minutos en la piel; incubación de 2 a 8 días.", "Progresión y excreción: replica en nasofaringe y desciende a bronquiolos célula a célula o por aspiración; excreción viral promedio de 8 días (hasta 3 semanas en inmunocompetentes y meses en inmunocomprometidos).", "Histopatología: necrosis epitelial ciliar, pérdida de clearance mucociliar, edema submucoso, infiltrado linfocítico peribronquial y tapones mucosos ricos en detritus celulares y fibrina."]}, {"id": "mecanica", "label": "3. Mecanismo Valvular, Tríada y Gasometría", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Hiperinsuflación, Atelectasias en Parche y Desequilibrio V/Q", "items": ["Tríada fisiopatológica clásica: sibilancias + atelectasias en parche + hiperinflación bilateral.", "Obstrucción parcial → válvula unidireccional (entra aire en inspiración y queda atrapado en espiración) elevando el VGT (Volumen Gaseoso Torácico). Obstrucción completa → atelectasia de resorción agravada por ausencia de ventilación colateral.", "Sobrecarga mecánica: el trabajo respiratorio aumenta ≥5 veces, cae la Cdyn (Distensibilidad Dinámica) y el aplanamiento diafragmático reduce la eficacia inspiratoria.", "Intercambio gaseoso: desequilibrio V/Q y shunt intrapulmonar en áreas atelectásicas → hipoxemia (PaO₂ <60 mmHg) y, al agotarse la bomba ventilatoria, hipercapnia (PaCO₂ >50 mmHg) e insuficiencia respiratoria global."]}, {"id": "sbo", "label": "4. Espectro SBO, SBOR, Fenotipos ERS y API", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Diferenciación de Bronquiolitis, SBO y Sibilancias Recurrentes", "items": ["Bronquiolitis aguda: primer episodio agudo de sibilancias precedido de cuadro viral alto en <2 años (preferentemente en el 1er año). SBO (Síndrome Bronquial Obstructivo): término sindromático chileno que agrupa sibilancias, polipnea, tiraje y espiración prolongada.", "SBOR (≥3 episodios de obstrucción reversible en <3 años): converge predisposición anatómica (vía estrecha, tabaco intraútero, CRF baja) con hiperreactividad bronquial posviral por VRS.", "Fenotipos ERS: EVW (Sibilancias Episódicas Virales — solo durante infecciones virales, asintomático intercrisis) frente a MTW (Sibilancias de Múltiple Desencadenante — además ejercicio, humo, clima o alérgenos).", "Pronóstico y API (Índice Predictivo de Asma): ~80% son sibilantes transitorios (>60% remite tras los 3 años; <15% persiste a edad escolar). Con >3 episodios/año, un API positivo da 77% de certeza de asma escolar (6–13 años) y un API negativo 68% de certeza de remisión."]}, {"id": "heres", "label": "5. Biomecánica Kinésica: ELPr y TP vs. TEF (HERES)", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Fundamento Fisiológico del Consenso Chileno SOCHINEP y Postiaux", "items": ["Método HERES en lactantes <24 meses con bronquiolitis: en respiración espontánea el lactante obstruido ya genera sus flujos espiratorios máximos posibles.", "TEF (Técnica de Espiración Forzada / AFE): la compresión manual rápida crea un PIP intratorácico que colapsa la vía aérea complaciente produciendo bloqueo y atrapamiento aéreo en el 73% de los casos → contraindicada de rutina.", "ELPr (Espiración Lenta Prolongada): en Fowler sobre superficie semirrígida, presión manual lenta craneocaudal torácica (región hipotenar bajo horquilla esternal) y contrapresión abdominal (bajo reborde costal) al final de la espiración hacia el VR por 2–3 ciclos sin acelerar flujo → aumenta el volumen espirado en 69% sin colapso.", "TP (Tos Provocada) y DRR: presión breve con dos dedos sobre tráquea extratorácica encima de la escotadura esternal (activo hasta 3–4 años) + contención abdominal → volumen espirado en 100% con vía aérea alta abierta. Auscultar la boca confirma permeabilidad sin secuestro aéreo."]}], "traps": [{"myth": "«Aplicar TEF (Técnica de Espiración Forzada) o percusión/drenaje postural acelera el alta en lactantes con bronquiolitis»", "truth": "Falso. En lactantes bronco-obstructivos los flujos espontáneos ya son máximos; la TEF induce colapso y atrapamiento aéreo en el 73% de los casos, y la CPT convencional no acorta la estadía y puede causar hipoxemia."}, {"myth": "«La ELPr (Espiración Lenta Prolongada) está indicada en todos los estadios de bronquiolitis, incluida la severa»", "truth": "Falso. Según el Consenso Chileno SOCHINEP, en bronquiolitis severa (Wang 9–12) la KTR sin soporte ventilatorio está contraindicada, y en la leve (Wang 1–3) no es necesaria salvo hipersecreción."}, {"myth": "«Todo lactante con sibilancias recurrentes tiene asma y debe recibir corticoides inhalados o LABA»", "truth": "Falso. Alrededor del 80% corresponde a sibilantes virales transitorios (EVW) que remiten tras los 3 años; los LABA no están aprobados en preescolares y deben descartarse causas secundarias antes de diagnosticar asma."}, {"myth": "«Un Score de Tal modificado ≤5 puntos garantiza manejo ambulatorio seguro aunque haya rechazo alimentario o pausas»", "truth": "Trampa clínica grave. La orientación técnica MINSAL 2024 exige reevaluar la gravedad por sobre el puntaje numérico ante desaturación, rechazo alimentario, apneas, somnolencia, agotamiento o edad <3 meses."}, {"myth": "«Nebulizar o instilar agua destilada fluidifica más rápido las secreciones del lactante obstructivo»", "truth": "Falso y peligroso. Los solventes hipotónicos (agua destilada o potable) están formalmente contraindicados porque inducen broncoconstricción; usar siempre suero fisiológico isotónico (NaCl 0,9%)."}, {"myth": "«Una radiografía de tórax normal descarta aspiración de cuerpo extraño en un lactante con sibilancias asimétricas»", "truth": "Falso. La radiografía puede ser normal hasta en el 30% de los casos de cuerpo extraño; ante síndrome de penetración o asimetría auscultatoria manda la clínica y procede broncoscopía."}], "discrepancies": [{"title": "1. Indicación de Kinesiología Respiratoria en Bronquiolitis Aguda (AAP vs. SOCHINEP)", "detail": "Egan's (AAP Box 35.10) y Hough desaconsejan la CPT convencional (percusión, vibración, drenaje postural) de rutina en no ventilados por falta de beneficio y riesgo de hipoxemia vs. Consenso Chileno SOCHINEP / Postiaux: contraindican CPT convencional y TEF, pero avalan técnicas lentas (ELPr + TP + salina hipertónica) en bronquiolitis moderada (Wang 4–8), manteniéndola contraindicada en severa sin soporte (Wang 9–12).", "rule": "Jerarquía clínica en Chile (SOCHINEP): prohibir percusión, drenaje postural y TEF; reservar ELPr + TP para bronquiolitis moderada o hipersecreción sin falla grave; abstenerse en severa sin soporte ventilatorio."}, {"title": "2. Escalas de gravedad pediátrica (Tal modificado MINSAL 2024 vs. Tal clásico vs. Wang)", "detail": "MINSAL 2024 (GUIA DE ESTUDIO) reemplaza cianosis por SpO₂ aire ambiente (≤5 leve, 6–8 moderado, ≥9 severo) vs. Tal clásico en Bertrand y Sánchez (cianosis clínica: 0–4 leve, 5–8 moderado, 9–12 severo) vs. Wang en Consenso Chileno (1–3 leve, 4–8 moderado, 9–12 severo).", "rule": "Jerarquía operativa chilena: prevalece Score de Tal modificado MINSAL 2024 para categorización clínica y Wang para flujograma kinésico SOCHINEP."}, {"title": "3. Broncodilatadores y solución salina hipertónica en bronquiolitis", "detail": "AAP / Egan's desaconsejan broncodilatadores, corticoides, adrenalina y salina hipertónica de rutina en urgencias vs. Postiaux (propone BD previo a fisioterapia) y Consenso Chileno / Bertrand (salina hipertónica 3%–7% en hospitalizados moderados junto a ELPr, con BD previo si hay riesgo de broncoespasmo).", "rule": "Jerarquía basada en evidencia: NO usar broncodilatadores ni corticoides de rutina en bronquiolitis pura (solo ensayo monitorizado si hay sospecha de broncoespasmo); salina hipertónica solo hospitalaria asociada a ELPr."}], "cases": [{"q": "Lactante de 4 meses previamente sano consulta en SAPU por 3 días de rinorrea, tos progresiva y dificultad para alimentarse. Presenta FR 58 rpm, sibilancias insp/esp con estetoscopio, tiraje subcostal moderado y SpO₂ 91% en aire ambiente. ¿Cuál es su puntaje en el Score de Tal modificado (MINSAL 2024), su derivación GES y qué técnicas kinésicas son seguras?", "hint": "Evalúa cada parámetro del Score de Tal modificado para <6 meses y revisa el flujograma SOCHINEP para gravedad moderada.", "a": "Suma 8 puntos (FR 58 en <6 m = 2 + sibilancias insp/esp estetoscopio = 2 + SpO₂ 91% = 2 + accesoria moderada = 2) → categoría moderada (6–8 puntos), agravada clínicamente por la dificultad para alimentarse. Requiere estabilización/hospitalización con O₂ (SaO₂ ≥93%), hidratación/alimentación fraccionada, derivación GES (IRA baja <5 años) y, según SOCHINEP, puede beneficiarse de salina hipertónica + ELPr + TP, evitando percusión o TEF."}, {"q": "Recién nacido de 6 semanas (1,5 meses), término, consulta por coriza leve, FR 46 rpm, crepitaciones finas difusas y un episodio breve de pausa respiratoria (apnea) en domicilio, con SpO₂ actual 92% y Score de Tal numérico de 4 puntos. ¿Puede irse a domicilio por tener puntaje ≤5 (leve)?", "hint": "Revisa la edad crítica (<3 meses), la semiología típica en este grupo y los criterios de gravedad por sobre el puntaje.", "a": "No; exige hospitalización inmediata. Aunque el Score numérico es 4, presenta dos banderas rojas absolutas: edad <3 meses (altísimo riesgo de apnea, paro cardiorrespiratorio y muerte súbita) y antecedente de apnea, lo que según MINSAL 2024 supera al puntaje numérico. Además, en <3 meses las crepitaciones suelen reemplazar a las sibilancias por obstrucción de vía aérea pequeña."}, {"q": "Lactante de 7 meses hospitalizado por bronquiolitis moderada por VRS tiene antecedente de RGE (Reflujo Gastroesofágico) patológico sin tratamiento y vómitos postprandiales frecuentes. Se solicita KTR para limpieza bronquial. ¿Qué técnicas están contraindicadas y qué precauciones posturales y de manejo corresponden?", "hint": "Revisa las contraindicaciones absolutas de ELPr y TP en el Consenso Chileno.", "a": "La ELPr está absolutamente contraindicada por RGE patológico sin tratamiento, y la TP está contraindicada ante vómitos sistemáticos (además de estimular reflejo emético/reflujo si se presiona hacia epiglotis). Priorizar aseo nasal suave con suero fisiológico isotónico (nunca agua destilada), posición semiincorporada con cabeza elevada (sin hamacas en cubeta) y coordinar manejo médico del RGE antes de considerar compresiones toracoabdominales."}, {"q": "Lactante de 11 meses con antecedente de infección grave por adenovirus a los 5 meses consulta por sibilancias persistentes, taquipnea y tos crónica refractaria a salbutamol y corticoides. La TC muestra patrón en mosaico en espiración y su curva parcial forzada arroja V'máxFRC de 24% sin respuesta a BD. ¿Cuál es el diagnóstico más probable y por qué difiere del SBO común o asma?", "hint": "Asocia adenovirus + patrón en mosaico en TC + obstrucción fija sin reversibilidad.", "a": "Bronquiolitis obliterante postinfecciosa (clásicamente secundaria a adenovirus), caracterizada por engrosamiento y colagenización submucosa bronquiolar que produce obstrucción severa y fija al flujo aéreo (V'máxFRC 24% sin respuesta a salbutamol), diferenciándose del SBO viral común, asma del lactante y DBP que suelen mostrar variabilidad o respuesta parcial a broncodilatadores."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un lactante de 8 meses ingresa con FR (Frecuencia Respiratoria) de 52 rpm, sibilancias espiratorias e inspiratorias audibles con estetoscopio, SpO₂ (Saturación Periférica de Oxígeno) de 90% en aire ambiente y uso moderado de musculatura accesoria. Según el Score de Tal modificado (MINSAL [Ministerio de Salud] 2024), ¿qué puntaje y categoría presenta?", "options": ["5 puntos — Leve.", "8 puntos — Moderado.", "10 puntos — Severo.", "3 puntos — Leve."], "correct": 1, "exp": "Para >6 meses: FR 46–60 (2 pts) + sibilancias insp/esp con estetoscopio (2 pts) + SpO₂ 90–91% (2 pts) + musculatura accesoria moderada (2 pts) = 8 puntos (moderado: 6–8 puntos)."}, {"q": "Según los estudios de curvas presión pleural–flujo–volumen en lactantes <24 meses con obstrucción bronquial (Postiaux / método HERES), ¿qué ocurre mecánicamente al aplicar TEF (Técnica de Espiración Forzada) frente a ELPr (Espiración Lenta Prolongada)?", "options": ["La TEF aumenta el volumen espirado en 100% de los casos sin colapso.", "La TEF provoca bloqueo y atrapamiento aéreo en el 73% de los casos porque el lactante ya genera flujos máximos en reposo, mientras la ELPr aumenta el volumen espirado en el 69% sin colapso.", "La ELPr acelera bruscamente el flujo espiratorio para crear un PIP (Punto de Igual Presión) intratorácico.", "Ambas técnicas tienen exactamente el mismo efecto mecánico y no modifican los débitos."], "correct": 1, "exp": "En lactantes obstructivos, la TEF genera compresión dinámica colapsante con bloqueo en el 73% de los casos, por lo que se prefieren técnicas lentas como la ELPr (69% aumento de volumen espirado) y TP."}, {"q": "De acuerdo con el Consenso Chileno de Técnicas de Kinesiología Respiratoria en Pediatría (SOCHINEP), ¿cuál es la conducta correcta en un lactante con bronquiolitis aguda severa (puntaje de Wang 9–12 puntos)?", "options": ["Realizar ELPr tres veces al día más percusión torácica.", "Contraindicar la kinesiología respiratoria sin soporte ventilatorio y priorizar cuidados de UCI y soporte vital.", "Indicar TEF vigorosa en decúbito prono.", "Nebulizar con agua destilada antes de cada sesión."], "correct": 1, "exp": "El flujograma del Consenso Chileno SOCHINEP establece explícitamente la contraindicación de KTR sin soporte ventilatorio en bronquiolitis severa (Wang 9–12 puntos)."}, {"q": "¿Cuál de las siguientes constituye una contraindicación absoluta para aplicar la técnica de ELPr (Espiración Lenta Prolongada) en un paciente pediátrico?", "options": ["Bronquiolitis moderada con hipersecreción (Wang 6 puntos).", "RGE (Reflujo Gastroesofágico) patológico sin tratamiento, cirugía abdominal o torácica anterior y fracturas costales.", "Edad menor a 12 meses.", "Antecedente de sibilancias inducidas por virus (EVW)."], "correct": 1, "exp": "El Consenso Chileno define como contraindicaciones absolutas de ELPr el RGE patológico sin tratamiento, cirugía torácica o abdominal con abordaje anterior y fracturas costales."}, {"q": "Según la AAP (Academia Americana de Pediatría, Box 35.10 en Egan's), ¿qué medida preventiva es la más importante para evitar la propagación nosocomial del VRS (Virus Respiratorio Sincicial)?", "options": ["Administrar antibióticos profilácticos al ingreso.", "Descontaminación de manos (preferentemente con alcohol gel) antes y después del contacto directo con el paciente y objetos cercanos.", "Aplicar fisioterapia torácica convencional de rutina a todos los hospitalizados.", "Nebulizar ribavirina de rutina en la sala de urgencias."], "correct": 1, "exp": "La guía AAP establece la descontaminación de manos (soluciones alcohólicas) antes y después del contacto con el paciente y fómites como la medida principal contra la diseminación nosocomial del VRS."}, {"q": "¿Por qué el edema y los tapones mucosos predominan sobre el broncoespasmo como causa de obstrucción en lactantes menores de 2 años con bronquiolitis?", "options": ["Porque la pared bronquial es más delgada que en el adulto y carece de glándulas mucosas.", "Porque la pared representa el 30% del área de la vía aérea, posee doble densidad de glándulas mucosas y el músculo liso está escasamente desarrollado o ausente en vías aéreas pequeñas.", "Porque los poros de Köhn y canales de Lambert están completamente desarrollados al nacer.", "Porque los neonatos son respiradores bucales exclusivos."], "correct": 1, "exp": "La pared gruesa (30%), la doble densidad glandular mucosa, el calibre diminuto (ley de Poiseuille) y el escaso desarrollo del músculo liso bronquiolar explican el predominio de edema/moco y la pobre respuesta rutinaria a BD."}, {"q": "¿Qué grupo de lactantes con riesgo de infección grave por VRS cumple criterio de profilaxis con palivizumab según la AAP y el Manual Operativo MINSAL?", "options": ["Todo recién nacido de término sano nacido por parto vaginal.", "Prematuros <29 semanas (<12 meses al inicio de temporada VRS) y prematuros con DBP (<32 semanas y FiO₂ >21% por ≥28 días), además de cardiopatías congénitas hemodinámicamente significativas.", "Escolares de 8 años con rinitis alérgica leve.", "Niños con síndrome de Down sin ninguna otra comorbilidad cardíaca o pulmonar."], "correct": 1, "exp": "La guía AAP (Box 35.9) y el programa de prematuros del Manual Operativo MINSAL indican palivizumab en <29 sem (<12 m), DBP (<32 sem y O₂ ≥28 d), cardiopatías congénitas significativas, ENM e inmunodeficiencia severa."}, {"q": "Un lactante de 14 meses consulta por disnea aguda, antecedente de asfixia comiendo frutos secos y disminución focal del murmullo con sibilancias localizadas en hemitórax izquierdo. ¿Qué conducta diagnóstica es prioritaria?", "options": ["Diagnosticar bronquiolitis aguda por VRS y dar de alta sin imágenes.", "Sospechar aspiración de cuerpo extraño, solicitar radiografía en espiración forzada o decúbito lateral y derivar para broncoscopía (rígida para extracción), recordando que la radiografía puede ser normal hasta en 30% de los casos.", "Iniciar ELPr y TP vigorosa de inmediato.", "Indicar antitusivos opioides en domicilio."], "correct": 1, "exp": "El síndrome de penetración con signos asimétricos obliga a descartar cuerpo extraño mediante radiografía en espiración/decúbito lateral y broncoscopía, pues la Rx es normal hasta en 30% de los casos."}, {"q": "En un preescolar de 2 años con más de tres episodios de sibilancias agudas en el último año y un API (Índice Predictivo de Asma) positivo, ¿qué probabilidad de presentar asma bronquial en edad escolar (6–13 años) describen Bertrand y Sánchez?", "options": ["15% de certeza.", "77% de certeza.", "100% de certeza.", "5% de certeza."], "correct": 1, "exp": "Con >3 episodios anuales de sibilancias y un API positivo existe 77% de certeza de asma escolar (6–13 años), frente a 68% de certeza de remisión cuando el API es negativo."}, {"q": "En el Manual Operativo de Programas de Salud Respiratoria (MINSAL), ¿qué garantía de atención y continuidad aplica a bronquiolitis y SBO en menores de 5 años atendidos en SAPU, SUR o SAR?", "options": ["No requieren registro ni seguimiento tras el alta de urgencia.", "Derivación coordinada como pacientes GES (IRA baja en menores de 5 años) hacia las Salas IRA de APS para continuidad de tratamiento, hospitalización abreviada y control.", "Atención exclusiva en nivel terciario sin participación de APS.", "Prohibición de realizar educación familiar en la Sala IRA."], "correct": 1, "exp": "El manual operativo MINSAL coordina la derivación de pacientes GES (IRA baja <5 años) desde urgencias hacia las Salas IRA de APS para intervención en crisis, hospitalización abreviada (60 min), educación (20 min) y seguimiento."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'anat';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (SCORE DE TAL MODIFICADO MINSAL 2024 + SOCHINEP)
+let talAge = 'lt6';
+function setTalAge(a) { talAge = a; updateTalSim(); }
+function setTalPreset(age, fr, ausc, spo2, acc, lt3m, apnea, feed, rge) {
+  talAge = age;
+  document.getElementById('talFr').value = fr;
+  document.getElementById('talAusc').value = String(ausc);
+  document.getElementById('talSpo2').value = spo2;
+  document.getElementById('talAcc').value = String(acc);
+  document.getElementById('rfLt3m').checked = lt3m;
+  document.getElementById('rfApnea').checked = apnea;
+  document.getElementById('rfFeed').checked = feed;
+  document.getElementById('rfRge').checked = rge;
+  updateTalSim();
+}
+function updateTalSim() {
+  document.getElementById('btnAgeLt6').className = talAge === 'lt6' ? 'px-2.5 py-1 rounded-lg font-bold bg-sky-600 text-white' : 'px-2.5 py-1 rounded-lg font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnAgeGt6').className = talAge === 'gt6' ? 'px-2.5 py-1 rounded-lg font-bold bg-sky-600 text-white' : 'px-2.5 py-1 rounded-lg font-bold text-slate-600 dark:text-slate-300';
+
+  const fr = Number(document.getElementById('talFr').value);
+  const spo2 = Number(document.getElementById('talSpo2').value);
+  const auscVal = document.getElementById('talAusc').value;
+  const acc = Number(document.getElementById('talAcc').value);
+  const lt3m = document.getElementById('rfLt3m').checked;
+  const apnea = document.getElementById('rfApnea').checked;
+  const feed = document.getElementById('rfFeed').checked;
+  const rge = document.getElementById('rfRge').checked;
+
+  document.getElementById('talFrTxt').textContent = fr + ' rpm';
+  document.getElementById('talSpo2Txt').textContent = spo2 + '%';
+
+  let pFr = 0;
+  if (talAge === 'lt6') pFr = fr <= 40 ? 0 : (fr <= 55 ? 1 : (fr <= 70 ? 2 : 3));
+  else pFr = fr <= 30 ? 0 : (fr <= 45 ? 1 : (fr <= 60 ? 2 : 3));
+
+  const pSpo2 = spo2 >= 95 ? 0 : (spo2 >= 92 ? 1 : (spo2 >= 90 ? 2 : 3));
+  const silent = auscVal === 'silent';
+  const pAusc = silent ? 3 : Number(auscVal);
+  const total = pFr + pSpo2 + pAusc + acc;
+
+  let cat = 'LEVE', cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', ktr = 'No requerida*';
+  if (total >= 9 || silent) {
+    cat = 'SEVERA'; cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; ktr = 'PROHIBIDA sin VM';
+  } else if (total >= 6) {
+    cat = 'MODERADA'; cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'; ktr = rge ? 'ELPr prohibida' : 'ELPr + TP';
+  }
+
+  const redFlags = [];
+  if (silent) redFlags.push('Tórax silencioso');
+  if (lt3m) redFlags.push('Edad <3 meses (riesgo apnea/muerte súbita)');
+  if (apnea) redFlags.push('Apneas / Somnolencia');
+  if (feed) redFlags.push('Rechazo alimentario');
+  if (spo2 < 90) redFlags.push('Hipoxemia severa (SpO₂ <90%)');
+
+  if (redFlags.length > 0 && cat === 'LEVE') {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+  }
+
+  document.getElementById('outTalNum').textContent = `${total} / 12`;
+  document.getElementById('outTalCat').textContent = cat;
+  document.getElementById('outTalKtr').textContent = ktr;
+
+  let body = `<div><strong>Desglose Tal MINSAL 2024:</strong> FR (${pFr}) + Auscultación (${pAusc}) + SpO₂ (${pSpo2}) + Accesoria (${acc}) = <strong>${total} puntos (${cat})</strong>.</div>`;
+  if (redFlags.length > 0) {
+    body += `<div class="p-2.5 rounded-xl bg-rose-100/90 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 font-bold">🚨 BANDERAS ROJAS (Superan al puntaje numérico — Hospitalización inmediata): ${redFlags.join(' • ')}.</div>`;
+  }
+  if (cat === 'SEVERA') {
+    body += '<div><strong>Conducta médica y SOCHINEP:</strong> UCI y soporte vital (O₂, CNAF / VNI / VM con FR baja y Te largo). <strong>Contraindicada la KTR sin soporte ventilatorio</strong> (Wang 9–12).</div>';
+  } else if (cat === 'MODERADA') {
+    body += `<div><strong>Conducta médica y SOCHINEP:</strong> hospitalización/estabilización, O₂ (SaO₂ ≥93% Chile; ≥90% AAP), derivación GES (Sala IRA). ${rge ? '<strong class="text-rose-700 dark:text-rose-400">⚠ Contraindicación absoluta de ELPr por RGE patológico sin tratamiento</strong> (priorizar aseo nasal isotónico y posición elevada).' : 'Indicación SOCHINEP (Wang 4–8): salina hipertónica (3–7%) + <strong>ELPr</strong> (Fowler, 2–3 ciclos lentos) + <strong>TP</strong> ± DRR con suero fisiológico. Prohibidas percusión y TEF.'}</div>`;
+  } else {
+    body += `<div><strong>Conducta médica y SOCHINEP:</strong> ${redFlags.length ? 'Reevaluar gravedad y hospitalizar por banderas rojas pese al puntaje ≤5.' : 'Manejo ambulatorio de soporte en Sala IRA (hidratación, alimentación fraccionada, aseo nasal isotónico). KTR no necesaria salvo hipersecreción.'}</div>`;
+  }
+
+  const box = document.getElementById('talResultBox');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-2 ${cls}`;
+  box.innerHTML = body;
+}
+
+// TAB 2: SIMULADOR 2 (POISEUILLE + BIOMECÁNICA ELPR VS TEF)
+let ktrTech = 'elpr';
+const KTR_TECHS = {
+  spont: { label: 'Respiración Espontánea' },
+  elpr: { label: 'ELPr (Lenta Prolongada)' },
+  tef: { label: 'TEF (Espiración Forzada)' },
+  tp: { label: 'TP (Tos Provocada)' }
+};
+function setKtrTech(t) { ktrTech = t; updatePoiseuilleSim(); }
+function updatePoiseuilleSim() {
+  document.getElementById('ktrTechButtons').innerHTML = Object.keys(KTR_TECHS).map(k => `<button onclick="setKtrTech('${k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${k===ktrTech ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${KTR_TECHS[k].label}</button>`).join('');
+  const ed = Number(document.getElementById('pEdema').value) / 10; // 0.0 to 1.1 mm
+  document.getElementById('pEdemaTxt').textContent = ed.toFixed(1).replace('.', ',') + ' mm';
+
+  const r0 = 2.0;
+  const r1 = Math.max(0.5, r0 - ed);
+  const mult = Math.pow(r0 / r1, 4);
+  const areaPct = Math.round(Math.pow(r1 / r0, 2) * 100);
+
+  document.getElementById('poiseuilleStats').innerHTML = `
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Multiplicador R (1/r⁴)</div><div class="text-lg font-black font-mono ${mult >= 3 ? 'text-rose-600' : 'text-sky-600'}">×${mult.toFixed(1).replace('.', ',')}</div></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Área Luminal Libre</div><div class="text-lg font-black font-mono">${areaPct}%</div></div>
+  `;
+
+  // SVG Izquierda: corte bronquiolar + Derecha: respuesta flujo-volumen (HERES)
+  const outR = 46;
+  const inR = Math.max(10, Math.round(outR * (r1 / r0)));
+  let curve = '', col = '#0284c7', curveTitle = '', fbCls = '', fbTxt = '';
+  if (ktrTech === 'tef') {
+    col = '#e11d48';
+    curveTitle = 'TEF: Colapso PIP y Bloqueo (73%)';
+    curve = 'M215 135 L238 48 Q272 125 350 128 L415 135';
+    fbCls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    fbTxt = '<strong>🚨 CONTRAINDICADA EN BRONQUIOLITIS (&lt;24 m):</strong> el lactante ya respira a flujos máximos espontáneos; la TEF desplaza el PIP generando colapso bronquial y bloqueo/atrapamiento aéreo en el <strong>73%</strong> de los casos.';
+  } else if (ktrTech === 'elpr') {
+    col = '#059669';
+    curveTitle = 'ELPr: Vaciamiento Lento (+69% Vol.)';
+    curve = 'M215 135 Q255 62 325 78 Q375 94 415 135';
+    fbCls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+    fbTxt = '<strong>✓ Técnica de elección en moderada (SOCHINEP):</strong> presión toracoabdominal lenta hacia VR por 2–3 ciclos sin acelerar flujo → aumenta el volumen espirado en <strong>69%</strong> de los casos sin colapsar la vía aérea.';
+  } else if (ktrTech === 'tp') {
+    col = '#7c3aed';
+    curveTitle = 'TP: Limpieza Proximal (100% Vía Abierta)';
+    curve = 'M215 135 L248 36 L278 135 L312 46 L345 135 L415 135';
+    fbCls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+    fbTxt = '<strong>✓ Evacuación proximal (&lt;3–4 años):</strong> presión breve con 2 dedos sobre escotadura esternal + contención abdominal tras ELPr (100% volumen espirado si vía alta abierta). Prohibida a bajo volumen, en laringe o con vómitos.';
+  } else {
+    col = '#0284c7';
+    curveTitle = 'Espontánea (Flujo Máximo Basal)';
+    curve = 'M215 135 Q265 72 335 92 Q380 108 415 135';
+    fbCls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800';
+    fbTxt = '<strong>Estado obstruido basal:</strong> con r = ' + r1.toFixed(1).replace('.', ',') + ' mm la resistencia se multiplicó <strong>×' + mult.toFixed(1).replace('.', ',') + '</strong>. Prueba comparar <strong>ELPr</strong> vs. <strong>TEF</strong> arriba.';
+  }
+
+  document.getElementById('poiseuilleSvg').innerHTML = `
+    <text x="95" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">Vía Aérea Lactante (r = ${r1.toFixed(1).replace('.', ',')} mm)</text>
+    <circle cx="95" cy="96" r="${outR}" fill="#fda4af" stroke="#e11d48" stroke-width="2.5"/>
+    <circle cx="95" cy="96" r="${inR}" fill="${ktrTech === 'tef' ? '#e11d48' : '#38bdf8'}" stroke="#0369a1" stroke-width="2"/>
+    <text x="95" y="168" text-anchor="middle" font-size="10" font-weight="900" fill="${mult >= 3 ? '#e11d48' : '#0284c7'}">Pared gruesa (30%) + Edema ${ed.toFixed(1).replace('.', ',')} mm</text>
+
+    <line x1="185" y1="20" x2="185" y2="168" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="315" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="${col}">${curveTitle}</text>
+    <line x1="210" y1="135" x2="422" y2="135" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="210" y1="30" x2="210" y2="135" stroke="#64748b" stroke-width="1.5"/>
+    <path d="${curve}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="315" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Volumen Espirado (Método HERES)</text>
+  `;
+
+  const fb = document.getElementById('poiseuilleFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${fbCls}`;
+  fb.innerHTML = fbTxt;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.3 Bronquiolitis / SBO</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateTalSim();
+updatePoiseuilleSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
