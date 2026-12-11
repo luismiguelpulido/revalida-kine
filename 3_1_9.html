@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1.9 Regulación de la Respiración — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.9</span>
+        <span>Área 3 • Cuidados Respiratorios</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky 8ª • West • Cruz Mena • Sánchez y Concha • SOCHINEP [Sociedad Chilena de Neumología Pediátrica] • MINSAL [Ministerio de Salud])</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Regulación de la respiración</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        El control ventilatorio opera como un sistema de retroalimentación negativa cuyo generador automático reside en el bulbo raquídeo y la protuberancia, modulado voluntariamente por la corteza cerebral e integrado con quimiorreceptores centrales (pH del LCR [Líquido Cefalorraquídeo]), cuerpos carotídeos (hipoxia, H⁺) y receptores vagales pulmonares. Evaluar la P0.1 (Presión de Oclusión en los primeros 100 ms), los ritmos patológicos y el sueño permite diagnosticar y manejar con seguridad las fallas del control ventilatorio.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Sensibilidad al CO₂</div>
+          <div class="text-lg font-black mt-0.5">+2 a 3 L/min / mmHg</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">60–90% (&gt;80%) central • sube a ~30 L/min de 40 a 50 mmHg</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">pH LCR y Quimiorreceptores</div>
+          <div class="text-lg font-black mt-0.5">pH 7,32 • 200–400 µm</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Superficie ventral bulbar • HCO₃⁻ compensa en 1–2 días</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Umbral Hipóxico Carotídeo</div>
+          <div class="text-lg font-black mt-0.5">PaO₂ &lt;50–60 mmHg</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Censa PaO₂ disuelta (no anemia/HbCO) • resistente a sedantes</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">P0.1 (Impulso Central)</div>
+          <div class="text-lg font-black mt-0.5">0,5–1,6 cmH₂O normal</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">&gt;5 esfuerzo excesivo • &lt;6 criterio extubación (si PIM &gt;20)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Hering-Breuer y Rampa</div>
+          <div class="text-lg font-black mt-0.5">2 s : 3 s • ≥800–1.500 mL</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Relación I:E 1:1,5 • Hering-Breuer activo en RN y ejercicio</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Sueño y Prematurez</div>
+          <div class="text-lg font-black mt-0.5">SpO₂ &lt;88% &gt;5 min → VNI</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">SAHOS &gt;30/h → CPAP • Apnea prematuro (&lt;32 s) → Cafeína</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('control')" id="tab-control" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🧠 Control Neural, Flujo y Receptores</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (P0.1 vs. VE • Sueño/Altitud/Prematuro • Ritmos)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica, Sueño, SOCHINEP, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: CONTROL NEURAL, FLUJO Y RECEPTORES ==================== -->
+    <section id="panel-control" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Circuito de Regulación Ventilatoria (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde los quimiorreceptores hasta la conducta clínica segura</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES NEUROFISIOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Arquitectura del Control Respiratorio</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Tronco • Central/LCR • Periféricos • Vagales • Ejercicio/Sueño/Altitud)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE RELACIONES CUANTITATIVAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Relaciones Cuantitativas y Referencias de Control Ventilatorio</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Quimiorrecepción y LCR</div>
+            <div>• Ganancia al CO₂: <strong>+2 a 3 L/min por +1 mmHg PaCO₂</strong> (~30 L/min de 40 → 50 mmHg).</div>
+            <div>• pH LCR normal: <strong>7,32</strong> (200–400 µm bajo bulbo ventral).</div>
+            <div>• Carotídeos: hipertrofia hasta <strong>8×</strong> en hipoxia crónica.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Impulso (P0.1) y Ciclo Neural</div>
+            <div>• Rampa inspiratoria: <strong>~2 s</strong>; espiración: <strong>~3 s</strong> (I:E 1:1,5).</div>
+            <div>• P0.1 normal: <strong>0,5–1,6 cmH₂O</strong> (carga crónica estable ~3).</div>
+            <div>• Excesiva: <strong>&gt;5 cmH₂O</strong> • Extubación: <strong>&lt;6 cmH₂O</strong> (si PIM &gt;20).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Gran Altitud (PIO₂)</div>
+            <div class="font-mono">PIO₂ = 0,21 × (PB − 47 mmHg)</div>
+            <div>• 5.800 m (PB 380): PIO₂ <strong>70 mmHg</strong>.</div>
+            <div>• Everest 8.848 m: PIO₂ <strong>43 mmHg</strong> • 19.200 m: <strong>0 mmHg</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: IMPULSO CENTRAL (P0.1) VS EFECTOR VENTILATORIO (VE) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Disociación Impulso Central (P0.1) vs. Efector (VE)</span>
+            <h2 class="text-lg font-extrabold">Comportamiento de P0.1 y Ventilación Minuto ante CO₂, Hipoxia, EPOC y Opiáceos</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setDrivePreset(40,95,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal</button>
+            <button onclick="setDrivePreset(58,68,true,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">EPOC Grave</button>
+            <button onclick="setDrivePreset(62,52,false,true)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Opiáceos + Hipoxia</button>
+            <button onclick="setDrivePreset(62,100,false,true)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Opiáceos + O₂ Alto</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>PaCO₂ (Estímulo Central Principal)</span><span id="dCo2Txt" class="font-mono text-rose-600">40 mmHg</span></div>
+                <input id="dCo2" type="range" min="30" max="75" value="40" oninput="updateDriveSim()" class="w-full accent-rose-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PaO₂ (Estímulo Carotídeo &lt;60 mmHg)</span><span id="dO2Txt" class="font-mono text-sky-600">95 mmHg</span></div>
+                <input id="dO2" type="range" min="35" max="110" value="95" oninput="updateDriveSim()" class="w-full accent-sky-600" />
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 text-xs font-bold cursor-pointer">
+                <input id="chkEpocLoad" type="checkbox" onchange="updateDriveSim()" class="accent-amber-600 w-4 h-4" />
+                Carga obstructiva severa (EPOC grave)
+              </label>
+              <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950 border border-rose-200 dark:border-rose-800 text-xs font-bold cursor-pointer">
+                <input id="chkOpioid" type="checkbox" onchange="updateDriveSim()" class="accent-rose-600 w-4 h-4" />
+                Depresión del SNC (Opiáceos / Anestésicos)
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">Impulso Central (P0.1)</div>
+                  <div id="outP01" class="text-2xl font-black font-mono text-sky-600">1,2 cmH₂O</div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-2"><div id="barP01" class="h-full bg-sky-600 transition-all duration-300" style="width:12%"></div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">Respuesta Efector (VE)</div>
+                  <div id="outDriveVe" class="text-2xl font-black font-mono text-emerald-600">6,5 L/min</div>
+                  <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-2"><div id="barVe" class="h-full bg-emerald-600 transition-all duration-300" style="width:20%"></div></div>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 flex justify-between">
+                <span>P0.1 normal: 0,5–1,6 cmH₂O</span>
+                <span class="font-bold text-rose-600">Umbral esfuerzo excesivo: &gt;5 cmH₂O</span>
+              </div>
+            </div>
+            <div id="driveFeedback" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: SUEÑO REM/SAHOS, ALTITUD (DÍA 1 VS DÍA 4) Y PREMATURO <32 SEM -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Escenarios Especiales del Control Respiratorio</span>
+            <h2 class="text-lg font-extrabold">Sueño REM / SAHOS • Aclimatación a 4.000 m • Prematuro (&lt;32 semanas)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="stressSceneButtons"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs" id="stressActionButtons"></div>
+        <div id="stressScenePanel" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-2"></div>
+      </div>
+
+      <!-- SIMULADOR 3: RITMOS PATOLÓGICOS TOPOGRÁFICOS + CALCULADORA ALTITUD (PIO2) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Reconocimiento Visual • Patrones del Tronco Encefálico</span>
+            <h3 class="text-base font-extrabold">Ritmos Respiratorios Normales y Patológicos</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="patButtons"></div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-2">
+            <svg viewBox="0 0 280 120" class="w-full h-auto" id="patSvg"></svg>
+          </div>
+          <div id="patDetail" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Calculadora de Hipoxia Hipobárica • West / Levitzky</span>
+            <h3 class="text-base font-extrabold">Efecto de la Altitud sobre PB (Presión Barométrica) y PIO₂</h3>
+          </div>
+          <div class="text-xs space-y-2">
+            <div class="flex justify-between font-bold"><span>Altitud seleccionada:</span><span id="altTxt" class="font-mono text-amber-600">4.000 msnm</span></div>
+            <input id="altSlider" type="range" min="0" max="8848" step="200" value="4000" oninput="updateAltCalc()" class="w-full accent-amber-600" />
+            <div class="flex justify-between text-[10px] text-slate-500"><span>0 m (Mar)</span><span>2.600 m</span><span>5.800 m</span><span>8.848 m (Everest)</span></div>
+          </div>
+          <div id="altBox" class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs leading-relaxed space-y-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnósticos Diferenciales Críticos del Control Ventilatorio</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Diagnóstico Diferencial</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Características Distintivas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-400">Apnea Central vs. Obstructiva vs. Mixta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Central:</strong> cese de flujo SIN movimientos toracoabdominales. <strong>Obstructiva:</strong> cese de flujo (&gt;10 s adulto) CON esfuerzos ventilatorios persistentes (no detectada por impedancia torácica neonatal). <strong>Mixta:</strong> inicia central y termina obstructiva (o en neonatos, obstructiva que por hipoxemia pierde esfuerzo).</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-400">Depresión por opiáceos vs. Falla mecánica muscular</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ambos dan hipercapnia con DA-aO₂ normal, pero opiáceos/sedantes cursan con <strong>bradipnea y P0.1 baja</strong>, mientras la sobrecarga mecánica o debilidad moderada cursa con <strong>P0.1 elevada (&gt;5 cmH₂O)</strong>.</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-700 dark:text-rose-400">Cheyne-Stokes vs. Respiración de Biot</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Cheyne-Stokes:</strong> oscilación progresiva crescendo-decrescendo hasta apnea (ICC o lesión cerebral bilateral). <strong>Biot:</strong> salvas irregulares de volúmenes amplios que inician y terminan bruscamente (daño bulbar/pontino grave).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Fisiología: West/Levitzky/Egan's)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA, SUEÑO, SOCHINEP, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación de P0.1, Sueño y Patrones</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>P0.1 (Presión de Oclusión en 100 ms):</strong> desde CRF contra vía ocluida; independiente de resistencia aérea y reflejos conscientes. Normal 0,5–1,6 cmH₂O (~3 en DBP/FQ estable); &gt;5 = esfuerzo excesivo / soporte; caída con PEEP externa = ↓ auto-PEEP; &lt;6 = criterio extubación (válida si PIM &gt;20 cmH₂O).</li>
+            <li>• <strong>Estudio del sueño:</strong> en ENM tomar GSA al despertar; SpO₂ &lt;88% por &gt;5 min nocturnos indica VNI nocturna. Estándar de oro: PSG nocturna completa (o PR); en niños NO hacer estudios abreviados ni de siesta (los eventos predominan en sueño REM).</li>
+            <li>• <strong>Monitoreo neonatal:</strong> todo prematuro &lt;34 semanas requiere monitoreo cardiorrespiratorio y SpO₂ continuo (apnea idiopática ocurre en ~50% de &lt;32 sem y resuelve hacia 34–35 sem corregidas).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Manejo Clínico, SOCHINEP y Criterios MINSAL</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>SOCHINEP pediátrico:</strong> ELPr (presión lenta craneocaudal torácica + contrapresión abdominal por 2–3 ciclos hacia VR) aprovecha el reflejo de Hering-Breuer y flujo bifásico sin colapso bronquial; TP sobre escotadura esternal (activa hasta 3–4 años, sin abusar por adaptabilidad).</li>
+            <li>• <strong>Apnea del prematuro y SAHOS/OHS:</strong> en prematuros → cuello neutro, aspirar, termoneutralidad baja, corregir hipoxemia, metilxantinas (<strong>cafeína</strong> preferible a teofilina) y CPAP nasal/VM si fracasa. En SAHOS (&gt;30/h o comorbilidad) → <strong>CPAP nasal nocturna</strong> y evitar supino; en OHS y ENM (PIM &lt;60 o desaturación nocturna) → <strong>VNI nocturna</strong> restaura la quimiosensibilidad al CO₂.</li>
+            <li>• <strong>MINSAL 2024:</strong> Score de Tal modificado exige escalar gravedad por sobre el puntaje ante apneas, somnolencia o agotamiento; criterio POA crónico estable: PaO₂ ≤55 mmHg aire ambiente (o 56–59/60 con HTP/cor pulmonale/policitemia).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Apnea e impedancia</strong>Apnea neonatal ≥20 s (o menor con bradicardia/cianosis) = urgencia; monitor de impedancia NO detecta apneas obstructivas.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Fatiga y P0.1 &gt;5 en PSV</strong>Movimiento paradójico o alternancia respiratoria = fatiga inminente. P0.1 &gt;5 cmH₂O + VT ~10 mL/kg = riesgo de lesión autoinducida (asumir control ventilatorio).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Fármacos prohibidos</strong>Contraindicados benzodiazepinas, hipnóticos, relajantes musculares, barbitúricos, opiáceos y alcohol en SAHOS/insuficiencia ventilatoria; nunca sedar para PSG pediátrica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">O₂ aislado, HCO₃⁻ y TP</strong>O₂ aislado prolonga apneas en SAHOS y puede precipitar apnea en intoxicados por opiáceos; bicarbonato deprime estímulo en acidosis respiratoria; TP prohibida a bajo volumen, en laringe o vómitos.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia en tronco encefálico, vía aérea superior o bomba (patrones E y F APTA): alteración del ritmo, depresión central o ↑P0.1, microdespertares, hipoxemia nocturna, HTP y cor pulmonale.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación al esfuerzo (TM6M) y somnolencia diurna excesiva que deteriora concentración, conducta y rendimiento escolar; respiración monótona postoperatoria facilita microatelectasias.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción laboral, escolar y mayor siniestralidad vial/laboral en SAHOS no tratado, revertida parcialmente con adaptación y adherencia a CPAP/VNI.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.1.9 (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.1.9", "topicTitle": "Regulación de la respiración", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Sensores Quím./Mec.", "sub": "LCR 7,32 • <60 mmHg", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Quimiorreceptores Centrales, Periféricos y Receptores Vagales", "bullets": ["Quimiorreceptores centrales (200–400 µm bajo la superficie ventral del bulbo): censan directamente el pH del LCR (Líquido Cefalorraquídeo, normal 7,32) secundario a la difusión libre de CO₂ por la BHE (Barrera Hematoencefálica), aportando 60–90% (>80%) de la respuesta sostenida al CO₂ (+2–3 L/min/mmHg).", "Quimiorreceptores periféricos (cuerpos carotídeos vía IX par; aórticos vía X par): único sensor de hipoxemia (respuesta exponencial bajo PaO₂ [Presión Arterial de Oxígeno] de 50–60 mmHg vía cierre de canales de K⁺ y apertura de Ca²⁺ en células glómicas), además de H⁺ arterial y cambios agudos de PaCO₂ (Presión Arterial de Dióxido de Carbono).", "Receptores pulmonares vagales (X par): SAR (Receptores de Adaptación Lenta — reflejo de Hering-Breuer), RAR (Receptores de Adaptación Rápida — irritantes/tos) y receptores J (Yuxtacapilares — edema intersticial → taquipnea y disnea)."]}, {"id": "B", "short": "B. Tronco Encefálico", "sub": "Pre-Bötz • Rampa 2:3", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo B: Generador del Patrón Central e Integración Pontina", "bullets": ["Bulbo raquídeo: GRD (Grupo Respiratorio Dorsal en el NTS [Núcleo del Tracto Solitario], proyección frénica C3–C5 e integración de IX y X) y GRV (Grupo Respiratorio Ventral: núcleo ambiguo para vía aérea superior, para-ambigualis, retroambigualis, complejo Bötzinger espiratorio y complejo pre-Bötzinger ritmogénico).", "Señal inspiratoria en rampa de ~2 s interrumpida por un mecanismo de desconexión (off-switch) seguido de ~3 s de espiración (relación I:E [Inspiración:Espiración] 1:1,5), modulada por el centro neumotáxico (protuberancia superior: acorta inspiración y ↑ FR [Frecuencia Respiratoria]) y el centro apnéusico (protuberancia inferior: prolonga inspiración).", "Medición clínica directa del impulso central: P0.1 (Presión de Oclusión en los primeros 100 ms), normal 0,5–1,6 cmH₂O, independiente de la resistencia de la vía aérea."]}, {"id": "C", "short": "C. Ritmos y P0.1", "sub": "P0.1 >5 • Biot/Stokes", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo C: Disociación Impulso-Efector y Ritmos Patológicos", "bullets": ["En obstrucción grave (EPOC [Enfermedad Pulmonar Obstructiva Crónica]) o carga aumentada, la VE (Ventilación Minuto) puede fallar pese a una P0.1 (Presión de Oclusión en los primeros 100 ms) muy elevada (>5 cmH₂O); en depresión del SNC (Sistema Nervioso Central) por opiáceos o sedantes, caen tanto la P0.1 como la VE.", "Ritmos topográficos clave: Cheyne-Stokes (hemisférico bilateral o ICC [Insuficiencia Cardíaca Congestiva]), Biot / atáxica (daño bulbar o pontino severo), apnéustica (protuberancia inferior — oclusión basilar), Kussmaul (acidosis metabólica) y respiración periódica (fisiológica solo en <3 meses)."]}, {"id": "D", "short": "D. Estrés Fisiológico", "sub": "Sueño REM • Altitud • RN", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Respuestas Integradas al Ejercicio, Sueño, Altitud y Prematurez", "bullets": ["Ejercicio: aumenta la ventilación proporcionalmente al metabolismo manteniendo PaCO₂ casi constante (<1 mmHg) en intensidad leve-moderada; sobre el umbral anaeróbico, la acidosis láctica estimula los cuerpos carotídeos.", "Sueño: en NREM (Sueño Sin Movimientos Oculares Rápidos) cae VE ~16% y sube PaCO₂ 4–5 mmHg; en sueño REM (Movimientos Oculares Rápidos) caen el tono faríngeo, el tono intercostal y la CRF (Capacidad Residual Funcional), precipitando SAHOS (Síndrome de Apneas e Hipopneas Obstructivas del Sueño) e hipoventilación en ENM (Enfermedades Neuromusculares).", "Gran altitud y prematuros: en altitud, el ajuste de HCO₃⁻ en el LCR (Líquido Cefalorraquídeo) elimina el freno alcalótico inicial en 1–4 días; en prematuros (<34 sem), la hipoxemia produce depresión respiratoria central paradójica."]}, {"id": "E", "short": "E. Conducta Segura", "sub": "CPAP • Cafeína • ELPr", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Manejo Clínico, Kinesiología Pediátrica y Normativa Chilena", "bullets": ["Diagnóstico nocturno: GSA (Gasometría Arterial) al despertar, oximetría nocturna (SpO₂ [Saturación Periférica de Oxígeno] <88% por >5 min → VNI [Ventilación No Invasiva] nocturna) y PSG (Polisomnografía) completa (evitar estudios de siesta en niños).", "Terapia dirigida: CPAP (Presión Positiva Continua en la Vía Aérea) nasal en SAHOS (>30 eventos/h o comorbilidad), VNI nocturna en OHS (Síndrome de Hipoventilación por Obesidad)/ENM, metilxantinas (cafeína preferible) en apnea del prematuro y ELPr (Espiración Lenta Prolongada) (aprovechando Hering-Breuer) + TP (Tos Provocada) según SOCHINEP (Sociedad Chilena de Neumología Pediátrica).", "Evitar depresores del SNC (benzodiazepinas, opiáceos, alcohol) en SAHOS/insuficiencia ventilatoria, evitar O₂ aislado sin CPAP/VNI en SAHOS o ENM, y aplicar Score de Tal modificado (MINSAL [Ministerio de Salud] 2024) subordinado a apneas/somnolencia."]}], "pillars": [{"id": "tronco", "label": "1. Tronco Encefálico, Rampa y Corteza", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "GRD, GRV (Pre-Bötzinger / Bötzinger), Protuberancia y Control Cortical", "items": ["GRD (Grupo Respiratorio Dorsal) en el NTS (Núcleo del Tracto Solitario): neuronas inspiratorias que proyectan contralateralmente a motoneuronas frénicas (C3–C5) e integran aferencias de los pares IX y X.", "GRV (Grupo Respiratorio Ventral): núcleo ambiguo (dilata vía aérea superior antes de contraer el diafragma), núcleo para-ambigualis (intercostales externos), núcleo retroambigualis (rostral inspiratorio / caudal espiratorio) y núcleo retrofacial rostral (complejo Bötzinger espiratorio). En la zona ventrolateral superior reside el complejo pre-Bötzinger (generador del ritmo).", "Rampa inspiratoria (~2 s) + off-switch + espiración (~3 s, relación I:E 1:1,5; fase I espiratoria con breve freno inspiratorio). Protuberancia superior: centro neumotáxico (núcleo parabraquial medial y Kölliker-Fuse) acorta la inspiración y ↑ FR. Protuberancia inferior: centro apnéusico prolonga la inspiración.", "La corteza cerebral permite control voluntario (habla, apnea, hiperventilación), pero el ascenso de CO₂ o caída de O₂ terminan imponiendo el automatismo troncoencefálico."]}, {"id": "central", "label": "2. Quimiorreceptores Centrales, BHE y LCR", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Sensibilidad al pH del LCR (7,32) y Adaptación en Hipercapnia Crónica", "items": ["Ubicados a 200–400 µm bajo la superficie ventral bulbar en el LEE (Líquido Extracelular Encefálico)/LCR (Líquido Cefalorraquídeo). Censan directamente [H⁺], NO CO₂ molecular ni PaO₂ (Presión Arterial de Oxígeno).", "La BHE (Barrera Hematoencefálica) es impermeable a H⁺ y HCO₃⁻ sanguíneos pero libremente permeable al CO₂: al subir la PaCO₂, el CO₂ difunde al LCR y forma H⁺. Al tener escasas proteínas (bajo poder tampón), el pH del LCR (normal 7,32) cambia mucho más que el sanguíneo.", "Acidosis metabólica aguda: H⁺ sanguíneos no cruzan la BHE; los cuerpos carotídeos inician la hiperventilación bajando la PaCO₂ y alcalinizando paradójicamente el LCR al inicio.", "Hipercapnia crónica (EPOC): el transporte de HCO₃⁻ hacia el LCR normaliza parcialmente su pH en 1–2 días (más rápido que la compensación renal de 2–3 días), reduciendo el impulso central al CO₂."]}, {"id": "periferico", "label": "3. Quimiorreceptores Periféricos (Carotídeos)", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Células Glómicas, Umbral <50–60 mmHg y Resistencia a Sedantes", "items": ["Cuerpos carotídeos (bifurcación carotídea, nervio de Hering del IX par — dominantes en humanos) y cuerpos aórticos (cayado aórtico, X par).", "Poseen flujo sanguíneo altísimo para su tamaño (diferencia arteriovenosa de O₂ mínima): censan PaO₂ disuelta y NO el contenido total de O₂ → NO se activan en anemia pura ni intoxicación leve por CO (Monóxido de Carbono) si la PaO₂ es normal.", "Transducción en células glómicas: caída de PaO₂ (<50–60 mmHg) cierra canales de K⁺ sensibles a O₂ → despolarización → entrada de Ca²⁺ → liberación de neurotransmisores al IX par → estímulo del GRD.", "También censan H⁺ arterial y cambios agudos de PaCO₂ (10–40% en estado estable; 1/3 a 1/2 del inicio rápido) con potenciación sinérgica en asfixia. No se deprimen por hipoxia, hipercapnia ni anestésicos/opiáceos y pueden hipertrofiarse hasta 8× en hipoxia crónica."]}, {"id": "vagales", "label": "4. Receptores Pulmonares Vagales y Propioceptores", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "SAR (Hering-Breuer), RAR (Irritantes), Receptores J y Husos Musculares", "items": ["SAR (Receptores de Adaptación Lenta) en músculo liso bronquial (fibras vagales mielínicas): median el reflejo de insuflación de Hering-Breuer (detención inspiratoria, ↑ tiempo espiratorio y broncodilatación; umbral adulto ≥800–1.500 mL, activo en RN y ejercicio intenso), el reflejo de desinflado (hiperpnea en neumotórax) y el reflejo paradójico de Head (suspiros y primeras respiraciones neonatales).", "RAR (Receptores de Adaptación Rápida) intraepiteliales: responden a gases nocivos, humo, aire frío, histamina y cambios bruscos de distensibilidad → tos, estornudo, broncoconstricción e hiperpnea.", "Receptores J (Yuxtacapilares) y fibras C amielínicas vagales: estimulados por congestión vascular, edema intersticial y microembolias → respiración rápida y superficial (taquipnea), apnea si es intenso, broncoconstricción y disnea (ICC, fibrosis).", "Propioceptores: husos musculares de músculos respiratorios (sensación de disnea por discordancia longitud-tensión) y mecanorreceptores de extremidades que estimulan la ventilación al iniciar ejercicio."]}, {"id": "estres", "label": "5. Respuestas Integradas: Ejercicio, Sueño y Altitud", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Control Ventilatorio bajo Estrés Fisiológico y Aclimatación", "items": ["Ejercicio: la ventilación crece >10× manteniendo casi invariables PaO₂, PaCO₂ (<1 mmHg) y pH en ejercicio leve-moderado (comando cortical paralelo + propioceptores + temperatura + oscilaciones de gases); sobre el umbral anaeróbico, la acidosis láctica estimula cuerpos carotídeos y reduce la PaCO₂.", "Sueño: en NREM cae VE ~16%, sube PaCO₂ 4–5 mmHg y baja SpO₂ hasta 2%; en REM caen tono faríngeo, tono intercostal y CRF, favoreciendo SAHOS e hipoventilación en ENM. En ICC o ancianos, el retardo circulatorio pulmón-cerebro induce respiración de Cheyne-Stokes.", "Gran altitud: la caída de PB (ej. 380 mmHg a 5.800 m → PIO₂ 70 mmHg; Everest 8.848 m → PIO₂ 43 mmHg) activa cuerpos carotídeos; el freno alcalótico inicial en el LCR cede en días al salir HCO₃⁻ del LCR y excretarse por vía renal (aclimatación ventilatoria)."]}], "patterns": {"normal": {"label": "Normal (Rampa 2:3 s)", "site": "Bulbo y puente intactos", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "desc": "Ritmo regular con señal inspiratoria en rampa de ~2 s seguida de espiración de ~3 s (relación I:E 1:1,5) y breve freno inspiratorio en fase I espiratoria.", "path": "M15 95 L50 38 L95 95 L130 38 L175 95 L210 38 L255 95"}, "cheyne": {"label": "Cheyne-Stokes", "site": "Hemisferios bilaterales / ICC", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "desc": "Ciclos progresivos crescendo-decrescendo de volumen y frecuencia separados por apnea. En adultos: ICC (prolongación del tiempo circulatorio pulmón-cerebro), lesión cerebral bilateral o sueño en ancianos; en niños es SIEMPRE anormal (HTEC o IC).", "path": "M10 95 L42 95 L54 78 L66 95 L80 56 L94 95 L110 32 L126 95 L140 58 L154 95 L166 80 L178 95 L220 95 L234 74 L248 95 L264 46"}, "biot": {"label": "Biot / Atáxica", "site": "Lesión bulbar / pontina grave", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "desc": "Salvas irregulares que inician y terminan abruptamente con volúmenes amplios (Biot) o patrón totalmente caótico (atáxica) por ACV, trauma o HTEC severa; suele deteriorar a respiración agónica y apnea.", "path": "M10 95 L30 95 L42 30 L56 95 L68 32 L82 95 L138 95 L150 28 L164 95 L176 42 L190 95 L202 30 L216 95 L265 95"}, "apneustica": {"label": "Apnéustica", "site": "Protuberancia inferior (oclusión basilar)", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "desc": "Inspiraciones profundas sostenidas con meseta/pausa inspiratoria de 2 a 3 segundos seguidas de espiraciones breves, por daño pontino inferior (desconexión del centro neumotáxico y aferencias vagales).", "path": "M15 95 L35 32 L105 32 L118 95 L138 32 L208 32 L222 95 L242 32 L270 32"}, "kussmaul": {"label": "Kussmaul", "site": "Acidosis metabólica severa", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "desc": "Hiperpnea rápida, profunda y regular con espiración activa, mediada inicialmente por los quimiorreceptores carotídeos en acidosis metabólica (ej. cetoacidosis diabética).", "path": "M15 102 L40 24 L65 102 L90 24 L115 102 L140 24 L165 102 L190 24 L215 102 L240 24 L265 102"}, "periodica": {"label": "Periódica Neonatal (<3 m)", "site": "Fisiológica en RN y <3 meses", "cls": "border-cyan-300 dark:border-cyan-800 bg-cyan-50/40 dark:bg-cyan-950/30", "desc": "Pausas <6 s en salvas de ≥3 respiraciones separadas por <20 s, sin bradicardia ni cianosis (hasta 20% del tiempo en el RN). Claramente anormal si persiste >3 meses o si la pausa es ≥20 s.", "path": "M10 95 L32 95 L44 52 L56 95 L68 52 L80 95 L92 52 L104 95 L134 95 L146 52 L158 95 L170 52 L182 95 L194 52 L206 95 L236 95 L248 52 L262 95"}}, "traps": [{"myth": "«En EPOC avanzada con hipercapnia crónica, la baja respuesta ventilatoria al inhalar CO₂ demuestra que los centros bulbares están apagados»", "truth": "Falso. Al medir el impulso central directo por P0.1 (Presión de Oclusión en los primeros 100 ms), la descarga central es normal o incluso aumentada; la baja respuesta de VE se debe a la limitación mecánica del efector obstruido/débil."}, {"myth": "«La anemia severa o la intoxicación leve por CO con PaO₂ normal activan intensamente los cuerpos carotídeos»", "truth": "Falso. Por su elevadísimo flujo sanguíneo, los cuerpos carotídeos cubren su metabolismo con el O₂ disuelto y censan PaO₂, no el contenido total de O₂; permanecen inactivos si la PaO₂ es normal."}, {"myth": "«Una SpO₂ normal en reposo y una GSA vespertina normal descartan hipoventilación en una ENM»", "truth": "Falso. La hipoventilación aparece primero durante el sueño (sobre todo REM); la GSA debe tomarse al despertar y complementarse con oximetría nocturna (<88% >5 min) o PSG completa."}, {"myth": "«Si el monitor de impedancia torácica muestra movimientos respiratorios continuos en un prematuro, se descarta apnea»", "truth": "Trampa peligrosa. La apnea obstructiva neonatal cursa con movimientos toracoabdominales persistentes sin flujo aéreo; ante crisis de bradicardia o cianosis debe descartarse obstrucción de vía aérea."}, {"myth": "«El bicarbonato IV es el tratamiento ideal para corregir rápidamente una acidosis respiratoria por hipoventilación»", "truth": "Error grave. El bicarbonato (salvo pH <7,20 transitorio) normaliza el pH sanguíneo suprimiendo el estímulo ventilatorio, lo que acentúa la hipoventilación y agrava la hipercapnia e hipoxemia."}, {"myth": "«En un paciente con SAHOS, la oxigenoterapia nocturna aislada corrige las apneas de forma segura»", "truth": "Falso. El O₂ sin presión positiva atenúa la desaturación rápida, retrasa los microdespertares mediados por hipoxemia y prolonga las apneas. El tratamiento de elección es CPAP nasal nocturna."}], "discrepancies": [{"title": "1. Umbral de PaO₂ para activación intensa de quimiorreceptores periféricos", "detail": "Egan's y Cruz Mena señalan punto de quiebre exponencial <60 mmHg vs. West (sensibilidad inicia en ~500 mmHg, pero respuesta escasa sobre 50 mmHg) vs. Levitzky (integra 50–60 mmHg).", "rule": "Jerarquía fisiológica: prevalece <50–60 mmHg (Levitzky/West), recordando que en clínica chilena 60 mmHg equivale al punto de inflexión operativo SpO₂ 90%."}, {"title": "2. Umbral de volumen corriente para el reflejo de insuflación de Hering-Breuer en adultos", "detail": "Egan's (≥800–1.000 mL) vs. West (>1.000 mL) vs. Levitzky (800–1.500 mL).", "rule": "Jerarquía fisiológica: prevalece 800–1.500 mL (Levitzky/West); todas coinciden en que está inactivo en reposo adulto y activo en recién nacidos y ejercicio intenso."}, {"title": "3. Ritmogénesis bulbar y rol del centro apnéusico humano", "detail": "West y Levitzky destacan al complejo pre-Bötzinger como posible marcapasos esencial, mientras Egan's contrasta la hipótesis de marcapasos frente a red neuronal (inhibición recíproca pre-Bötzinger / Bötzinger). Además, West y Levitzky aclaran que en humanos no se ha identificado un núcleo anatómico específico para el centro apnéusico y se desconoce su rol basal fuera de lesiones pontinas.", "rule": "Jerarquía: integrar ambas hipótesis de ritmogénesis y recordar que la respiración apnéustica traduce daño pontino inferior."}, {"title": "4. Contribución relativa central frente a periférica en la respuesta al CO₂", "detail": "West indica <20% de aporte periférico en estado estable vs. Levitzky (centrales 60–90%, periféricos 10–40% en estado estable, pero 1/3 a 1/2 del inicio rápido ante cambios bruscos).", "rule": "Jerarquía fisiológica: centrales dominan el estado estable (60–90%), mientras los cuerpos carotídeos lideran la respuesta inicial rápida."}], "cases": [{"q": "Varón de 67 años con EPOC (Enfermedad Pulmonar Obstructiva Crónica) grave en VM (Ventilación Mecánica) en presión de soporte (PS 10, PEEP 5, FiO₂ 0,55) presenta VT ~10 mL/kg predicho y una P0.1 (Presión de Oclusión en los primeros 100 ms) de 8 cmH₂O. ¿Cómo se interpreta la P0.1 de 8 cmH₂O y qué conducta corresponde?", "hint": "Compara 8 cmH₂O contra el rango normal (0,5–1,6) y el umbral de esfuerzo excesivo (>5 cmH₂O), considerando el riesgo de lesión autoinducida con VT 10 mL/kg.", "a": "Una P0.1 de 8 cmH₂O (>5 cmH₂O) confirma impulso respiratorio central excesivo y sobrecarga ventilatoria (no centros «apagados»). Sumado a VT elevados (~10 mL/kg), genera riesgo de lesión pulmonar autoinducida; debe buscarse una causa subyacente (fiebre, infección, acidosis) y asumir el control pasando temporalmente a ventilación asistida-controlada para proteger el VT."}, {"q": "Prematuro de 30 semanas en su 4° día de vida presenta episodios recurrentes de cianosis y bradicardia, pero el monitor de impedancia torácica sigue marcando movimientos respiratorios sin pausas centrales prolongadas. ¿Qué tipo de apnea sospechas, por qué la hipoxemia perpetúa el cuadro y qué manejo corresponde?", "hint": "Diferencia apnea obstructiva de central frente al monitor de impedancia y recuerda la respuesta paradojal neonatal a la hipoxemia.", "a": "Sospechar apnea obstructiva neonatal (movimientos toracoabdominales persistentes sin flujo aéreo, indetectables por impedancia torácica). En el prematuro, la hipoxemia ejerce un efecto depresor central paradójico (breve hiperventilación seguida de depresión central), transformando pausas obstructivas en apneas mixtas. Manejo: cuello neutro, aspiración, termoneutralidad en rango bajo, corregir hipoxemia, metilxantinas (cafeína preferible) y CPAP nasal si persiste."}, {"q": "Varón de 54 años con IMC elevado y SAHOS severo (38 eventos/hora en PSG) recibió previamente una benzodiazepina nocturna y O₂ por naricera durante una hospitalización, empeorando sus pausas. ¿Por qué empeoraron con ambos y cuál es el tratamiento de elección?", "hint": "Evalúa el tono faríngeo bajo depresores del SNC y el mecanismo del microdespertar hipóxico.", "a": "Las benzodiazepinas deprimen el SNC y acentúan la pérdida de tono muscular de la vía aérea superior durante el sueño agravando el colapso faríngeo; el O₂ aislado atenúa la desaturación rápida, retrasando el microdespertar protector mediado por hipoxemia y prolongando las apneas. Con >30 eventos/hora, el tratamiento de elección es CPAP nasal nocturna titulada, evitar decúbito supino y suspender todo depresor del SNC."}, {"q": "Mujer de 23 años asciende en 1 día desde nivel del mar a 4.000 msnm. El Día 1 presenta hiperventilación moderada, PaCO₂ baja y pH alcalótico; al Día 4 su ventilación minuto ha aumentado aún más pese a una PaCO₂ todavía menor. ¿Qué explica el freno del Día 1 y el aumento ventilatorio al Día 4?", "hint": "Analiza el pH del LCR y el transporte compensatorio de HCO₃⁻ a través de la BHE.", "a": "El Día 1, la hipoxia hipobárica estimuló los cuerpos carotídeos generando hiperventilación e hipocapnia; al bajar la PaCO₂, el CO₂ difundió fuera del LCR alcalinizándolo e inhibiendo a los quimiorreceptores centrales (freno alcalótico). Al Día 4 ocurre la aclimatación: la salida de HCO₃⁻ del LCR (y excreción renal) normaliza el pH del LCR, eliminando el freno central y permitiendo que la respuesta hipóxica carotídea alcance su máxima ventilación."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con EPOC (Enfermedad Pulmonar Obstructiva Crónica) grave e hipercapnia crónica (PaCO₂ 58 mmHg) muestra escasa elevación de su ventilación minuto al inhalar CO₂, pero su P0.1 (Presión de Oclusión en los primeros 100 ms) sube de 2,5 a 9 cmH₂O. ¿Cuál es la conclusión fisiológica correcta?", "options": ["Sus quimiorreceptores centrales están destruidos por la hipercapnia crónica.", "Su impulso respiratorio central está conservado o aumentado; la baja respuesta ventilatoria se debe a la limitación mecánica del efector toracopulmonar.", "La P0.1 solo mide la resistencia friccional de la vía aérea.", "Presenta parálisis bilateral del nervio frénico."], "correct": 1, "exp": "La P0.1 (Presión de Oclusión en los primeros 100 ms) mide la descarga inspiratoria central sin flujo ni interferencia de resistencias; su ascenso demuestra que los centros responden al CO₂, pero el efector obstruido impide traducirlo en volumen."}, {"q": "En un recién nacido con bronquiolitis leve-moderada e hiperinsuflación, el kinesiólogo aplica ELPr (Espiración Lenta Prolongada) según SOCHINEP (Sociedad Chilena de Neumología Pediátrica). ¿Qué mecanismo neurofisiológico contribuye a su eficacia en lactantes?", "options": ["Inhibición irreversible del centro apnéusico pontino.", "Estimulación del reflejo de Hering-Breuer y flujo bifásico que favorece la depuración periférica sin colapso bronquial.", "Activación exclusiva de los quimiorreceptores carotídeos por hipercapnia inducida.", "Inducción de apnea central prolongada >20 segundos."], "correct": 1, "exp": "La ELPr promueve el flujo bifásico y el reflejo de Hering-Breuer (fisiológicamente activo en lactantes), depurando secreciones desde la periferia hacia la vía central sin colapsar la vía aérea."}, {"q": "¿Qué hallazgo caracteriza a un paciente en intoxicación aguda por opiáceos que mantiene respiración espontánea mínima?", "options": ["Depresión de los centros bulbares al CO₂, dependiendo su ventilación críticamente del estímulo hipóxico en los quimiorreceptores carotídeos.", "Hiperestimulación del centro neumotáxico con alcalosis respiratoria grave.", "Aumento de la P0.1 >8 cmH₂O por broncoespasmo.", "Bloqueo exclusivo de los receptores J (Yuxtacapilares) pulmonares."], "correct": 0, "exp": "Los opiáceos y anestésicos deprimen profundamente la respuesta central al CO₂, mientras que los quimiorreceptores carotídeos no se inhiben por estas drogas y sostienen la respiración mediante el estímulo hipóxico."}, {"q": "Un lactante de 1 mes (nacido a término) presenta pausas respiratorias de 4 segundos en salvas de tres respiraciones separadas por intervalos de 12 segundos durante el sueño, sin bradicardia ni cianosis. ¿Cómo debe interpretarse este patrón?", "options": ["Respiración de Biot por daño bulbar severo.", "Respiración periódica fisiológica del recién nacido y lactante menor de 3 meses.", "Respiración de Cheyne-Stokes por insuficiencia cardíaca.", "Apnea obstructiva grave con indicación inmediata de intubación."], "correct": 1, "exp": "La respiración periódica (apneas <6 s en salvas de ≥3 separadas por <20 s, sin bradicardia ni cianosis) es fisiológica en recién nacidos y hasta los 3 meses; pasado ese límite o con pausas ≥20 s es patológica."}, {"q": "¿Cuál afirmación describe correctamente la respuesta ventilatoria del recién nacido prematuro frente a la hipoxemia?", "options": ["Presenta hiperventilación sostenida y lineal idéntica a la del adulto desde el nacimiento.", "Presenta una respuesta paradojal: breve hiperventilación transitoria inicial seguida de depresión respiratoria central.", "No posee quimiorreceptores carotídeos hasta el primer año de vida.", "Responde únicamente mediante el reflejo de Kussmaul."], "correct": 1, "exp": "El recién nacido —y especialmente el prematuro— exhibe una respuesta paradojal a la hipoxemia con hiperventilación fugaz seguida de depresión del centro respiratorio (pudiendo faltar la fase inicial en los muy inmaduros)."}, {"q": "En un paciente con lesión aguda de la protuberancia inferior por oclusión de la arteria basilar, ¿qué patrón respiratorio patológico es característico observar?", "options": ["Respiración de Kussmaul.", "Respiración apnéustica (inspiraciones profundas sostenidas con pausas inspiratorias de 2–3 segundos y espiraciones breves).", "Respiración periódica benigna.", "Bradipnea rítmica sin pausas."], "correct": 1, "exp": "La lesión de la protuberancia inferior (centro apnéusico / desconexión del centro neumotáxico y aferencias vagales) origina respiración apnéustica con pausas inspiratorias de 2–3 s."}, {"q": "Durante la fase de sueño NREM (Sueño Sin Movimientos Oculares Rápidos) en un sujeto sano, ¿qué modificaciones fisiológicas ocurren en el control respiratorio?", "options": ["El volumen minuto aumenta 30% y la PaCO₂ cae a 28 mmHg.", "Al perderse el estímulo de vigilia, el volumen minuto cae ~16%, la PaCO₂ sube 4–5 mmHg, la SpO₂ cae hasta 2% y disminuye la respuesta a la hipoxia.", "Se abole por completo el tono del diafragma.", "Se duplica la sensibilidad de los quimiorreceptores centrales al CO₂."], "correct": 1, "exp": "En sueño NREM desaparece el impulso de vigilia, reduciendo el volumen minuto ~16%, elevando PaCO₂ en 4–5 mmHg, bajando PaO₂ en 3–10 mmHg (SpO₂ hasta 2%) y atenuando la respuesta hipóxica."}, {"q": "¿Qué hallazgo nocturno en un paciente con ENM (Enfermedades Neuromusculares) confirma hipoventilación nocturna y establece indicación de VNI (Ventilación No Invasiva) nocturna?", "options": ["Ronquido primario sin desaturaciones.", "Pulsioximetría nocturna con SpO₂ (Saturación Periférica de Oxígeno) <88% durante más de 5 minutos.", "P0.1 de 1,2 cmH₂O en vigilia.", "GSA (Gasometría Arterial) vespertina con PaCO₂ de 38 mmHg."], "correct": 1, "exp": "La hipoventilación nocturna se objetiva con oximetría nocturna mostrando SpO₂ <88% por >5 minutos (indicación de VNI nocturna), mientras que la GSA vespertina puede subestimar el cuadro."}, {"q": "En un paciente en proceso de destete de la VM (Ventilación Mecánica), ¿qué valor de P0.1 (Presión de Oclusión en los primeros 100 ms) se exige como criterio favorable para proceder con éxito a la extubación?", "options": ["P0.1 >12 cmH₂O.", "P0.1 <6 cmH₂O (y valores >5 cmH₂O indican esfuerzo excesivo).", "P0.1 exactamente igual a la presión meseta.", "No tiene relación con el esfuerzo ni con la extubación."], "correct": 1, "exp": "Los criterios de extubación exigen P0.1 <6 cmH₂O, mientras valores >5 cmH₂O advierten esfuerzo central excesivo y necesidad de mantener soporte ventilatorio (válida si PIM >20 cmH₂O)."}, {"q": "En el manejo de la apnea idiopática del prematuro, ¿qué fármaco estimula el centro respiratorio y mejora la contractilidad diafragmática, siendo preferido por su menor perfil de efectos adversos?", "options": ["Diazepam endovenoso.", "Cafeína (o teofilina dentro de las metilxantinas).", "Bicarbonato de sodio en infusión continua.", "Sulfato de magnesio."], "correct": 1, "exp": "Las metilxantinas estimulan el centro respiratorio y mejoran la contractilidad diafragmática; la cafeína se prefiere sobre la teofilina por presentar menos efectos adversos y mayor margen terapéutico."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['control', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'tronco';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (P0.1 VS VE)
+function setDrivePreset(co2, o2, epoc, opioid) {
+  document.getElementById('dCo2').value = co2;
+  document.getElementById('dO2').value = o2;
+  document.getElementById('chkEpocLoad').checked = epoc;
+  document.getElementById('chkOpioid').checked = opioid;
+  updateDriveSim();
+}
+function updateDriveSim() {
+  const co2 = Number(document.getElementById('dCo2').value);
+  const o2 = Number(document.getElementById('dO2').value);
+  const epoc = document.getElementById('chkEpocLoad').checked;
+  const opioid = document.getElementById('chkOpioid').checked;
+
+  document.getElementById('dCo2Txt').textContent = co2 + ' mmHg';
+  document.getElementById('dO2Txt').textContent = o2 + ' mmHg';
+
+  // Estímulo central al CO2 + estímulo carotídeo hipóxico bajo 60 mmHg
+  const co2Drive = Math.max(0, (co2 - 36) * 0.28);
+  const o2Drive = o2 < 60 ? Math.pow((60 - o2) / 10, 1.65) * 0.85 : 0;
+
+  let p01 = 1.2 + (opioid ? co2Drive * 0.12 : co2Drive) + o2Drive + (epoc ? 1.8 : 0);
+  if (opioid && o2 >= 65) p01 = Math.max(0.2, p01 * 0.35);
+  p01 = Math.min(10.5, Math.max(0.2, p01));
+
+  let ve = 6.0 + (opioid ? co2Drive * 1.1 : co2Drive * 8.2) + o2Drive * 4.5;
+  if (epoc) ve = Math.min(11.5, ve * 0.42);
+  if (opioid && o2 >= 65) ve = Math.max(1.8, ve * 0.38);
+  ve = Math.min(35, Math.max(1.5, ve));
+
+  document.getElementById('outP01').textContent = p01.toFixed(1).replace('.', ',') + ' cmH₂O';
+  document.getElementById('outDriveVe').textContent = ve.toFixed(1).replace('.', ',') + ' L/min';
+  document.getElementById('barP01').style.width = Math.min(100, Math.round((p01 / 10) * 100)) + '%';
+  document.getElementById('barVe').style.width = Math.min(100, Math.round((ve / 35) * 100)) + '%';
+
+  const p01El = document.getElementById('outP01');
+  p01El.className = p01 > 5 ? 'text-2xl font-black font-mono text-rose-600' : (p01 < 0.6 ? 'text-2xl font-black font-mono text-violet-600' : 'text-2xl font-black font-mono text-sky-600');
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msg = '';
+  if (opioid && o2 >= 65) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msg = '<strong>🚨 Peligro de Apnea por Depresión Central + Hiperoxia:</strong> los opiáceos deprimieron los quimiorreceptores centrales (P0.1 baja: ' + p01.toFixed(1) + ' cmH₂O) y el O₂ alto apagó el único estímulo restante (cuerpos carotídeos). Requiere soporte ventilatorio.';
+  } else if (opioid && o2 < 60) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msg = '<strong>Sostén exclusivo por cuerpos carotídeos:</strong> pese a la depresión central por opiáceos, los quimiorreceptores periféricos NO se inhiben por estas drogas y sostienen una ventilación mínima bajo PaO₂ &lt;60 mmHg.';
+  } else if (epoc && p01 > 5) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msg = '<strong>⚠ Disociación Impulso vs. Efector (EPOC grave):</strong> la P0.1 escaló a <strong>' + p01.toFixed(1) + ' cmH₂O (&gt;5)</strong> demostrando centros bulbares sobrestimulados, mientras la obstrucción mecánica impide que la VE crezca (solo ' + ve.toFixed(1) + ' L/min). Riesgo de fatiga y lesión autoinducida.';
+  } else if (p01 > 5) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msg = '<strong>Impulso central elevado (P0.1 &gt;5 cmH₂O):</strong> respuesta intensa de quimiorreceptores ante hipercapnia/hipoxemia (+2–3 L/min por mmHg de PaCO₂).';
+  } else {
+    msg = '<strong>✓ Control ventilatorio equilibrado:</strong> P0.1 en rango fisiológico (0,5–1,6 cmH₂O) con VE acoplada a la demanda metabólica.';
+  }
+  const fb = document.getElementById('driveFeedback');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${cls}`;
+  fb.innerHTML = msg;
+}
+
+// TAB 2: SIMULADOR 2 (SUEÑO / ALTITUD / PREMATURO)
+const SCENES = {
+  sahos: {
+    label: 'Sueño REM / SAHOS',
+    actions: [
+      { id: 'none', label: 'Sin terapia (Supino)' },
+      { id: 'o2', label: 'O₂ nasal aislado' },
+      { id: 'cpap', label: 'CPAP nasal nocturna' }
+    ],
+    results: {
+      none: { cls: 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800', title: 'SAHOS sin tratamiento (Sueño REM)', text: 'Cae el tono muscular faríngeo, intercostal y la CRF. Colapso repetitivo de vía aérea superior con esfuerzos toracoabdominales persistentes (apnea obstructiva &gt;10 s), desaturaciones y microdespertares.' },
+      o2: { cls: 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700', title: '🚨 Trampa clínica: O₂ aislado en SAHOS', text: 'El O₂ suplementario sin presión positiva atenúa la desaturación rápida, retrasando el microdespertar protector gatillado por hipoxemia y <strong>prolongando la duración de cada apnea</strong> (y agravando la hipercapnia).' },
+      cpap: { cls: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', title: '✓ Tratamiento de elección: CPAP nasal nocturna', text: 'Actúa como férula neumática impidiendo el colapso faríngeo (indicada en &gt;30 apneas/h o comorbilidad cardiovascular), eliminando apneas, microdespertares y riesgo de siniestralidad diurna. Complementar evitando supino y depresores del SNC.' }
+    }
+  },
+  altitud: {
+    label: 'Altitud 4.000 m',
+    actions: [
+      { id: 'd1', label: 'Día 1 (Agudo)' },
+      { id: 'd4', label: 'Día 4 (Aclimatado)' }
+    ],
+    results: {
+      d1: { cls: 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800', title: 'Día 1 a 4.000 msnm — Freno Alcalótico en el LCR', text: 'La hipoxia hipobárica estimula los cuerpos carotídeos produciendo hiperventilación e hipocapnia. Al caer la PaCO₂, difunde CO₂ fuera del LCR alcalinizándolo (pH LCR &gt;7,32), lo que <strong>inhibe a los quimiorreceptores centrales</strong> y frena parcialmente la ventilación.' },
+      d4: { cls: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', title: 'Día 4 a 4.000 msnm — Aclimatación Completa del LCR', text: 'El transporte de HCO₃⁻ fuera del LCR (1–2 días) y la excreción renal de HCO₃⁻ normalizan el pH del LCR a ~7,32, <strong>eliminando el freno alcalótico</strong> y permitiendo que la ventilación alcance su máximo nivel mientras la PaCO₂ desciende aún más.' }
+    }
+  },
+  prematuro: {
+    label: 'Prematuro <32 sem',
+    actions: [
+      { id: 'hypox', label: 'Ante Hipoxemia (Sin manejo)' },
+      { id: 'cafeina', label: 'Cafeína + Cuello neutro + CPAP' }
+    ],
+    results: {
+      hypox: { cls: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800', title: '🚨 Respuesta Paradojal Neonatal a la Hipoxemia', text: 'El prematuro (&lt;34 sem) responde a la hipoxemia con una breve hiperventilación fugaz (o ausente en muy inmaduros) seguida de <strong>depresión respiratoria central</strong> y apnea. Recordar: el monitor de impedancia NO detecta apneas obstructivas.' },
+      cafeina: { cls: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', title: '✓ Manejo integral de la Apnea del Prematuro', text: 'Cuello en posición neutra, aspiración de secreciones, termoneutralidad en rango bajo, corrección de hipoxemia y <strong>cafeína</strong> (metilxantina de elección por menos efectos adversos: estimula centro respiratorio y contractilidad diafragmática), escalando a CPAP nasal si persiste.' }
+    }
+  }
+};
+let activeScene = 'sahos';
+let activeAction = 'none';
+function selectScene(sc) {
+  activeScene = sc;
+  activeAction = SCENES[sc].actions[0].id;
+  renderStressScene();
+}
+function selectSceneAction(act) {
+  activeAction = act;
+  renderStressScene();
+}
+function renderStressScene() {
+  document.getElementById('stressSceneButtons').innerHTML = Object.keys(SCENES).map(k => `<button onclick="selectScene('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${k===activeScene ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${SCENES[k].label}</button>`).join('');
+  const sc = SCENES[activeScene];
+  document.getElementById('stressActionButtons').innerHTML = sc.actions.map(a => `<button onclick="selectSceneAction('${a.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${a.id===activeAction ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${a.label}</button>`).join('');
+  const res = sc.results[activeAction];
+  const p = document.getElementById('stressScenePanel');
+  p.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5 ${res.cls}`;
+  p.innerHTML = `<div class="font-extrabold">${res.title}</div><div>${res.text}</div>`;
+}
+
+// TAB 2: RITMOS PATOLÓGICOS + ALTITUD
+let activePat = 'cheyne';
+function selectPat(k) {
+  activePat = k;
+  document.getElementById('patButtons').innerHTML = Object.keys(APP.patterns).map(id => `<button onclick="selectPat('${id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${id===activePat ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${APP.patterns[id].label}</button>`).join('');
+  const pt = APP.patterns[activePat];
+  const col = activePat === 'normal' ? '#059669' : (activePat === 'periodica' ? '#0284c7' : '#e11d48');
+  document.getElementById('patSvg').innerHTML = `
+    <line x1="12" y1="95" x2="272" y2="95" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <path d="${pt.path}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="270" y="18" text-anchor="end" font-size="9.5" font-weight="800" fill="${col}">${pt.site}</text>
+  `;
+  const box = document.getElementById('patDetail');
+  box.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${pt.cls}`;
+  box.innerHTML = `<div class="font-extrabold">${pt.label} • <span class="text-slate-600 dark:text-slate-400">${pt.site}</span></div><p class="mt-1 text-slate-700 dark:text-slate-300">${pt.desc}</p>`;
+}
+
+function updateAltCalc() {
+  const m = Number(document.getElementById('altSlider').value);
+  document.getElementById('altTxt').textContent = m.toLocaleString('es-CL') + ' msnm';
+  // Aproximación barométrica estándar consistente con West (0m=760, 5800m=380, 8848m=253)
+  const pb = Math.round(760 * Math.exp(-m / 8350));
+  const pio2 = Math.max(0, 0.21 * (pb - 47));
+  let note = 'Normoxia a nivel del mar.';
+  if (m >= 8000) note = 'Zona extrema (Everest: PIO₂ ~43 mmHg); límite fisiológico de supervivencia humana.';
+  else if (m >= 5000) note = 'Gran altitud extrema (5.800 m: PB ~380 mmHg, PIO₂ ~70 mmHg).';
+  else if (m >= 2500) note = 'Hipoxia hipobárica significativa: activa cuerpos carotídeos y requiere aclimatación del pH del LCR (1–4 días).';
+  document.getElementById('altBox').innerHTML = `
+    <div class="font-mono font-bold text-sm">PB estimada: ${pb} mmHg • PIO₂ húmeda: <span class="text-rose-600 dark:text-rose-400">${pio2.toFixed(0)} mmHg</span></div>
+    <div>${note}</div>
+    <div class="text-[11px] text-slate-500 dark:text-slate-400">Fórmula: PIO₂ = 0,21 × (PB − 47 mmHg). A 19.200 m, PB = 47 mmHg y PIO₂ = 0 mmHg.</div>
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.1.9</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('control');
+renderFlow();
+renderPillars();
+updateDriveSim();
+renderStressScene();
+selectPat('cheyne');
+updateAltCalc();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
