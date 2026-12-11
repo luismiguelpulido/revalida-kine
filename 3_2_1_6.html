@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.6 Bronquiolitis Obliterante (BO) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.6</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Colom/Teper • Bertrand • Lezana/Arancibia • Egan's 13ª • Hough • SOCHINEP • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bronquiolitis obliterante (BO): etiopatogenia, fisiopatología y clínica</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Enfermedad pulmonar obstructiva crónica grave causada por oclusión parcial o total de los bronquiolos terminales y respiratorios mediante fibrosis submucosa concéntrica (BO constrictiva). En Chile y el Cono Sur predomina la forma postinfecciosa pediátrica (BOPI) por Adenovirus (serotipo 7h), manifestada por obstrucción severa fija sin respuesta a broncodilatadores, patrón en mosaico en TCAR espiratoria, bronquiectasias y síndrome de Swyer-James-MacLeod.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Riesgo por ADV y VM en BOPI</div>
+          <div class="text-lg font-black mt-0.5">ADV 72% (OR 49) • VM OR 11</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Serotipos 7h, 3, 5, 11 y 21 • sospechar si no mejora en 3 sem</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Impacto ADV 7h en Chile</div>
+          <div class="text-lg font-black mt-0.5">Secuelas 25–30% • Mort. 7–15%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Bronquiectasias cilíndricas en 15/23 niños por TC (10–12% hosp.)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Escala Diagnóstica (&lt;2 años)</div>
+          <div class="text-lg font-black mt-0.5">≥7 / 11 pts → Esp. 100%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Sensibilidad 67% • Clínica 4 + ADV 3 + TCAR mosaico 4</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">RGE y Oxígeno Domiciliario</div>
+          <div class="text-lg font-black mt-0.5">RGE 54% • O₂ mediana 5 m</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Rango O₂ 2–26 meses • RGE sin tto. = CI absoluta de ELPr</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Epidemiología Regional</div>
+          <div class="text-lg font-black mt-0.5">315 LatAm vs. 41 Europa</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Predominio Cono Sur (HLA DR8-DQB1*0302)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">SBOS Postrasplante Pulmonar</div>
+          <div class="text-lg font-black mt-0.5">10–50% (50% a 5 a) • Mort. 30–50%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">↓VEF₁/CVF ≥10% &gt;3 sem • Azitro mejora VEF₁ 17–22%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Fisiopatología, Flujo y Escala</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Calculadora BOPI/KTR • TCAR Mosaico y Curva F-V)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica, KTR/SOCHINEP, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO Y ESCALA ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Fisiopatológica y Clínica de la BOPI (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la infección por Adenovirus hasta la rehabilitación infantil</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos de la Bronquiolitis Obliterante</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (ADV/Genética • Constrictiva vs. OP • Mosaico/Swyer-James • Colom/RGE/SBOS • Manejo)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: ESCALA COLOM, SBOS Y REFERENCIAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Escala Diagnóstica de Colom (&lt;2 años), Criterios SBOS y Referencias</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Escala Clínico-Radiológica BOPI (0–11)</div>
+            <div>• <strong>4 pts:</strong> Historia típica (SatO₂ &lt;92% por &gt;60 días).</div>
+            <div>• <strong>3 pts:</strong> Historia de infección por ADV.</div>
+            <div>• <strong>4 pts:</strong> TCAR con patrón en mosaico.</div>
+            <div>• <strong>≥7 pts:</strong> Especificidad 100%, sensibilidad 67%.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">SBOS vs. Síndrome Restrictivo (Trasplante)</div>
+            <div>• <strong>Sospecha:</strong> caída ≥10% VEF₁ y CVF por &gt;3 semanas.</div>
+            <div>• <strong>SBOS (obstructivo):</strong> ↓VEF₁/CVF • sobrevida 1.421 días.</div>
+            <div>• <strong>Restrictivo aloinjerto:</strong> CPT &lt;90% • VEF₁/CVF N/↑ • 541 días.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Función Pulmonar y VM Protectora</div>
+            <div>• <strong>RN término:</strong> CRF/TGV normal 32–35 mL/kg.</div>
+            <div>• <strong>Espirometría:</strong> ≥3 aceptables, 2 repetibles (&lt;5%).</div>
+            <div>• <strong>VM en crisis:</strong> VT 5–8 mL/kg, Ppl &lt;30, I:E 1:3–1:6, PEEP tot ≤10–15.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: CALCULADORA DIAGNÓSTICA BOPI + SELECTOR DE SEGURIDAD KINÉSICA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Diagnóstico de Colom (&lt;2 años) y Matriz de Seguridad KTR</span>
+            <h2 class="text-lg font-extrabold">Calculadora Clínica BOPI y Bloqueo Automático de Técnicas Kinésicas</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setBoPreset(true,true,true,'lt2',false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Caso 1 (11 pts)</button>
+            <button onclick="setBoPreset(true,true,true,'lt2',true,false,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 2 (RGE sin tto.)</button>
+            <button onclick="setBoPreset(true,true,true,'ge12',false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Caso 3 (12 años)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-sky-700 dark:text-sky-400">Criterios de Colom (0–11 puntos)</div>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="boClin" type="checkbox" checked onchange="updateBoSim()" class="accent-sky-600 w-4 h-4" /> Historia típica + SatO₂ &lt;92% &gt;60 días (+4 pts)</label>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="boAdv" type="checkbox" checked onchange="updateBoSim()" class="accent-sky-600 w-4 h-4" /> Historia de infección por Adenovirus (+3 pts)</label>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="boTc" type="checkbox" checked onchange="updateBoSim()" class="accent-sky-600 w-4 h-4" /> TCAR con patrón en mosaico (+4 pts)</label>
+              <div class="pt-1.5">
+                <label class="font-bold block mb-1">Edad del paciente:</label>
+                <select id="boAge" onchange="updateBoSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="lt2" selected>Lactante (&lt;2 años)</option>
+                  <option value="4to9">Preescolar / Escolar (4–9 años)</option>
+                  <option value="ge12">Escolar mayor / Adolescente (≥12 años)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="boRge" type="checkbox" onchange="updateBoSim()" class="accent-rose-600" /> RGE sin tratamiento</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="boHemo" type="checkbox" onchange="updateBoSim()" class="accent-rose-600" /> Hemoptisis activa</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="boTal9" type="checkbox" onchange="updateBoSim()" class="accent-rose-600" /> Insuf. grave (Tal ≥9)</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="boCav" type="checkbox" onchange="updateBoSim()" class="accent-amber-600" /> Cavidad / Absceso</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3" id="boSimOut"></div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: TCAR (INSPIRACIÓN VS ESPIRACIÓN) + CURVA FLUJO-VOLUMEN (BO FIJA VS ASMA) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • TCAR Espiratoria (Mosaico / Swyer-James) y Curva Flujo-Volumen</span>
+            <h2 class="text-lg font-extrabold">Efecto de la Fibrosis Submucosa en Espiración y Respuesta Broncodilatadora</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btnPhInsp" onclick="setBoPhase('insp')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">Inspiración</button>
+            <button id="btnPhExp" onclick="setBoPhase('exp')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">Espiración (Atrapamiento)</button>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-xs font-bold cursor-pointer">
+              <input id="chkBoBd" type="checkbox" onchange="updateHrctSim()" class="accent-emerald-600 w-4 h-4" />
+              Post-Broncodilatador
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>Grado de fibrosis submucosa bronquiolar:</span><span id="boFibTxt" class="font-mono text-rose-600">70%</span></div>
+              <input id="boFib" type="range" min="0" max="90" step="10" value="70" oninput="updateHrctSim()" class="w-full accent-rose-600" />
+              <label class="flex items-center gap-2 pt-1 font-bold cursor-pointer"><input id="chkSwyer" type="checkbox" onchange="updateHrctSim()" class="accent-violet-600 w-4 h-4" /> Compromiso unilateral (Swyer-James-MacLeod)</label>
+            </div>
+            <div id="hrctFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 460 185" class="w-full h-auto" id="hrctSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">5 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: BOPI vs. OP (ex-BOOP) vs. Asma/SBO vs. DBP</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Característica</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">BOPI</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">OP (ex-BOOP)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Asma / SBO</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">DBP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Lesión anatómica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">BO constrictiva: fibrosis submucosa/peribronquiolar</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">BO proliferativa: pólipos de granulación en alvéolos</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Inflamación mucosa, edema y broncoespasmo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Daño alveolar por O₂/presión/tiempo y ↓ alveolarización</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Contexto</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">ADV (7h, 3, 5, 11, 21) + VM (OR 11)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Idiopática (COP) o tejido conectivo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Virus (VRS) y atopia en lactantes/preescolares</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Prematurez extrema con VM y O₂ prolongado</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">TCAR / Rx</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Mosaico, atrapamiento, oligohemia</strong>, Swyer-James</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Llenado alveolar con broncograma aéreo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hiperinsuflación transitoria en crisis</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Vidrio esmerilado, quistes crónicos y fibrosis</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Respuesta BD / Evol.</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Fija sin respuesta BD</strong>; mejora por crecimiento</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Restrictivo/mixto; <strong>buena respuesta esteroidal</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Obstrucción variable; <strong>buena respuesta BD/ICS</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Respuesta parcial a BD; recuperación parcial</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">3 Discrepancias entre Autores (Colom / Bertrand / Egan's / Hough)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA, KTR/SOCHINEP, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Manejo Médico, KTR y Rehabilitación Pediátrica</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Soporte médico:</strong> corticoides no revierten fibrosis establecida. O₂ domiciliario (mediana 5 m), nutrición intensiva, ATB en sobreinfecciones, vacunación anual (influenza/neumococo) y tratamiento obligatorio del <strong>RGE (54%)</strong> (pHmetría 24 h; antagonistas H₂, procinéticos, cabecera elevada). En SBOS adulto: azitromicina (+17,1–22% VEF₁).</li>
+            <li>• <strong>KTR segura (SOCHINEP):</strong> en &lt;10–12 años con secreciones → <strong>ELPr a 35°</strong> (SOLO si RGE tratado) o DA asistido + TP; en ≥10–12 años colaboradores → <strong>ELTGOL</strong>, DA en 3 fases, PEP (10–20 cmH₂O) u OPEP (12–25 Hz). Evitar TEF vigorosa por inestabilidad parietal.</li>
+            <li>• <strong>Rehabilitación respiratoria:</strong> equipo interdisciplinario, ≥8 semanas / 20 sesiones (2–5×/sem), evaluación con ISWT/MSWT, TM6M y PIM/PEM; aeróbico (con O₂ si desatura), fuerza periférica e inspiratoria.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena MINSAL (IRA / Oxígeno / AVNI)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-emerald-400/90 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Programa IRA en APS:</strong> seguimiento en Sala IRA coordinado con nivel secundario, aplicación de Score de Tal modificado (MINSAL 2024) en exacerbaciones, calidad de vida con <strong>PedQL</strong> y rescate de inasistentes.</li>
+            <li>• <strong>Visitas Domiciliarias Integrales:</strong> Programa de Oxígeno Domiciliario exige primera visita de evaluación en <strong>≤7 días hábiles</strong> desde contrarreferencia; Programas <strong>AVNI / AVI</strong> aseguran ≥2 visitas domiciliarias anuales + apoyo kinésico en exacerbaciones.</li>
+            <li>• <strong>Regla de reevaluación:</strong> remitir al médico si no hay mejoría tras 2 sesiones kinésicas consecutivas ("regla de los tres días" en infecciones agudas) o si una infección por ADV no mejora tras 3 semanas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Urgencia / Hospitalización</strong>Cianosis, silencio auscultatorio, FR &gt;60 en lactantes, SatO₂ &lt;90% (PaO₂ &lt;60 / PaCO₂ &gt;50), tiraje universal, apneas, somnolencia/letargo o rechazo alimentario → SAMU y NO fisioterapia.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">ELPr y RGE (54%)</strong>Contraindicación absoluta en RGE patológico sin tratamiento, cirugía toracoabdominal anterior y fracturas costales. Prudencia en atresia esofágica operada y cardiopatías.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">TEF y ELTGOL</strong>TEF prohibida en broncoespasmo/hemoptisis y desaconsejada por inestabilidad parietal/baja retracción elástica. ELTGOL sin cavidades/abscesos, hemoptisis ni &lt;10–12 años.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">PEP / OPEP / IPPB</strong>Prohibidos en neumotórax no tratado, inestabilidad hemodinámica, HTEC, trauma/cirugía maxilofacial, hemoptisis activa o rotura timpánica.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Fibrosis submucosa/peribronquiolar permanente, mosaico, bronquiectasias, obstrucción severa fija, atrapamiento aéreo, shunt vascular, hipoxemia crónica y debilidad muscular periférica/respiratoria.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación moderada a grave de marcha y tolerancia al esfuerzo (TM6M, ISWT), disnea cotidiana, dificultad de tos efectiva y sobrecarga alimentaria en lactantes.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción escolar, deportiva y social por reingresos, dependencia transitoria de O₂ domiciliario (mediana 5 m) o AVNI, monitorizada con PedQL.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.6 BO (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.6", "topicTitle": "Bronquiolitis obliterante (BO): etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Infección / ADV", "sub": "OR 49 • VM OR 11", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Infección Grave por Adenovirus y Susceptibilidad Genética", "bullets": ["En el Cono Sur (Chile, Argentina, Brasil; 315 casos publicados en Latinoamérica vs. 41 en Europa) predomina la BOPI (Bronquiolitis Obliterante Postinfecciosa), impulsada por ADV (Adenovirus: 72% de casos, OR = 49; serotipos 7h, 3, 5, 11 y 21) y requerimiento de VM (Ventilación Mecánica, OR = 11).", "Inmunopatogenia: complejos inmunes con antígenos virales en el pulmón, alza sérica de IL-6, IL-8 y TNF-α, y activación de fibroblastos en huéspedes predispuestos (haplotipo sudamericano HLA DR8-DQB1*0302 y ancestros nativos americanos).", "Otras causas: Mycoplasma pneumoniae, sarampión, influenza, rechazo crónico postrasplante pulmonar (SBOS [Síndrome de Bronquiolitis Obliterante]: 10–50%) o de médula ósea, tóxicos (NH₃, NO₂), aspiración y Stevens-Johnson."]}, {"id": "B", "short": "B. Lesión Constrict.", "sub": "Fibrosis • Bronquiect.", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Bronquiolitis Obliterante Constrictiva y Secuelas", "bullets": ["Patrón predominante en BOPI: BO constrictiva con engrosamiento de paredes bronquiolares por colagenización y fibrosis submucosa/peribronquiolar concéntrica, mucostasis e inflamación crónica de distribución multifocal (en parches).", "Diferenciar de la BO proliferativa (pólipos de tejido de granulación intraluminal): si invade alvéolos corresponde a OP (Neumonía Organizada, ex BOOP), de perfil alveolar y buena respuesta a corticoides.", "En Chile, el ADV serotipo 7h deja secuelas en 25–30% de hospitalizados (letalidad 7–15%), incluyendo bronquiectasias cilíndricas (signo del anillo de sello en 15/23 niños evaluados por TC), atelectasia crónica y pulmón hiperlúcido."]}, {"id": "C", "short": "C. TCAR y Diagnóst.", "sub": "Mosaico • Puntaje ≥7", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo C: Obstrucción Fija, Patrón en Mosaico y Escala Diagnóstica", "bullets": ["Obstrucción severa y fija de vía aérea pequeña: caída marcada del V'máxFRC (Flujo Máximo a Capacidad Residual Funcional, ej. 24% predicho) sin respuesta a broncodilatadores, aumento de VR y CRF por atrapamiento aéreo.", "TCAR (Tomografía Computarizada de Alta Resolución) en inspiración y espiración (examen de elección): patrón en mosaico donde la hipoxia alveolar regional induce vasoconstricción hipóxica (shunt vascular), creando contraste entre zonas atrapadas oligoémicas y áreas hiperperfundidas. Si es unilateral/lobar → Síndrome de Swyer-James-MacLeod.", "Escala clínico-radiológica (<2 años, Colom): historia típica (SatO₂ <92% >60 d = 4 pts) + infección por ADV (3 pts) + TCAR en mosaico (4 pts) → ≥7 puntos otorga 100% de especificidad (sensibilidad 67%), evitando la biopsia abierta."]}, {"id": "D", "short": "D. Soporte / MINSAL", "sub": "O₂ 5 m • RGE 54%", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Manejo Médico de Apoyo, RGE y Red Chilena MINSAL", "bullets": ["Manejo fundamentalmente de soporte: corticoides no revierten la fibrosis establecida. O₂ domiciliario (mediana 5 meses, rango 2–26 meses), apoyo nutricional intensivo, antibióticos ante sobreinfecciones y vacunación anual (influenza y neumococo).", "Pesquisa obligatoria de RGE (Reflujo Gastroesofágico, presente en 54% de niños con BOPI): confirmar por pHmetría 24 h y tratar (antagonistas H₂, procinéticos, cabecera elevada; respuesta tarda ≥2 semanas). En SBOS postrasplante adulto, azitromicina mejora VEF₁ en 17,1–22%.", "Red MINSAL (Programa IRA en APS): Programa de Oxígeno Domiciliario (visita de evaluación en ≤7 días hábiles desde contrarreferencia), AVNI/AVI (≥2 visitas domiciliarias anuales + apoyo kinésico en exacerbaciones) y calidad de vida con PedQL."]}, {"id": "E", "short": "E. KTR y Rehab.", "sub": "ELPr 35° • Crecim.", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Kinesiología Segura, Rehabilitación y Crecimiento Pulmonar", "bullets": ["Permeabilización guiada por edad y seguridad: descartar RGE no tratado antes de ELPr (si está tratado, usar inclinación 35°) y evitar TEF vigorosa por inestabilidad parietal/baja retracción elástica. En >10–12 años colaboradores con secreciones: ELTGOL, DA en 3 fases, PEP (10–20 cmH₂O) u OPEP (12–25 Hz).", "Rehabilitación respiratoria pediátrica interdisciplinaria (≥8 semanas / 20 sesiones, 2–5×/sem): evaluación con ISWT/MSWT, TM6M y PIM/PEM; entrenamiento aeróbico (con O₂ si desatura), fuerza periférica e inspiratoria.", "Pronóstico: la mejoría clínica progresiva y el retiro del O₂ durante la infancia se deben al crecimiento pulmonar, NO a regresión histológica de la fibrosis bronquiolar."]}], "pillars": [{"id": "etio", "label": "1. Etiopatogenia, ADV 7h y Genética Sudamericana", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Predominio en el Cono Sur, Factores de Riesgo e Inmunopatología", "items": ["Distribución geográfica: 315 casos publicados de BOPI en Latinoamérica frente a 72 en Norteamérica, 41 en Europa y 39 en Asia-Oceanía (en hemisferio norte predominan formas postrasplante).", "Agente principal: ADV (Adenovirus, 72% de casos; OR = 49; serotipos 7h, 3, 5, 11 y 21) y requerimiento de VM (OR = 11). En Chile, ADV representa 2–8% de ITRI y 10–12% de hospitalizados, con letalidad 7–15% y secuelas en 25–30% (15/23 con bronquiectasias cilíndricas por 7h). La asociación con VRS puro es dudosa/rara.", "Otros agentes/causas: Mycoplasma pneumoniae, influenza, sarampión, B. pertussis, VIH-1, rechazo crónico postrasplante (pulmón/médula ósea), tóxicos inhalados (NH₃, NO₂), aspiración y Stevens-Johnson.", "Inmunogenética: complejos inmunes pulmonares + alza de IL-6, IL-8 y TNF-α + activación de fibroblastos, con susceptibilidad en haplotipo HLA DR8-DQB1*0302 y marcadores mtDNA de ancestros nativos americanos."]}, {"id": "histo", "label": "2. Histopatología: BO Constrictiva vs. Proliferativa (OP)", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Fibrosis Submucosa en Parches frente a Neumonía Organizada", "items": ["BO constrictiva (base histológica de la BOPI): engrosamiento de paredes bronquiolares por colagenización y fibrosis submucosa/peribronquiolar concéntrica con obliteración parcial o total del lumen y escaso compromiso parenquimatoso distal.", "Distribución multifocal (en parches): acompañada de mucostasis, inflamación crónica y bronquiectasias; su carácter parcheado y el alto riesgo en pacientes graves explican por qué se evita la biopsia pulmonar abierta.", "BO proliferativa: pólipos de tejido de granulación intraluminal. Cuando se extienden a los alvéolos distales se denominaba BOOP y hoy se clasifica como OP (Neumonía Organizada) o COP (criptogénica), con broncograma aéreo y buena respuesta esteroidal."]}, {"id": "mecanica", "label": "3. Obstrucción Fija, Mosaico y Swyer-James-MacLeod", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Fisiopatología Funcional, Shunt Vascular Hipóxico e Imagenología", "items": ["Obstrucción severa y fija: la fibrosis bronquiolar dispara la resistencia periférica y reduce la retracción elástica, agravando la compresión dinámica espiratoria y el atrapamiento aéreo (↑VR y ↑CRF; TGV normal RN término 32–35 mL/kg).", "Función pulmonar infantil: curva flujo-volumen parcial forzada muestra V'máxFRC muy reducido (ej. 24% teórico) SIN respuesta a broncodilatadores (más severo y fijo que en asma o DBP).", "Patrón en mosaico en TCAR (inspiración y espiración): zonas hipertransparentes atrapadas con menor calibre vascular (oligohemia) alternadas con áreas hiperperfundidas, causado por vasoconstricción pulmonar hipóxica regional (shunt vascular).", "Síndrome de Swyer-James-MacLeod: hiperlucidez (hiperclaridad) unilateral en un lóbulo o pulmón de menor tamaño por pérdida vascular y atrapamiento aéreo tras injuria postinfecciosa. En bronquiectasias asociadas destaca el signo del anillo de sello."]}, {"id": "clinica", "label": "4. Sospecha Clínica, Escala de Colom, RGE y SBOS", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Criterios Diagnósticos, Comorbilidad (54% RGE) y Trasplante", "items": ["Regla de sospecha: todo lactante con infección por ADV que no mejora en 3 semanas o persiste con hipoxemia SatO₂ <92% por >60 días. En fase crónica cursa con taquipnea, tórax rígido, sibilancias/roncus bibasales, tos productiva e intolerancia al esfuerzo.", "Escala clínico-radiológica (<2 años): clínica típica + SatO₂ <92% >60 d (4 pts) + infección ADV (3 pts) + TCAR en mosaico (4 pts) → ≥7/11 puntos = 100% especificidad y 67% sensibilidad.", "RGE (Reflujo Gastroesofágico): presente en 54% de los pacientes con BOPI; confirmar por pHmetría esofágica de 24 h (más sensible/específica) y tratar obligatoriamente (la mejoría tarda ≥2 semanas).", "SBOS (Síndrome de Bronquiolitis Obliterante postrasplante): ocurre en 10–50% (6–18 m) y 50% a los 5 años (mortalidad 30–50%). Sospecha con caída ≥10% de VEF₁ y CVF por >3 semanas con VEF₁/CVF reducida (sobrevida media 1.421 d vs. 541 d en síndrome restrictivo del aloinjerto con CPT <90%)."]}, {"id": "terapia", "label": "5. Manejo de Soporte, KTR Segura, VM y Red MINSAL", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Permeabilización Bronquial, Rehabilitación y Programas Domiciliarios", "items": ["Manejo médico: O₂ domiciliario (mediana 5 meses, rango 2–26 m), soporte nutricional para favorecer el crecimiento pulmonar (verdadera causa de la mejoría clínica infantil), antibióticos en sobreinfecciones, vacunación anual y azitromicina en SBOS (+17,1–22% VEF₁).", "KTR según edad y seguridad: NO rutinaria en bronquiolitis aguda no secretora. En BO crónica productiva: <10–12 años → ELPr a 35° (SOLO si RGE está tratado) o DA asistido + TP; >10–12 años → ELTGOL, DA en 3 fases, PEP (10–20 cmH₂O) u OPEP (12–25 Hz). Evitar TEF vigorosa por inestabilidad parietal.", "VM en exacerbación grave: VT bajo (5–8 mL/kg), Ppl <30 cmH₂O, relación I:E larga (1:3 a 1:6), medir PEEPi en pausa espiratoria y mantener PEEP total ≤10–15 cmH₂O.", "Normativa MINSAL: Programa IRA en APS, PedQL, Oxígeno Domiciliario (primera visita ≤7 días hábiles) y AVNI/AVI (≥2 visitas anuales + KTR en exacerbaciones); derivar al médico si no mejora tras 2 sesiones consecutivas."]}], "traps": [{"myth": "«Si un niño con BOPI mejora clínicamente y suspende el oxígeno al crecer, su fibrosis bronquiolar se curó»", "truth": "Falso. La mejoría clínica progresiva y el retiro del O₂ (mediana 5 meses) obedecen al crecimiento pulmonar con la talla, NO a la regresión histológica de la lesión constrictiva bronquiolar."}, {"myth": "«La falta de respuesta a broncodilatadores descarta obstrucción de la vía aérea en el lactante»", "truth": "Falso. La marca funcional de la BOPI es precisamente una obstrucción severa y fija (V'máxFRC muy bajo sin respuesta a salbutamol), diferenciándola del asma y de la DBP."}, {"myth": "«En un lactante con BOPI e hipersecreción debe aplicarse ELPr en decúbito plano y TEF vigorosa de rutina»", "truth": "Doble trampa. El 54% tiene RGE y el RGE patológico sin tratamiento contraindica absolutamente la ELPr (cuando está tratado se aplica a 35°); además, la TEF está contraindicada relativamente por inestabilidad parietal y baja retracción elástica."}, {"myth": "«La BOPI y la BOOP / OP (Neumonía Organizada) son la misma patología y responden igual a corticoides»", "truth": "Falso. La BOPI es una BO constrictiva (fibrosis submucosa) con mala respuesta esteroidal; la OP (ex BOOP) es proliferativa intraalveolar con broncograma aéreo y buena respuesta a corticoides."}, {"myth": "«Una TCAR tomada únicamente en inspiración normal descarta atrapamiento aéreo en BO»", "truth": "Falso. El atrapamiento aéreo y el patrón en mosaico alcanzan su máxima sensibilidad comparando cortes en inspiración y espiración."}], "discrepancies": [{"title": "1. Terminología vigente: BO constrictiva frente a BOOP / OP (Neumonía Organizada)", "detail": "Bertrand y Sánchez (Cap. 47) mantiene la división histológica clásica en BO constrictiva (típica de BOPI) y proliferativa (BOOP si invade alvéolos) vs. Egan's (Cap. 26) que reemplaza BOOP por OP (Neumonía Organizada) o COP por tratarse de llenado alveolar corticosensible.", "rule": "Jerarquía aplicada: distinguir BO constrictiva (base de BOPI y SBOS) de OP (proceso alveolar proliferativo que responde a corticoides)."}, {"title": "2. Epidemiología causal según región geográfica (Cono Sur vs. Hemisferio Norte)", "detail": "Egan's y Hough describen la BO casi exclusivamente en rechazo crónico postrasplante pulmonar (SBOS) vs. textos del Cono Sur (Colom/Teper/Lezana) donde predomina la BOPI por ADV 7h en lactantes sanos (315 casos en Latinoamérica vs. 41 en Europa).", "rule": "Jerarquía clínica en Chile: priorizar el perfil de BOPI post-adenovirus en pediatría sin olvidar los criterios de SBOS en trasplante."}, {"title": "3. Biopsia pulmonar abierta frente a criterios clínico-radiológicos", "detail": "Aunque la biopsia pulmonar abierta es el estándar de oro histológico, su morbimortalidad en niños graves y la distribución en parches limitan su rendimiento.", "rule": "Estándar clínico chileno: priorizar la escala clínico-radiológica validada de Colom (≥7 puntos = 100% especificidad) + TCAR en espiración + función pulmonar."}], "cases": [{"q": "Lactante de 11 meses, previamente sano, hospitalizado hace 10 semanas por neumonía grave por ADV 7h con 14 días de VM. Persiste con taquipnea, sibilancias basales, SatO₂ 89% ambiental y TCAR en espiración con áreas hipertransparentes de menor calibre vascular alternadas con zonas normales. ¿Cuál es su puntaje diagnóstico, qué mecanismo explica la imagen y qué mostrará la curva flujo-volumen parcial?", "hint": "Suma los 3 ítems de la escala de Colom (<2 años) y relaciona la hipoxia alveolar regional con el flujo sanguíneo.", "a": "Puntaje clínico-radiológico = 11/11 puntos (4 por clínica típica con SatO₂ <92% >60 d + 3 por ADV + 4 por TCAR en mosaico), superando ≥7 (especificidad 100%). La oligohemia en zonas hipertransparentes (patrón en mosaico) se produce por vasoconstricción pulmonar hipóxica que desvía sangre (shunt vascular) hacia áreas mejor ventiladas. La curva parcial forzada mostrará V'máxFRC severamente disminuido y fijo sin respuesta a broncodilatadores."}, {"q": "Niño de 18 meses con BOPI en programa de oxígeno domiciliario MINSAL presenta en la última semana tos húmeda nocturna con expectoración espumosa y vómitos postprandiales frecuentes no estudiados. Se plantea aplicar ELPr y TEF. ¿Qué comorbilidad frecuente sospechas y qué decisiones técnicas corresponden?", "hint": "Recuerda la prevalencia de RGE en BOPI (54%) y las contraindicaciones de ELPr y TEF según SOCHINEP.", "a": "Sospechar RGE (presente en 54% de niños con BOPI y causa de deterioro pulmonar). El RGE patológico sin tratamiento es contraindicación ABSOLUTA para ELPr: derivar a médico para pHmetría 24 h y tratamiento (antagonistas H₂/procinéticos); una vez tratado, la ELPr se realiza a 35° de inclinación. Además, evitar TEF vigorosa por inestabilidad parietal y baja retracción elástica, pudiendo emplear DA asistido suave si está estable."}, {"q": "Escolar de 12 años con BOPI pos-ADV, bronquiectasias cilíndricas basales izquierdas, disnea de esfuerzo y VEF₁ 48% estable. No usa O₂ en reposo, pero desatura a 87% al caminar rápido. ¿Qué técnicas de limpieza bronquial son óptimas para su edad y cómo estructurar su rehabilitación?", "hint": "Cruza el corte etario de ELTGOL/DA (≥10–12 años), la lateralidad izquierda y las guías pediátricas SOCHINEP.", "a": "A los 12 años (colaborador) son óptimas ELTGOL (hemitórax izquierdo en infralateral), DA en 3 fases y/o PEP (10–20 cmH₂O) / OPEP (12–25 Hz). Integrar a rehabilitación respiratoria interdisciplinaria (≥8 semanas, 2–5×/sem) previa evaluación con ISWT/TM6M y PIM/PEM, entrenando capacidad aeróbica y fuerza periférica/inspiratoria con O₂ suplementario durante el ejercicio para corregir la desaturación."}, {"q": "Adulto de 28 años, trasplantado bipulmonar hace 20 meses, presenta caída sostenida del VEF₁ de 18% y de la CVF de 14% durante 4 semanas con VEF₁/CVF reducida (descartadas infección aguda y estenosis). ¿Qué entidad sospechas, cuál es su histología y qué fármaco de mantenimiento ha mostrado mejoría del VEF₁ de 17–22%?", "hint": "Aplica criterios de SBOS (caída ≥10% >3 semanas) y recuerda el esquema con macrólidos.", "a": "SBOS (Síndrome de Bronquiolitis Obliterante) por rechazo crónico del aloinjerto pulmonar (patrón obstructivo; sobrevida media 1.421 d vs. 541 d en síndrome restrictivo), cuya base es la BO constrictiva con fibrosis submucosa. Junto al ajuste inmunosupresor y soporte sintomático (PEP/limpieza), la azitromicina de mantenimiento (500 mg × 3 d y luego 250 mg días alternos por 12 semanas) ha mostrado mejorías de VEF₁ del 17,1–22% y CVF del 20%."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un lactante de 10 meses con antecedente de neumonía grave por ADV (Adenovirus) 7h hace 3 meses presenta SatO₂ 90% continua y TCAR con patrón en mosaico. Según la escala clínico-radiológica validada en <2 años (Colom), ¿cuál es su puntaje y valor diagnóstico?", "options": ["4 puntos — Descarta la enfermedad.", "6 puntos — Sensibilidad del 100%.", "11 puntos (≥7 puntos) — Especificidad del 100% (sensibilidad 67%) para BOPI.", "3 puntos — Indica asma del lactante."], "correct": 2, "exp": "Suma 4 pts (historia típica con SatO₂ <92% >60 días) + 3 pts (infección por ADV) + 4 pts (TCAR en mosaico) = 11 puntos; ≥7 predice BOPI con 100% de especificidad y 67% de sensibilidad."}, {"q": "¿Qué ocurre típicamente al administrar un broncodilatador durante la evaluación funcional (V'máxFRC) en un paciente con BOPI?", "options": ["Se normaliza completamente el flujo espiratorio en >80% de los casos.", "El V'máxFRC permanece severamente disminuido y no se modifica significativamente, expresando una obstrucción severa y fija.", "Mejora el VEF₁ en al menos 20% en todos los lactantes.", "Desaparece el patrón en mosaico de la TCAR."], "correct": 1, "exp": "La fibrosis submucosa bronquiolar produce una obstrucción severa y fija sin respuesta significativa a broncodilatadores, a diferencia del asma o la DBP."}, {"q": "En la TCAR de un niño con BOPI, ¿a qué se debe la menor trama vascular (oligohemia) observada en las zonas hipertransparentes del patrón en mosaico?", "options": ["Embolia pulmonar masiva bilateral.", "Vasoconstricción pulmonar hipóxica secundaria a la hipoventilación alveolar regional, que desvía el flujo sanguíneo (shunt vascular) hacia áreas mejor ventiladas.", "Hipertrofia del músculo liso arterial por corticoides inhalados.", "Rotura alveolar con neumotórax bilateral."], "correct": 1, "exp": "El atrapamiento aéreo y la hipoxia alveolar regional inducen vasoconstricción hipóxica y shunt vascular hacia áreas sanas, generando contraste entre zonas oligoémicas e hiperperfundidas."}, {"q": "¿Por qué muchos niños con BOPI muestran mejoría clínica progresiva y logran suspender el oxígeno suplementario (tras mediana de 5 meses) durante la infancia?", "options": ["Por regeneración completa de la pared bronquiolar y desaparición total de la fibrosis submucosa.", "Debido al crecimiento pulmonar (expansión del parénquima y vía aérea con la talla), y no por regresión de la patología de la pequeña vía aérea.", "Porque los corticoides inhalados disuelven el colágeno submucoso.", "Por el cierre definitivo de los poros de Kohn."], "correct": 1, "exp": "La mejoría clínica progresiva se explica por el crecimiento pulmonar y no representa regresión histológica de la lesión obliterante."}, {"q": "Al planificar ELPr (Espiración Lenta Prolongada) en un lactante de 14 meses con BOPI e hipersecreción bronquial, ¿qué condición constituye una contraindicación ABSOLUTA según el Consenso Chileno (SOCHINEP)?", "options": ["Uso previo de oxígeno por cánula nasal.", "RGE (Reflujo Gastroesofágico) patológico sin tratamiento (presente en ~54% de los pacientes con BOPI).", "Presencia de sibilancias espiratorias leves.", "Antecedente de infección por ADV hace 6 meses."], "correct": 1, "exp": "El RGE patológico sin tratamiento (junto a cirugía toracoabdominal anterior y fracturas costales) contraindica absolutamente la ELPr; una vez tratado se aplica a 35° de inclinación."}, {"q": "¿Por qué la TEF (Técnica de Espiración Forzada) requiere extrema precaución o está relativamente contraindicada en pacientes con BO avanzada?", "options": ["Porque aumenta excesivamente la PaO₂.", "Por la inestabilidad de vía aérea, presión de retracción elástica reducida y obstrucción severa al flujo aéreo, que favorecen el colapso bronquial.", "Porque solo puede usarse en menores de 6 meses.", "Porque incrementa la producción de saliva."], "correct": 1, "exp": "El Consenso Chileno define como contraindicaciones relativas de la TEF la inestabilidad parietal, baja retracción elástica, obstrucción severa y fatiga muscular respiratoria."}, {"q": "Respecto a la ELTGOL en población pediátrica con secuelas bronquiectásicas de BOPI, ¿cuál es su principal limitación etaria y clínica?", "options": ["Debe aplicarse exclusivamente en menores de 2 años en decúbito prono.", "Carece de interés/indicación en bebés y niños menores de 10–12 años (requiere cooperación) y está contraindicada en acumulaciones cavitarias o abscesos.", "Reemplaza completamente a la VM en insuficiencia respiratoria aguda.", "Solo moviliza secreciones de la tráquea extratorácica."], "correct": 1, "exp": "Según Postiaux, la ELTGOL requiere cooperación, no tiene indicación bajo 10–12 años y está contraindicada en cavidades, abscesos, hemoptisis e inestabilidad hemodinámica."}, {"q": "Un niño con BOPI ingresa a VM invasiva por exacerbación obstructiva grave con atrapamiento aéreo severo. ¿Qué estrategia ventilatoria inicial está indicada?", "options": ["VT alto (12 mL/kg), frecuencia respiratoria rápida y relación I:E 2:1.", "VT 5–8 mL/kg, Ppl (Presión Meseta) <30 cmH₂O, relación I:E prolongada (1:3 a 1:6) y medición de PEEPi para limitar PEEP total ≤10–15 cmH₂O.", "Hiperventilación agresiva para mantener PaCO₂ <25 mmHg.", "Desconexión horaria del ventilador para aplicar percusión torácica."], "correct": 1, "exp": "En obstrucción grave con atrapamiento se requieren tiempos espiratorios prolongados (I:E 1:3 a 1:6), VT protector (5–8 mL/kg, Ppl <30 cmH₂O) y control estricto de PEEPi (PEEP total ≤10–15 cmH₂O)."}, {"q": "En el Manual Operativo MINSAL, si un niño con BOPI es dado de alta con oxigenoterapia domiciliaria desde el nivel secundario, ¿cuál es el plazo para la visita domiciliaria de evaluación en APS?", "options": ["A los 90 días del alta hospitalaria.", "Dentro de los primeros 7 días hábiles desde la recepción del paciente/contrarreferencia en el centro de salud.", "Únicamente si reingresa a UCI.", "No se realizan visitas domiciliarias en APS para usuarios de oxígeno."], "correct": 1, "exp": "El Programa de Oxígeno Domiciliario del Manual Operativo MINSAL establece la visita domiciliaria de evaluación en APS dentro de los primeros 7 días hábiles (y ≥2 visitas anuales en AVNI/AVI)."}, {"q": "¿Qué parámetro diferencia el SBOS (Síndrome de Bronquiolitis Obliterante) del síndrome restrictivo del aloinjerto en disfunción crónica postrasplante pulmonar?", "options": ["En el SBOS la relación VEF₁/CVF está aumentada y la CPT <90%.", "En el SBOS existe un patrón obstructivo (caída ≥10% de VEF₁ y VEF₁/CVF reducida; sobrevida media 1.421 d), mientras en el síndrome restrictivo la CPT <90% del basal con VEF₁/CVF normal o aumentada (sobrevida 541 d).", "El SBOS siempre se acompaña de fiebre alta por ADV.", "Ninguno presenta alteración espirométrica."], "correct": 1, "exp": "El SBOS corresponde al fenotipo obstructivo crónico postrasplante (VEF₁/CVF reducida, mejor sobrevida media: 1.421 días) frente al síndrome restrictivo del aloinjerto (CPT <90%, sobrevida 541 días)."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'etio';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (ESCALA DE COLOM + MATRIZ SEGURIDAD KTR)
+function setBoPreset(clin, adv, tc, age, rge, hemo, tal9, cav) {
+  document.getElementById('boClin').checked = clin;
+  document.getElementById('boAdv').checked = adv;
+  document.getElementById('boTc').checked = tc;
+  document.getElementById('boAge').value = age;
+  document.getElementById('boRge').checked = rge;
+  document.getElementById('boHemo').checked = hemo;
+  document.getElementById('boTal9').checked = tal9;
+  document.getElementById('boCav').checked = cav;
+  updateBoSim();
+}
+function updateBoSim() {
+  const clin = document.getElementById('boClin').checked;
+  const adv = document.getElementById('boAdv').checked;
+  const tc = document.getElementById('boTc').checked;
+  const age = document.getElementById('boAge').value;
+  const rge = document.getElementById('boRge').checked;
+  const hemo = document.getElementById('boHemo').checked;
+  const tal9 = document.getElementById('boTal9').checked;
+  const cav = document.getElementById('boCav').checked;
+
+  const score = (clin ? 4 : 0) + (adv ? 3 : 0) + (tc ? 4 : 0);
+  const diagOk = score >= 7;
+
+  const elprStatus = tal9 ? '🚫 BLOQUEADA (Insuf. grave)' : (rge ? '🚫 BLOQUEADA (RGE sin tto.)' : (age === 'ge12' ? 'Preferir ELTGOL/DA' : '✓ Permitida a 35°'));
+  const eltgStatus = tal9 || hemo || cav ? '🚫 BLOQUEADA' : (age === 'ge12' ? '✓ Óptima (infralateral)' : '🚫 No indicada (<10–12 a)');
+  const daStatus = tal9 || hemo ? '🚫 BLOQUEADA' : (age === 'lt2' ? '✓ DA asistido suave' : '✓ DA en 3 fases');
+  const pepStatus = tal9 || hemo ? '🚫 BLOQUEADA' : (age === 'lt2' ? '🚫 No en <3 años' : '✓ PEP 10–20 / OPEP');
+  const tefStatus = tal9 || hemo ? '🚫 PROHIBIDA' : '⚠ Precaución (inestabilidad parietal)';
+
+  document.getElementById('boSimOut').innerHTML = `
+    <div class="p-4 rounded-2xl border-2 ${diagOk ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800' : 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'} text-xs sm:text-sm">
+      <div class="font-extrabold">Escala Clínico-Radiológica (Colom): <span class="font-mono text-base">${score} / 11 puntos</span> — ${diagOk ? '✓ BOPI Confirmada (Especificidad 100%, Sensibilidad 67%)' : 'Puntaje <7 (no descarta formas menos graves; completar estudio)'}</div>
+      ${tal9 ? '<div class="mt-1.5 font-bold text-rose-700 dark:text-rose-400">🚨 INSUFICIENCIA RESPIRATORIA GRAVE (Tal ≥9): contraindicada la fisioterapia → hospitalización urgente / SAMU.</div>' : ''}
+      ${rge ? '<div class="mt-1.5 font-bold text-rose-700 dark:text-rose-400">⚠ RGE sin tratamiento (54% en BOPI): contraindicación ABSOLUTA de ELPr. Derivar a pHmetría 24 h y tratamiento médico antes de usar ELPr a 35°.</div>' : ''}
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">ELPr (35°)</div><div class="font-extrabold mt-0.5">${elprStatus}</div></div>
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">ELTGOL</div><div class="font-extrabold mt-0.5">${eltgStatus}</div></div>
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Drenaje Autógeno</div><div class="font-extrabold mt-0.5">${daStatus}</div></div>
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PEP / OPEP</div><div class="font-extrabold mt-0.5">${pepStatus}</div></div>
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 sm:col-span-2"><div class="text-[10px] font-bold text-slate-500">TEF (Espiración Forzada)</div><div class="font-extrabold mt-0.5">${tefStatus}</div></div>
+    </div>
+  `;
+}
+
+// TAB 2: SIMULADOR 2 (TCAR EN MOSAICO + CURVA FLUJO-VOLUMEN)
+let boPhase = 'exp';
+function setBoPhase(p) { boPhase = p; updateHrctSim(); }
+function updateHrctSim() {
+  document.getElementById('btnPhInsp').className = boPhase === 'insp' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  document.getElementById('btnPhExp').className = boPhase === 'exp' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+
+  const fib = Number(document.getElementById('boFib').value);
+  const swyer = document.getElementById('chkSwyer').checked;
+  const bd = document.getElementById('chkBoBd').checked;
+  document.getElementById('boFibTxt').textContent = fib + '%';
+
+  // Contraste de mosaico en TCAR (mucho más nítido en espiración)
+  const expFactor = boPhase === 'exp' ? 1.0 : 0.35;
+  const trapOp = Math.min(0.95, (fib / 90) * expFactor);
+  const darkCol = `rgba(15, 23, 42, ${(0.15 + trapOp * 0.72).toFixed(2)})`;
+  const perfCol = `rgba(148, 163, 184, ${(0.25 + trapOp * 0.35).toFixed(2)})`;
+
+  // Curva Flujo-Volumen: BO fija (NO mejora con BD) vs Asma (SÍ mejora con BD)
+  const boPeakY = Math.round(40 + (fib / 90) * 65);
+  const boScoopY = Math.round(62 + (fib / 90) * 70);
+  const asmaPeakY = bd ? 46 : boPeakY;
+  const asmaScoopY = bd ? 76 : boScoopY;
+
+  document.getElementById('hrctSvg').innerHTML = `
+    <!-- Panel izquierdo: TCAR esquemática -->
+    <text x="105" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#475569">TCAR (${boPhase === 'exp' ? 'Espiración — Máximo contraste' : 'Inspiración'})</text>
+    <!-- Pulmón Izquierdo -->
+    <ellipse cx="62" cy="96" rx="${swyer ? 30 : 38}" ry="${swyer ? 50 : 60}" fill="${swyer ? darkCol : perfCol}" stroke="#475569" stroke-width="2"/>
+    ${!swyer && fib >= 30 ? `<rect x="34" y="64" width="26" height="30" rx="8" fill="${darkCol}"/><rect x="64" y="96" width="24" height="32" rx="8" fill="${darkCol}"/>` : ''}
+    <!-- Pulmón Derecho -->
+    <ellipse cx="148" cy="96" rx="38" ry="60" fill="${perfCol}" stroke="#475569" stroke-width="2"/>
+    ${!swyer && fib >= 30 ? `<rect x="122" y="54" width="28" height="32" rx="8" fill="${darkCol}"/><rect x="148" y="102" width="24" height="28" rx="8" fill="${darkCol}"/>` : ''}
+    <text x="105" y="174" text-anchor="middle" font-size="9.5" font-weight="800" fill="${fib >= 30 ? '#7c3aed' : '#059669'}">${swyer ? 'Swyer-James-MacLeod (Unilateral)' : (fib >= 30 ? 'Patrón en Mosaico + Oligohemia' : 'Parénquima Homogéneo')}</text>
+
+    <!-- Panel derecho: Curva Flujo-Volumen BO fija vs Asma -->
+    <line x1="210" y1="18" x2="210" y2="172" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="335" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Curva Flujo-Volumen (${bd ? 'Post-BD' : 'Pre-BD'})</text>
+    <line x1="230" y1="142" x2="442" y2="142" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="230" y1="28" x2="230" y2="142" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Normal punteada -->
+    <path d="M236 142 L262 38 Q340 72 432 142" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <!-- Asma (verde al dar BD) -->
+    <path d="M236 142 L260 ${asmaPeakY} Q310 ${Math.min(138, asmaScoopY)} 432 142" fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="${bd ? '0' : '5,3'}"/>
+    <!-- BO fija (rojo, no cambia con BD) -->
+    <path d="M236 142 L260 ${boPeakY} Q308 ${Math.min(139, boScoopY)} 432 142" fill="none" stroke="#e11d48" stroke-width="3.5"/>
+    <text x="435" y="42" text-anchor="end" font-size="9" font-weight="800" fill="#e11d48">— BOPI: Fija (sin respuesta BD)</text>
+    <text x="435" y="55" text-anchor="end" font-size="9" font-weight="800" fill="#059669">— Asma: ${bd ? 'Revierte tras BD' : 'Obstrucción basal'}</text>
+    <text x="335" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">V'máxFRC / Volumen Pulmonar</text>
+  `;
+
+  const fb = document.getElementById('hrctFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${fib >= 40 ? 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800' : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'}`;
+  fb.innerHTML = swyer
+    ? '<strong>Síndrome de Swyer-James-MacLeod:</strong> pulmón o lóbulo unilateral hiperlúcido y de menor tamaño por pérdida vascular y atrapamiento aéreo postinfeccioso.'
+    : (boPhase === 'exp'
+      ? `<strong>TCAR en espiración (fibrosis ${fib}%):</strong> el atrapamiento aéreo acentúa el contraste entre zonas hipoventiladas oligoémicas (vasoconstricción hipóxica) y áreas hiperperfundidas. ${bd ? '<strong>Post-BD:</strong> la curva roja de BO permanece fija mientras el asma (verde) revierte.' : 'Activa «Post-Broncodilatador» para contrastar BOPI fija vs. asma.'}`
+      : '<strong>TCAR en inspiración:</strong> el atrapamiento aéreo puede pasar inadvertido; cambia a <strong>Espiración</strong> para revelar el patrón en mosaico.');
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.6 Bronquiolitis Obliterante</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateBoSim();
+updateHrctSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
