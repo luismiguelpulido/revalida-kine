@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.2 EPOC — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.2</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • GOLD 2026 • Levitzky • West • Hough • Cruz Mena • Cristancho • MINSAL [Ministerio de Salud])</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">EPOC (Enfermedad Pulmonar Obstructiva Crónica)</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Patología prevenible y tratable caracterizada por síntomas respiratorios persistentes y limitación crónica al flujo aéreo no totalmente reversible causada por exposición a tabaco o humo de biomasa e influida por factores del huésped. Integra enfermedad de pequeña vía aérea (&lt;2 mm), bronquitis crónica, enfisema pulmonar, hiperinsuflación dinámica y repercusión sistémica.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Diagnóstico GOLD 2026</div>
+          <div class="text-lg font-black mt-0.5">VEF₁/CVF &lt;0,70 post-BD</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ATS recomienda cautela con LIN en mayores de 60 años</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Bronquitis Crónica (Clínica)</div>
+          <div class="text-lg font-black mt-0.5">≥3 meses/año × ≥2 años</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Tos productiva consecutiva excluyendo otras causas</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Umbral Protector AAT</div>
+          <div class="text-lg font-black mt-0.5">&lt;11 mmol/L (&lt;57 mg/dL)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Normal 100–220 mg/dL • bajo 57 → enfisema panacinar basal</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Pequeña Vía Aérea</div>
+          <div class="text-lg font-black mt-0.5">&lt;2 mm diámetro interno</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Obliterar 50% solo eleva 16% la R total (daño silencioso)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Índice BODE (0–10 pts)</div>
+          <div class="text-lg font-black mt-0.5">7–10 pts → 80% mort. (52 m)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Supera al VEF₁ aislado como predictor de mortalidad</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Exacerbación Aguda</div>
+          <div class="text-lg font-black mt-0.5">SpO₂ 88–92% • VNI pH &lt;7,35</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">VNI ↓46% mortalidad y ↓65% intubación • prednisona 5 días</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Fisiopatología, Flujo y GOLD/BODE</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Exacerbación/Auto-PEEP • Calculadora GOLD ABE + BODE)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Fenotipos</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Exacerbación, Rehab EEII, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO Y GOLD/BODE ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Clínica Completa de la EPOC (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde el diagnóstico GOLD hasta la rehabilitación y Salas ERA</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Fisiopatológicos de la EPOC</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Etiopatogenia/AAT • Histología • Hiperinsuflación • Sistémico • Exacerbaciones/ACOS)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO GOLD I-IV, ABE Y BODE -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Estratificación Oficial: GOLD I–IV, GOLD ABE e Índice BODE</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Gravedad Espirométrica GOLD (VEF₁ post-BD)</div>
+            <div>• <strong>GOLD I (Leve):</strong> ≥80% predicho.</div>
+            <div>• <strong>GOLD II (Moderado):</strong> 50–79%.</div>
+            <div>• <strong>GOLD III (Grave):</strong> 30–49%.</div>
+            <div>• <strong>GOLD IV (Muy grave):</strong> &lt;30% (o &lt;50% + insuficiencia respiratoria crónica).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Clasificación Multidimensional GOLD ABE</div>
+            <div>• <strong>Grupo A:</strong> mMRC 0–1 o CAT &lt;10 + 0–1 exac./año sin hosp.</div>
+            <div>• <strong>Grupo B:</strong> mMRC ≥2 o CAT ≥10 + 0–1 exac./año sin hosp.</div>
+            <div>• <strong>Grupo E (Alto riesgo):</strong> ≥2 exac./año o ≥1 hosp. (independiente de síntomas).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Índice BODE (0 a 10 puntos)</div>
+            <div>• <strong>B (IMC):</strong> &gt;21 (0) • ≤21 kg/m² (1).</div>
+            <div>• <strong>O (VEF₁%):</strong> ≥65 (0) • 50–64 (1) • 36–49 (2) • ≤35 (3).</div>
+            <div>• <strong>D (mMRC):</strong> 0–1 (0) • 2 (1) • 3 (2) • 4 (3).</div>
+            <div>• <strong>E (PM6M):</strong> ≥350 (0) • 250–349 (1) • 150–249 (2) • ≤149 m (3).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: EXACERBACIÓN EPOC — FIO2, VNI Y AUTO-PEEP EN VM -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 1 • Manejo de Exacerbación y Mecánica de Auto-PEEP</span>
+            <h2 class="text-lg font-extrabold">Titulación de FiO₂ (88–92%), VNI y Ajuste de FR / PEEP Extrínseca en VM</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setExacPreset(28,12,0,true)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">VNI Óptima</button>
+            <button onclick="setExacPreset(55,14,0,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Hiperoxia &gt;40%</button>
+            <button onclick="setExacPreset(32,22,2,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">VM con Auto-PEEP</button>
+            <button onclick="setExacPreset(32,12,7,false)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">VM 75–85% PEEP</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>FiO₂ administrada (%)</span><span id="eFio2Txt" class="font-mono text-sky-600">28%</span></div>
+                <input id="eFio2" type="range" min="21" max="60" value="28" oninput="updateExacSim()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FR programada en VM (óptimo 10–14 rpm)</span><span id="eFrTxt" class="font-mono text-amber-600">12 rpm</span></div>
+                <input id="eFr" type="range" min="10" max="24" value="12" oninput="updateExacSim()" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PEEP extrínseca (cmH₂O)</span><span id="ePeepTxt" class="font-mono text-violet-600">6 cmH₂O</span></div>
+                <input id="ePeep" type="range" min="0" max="12" value="6" oninput="updateExacSim()" class="w-full accent-violet-600" />
+              </div>
+            </div>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-xs font-bold cursor-pointer">
+              <input id="chkExacVni" type="checkbox" checked onchange="updateExacSim()" class="accent-emerald-600 w-4 h-4" />
+              Soporte VNI activo (PEEP 5–8 / PS 8–12 • Cabecera ≥30°)
+            </label>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 430 140" class="w-full h-auto" id="exacFlowSvg"></svg>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">SpO₂ est.</div><div id="outESpo2" class="text-base font-black font-mono">90%</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Auto-PEEP</div><div id="outEAuto" class="text-base font-black font-mono">8 cmH₂O</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PEEP 75–85%</div><div id="outEOptPeep" class="text-xs font-black font-mono mt-1">6–7 cmH₂O</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Esfuerzo Disparo</div><div id="outETrig" class="text-xs font-extrabold mt-1">Aliviado</div></div>
+            </div>
+            <div id="exacFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: CALCULADORA CLÍNICA GOLD ABE + ÍNDICE BODE + PLAN DE REHAB Y DERIVACIÓN -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 2 • Calculadora Clínica Multidimensional</span>
+            <h2 class="text-lg font-extrabold">GOLD I–IV • GOLD ABE • Índice BODE (0–10) • Plan de Rehabilitación / Derivación</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setBodePreset(72,1,8,410,25,0,0,75)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">GOLD A (Leve)</button>
+            <button onclick="setBodePreset(44,3,22,230,20,1,0,48)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 3 (BODE 7)</button>
+            <button onclick="setBodePreset(32,4,30,130,19,3,1,42)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">BODE 10 / GOLD E</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div>
+              <div class="flex justify-between font-bold"><span>VEF₁ post-BD (%)</span><span id="bFevTxt" class="font-mono text-sky-600">44%</span></div>
+              <input id="bFev" type="range" min="15" max="95" value="44" oninput="updateBodeCalc()" class="w-full accent-sky-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>Disnea mMRC (0–4)</span><span id="bMmrcTxt" class="font-mono text-amber-600">3</span></div>
+              <input id="bMmrc" type="range" min="0" max="4" value="3" oninput="updateBodeCalc()" class="w-full accent-amber-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>CAT (0–40)</span><span id="bCatTxt" class="font-mono">22</span></div>
+              <input id="bCat" type="range" min="0" max="40" value="22" oninput="updateBodeCalc()" class="w-full accent-slate-600" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div>
+              <div class="flex justify-between font-bold"><span>TM6M (metros)</span><span id="bWalkTxt" class="font-mono text-emerald-600">230 m</span></div>
+              <input id="bWalk" type="range" min="50" max="550" step="10" value="230" oninput="updateBodeCalc()" class="w-full accent-emerald-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>IMC (kg/m²)</span><span id="bImcTxt" class="font-mono text-rose-600">20</span></div>
+              <input id="bImc" type="range" min="15" max="36" value="20" oninput="updateBodeCalc()" class="w-full accent-rose-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>PIM (cmH₂O)</span><span id="bPimTxt" class="font-mono text-violet-600">48 cmH₂O</span></div>
+              <input id="bPim" type="range" min="25" max="110" value="48" oninput="updateBodeCalc()" class="w-full accent-violet-600" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div>
+              <div class="flex justify-between font-bold"><span>Exacerbaciones / año</span><span id="bExacTxt" class="font-mono text-rose-600">1</span></div>
+              <input id="bExac" type="range" min="0" max="5" value="1" oninput="updateBodeCalc()" class="w-full accent-rose-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>Hospitalizaciones / año</span><span id="bHospTxt" class="font-mono text-rose-600">0</span></div>
+              <input id="bHosp" type="range" min="0" max="3" value="0" oninput="updateBodeCalc()" class="w-full accent-rose-600" />
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 text-center">
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">GOLD</div><div id="outGold" class="text-sm font-black font-mono text-sky-600">III • B</div></div>
+              <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">BODE</div><div id="outBode" class="text-sm font-black font-mono text-rose-600">7 / 10</div></div>
+            </div>
+          </div>
+        </div>
+        <div id="bodeFeedback" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y FENOTIPOS ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Fenotipos de EPOC (Tipo A vs. Tipo B), ACOS y Asma Pura</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Característica</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo A: Enfisema</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo B: Bronquitis Crónica</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">ACOS (Superposición)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Asma Pura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Definición</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Anatómica: destrucción alveolar distal al bronquiolo terminal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Clínica: tos productiva ≥3 m/año × ≥2 años; vías &lt;2 mm</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Asma con obstrucción crónica no totalmente reversible</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Inflamación Th2/eosinofílica con HRB reversible</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mecanismo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ Retracción elástica y tracción radial → colapso espiratorio</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hipertrofia glandular, edema, metaplasia escamosa, fibrosis</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Daño estructural fijo + hiperreactividad variable</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Broncoespasmo, edema e hipersecreción episódica</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Distensibilidad y DLCO</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">C estática ↑ (operativa ↓); <strong>DLCO baja</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">C cercana a normal; <strong>DLCO normal</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Variable según enfisema asociado</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal en fase intercrítica</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clínica y Respuesta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hiperinsuflación, bullas; BD alivia HD; ICS no frena ↓VEF₁</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hipoxemia/hipercapnia precoz, HTP; útil anticolinérgico</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Buena respuesta a ICS + BD prolongados</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Reversible (VEF₁ ≥12% y ≥200 mL)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (GOLD / ATS / Celli / Hough / Levitzky)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EXACERBACIÓN, REHAB EEII, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Exacerbación Aguda, VNI y VM Invasiva</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Tratamiento médico:</strong> O₂ meta SpO₂ <strong>88–92%</strong> (Evidencia A); SABA + anticolinérgicos (Rec. A); prednisona oral <strong>40 mg/día × 5 días</strong> (= 14 d); antibióticos 7–10 d si esputo purulento (cotrimoxazol, amoxicilina, doxiciclina; fluoroquinolonas/aminoglucósidos si riesgo P. aeruginosa). Descartar falla cardíaca, TEP, atelectasia y neumotórax con Rx al ingreso.</li>
+            <li>• <strong>VNI (Evidencia A si PaCO₂ &gt;45 y pH &lt;7,35):</strong> ↓ mortalidad 46%, ↓ intubación 65%, ↓ estadía 3,4 d. Cabecera ≥30°, PEEP 5–8, PS 8–12 cmH₂O, VT 4–6 mL/kg, SpO₂ 88–95%, Ppeak ≤20–25 cmH₂O.</li>
+            <li>• <strong>VM invasiva y destete:</strong> VT 6–10 mL/kg, FR 10–14 rpm, flujo 80–100 L/min onda cuadrada, Pplat &lt;30, DP &lt;15, PEEP extrínseca al <strong>75–85% de la auto-PEEP</strong> (pausa espiratoria ≥3 s). Destete: tubo en T hasta 120 min + VNI posextubación.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Rehabilitación Respiratoria y Salas ERA (MINSAL / GES)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Rehabilitación (Evidencia A):</strong> entrenamiento aeróbico y de fuerza de EEII por intervalos (≥8 semanas / 20 sesiones, 2–5×/sem) → ↑ citrato sintetasa y 3-hidroxiacil-CoA deshidrogenasa, ↓ lactato y ↓ hiperinflación dinámica sin modificar la espirometría. Cambio significativo en TM6M: <strong>15%</strong> (ISWT prescribe intensidad máxima).</li>
+            <li>• <strong>EMI y limpieza:</strong> añadir EMI (≥30% PIM, 15 min 2×/d con válvula umbral) solo si <strong>PIM &lt;60 cmH₂O</strong>. RLF, tos asistida, PEP/OPEP (10–20 cmH₂O) y movilización precoz + EEM en UCI.</li>
+            <li>• <strong>Salas ERA (Manual Operativo MINSAL):</strong> espirometría anual/bianual, TM6M anual, CAT y EQ5D, hospitalización abreviada, rehabilitación (sesiones 90 min), baciloscopía semestral en sintomáticos, vacunas en ≥65 años y 2 visitas domiciliarias/año en POA (PaO₂ &lt;55 o 55–60 con repercusión) y AVNIA/AVIA.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas: UCI, Derivación al Especialista y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Ingreso a UCI</strong>Disnea severa refractaria, confusión/coma, PaO₂ &lt;50 refractaria, PaCO₂ &gt;60, pH &lt;7,25, fatiga muscular, FR &gt;25, accesorios en reposo o vasopresores.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Derivación desde APS</strong>Duda diagnóstica, edad &lt;40 años (sospecha AAT), VEF₁ &lt;50%, ≥3 exacerbaciones/año, dependencia de corticoides, HTP, insuficiencia grave o neumotórax.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Exclusión VNI</strong>Paro, inestabilidad hemodinámica, compromiso de conciencia/no colaborador, riesgo aspiración, secreciones copiosas, trauma/cirugía facial/GI, fístula TE o neumotórax no drenado.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">KTR, PEP y EMR</strong>TEF evitar en baja retracción/obstrucción severa; PEP/OPEP prohibido en neumotórax no tratado, hemoptisis, HTEC o rotura timpánica; EMR evitar con hipercapnia o CVF &lt;25%.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Obstrucción crónica de pequeña vía aérea, destrucción alveolar, hiperinsuflación, hipoxemia/hipercapnia y atrofia muscular de EEII (patrones C, E y F de la APTA).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación leve a muy grave en marcha, esfuerzo y AVD (TM6M, mMRC, Borg), perpetuando el círculo vicioso entre disnea e inactividad física.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción laboral, social y autonomía personal (CAT, EQ5D), mitigada por la rehabilitación respiratoria y los programas ERA / POA / AVNIA.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.2 EPOC (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.2", "topicTitle": "EPOC (Enfermedad Pulmonar Obstructiva Crónica): etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Diagnóstico / GOLD", "sub": "<0,70 • ABE • BODE", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Sospecha, Confirmación Espirométrica y Estratificación", "bullets": ["Sospecha ante tos, esputo o disnea persistente con exposición a tabaco o humo de biomasa. Confirmación GOLD (Iniciativa Global para la Enfermedad Pulmonar Obstructiva Crónica) 2026: VEF₁/CVF (Volumen Espiratorio Forzado en el Primer Segundo / Capacidad Vital Forzada) <0,70 posbroncodilatador (cautela con LIN [Límite Inferior de la Normalidad] en >60 años).", "Gravedad espirométrica (VEF₁ post-BD): I ≥80%, II 50–79%, III 30–49%, IV <30% (o <50% con insuficiencia respiratoria crónica). Evaluación multidimensional GOLD ABE (mMRC, CAT y exacerbaciones/año).", "Índice BODE (0–10 puntos: IMC, VEF₁, mMRC, TM6M [Test de Marcha de 6 Minutos]): puntaje 7–10 predice 80% de mortalidad a 52 meses. Solicitar GSA (Gasometría Arterial) si VEF₁ <40% y/o SpO₂ <92%."]}, {"id": "B", "short": "B. Descompensación", "sub": "LFE • HD • Auto-PEEP", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Exacerbación Aguda, LFE (Limitación del Flujo Espiratorio) e Hiperinsuflación Dinámica", "bullets": ["80% de pacientes sufre 1–4 agudizaciones/año, gatilladas principalmente por infección traqueobronquial (neumococo, H. influenzae, M. catarrhalis; P. aeruginosa en graves; 40% con colonización crónica) o contaminación ambiental.", "La inflamación aguda con edema y tapones mucosos dispara la LFE (Limitación del Flujo Espiratorio), prolonga las constantes de tiempo y acorta el tiempo espiratorio por taquipnea → aumenta bruscamente el EELV (Volumen Pulmonar al Final de la Espiración) y cae la CI (Capacidad Inspiratoria) (Hiperinsuflación Dinámica).", "Se eleva la PEEP (Presión Positiva al Final de la Espiración) intrínseca (auto-PEEP, ~2 cmH₂O en reposo y mayor en crisis), aplanando el diafragma (signo de Hoover), imponiendo carga umbral inspiratoria y precipitando acidosis hipercápnica."]}, {"id": "C", "short": "C. Manejo Inicial", "sub": "SpO₂ 88–92% • 5 d", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo C: Oxigenoterapia Titulada y Farmacoterapia de Exacerbación", "bullets": ["Oxigenoterapia (Evidencia A): meta SpO₂ (Saturación Periférica de Oxígeno) 88–92% (FiO₂ inicial 24–28%), evitando FiO₂ >40% innecesaria por riesgo de empeorar V/Q, aumentar espacio muerto y precipitar hipercapnia.", "Broncodilatadores de acción corta (Recomendación A): SABA (Agonistas Beta-2 de Acción Corta) y/o anticolinérgicos inhalados como primera línea.", "Corticoides sistémicos: prednisona oral 40 mg/día por 5 días (tan efectiva como 14 días; mejora VEF₁ en 72 h). Antibióticos por 7–10 días cuando existe esputo purulento."]}, {"id": "D", "short": "D. VNI / VM Invasiva", "sub": "pH <7,35 • 75–85% PEEP", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Soporte Ventilatorio Escalonado (VNI y VM Protectora)", "bullets": ["VNI (Ventilación No Invasiva — Evidencia A) si PaCO₂ >45 mmHg y pH <7,35: reduce mortalidad en 46%, intubación en 65% y estadía en 3,4 días. Cabecera ≥30°, PEEP 5–8 cmH₂O, presión ventilatoria 8–12 cmH₂O, VT exhalado 4–6 mL/kg, SpO₂ 88–95%, evitando Ppeak >20–25 cmH₂O.", "VM (Ventilación Mecánica) invasiva ante falla o contraindicación de VNI: VT 6–10 mL/kg, FR 10–14 rpm, flujo 80–100 L/min en onda cuadrada, Pplat <30 cmH₂O, presión de conducción <15 cmH₂O y PEEP extrínseca al 75–85% de la auto-PEEP (medida en pausa espiratoria ≥3 s).", "Destete: prueba en tubo en T hasta 120 min y VNI posextubación precoz para acortar el tiempo total en VM invasiva."]}, {"id": "E", "short": "E. Rehab. y Red ERA", "sub": "EEII ≥8 sem • GES", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Rehabilitación Respiratoria y Gestión MINSAL (Salas ERA / GES)", "bullets": ["Higiene y vaciado: RLF (Respiración con Labios Fruncidos) para estabilizar PIP, tos asistida en hipersecreción, PEP/OPEP (10–20 cmH₂O) sin contraindicaciones y movilización precoz + EEM (Estimulación Eléctrica Muscular) en UCI.", "Rehabilitación respiratoria (Evidencia A): entrenamiento aeróbico y fuerza de EEII (Extremidades Inferiores) a intervalos (≥8 semanas / 20 sesiones, 2–5×/sem) → ↑ enzimas oxidativas, ↓ lactato y ↓ hiperinflación dinámica sin modificar la espirometría. Añadir EMI (≥30% PIM, 15 min 2×/d) si PIM <60 cmH₂O.", "Red MINSAL / GES: Salas ERA realizan espirometría anual/bianual, TM6M anual, CAT y EQ5D, rehabilitación (sesiones 90 min), vacunas en ≥65 a y 2 visitas domiciliarias/año en POA (PaO₂ <55 mmHg) o AVNIA/AVIA."]}], "pillars": [{"id": "etiopat", "label": "1. Etiopatogenia, Estrés Oxidativo y AAT", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Inflamación Neutrofílica/CD8+ y Desbalance Proteasa–Antiproteasa", "items": ["Factores etiológicos: tabaquismo activo/pasivo, humo de leña/biomasa intradomiciliaria, polvos/vapores ocupacionales, infecciones graves en la infancia, alteración del desarrollo pulmonar y susceptibilidad genética.", "Cascada celular: el daño epitelial y el estrés oxidativo activan macrófagos alveolares que secretan LTB₄ (Leucotrieno B₄) e IL-8 (Interleuquina 8), reclutando neutrófilos y linfocitos T citotóxicos CD8+ (subgrupo linfocitario predominante ligado a destrucción parenquimatosa).", "Hipótesis proteasa–antiproteasa: NE (Elastasa de Neutrófilos) y MMP (Metaloproteinasas de la Matriz) degradan elastina alveolar cuando superan a la AAT (Alfa-1 Antitripsina, normal 100–220 mg/dL).", "Déficit genético de AAT: bajo el umbral protector de <11 mmol/L (<57 mg/dL) se produce enfisema panacinar basal precoz incluso en no fumadores (derivación obligatoria si debuta <40 años)."]}, {"id": "anatpat", "label": "2. Bronquitis Crónica, Pequeña Vía (<2 mm) y Enfisema", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Sustrato Histopatológico y Patrones Morfológicos", "items": ["Bronquitis crónica (definición clínica): tos productiva ≥3 meses/año durante ≥2 años consecutivos (excluidas otras causas). Histología: metaplasia escamosa, atrofia ciliar, hipertrofia/hiperplasia de glándulas submucosas, edema y fibrosis peribronquiolar.", "Pequeña vía aérea (<2 mm): sitio principal de limitación crónica al flujo en la EPOC. En sanos aporta baja proporción de resistencia (obliterar el 50% solo eleva 16% la resistencia total), por lo que el daño avanza silenciosamente.", "Enfisema pulmonar (definición anatómica): agrandamiento permanente de espacios aéreos distales al bronquiolo terminal con destrucción parietal y pérdida elástica.", "Patrones: enfisema centroacinar/centrolobulillar (destruye bronquiolos respiratorios, típico del tabaco) frente a panacinar/panlobulillar (compromete todo el ácino desde el inicio, predominio basal, típico del déficit de AAT)."]}, {"id": "mecanica", "label": "3. Mecánica: PIP e Hiperinsuflación Estática vs. Dinámica", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Compresión Dinámica, Auto-PEEP y Desventaja Diafragmática", "items": ["Pérdida de tracción radial y retracción elástica: el enfisema aumenta la distensibilidad estática parenquimatosa pero desplaza el PIP (Punto de Igual Presión) hacia bronquiolos periféricos sin cartílago → colapso espiratorio precoz y curva flujo-volumen cóncava.", "Hiperinsuflación estática (pasiva): al caer el retroceso elástico pulmonar, la caja torácica expande el equilibrio de reposo elevando CRF y VR (atrapamiento aéreo).", "Hiperinsuflación dinámica (HD): durante el ejercicio o exacerbaciones, la LFE prolonga τ mientras la taquipnea acorta el tiempo espiratorio → sube el EELV y cae la CI (Capacidad Inspiratoria). Los alvéolos sobredistendidos caen en la porción alta de la curva P-V reduciendo su distensibilidad operativa.", "PEEP intrínseca (~2 cmH₂O en reposo, mayor en crisis): impone una carga umbral al inicio de la inspiración, aplana el diafragma (signo de Hoover) y dispara la disnea. La RLF (Respiración con Labios Fruncidos) eleva la presión intraluminal y retrasa el colapso."]}, {"id": "sistemico", "label": "4. Intercambio, Hipertensión Pulmonar y Compromiso Sistémico", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Desequilibrio V/Q, DLCO, Cor Pulmonale y Disfunción Periférica", "items": ["Desequilibrio V/Q heterogéneo y pérdida capilar → hipoxemia crónica e hipercapnia progresiva (insuficiencia tipo II cuando PaCO₂ >45 mmHg). La DLCO (Capacidad de Difusión Pulmonar para el Monóxido de Carbono) cae en enfisema y permanece normal en bronquitis crónica pura.", "Vasoconstricción hipóxica, disfunción endotelial y pérdida del lecho capilar generan hipertensión pulmonar y cor pulmonale (insuficiencia cardíaca derecha con ingurgitación yugular y edema periférico).", "Efectos sistémicos: caquexia (IMC ≤21 o <25 kg/m² se asocia a mayor mortalidad y exacerbaciones), disfunción muscular de EEII (atrofia con predominio de fibras tipo IIx fatigables y menor capacidad oxidativa) y osteoporosis/osteopenia con fracturas vertebrales.", "Radiografía de tórax: hiperinsuflación con aplanamiento diafragmático (<1,5 cm entre pico del hemidiafragma derecho y línea costo-cardiofrénica), ↑ espacio retroesternal y costillas horizontalizadas."]}, {"id": "exac", "label": "5. Exacerbaciones, ACOS y Estrategias Avanzadas", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Agudizaciones Infecciosas, Superposición ACOS y Válvulas Endobronquiales", "items": ["Exacerbaciones: ~80% presenta agudizaciones (1–4/año); la causa principal es infección bacteriana (neumococo, H. influenzae, M. catarrhalis, P. aeruginosa en graves) o viral; 1/3 de las graves sin causa identificada. La inflamación aguda SÍ responde a corticoides sistémicos (5 días = 14 días).", "ACOS (Síndrome de Superposición Asma–EPOC): presente en 15–20% de los pacientes; además, hasta 2/3 de los EPOC estables muestran alguna respuesta broncodilatadora (alivio de HD) sin normalizar la relación VEF₁/CVF.", "Opciones seleccionadas en enfisema severo heterogéneo con hiperinsuflación marcada: válvulas endobronquiales unidireccionales (ensayo LIBERATE) para reducción volumétrica broncoscópica."]}], "traps": [{"myth": "«Si la SpO₂ en una EPOC exacerbada es 89%, debe subirse el oxígeno hasta 98–100%»", "truth": "Falso y peligroso. La meta segura en exacerbación es SpO₂ 88–92% (evidencia B); administrar FiO₂ >40% innecesaria empeora V/Q, aumenta el espacio muerto y puede precipitar hipercapnia y acidosis respiratoria."}, {"myth": "«Los corticoides inhalados frenan la declinación progresiva del VEF₁ en la EPOC estable»", "truth": "Falso. Los estudios demuestran que los corticoides inhalados NO frenan significativamente la caída del VEF₁, aunque sí disminuyen la frecuencia de exacerbaciones agudas."}, {"myth": "«En una exacerbación de EPOC, 14 días de prednisona oral son superiores a 5 días»", "truth": "Falso. Un ciclo corto de 5 días de prednisona oral (40 mg/día) es tan efectivo como 14 días, mejorando el VEF₁ en las primeras 72 h con menos efectos adversos."}, {"myth": "«La rehabilitación respiratoria mejora la disnea y el ejercicio en la EPOC porque revierte la obstrucción espirométrica»", "truth": "Falso. Mejora disnea, TM6M y calidad de vida SIN cambiar el VEF₁, gracias a mayor actividad de enzimas oxidativas musculares (citrato sintetasa, 3-hidroxiacil-CoA deshidrogenasa), menor lactato y menor hiperinflación dinámica."}, {"myth": "«En VM invasiva de EPOC con auto-PEEP está absolutamente prohibido aplicar PEEP extrínseca»", "truth": "Matiz clave de examen. En pacientes con esfuerzo espontáneo y auto-PEEP, programar PEEP extrínseca al 75–85% de la auto-PEEP medida facilita el disparo del ventilador y reduce el trabajo umbral inspiratorio sin empeorar la hiperinflación (vigilando Pplat <30 cmH₂O)."}, {"myth": "«El EMI (Entrenamiento Muscular Inspiratorio) es obligatorio para todo EPOC y seguro con hipercapnia o CVF <25%»", "truth": "Falso. El EMI se recomienda (evidencia 1B) cuando existe debilidad demostrada (PIM <60 cmH₂O), y el EMR debe evitarse ante hipercapnia, CVF <25% o progresión rápida."}], "discrepancies": [{"title": "1. Criterio diagnóstico fijo VEF₁/CVF <0,70 frente a LIN (Límite Inferior de la Normalidad)", "detail": "GOLD 2026 (GUIA DE ESTUDIO y XI) fija el diagnóstico en VEF₁/CVF <0,70 posbroncodilatador vs. ATS (Egan's Cap. 20) que recomienda usar el LIN para evitar sobrediagnóstico en adultos mayores (>60 años) o subdiagnóstico en jóvenes.", "rule": "Jerarquía clínica chilena / GOLD 2026: prevalece VEF₁/CVF <0,70 pos-BD, aplicando cautela con el LIN en mayores de 60 años."}, {"title": "2. Límites de corte del índice BODE y del estadio GOLD III", "detail": "XI (Celli 2004): PM6M 140–249 m (2 pts) y ≤149 m (3 pts), GOLD III 30–49% (Egan's/XI) vs. Cristancho (IX): PM6M 150–249 m (2 pts) y <149 m (3 pts), y errata en Tabla 13.2 con GOLD III 30–40%.", "rule": "Jerarquía: prevalece GOLD III = 30–49% (Egan's / GOLD) y los cortes continuos de Celli (≥350, 250–349, 150–249, ≤149 m; IMC ≤21 kg/m²)."}, {"title": "3. Distensibilidad pulmonar en el enfisema: aumentada vs. disminuida", "detail": "Levitzky y Cristancho indican distensibilidad estática aumentada por destrucción elástica vs. Hough (Macklem/Eidelman) que señala reducción funcional de la distensibilidad operativa por sobredistensión e hiperinsuflación.", "rule": "Síntesis fisiológica complementaria: distensibilidad estática parenquimatosa aumentada, pero distensibilidad efectiva/dinámica reducida al respirar en la parte superior plana de la curva P-V."}, {"title": "4. Meta de saturación en exacerbación aguda de EPOC", "detail": "Meta GOLD clásica (citada en Egan's): 90–94% vs. evidencia contemporánea (Egan's y Cristancho Tabla 13.11, evidencia B): 88–92%.", "rule": "Jerarquía clínica actualizada: prevalece SpO₂ 88–92% para evitar hipercapnia inducida por hiperoxia (evitar FiO₂ >40% innecesaria)."}], "cases": [{"q": "Varón de 68 años con EPOC GOLD III ingresa a urgencias por disnea creciente y esputo purulento de 3 días. Presenta FR 29 rpm, uso de accesorios, SpO₂ 84% aire ambiente y GSA: pH 7,31, PaCO₂ 56 mmHg, PaO₂ 49 mmHg. Está vigil y colaborador. ¿Qué meta de SpO₂, qué soporte ventilatorio y qué esquema farmacológico corresponden?", "hint": "Cruza pH <7,35 + PaCO₂ >45 mmHg con indicación de VNI, meta de saturación segura, duración de prednisona y purulencia del esputo.", "a": "Oxigenoterapia controlada con meta SpO₂ 88–92% (evitando FiO₂ >40%), broncodilatadores inhalados (SABA + anticolinérgicos), prednisona oral 40 mg/día × 5 días y antibióticos por 7–10 días por esputo purulento. Al cursar con pH 7,31 (<7,35), PaCO₂ 56 mmHg (>45), FR >25 y uso de accesorios sin contraindicaciones, la VNI (Ventilación No Invasiva) es el estándar de primera línea (Evidencia A: ↓46% mortalidad y ↓65% intubación)."}, {"q": "Paciente de 64 años con EPOC GOLD IV en VM invasiva tras fracaso de VNI muestra una curva flujo-tiempo donde el flujo espiratorio no regresa a cero antes de la siguiente inspiración, junto a esfuerzos inspiratorios fallidos que no disparan el ventilador. ¿Qué fenómeno mecánico ocurre y qué dos ajustes lo corrigen?", "hint": "Identifica la auto-PEEP en la curva flujo-tiempo y revisa FR/flujo + porcentaje recomendado de PEEP extrínseca.", "a": "Presenta auto-PEEP (Presión Positiva al Final de la Espiración Intrínseca) e hiperinsuflación dinámica que impone carga umbral inspiratoria bloqueando el disparo. Solución: (1) prolongar tiempo espiratorio bajando FR a 10–14 rpm con flujo inspiratorio alto (80–100 L/min onda cuadrada), y (2) medir auto-PEEP en pausa espiratoria (≥3 s) y programar PEEP extrínseca al 75–85% de la auto-PEEP (vigilando Pplat <30 cmH₂O) para facilitar el gatillado."}, {"q": "Mujer de 61 años con EPOC estable (VEF₁ 44%, mMRC 3, TM6M 230 m, IMC 20 kg/m²) ingresa a rehabilitación en APS. Su PIM medida es 48 cmH₂O y tolera mal el ejercicio continuo por disnea precoz. ¿Cuál es su puntaje BODE, qué modalidad de entrenamiento de EEII conviene y se indica EMI?", "hint": "Suma B (IMC ≤21) + O (36–49%) + D (mMRC 3) + E (140/150–249 m) y evalúa PIM <60 cmH₂O.", "a": "Índice BODE = 7 puntos (IMC 20 = 1 + VEF₁ 44% = 2 + mMRC 3 = 2 + TM6M 230 m = 2), correspondiendo al cuartil de mayor riesgo (7–10 puntos = 80% mortalidad a 52 meses). Indicar entrenamiento aeróbico y de fuerza de EEII a intervalos (mejor tolerado que continuo, ≥8 semanas / 20 sesiones). Al tener debilidad inspiratoria (PIM 48 <60 cmH₂O), añadir EMI con válvula umbral al ≥30% PIM, 15 min, 2 veces/día."}, {"q": "Varón de 56 años, fumador, con diagnóstico previo de EPOC (VEF₁/CVF 0,59; VEF₁ 61% sin respuesta aguda a salbutamol) pero con disnea variable y episodios nocturnos. Tras 1 semana de prednisona 30 mg/día + broncodilatadores, su VEF₁ sube marcadamente revirtiendo hacia normalidad. ¿Cómo cambia el diagnóstico y la conducta?", "hint": "Evalúa el valor de la prueba esteroidal para diferenciar EPOC fija de asma bronquial.", "a": "La reversibilidad significativa tras la prueba esteroidal demuestra obstrucción inflamatoria potencialmente reversible (corticosensible), descartando una EPOC fija pura y reorientando el diagnóstico a asma bronquial (o componente asmático predominante), por lo que debe tratarse con antiinflamatorios inhalados y seguimiento espirométrico."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con EPOC (Enfermedad Pulmonar Obstructiva Crónica) exacerbada ingresa con pH 7,30, PaCO₂ (Presión Arterial de Dióxido de Carbono) 58 mmHg, FR (Frecuencia Respiratoria) 28 rpm y uso de musculatura accesoria, vigil y colaborador. Según la evidencia GOLD y Egan's, ¿cuál es la conducta ventilatoria de primera línea?", "options": ["Intubación endotraqueal inmediata sin ensayo previo.", "Iniciar VNI (Ventilación No Invasiva), ya que con PaCO₂ >45 mmHg y pH <7,35 reduce mortalidad e intubación.", "Administrar O₂ con mascarilla de no recirculación al 100% sin soporte de presión.", "Realizar TEF (Técnica de Espiración Forzada) vigorosa para normalizar el pH."], "correct": 1, "exp": "La VNI es el estándar de cuidado (Evidencia A) en la exacerbación de EPOC con PaCO₂ >45 mmHg y pH <7,35, reduciendo la mortalidad en 46%, la intubación en 65% y la estadía en 3,4 días."}, {"q": "¿Cuál es el rango objetivo de SpO₂ (Saturación Periférica de Oxígeno) recomendado en el manejo hospitalario de una exacerbación aguda de EPOC para corregir la hipoxemia sin precipitar hipercapnia severa?", "options": ["SpO₂ 98–100%.", "SpO₂ 88–92% (evitando FiO₂ [Fracción Inspirada de Oxígeno] >40% innecesaria).", "SpO₂ 75–80%.", "No administrar O₂ bajo ninguna circunstancia."], "correct": 1, "exp": "La meta recomendada es SpO₂ 88–92% (evidencia B) para corregir la hipoxemia sin empeorar el desequilibrio V/Q ni precipitar acidosis hipercápnica con FiO₂ >40%."}, {"q": "Respecto al uso de corticoides sistémicos en urgencia por una exacerbación aguda de EPOC, ¿qué esquema demostró igual eficacia que un curso de 14 días con menos efectos adversos?", "options": ["Prednisona oral 40 mg/día durante 5 días.", "Hidrocortisona oral durante 8 semanas.", "Corticoide inhalado en monoterapia por 24 horas.", "No usar corticoides porque la inflamación aguda no responde a esteroides."], "correct": 0, "exp": "Cinco días de prednisona oral (40 mg/día) son tan efectivos como 14 días en exacerbaciones de EPOC, mejorando el VEF₁ en las primeras 72 horas con menor riesgo de efectos adversos."}, {"q": "¿Qué indicador en un paciente con EPOC estable constituye indicación de oxigenoterapia domiciliaria continua (evidencia A) por demostrar aumento de la supervivencia?", "options": ["PaO₂ (Presión Arterial de Oxígeno) de 68 mmHg sin comorbilidades.", "PaO₂ <55 mmHg (o 55–60 mmHg con policitemia, ICC [Insuficiencia Cardíaca Congestiva], cor pulmonale o hipoxemia nocturna).", "Desaturación transitoria aislada durante una crisis aguda antes del alta.", "VEF₁ (Volumen Espiratorio Forzado en el Primer Segundo) de 75% del predicho."], "correct": 1, "exp": "La oxigenoterapia continua mejora la sobrevida en EPOC estable con PaO₂ <55 mmHg, o entre 55 y 60 mmHg con policitemia, hipoxemia nocturna (<90% en 30% de la noche), ICC o cor pulmonale."}, {"q": "En un paciente con EPOC conectado a VM (Ventilación Mecánica) invasiva, ¿cuál ajuste inicial busca prevenir la auto-PEEP (Presión Positiva al Final de la Espiración Intrínseca) y la hiperinsuflación dinámica?", "options": ["FR 24 rpm y flujo inspiratorio lento (20 L/min).", "FR 10–14 rpm, flujo inspiratorio alto (80–100 L/min onda cuadrada) y PEEP extrínseca al 75–85% de la auto-PEEP.", "VT 12 mL/kg y PEEP 20 cmH₂O.", "Eliminar cualquier tiempo espiratorio prolongado."], "correct": 1, "exp": "FR bajas (10–14 rpm) y flujos altos (80–100 L/min onda cuadrada) prolongan la espiración para vaciar el pulmón, mientras PEEP extrínseca al 75–85% de la auto-PEEP facilita el disparo sin sobredistender."}, {"q": "¿Qué modificación fisiopatológica explica la mejoría clínica (menor disnea y mayor tolerancia al esfuerzo) lograda mediante el entrenamiento muscular de EEII (Extremidades Inferiores) en pacientes con EPOC?", "options": ["Reversión anatómica del enfisema y normalización del VEF₁/CVF.", "Aumento de enzimas oxidativas musculares, reducción de la acidosis láctica durante el ejercicio y disminución de la hiperinflación dinámica, sin cambios significativos en la función pulmonar.", "Crecimiento de nuevos alvéolos en el adulto mayor.", "Disminución de la PIM (Presión Inspiratoria Máxima) basal."], "correct": 1, "exp": "El entrenamiento de EEII aumenta enzimas oxidativas (citrato sintetasa, 3-hidroxiacil-CoA deshidrogenasa), reduce el lactato y la hiperinflación dinámica, mejorando disnea y TM6M sin cambiar la espirometría."}, {"q": "Dentro de un programa de rehabilitación respiratoria en EPOC, ¿cuándo está específicamente recomendado añadir EMI (Entrenamiento Muscular Inspiratorio) al entrenamiento general?", "options": ["En todos los pacientes desde el estadio GOLD I sin evaluar la fuerza.", "Cuando se demuestra debilidad de la musculatura inspiratoria (PIM <60 cmH₂O), evitando EMR si hay hipercapnia o CVF <25%.", "Exclusivamente cuando el paciente está intubado con bloqueo neuromuscular.", "Solo si la PIM supera los 120 cmH₂O."], "correct": 1, "exp": "Añadir EMI (≥30% PIM, 15 min 2×/día) se recomienda cuando hay debilidad inspiratoria demostrada (PIM <60 cmH₂O), evitando EMR ante hipercapnia, CVF <25% o progresión rápida."}, {"q": "¿Cuál es el puntaje total en el índice BODE para un paciente con EPOC que presenta IMC 19 kg/m², VEF₁ 32%, mMRC 4 y PM6M 130 m?", "options": ["4 puntos.", "7 puntos.", "10 puntos (mortalidad global a 52 meses del 80% en el rango 7–10).", "2 puntos."], "correct": 2, "exp": "IMC ≤21 (1 pt) + VEF₁ ≤35% (3 pts) + mMRC 4 (3 pts) + PM6M ≤149 m (3 pts) = 10 puntos (cuartil 7–10: 80% de mortalidad a 52 meses)."}, {"q": "¿Cuál situación constituye una contraindicación absoluta o criterio de exclusión para iniciar VNI en una exacerbación de EPOC?", "options": ["pH 7,32 y PaCO₂ 54 mmHg.", "Alteración del estado de conciencia con incapacidad para proteger la vía aérea, inestabilidad cardiovascular o secreciones copiosas/viscosas.", "Disnea moderada-grave con uso de musculatura accesoria.", "FR de 28 rpm."], "correct": 1, "exp": "Compromiso de conciencia, incapacidad para proteger la vía aérea, inestabilidad hemodinámica, secreciones copiosas, cirugía/trauma facial y neumotórax no drenado excluyen la VNI."}, {"q": "Según el Manual Operativo de Programas de Salud Respiratoria del MINSAL (Ministerio de Salud), ¿qué evaluaciones y seguimientos corresponden a la Sala ERA (Sala de Enfermedad Respiratoria del Adulto) en un paciente bajo control por EPOC?", "options": ["Únicamente entregar inhaladores sin espirometría ni pruebas funcionales.", "Espirometría de control anual o bianual, Test de marcha anual, evaluación de calidad de vida (CAT y EQ5D), atención de exacerbaciones en plazos GES y dos visitas domiciliarias anuales si usa POA o AVNIA.", "Realizar TEF diaria en pacientes con neumotórax no drenado.", "Suspender las vacunas en mayores de 65 años."], "correct": 1, "exp": "El manual operativo MINSAL asigna a la Sala ERA espirometría anual/bianual, TM6M anual, CAT y EQ5D, atención GES de crisis, rehabilitación (90 min), vacunas en ≥65 años y 2 visitas domiciliarias/año en POA o AVNIA/AVIA."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'etiopat';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (EXACERBACIÓN EPOC + AUTO-PEEP)
+function setExacPreset(fio2, fr, peep, vni) {
+  document.getElementById('eFio2').value = fio2;
+  document.getElementById('eFr').value = fr;
+  document.getElementById('ePeep').value = peep;
+  document.getElementById('chkExacVni').checked = vni;
+  updateExacSim();
+}
+function updateExacSim() {
+  const fio2 = Number(document.getElementById('eFio2').value);
+  const fr = Number(document.getElementById('eFr').value);
+  const peepExt = Number(document.getElementById('ePeep').value);
+  const vni = document.getElementById('chkExacVni').checked;
+
+  document.getElementById('eFio2Txt').textContent = fio2 + '%';
+  document.getElementById('eFrTxt').textContent = fr + ' rpm';
+  document.getElementById('ePeepTxt').textContent = peepExt + ' cmH₂O';
+
+  const spo2 = Math.min(100, Math.round(81 + (fio2 - 21) * 0.95));
+  const te = Math.max(1.2, (60 / fr) - 0.8); // flujo alto onda cuadrada ~0.8 s insp
+  const autoPeep = Math.max(2, Math.round((14 - te * 2.4) * 10) / 10);
+  const optMin = Math.round(autoPeep * 0.75 * 10) / 10;
+  const optMax = Math.round(autoPeep * 0.85 * 10) / 10;
+
+  let trigState = 'Carga umbral alta';
+  if (peepExt >= optMin - 0.5 && peepExt <= optMax + 0.8) trigState = '✓ Óptimo (75–85%)';
+  else if (peepExt > optMax + 0.8) trigState = '⚠ Sobredistensión';
+  else if (vni) trigState = '✓ Descarga VNI';
+
+  document.getElementById('outESpo2').textContent = spo2 + '%';
+  document.getElementById('outEAuto').textContent = autoPeep.toFixed(1).replace('.', ',') + ' cmH₂O';
+  document.getElementById('outEOptPeep').textContent = `${optMin.toFixed(1)}–${optMax.toFixed(1)}`;
+  document.getElementById('outETrig').textContent = trigState;
+
+  // Curva Flujo-Tiempo SVG (cero en y=66)
+  const trapped = fr > 14;
+  const endY = trapped ? 96 : 66;
+  const col = trapped ? '#e11d48' : '#059669';
+  document.getElementById('exacFlowSvg').innerHTML = `
+    <line x1="38" y1="66" x2="412" y2="66" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <line x1="38" y1="16" x2="38" y2="122" stroke="#64748b" stroke-width="1.4"/>
+    <path d="M38 66 L38 26 L108 26 L108 66 L124 114 Q230 ${endY + 8} 405 ${endY}" fill="none" stroke="${col}" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="14" y="70" text-anchor="middle" transform="rotate(-90 14 70)" font-size="9.5" font-weight="700" fill="#64748b">Flujo</text>
+    <text x="405" y="26" text-anchor="end" font-size="9.5" font-weight="800" fill="#0284c7">Onda cuadrada alta (80–100 L/min) • Te ${te.toFixed(1)} s</text>
+    <text x="405" y="132" text-anchor="end" font-size="9.5" font-weight="900" fill="${col}">${trapped ? '⚠ Flujo espiratorio NO llega a cero → Auto-PEEP (' + autoPeep.toFixed(1) + ' cmH₂O)' : '✓ Vaciamiento adecuado (FR ' + fr + ' rpm en rango 10–14)'}</text>
+  `;
+
+  let msgs = [], cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  if (fio2 > 40 && !vni) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 Alerta Hiperoxia (FiO₂ ${fio2}% &gt;40% sin VNI • SpO₂ ${spo2}%):</strong> riesgo alto de acidosis hipercápnica por empeoramiento V/Q y pérdida del estímulo hipóxico. Titular para meta <strong>SpO₂ 88–92%</strong>.`);
+  } else if (spo2 >= 88 && spo2 <= 92) {
+    msgs.push(`<strong>✓ Oxigenación en meta segura (SpO₂ ${spo2}% en rango 88–92%).</strong>`);
+  } else if (spo2 < 88) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ Persiste hipoxemia (SpO₂ ${spo2}% &lt;88%):</strong> subir gradualmente la FiO₂ hacia meta 88–92%.`);
+  }
+
+  if (trapped) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ Hiperinsuflación dinámica en VM (FR ${fr} rpm &gt;14):</strong> bajar FR a 10–14 rpm para alargar el tiempo espiratorio.`);
+  }
+  if (!vni) {
+    if (peepExt >= optMin - 0.5 && peepExt <= optMax + 0.8) {
+      msgs.push(`<strong>✓ PEEP extrínseca óptima (${peepExt} cmH₂O ≈ 75–85% de auto-PEEP):</strong> reduce el trabajo umbral de disparo sin sobredistender (vigilar Pplat &lt;30 cmH₂O).`);
+    } else if (peepExt > optMax + 0.8) {
+      cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+      msgs.push(`<strong>🚨 PEEP extrínseca excesiva (${peepExt} &gt; 85% auto-PEEP):</strong> agrava la hiperinsuflación y eleva la Pplat.`);
+    } else {
+      msgs.push(`<strong>Sugerencia VM:</strong> ajustar PEEP extrínseca entre <strong>${optMin.toFixed(1)} y ${optMax.toFixed(1)} cmH₂O</strong> (75–85% de la auto-PEEP medida en pausa espiratoria ≥3 s).`);
+    }
+  } else {
+    msgs.push('<strong>✓ VNI activa (Evidencia A):</strong> en PaCO₂ &gt;45 y pH &lt;7,35 reduce mortalidad 46% e intubación 65% (mantener Ppeak ≤20–25 cmH₂O).');
+  }
+  const fb = document.getElementById('exacFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (GOLD ABE + BODE + REHAB + DERIVACIÓN)
+function setBodePreset(fev, mmrc, cat, walk, imc, exac, hosp, pim) {
+  document.getElementById('bFev').value = fev;
+  document.getElementById('bMmrc').value = mmrc;
+  document.getElementById('bCat').value = cat;
+  document.getElementById('bWalk').value = walk;
+  document.getElementById('bImc').value = imc;
+  document.getElementById('bExac').value = exac;
+  document.getElementById('bHosp').value = hosp;
+  document.getElementById('bPim').value = pim;
+  updateBodeCalc();
+}
+function updateBodeCalc() {
+  const fev = Number(document.getElementById('bFev').value);
+  const mmrc = Number(document.getElementById('bMmrc').value);
+  const cat = Number(document.getElementById('bCat').value);
+  const walk = Number(document.getElementById('bWalk').value);
+  const imc = Number(document.getElementById('bImc').value);
+  const exac = Number(document.getElementById('bExac').value);
+  const hosp = Number(document.getElementById('bHosp').value);
+  const pim = Number(document.getElementById('bPim').value);
+
+  document.getElementById('bFevTxt').textContent = fev + '%';
+  document.getElementById('bMmrcTxt').textContent = mmrc;
+  document.getElementById('bCatTxt').textContent = cat;
+  document.getElementById('bWalkTxt').textContent = walk + ' m';
+  document.getElementById('bImcTxt').textContent = imc;
+  document.getElementById('bExacTxt').textContent = exac;
+  document.getElementById('bHospTxt').textContent = hosp;
+  document.getElementById('bPimTxt').textContent = pim + ' cmH₂O';
+
+  // GOLD I-IV
+  const stage = fev >= 80 ? 'I' : (fev >= 50 ? 'II' : (fev >= 30 ? 'III' : 'IV'));
+  // GOLD ABE
+  let abe = 'A';
+  if (exac >= 2 || hosp >= 1) abe = 'E';
+  else if (mmrc >= 2 || cat >= 10) abe = 'B';
+
+  // BODE (Celli 2004)
+  const pB = imc <= 21 ? 1 : 0;
+  const pO = fev >= 65 ? 0 : (fev >= 50 ? 1 : (fev >= 36 ? 2 : 3));
+  const pD = mmrc <= 1 ? 0 : (mmrc === 2 ? 1 : (mmrc === 3 ? 2 : 3));
+  const pE = walk >= 350 ? 0 : (walk >= 250 ? 1 : (walk >= 150 ? 2 : 3));
+  const bode = pB + pO + pD + pE;
+
+  document.getElementById('outGold').textContent = `${stage} • ${abe}`;
+  document.getElementById('outBode').textContent = `${bode} / 10`;
+
+  let mort = 'Bajo riesgo (cuartil 0–2 pts)';
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  if (bode >= 7) { mort = 'Mortalidad global estimada a 52 meses: ~80% (alto riesgo 7–10 pts)'; cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; }
+  else if (bode >= 5) { mort = 'Riesgo elevado (5–6 pts)'; cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'; }
+  else if (bode >= 3) { mort = 'Riesgo intermedio (3–4 pts)'; cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800'; }
+
+  const emiTxt = pim < 60
+    ? `<strong>✓ EMI indicado (PIM ${pim} &lt;60 cmH₂O):</strong> añadir entrenamiento inspiratorio con válvula umbral al ≥30% PIM, 15 min, 2 veces/día (evitar si hipercapnia o CVF &lt;25%).`
+    : `<strong>EMI no rutinario (PIM ${pim} ≥60 cmH₂O):</strong> priorizar entrenamiento aeróbico y de fuerza de EEII a intervalos (≥8 semanas / 20 sesiones).`;
+
+  let alerts = [];
+  if (fev < 50) alerts.push('VEF₁ &lt;50%');
+  if (exac >= 3) alerts.push('≥3 exacerbaciones/año');
+  if (fev < 40) alerts.push('Solicitar GSA basal (VEF₁ &lt;40%)');
+  if (imc <= 21) alerts.push('Desnutrición/caquexia (IMC ≤21 kg/m²)');
+
+  const fb = document.getElementById('bodeFeedback');
+  fb.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5 ${cls}`;
+  fb.innerHTML = `
+    <div class="font-extrabold">GOLD ${stage} — Grupo ${abe} • Índice BODE: ${bode}/10 (B:${pB} + O:${pO} + D:${pD} + E:${pE})</div>
+    <div><strong>Pronóstico:</strong> ${mort}.</div>
+    <div>${emiTxt}</div>
+    ${alerts.length ? `<div class="font-bold text-rose-700 dark:text-rose-400">🚩 Criterios de derivación / alertas APS: ${alerts.join(' • ')}.</div>` : '<div class="text-emerald-700 dark:text-emerald-400 font-semibold">✓ Manejo y seguimiento en Sala ERA (espirometría anual/bianual + TM6M anual).</div>'}
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.2 EPOC</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateExacSim();
+updateBodeCalc();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
