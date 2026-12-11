@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1.4 Mecanismos de Defensa del Aparato Respiratorio — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.4</span>
+        <span>Área 3 • Cuidados Respiratorios</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky 8ª • Hough • West • García-Bellmunt • Bertrand • Cruz Mena • MINSAL [Ministerio de Salud])</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Mecanismos de defensa del aparato respiratorio</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        El aparato respiratorio expone ~50–100 m² de superficie alveolar a ~10.000 L diarios de aire manteniendo normalmente estéril la vía aérea inferior mediante defensas escalonadas: barreras anatómicas y depósito físico, escalera mucociliar, reflejo tusígeno, inmunidad innata (antimicrobianos, colectinas SP-A/SP-D y macrófagos alveolares) e inmunidad adaptativa (sIgA [Inmunoglobulina A secretora], IgG [Inmunoglobulina G], NALT/BALT y ejes linfocitarios).
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Exposición diaria y superficie</div>
+          <div class="text-lg font-black mt-0.5">~10.000 L / 50–100 m²</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Típico 80 m² (cancha de tenis) • aire a 37 °C y 100% HR en carina</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Moco y aclaramiento basal</div>
+          <div class="text-lg font-black mt-0.5">10–100 mL/día (90% / 24 h)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">97% agua / 3% mucina (pH 6,6–6,9) • capa gel &gt;5 μm sobrepasa correa</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Aparato mucociliar</div>
+          <div class="text-lg font-black mt-0.5">13–27 Hz • 15–21 mm/min</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">~200 cilios/célula (axonema 9+2) • 0,5–1 mm/min en vías pequeñas</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Reflejo tusígeno</div>
+          <div class="text-lg font-black mt-0.5">&gt;100–300 mmHg • 360 m/s</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Compresión 0,2 s • estrecha tráquea 60% • PFT normal &gt;300 L/min</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Macrófagos alveolares</div>
+          <div class="text-lg font-black mt-0.5">85%–95% del LBA</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">~600 millones (4× en fumadores) • vida media 1 a 5 semanas</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Umbral AAT (Alfa-1 Antitripsina)</div>
+          <div class="text-lg font-black mt-0.5">11 mmol/L (57 mg/dL)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Normal 100–220 mg/dL • bajo 57 mg/dL: riesgo de enfisema panacinar</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('arquitectura')" id="tab-arquitectura" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🛡️ Flujo y 5 Líneas de Defensa</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Depósito Aerosoles • Algoritmo ACT • Esputo)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica Chilena, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FLUJO Y 5 LÍNEAS DE DEFENSA ==================== -->
+    <section id="panel-arquitectura" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Flujo Defensivo y Clínico Integrado (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo para recorrer desde la inhalación de partículas hasta la higiene bronquial</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- EXPLORADOR DE LOS 5 NIVELES ESCALONADOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Arquitectura Escalonada de Defensa Pulmonar</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 niveles defensivos (Física • Mucociliar • Tos • Innata • Adaptativa)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="levelButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="levelDetail"></div>
+        </div>
+      </div>
+
+      <!-- FÓRMULAS Y RANGOS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones Biofísicas y Valores de Laboratorio de Referencia</div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-sky-300">v = V̇ / A</div>
+            <p class="text-slate-300 mt-1">Al crecer el área transversal A hacia la periferia cae la velocidad lineal v (sedimentación/difusión); en la tos, la compresión reduce A disparando v hasta 360 m/s.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-amber-300">P = K₁V̇ (Lam.) vs. K₂V̇² (Turb.)</div>
+            <p class="text-slate-300 mt-1">Flujo turbulento proximal promueve impactación; flujo laminar periférico favorece sedimentación gravitacional.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-emerald-300">PFT y Volumen Pre-Tos</div>
+            <p class="text-slate-300 mt-1">PFT normal &gt;300 L/min • riesgo &lt;270 • ineficaz &lt;160. Volumen inspiratorio previo ≥2,5 L (60–80% CPT); &lt;1.500 mL reduce PFT.</p>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+            <div class="font-mono font-bold text-violet-300">LBA Normal y Relación L/S</div>
+            <p class="text-slate-300 mt-1">LBA: macrófagos 85–95%, linfocitos 3%, PMN 1–2%; IgG = 5% proteínas (IgG1 65%). L/S amniótico ≥2 madurez; &lt;1,5 alto riesgo SDR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO VISUAL ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: DEPÓSITO REGIONAL DE PARTÍCULAS Y AEROSOLTERAPIA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Física de Aerosoles y Depósito Regional</span>
+            <h2 class="text-lg font-extrabold">Mueve el DAMM (Diámetro Aerodinámico de Masa Media), Patrón Ventilatorio y Solvente</h2>
+          </div>
+          <span id="dammBadge" class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-mono font-bold">DAMM: 3,0 μm</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-4 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>Tamaño de partícula (DAMM)</span><span id="dammTxt" class="font-mono text-sky-600 dark:text-sky-400">3,0 μm</span></div>
+              <input id="dammSlider" type="range" min="0" max="6" step="1" value="3" oninput="updateParticleSim()" class="w-full accent-sky-600 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-500"><span>0,08</span><span>0,3</span><span>1,0</span><span>3,0</span><span>6,0</span><span>10</span><span>14 μm</span></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-bold">Patrón ventilatorio:</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnPatFast" onclick="setAeroPattern('fast')" class="px-2.5 py-2 rounded-xl border text-[11px] font-bold">Nasal rápido (&gt;30 L/min)</button>
+                <button id="btnPatSlow" onclick="setAeroPattern('slow')" class="px-2.5 py-2 rounded-xl border text-[11px] font-bold">Bucal lento + pausa 10 s</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-bold">Solvente / Nebulización:</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btnSolIso" onclick="setSolvent('iso')" class="px-2 py-2 rounded-xl border text-[11px] font-bold">NaCl 0,9%</button>
+                <button id="btnSolHipo" onclick="setSolvent('hipo')" class="px-2 py-2 rounded-xl border text-[11px] font-bold">Agua destilada</button>
+                <button id="btnSolHiper" onclick="setSolvent('hiper')" class="px-2 py-2 rounded-xl border text-[11px] font-bold">Salina 7%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 space-y-3" id="particleBars"></div>
+            <div id="particleFeedback" class="p-3.5 rounded-2xl border text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: FALLA DE BARRERAS Y ALGORITMO ACT / TOS ASISTIDA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Algoritmo Clínico de Higiene Bronquial</span>
+            <h2 class="text-lg font-extrabold">Falla de Barreras Defensivas y Selección de ACT (Terapia de Limpieza de la Vía Aérea)</h2>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-xs font-bold cursor-pointer">
+            <input id="chkCoadj" type="checkbox" onchange="renderScenarioSim()" class="accent-emerald-600 w-4 h-4" />
+            Activar coadyuvante farmacológico / mecánico dirigido
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="scenarioButtons"></div>
+        <div id="scenarioPanel" class="space-y-3"></div>
+      </div>
+
+      <!-- SIMULADOR 3: CALCULADORA DE EXPECTORACIÓN (CRUZ MENA) + ASPECTO MACROSCÓPICO -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Calculadora Semiológica • Equivalentes Domésticos (Cruz Mena)</span>
+            <h3 class="text-base font-extrabold">Cuantificación de Expectoración Diaria (Umbral &gt;100 mL/día)</h3>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between font-bold mb-1"><span>Cucharadas grandes (≈ 20 mL c/u)</span><span id="spSpoonTxt" class="font-mono text-sky-600">2 (40 mL)</span></div>
+              <input id="spSpoon" type="range" min="0" max="10" value="2" oninput="updateSputumCalc()" class="w-full accent-sky-600" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold mb-1"><span>Cuartos de taza (1 taza ≈ 150–200 mL)</span><span id="spCupTxt" class="font-mono text-amber-600">0,5 taza (75–100 mL)</span></div>
+              <input id="spCup" type="range" min="0" max="8" value="2" oninput="updateSputumCalc()" class="w-full accent-amber-600" />
+            </div>
+          </div>
+          <div id="spResultBox" class="p-3.5 rounded-2xl border text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Semiología Macroscópica</span>
+            <h3 class="text-base font-extrabold">Caracterización del Esputo (Toca cada tipo)</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="sputumTypeButtons"></div>
+          <div id="sputumTypeCard" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnóstico Diferencial Crítico: Patologías por Falla de Defensa Pulmonar</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Entidad</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Defecto Defensivo Base</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Hallazgos y Pruebas Diagnósticas Clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-400">FQ (Fibrosis Quística)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Canal CFTR (deshidratación periciliar; cilios normales)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Test del sudor <strong>&gt;60 mEq/L</strong> (2 muestras), bronquiectasias en lóbulos superiores, insuficiencia pancreática, S. aureus → P. aeruginosa</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-violet-700 dark:text-violet-400">DCP / Kartagener</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Defecto estructural ciliar primario (sin brazos de dineína)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Situs inversus (50%), sinusitis y bronquiectasias; <strong>FENO nasal muy bajo</strong> (&gt;105 ppb improbable); certeza: motilidad + ultraestructura (≥20% sin dineína)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-700 dark:text-rose-400">Déficit de AAT (Alfa-1 Antitripsina)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Desbalance proteasa-antiproteasa (elastasa libre)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Enfisema panacinar precoz (predominio basal, incluso no fumadores) con AAT sérica <strong>&lt;11 mmol/L (&lt;57 mg/dL)</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-400">ABPA (Aspergilosis Broncopulmonar Alérgica)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hipersensibilidad inmune en asma o FQ</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Bronquiectasias centrales, tapones pardos, eosinofilia <strong>&gt;1.000/mL</strong> e IgE total <strong>&gt;1.000 UI/mL</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (Fisiología: Egan's/Levitzky • Conducta: Guías Chilenas)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA CHILENA, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación de Fallas de Defensa y Pruebas</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Tos y PFT (Flujo Pico de Tos):</strong> distinguir tos seca vs. húmeda (productiva o deglutida). PFT &gt;160 L/min = mínimo funcional; &lt;270 L/min = riesgo en infecciones; ausencia de espigas tusígenas en curva flujo/volumen = PEM &lt;40 cmH₂O.</li>
+            <li>• <strong>Estudio de DCP (Disquinesia Ciliar Primaria):</strong> sacarina (≥10–12 años: &lt;30 min normal, ≥60 min anormal), Tc-99 (&lt;10–12 años: anormal sin migración en 10 min) y FENO nasal (&gt;105 ppb improbable). Certeza (4–6 sem sin infección): motilidad + ultraestructura (≥20% sin dineína).</li>
+            <li>• <strong>Inmunidad, AAT e imágenes:</strong> IgG/IgA/IgM, subclases IgG1–IgG4 y respuesta a toxoide tetánico/diftérico; LBA en inmunocomprometidos (&gt;50% rendimiento; esputo inducido previo si sospecha P. jirovecii). TCAR detecta bronquiectasias (bronquio &gt; arteria, sin afinamiento distal), «árbol en brote» y perfusión en mosaico.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 ACT, Aerosolterapia y Normativa Chilena MINSAL</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>ACT por nivel:</strong> medias/distales → ELPr (&lt;24 m a 8–10 a), DA (5–6 a en 3 fases: despegar en VRE, acumular medio, evacuar medio-alto sin sibilancias), ELTGOL (≥10–12 a), PEP/OPEP (10–25 cmH₂O) y vibraciones (5–20 Hz). Proximales/tos débil → TP (&lt;3–4 a), BTE (&lt;2 a sin reflejo), TD/TEF en CATR, AS + compresión (~292–302 L/min) o Cough Assist® (+40/−40 cmH₂O; extubación 17% → 48%).</li>
+            <li>• <strong>Aerosolterapia jet y orden en FQ:</strong> llenado 4–5 mL, flujo 6–8 L/min, volumen residual &lt;0,5–1 mL, NaCl 0,9% (sin ultrasónicos para proteínas como rhDNasa). Orden en FQ: <strong>BD → rhDNasa / salina 7% → KTR (1–3×/día) → antibiótico inhalado</strong>.</li>
+            <li>• <strong>Normativa MINSAL (Ministerio de Salud):</strong> Salas IRA-ERA y urgencias (SAPU/SUR/SAR) para GES; pesquisa de sintomático respiratorio (tos con expectoración <strong>&gt;2 semanas</strong>); lavado de manos, fómites y distancia <strong>≥1 metro entre pacientes con FQ</strong>; visitas domiciliarias en oxígeno y AVNI-AVI / AVNIA-AVIA.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones de Técnicas ACT</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Alarmas y exacerbación FQ</strong>Esputo &gt;100 mL/día, hemoptisis, hipocratismo o neumonías en el mismo lóbulo (cuerpo extraño). En FQ no esperar fiebre ni leucocitosis (antibióticos ~50% más dosis por 14–21 d).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">ELPr, ELTGOL, BTE y DA</strong>ELPr: sin RGE patológico no tratado, cirugía toracoabdominal anterior o fracturas costales. ELTGOL: sin hemoptisis, inestabilidad, absceso/cavidad ni pulmón irradiado. BTE: sin patología laringotraqueal. DA: sin crisis aguda de asma.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">TEF y fármacos riesgosos</strong>TEF: evitar en inestabilidad de vía aérea (FQ avanzada/broncomalacia), obstrucción severa, hipertensión craneal y fatiga muscular. Nunca antitusivos en tos productiva ni humidificadores/mucolíticos orales rutinarios en niños.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Vía aérea artificial y AAT</strong>Tubo ET + cuff bloquean escalera mucociliar, anulan cierre glótico y saltan acondicionamiento (37 °C/44 mg/L). En déficit AAT (&lt;57 mg/dL), el tabaco acelera masivamente el enfisema.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Defecto ciliar (DCP), canal CFTR (FQ), bronquiectasias o enfisema panacinar (AAT) → capa gel &gt;5 μm, falla mucociliar, tos ineficaz (PFT &lt;160), colonización crónica (P. aeruginosa) e hipoxemia.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación progresiva de tolerancia al ejercicio, movilidad y AVD (Actividades de la Vida Diaria) por disnea, broncorrea diaria, exacerbaciones recurrentes y sobrecarga ventilatoria.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción escolar, laboral y social por terapias diarias de higiene bronquial, hospitalizaciones, aislamiento (≥1 m en FQ) o subfertilidad (DCP); evaluada con PedQL y EQ5D.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.1.4 (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.1.4", "topicTitle": "Mecanismos de defensa del aparato respiratorio", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Depósito Físico", "sub": ">5 • 1–5 • <3 μm", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Barreras Anatómicas y Depósito de Partículas Inhaladas", "bullets": ["El filtro nasofaríngeo acondiciona ~10.000 L/día a 37 °C y 100% de HR (Humedad Relativa; 43,9–44 mg/L a partir de la carina), dificultando el paso de partículas >2–3 μm.", "Impactación inercial (>5 μm; nariz >10 μm, orofaringe 5–10 μm) en las primeras 7–10 generaciones con flujo turbulento (>30 L/min).", "Sedimentación gravitacional (1–5 μm) después de la 8ª generación con flujo laminar (optimizada por pausa inspiratoria) y difusión browniana (<3 μm en alvéolos; entre 0,1 y 0,5 μm hasta 80% se exhala sin depositarse)."]}, {"id": "B", "short": "B. Mucociliar / Innata", "sub": "Sol-Gel • SP-A/D • Macróf.", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo B: Escalera Mucociliar e Inmunidad Innata", "bullets": ["Bicapa sobre epitelio ciliado (~0,5 m²): capa sol periciliar (~7 μm) + capa gel viscoelástica (0,5–5 μm; 97% agua y 3% solutos con mucinas MUC5AC y MUC5B). ~200 cilios/célula (axonema 9+2 con nexina y dineína) baten en onda metacrónica a 13–27 Hz (15–21 mm/min en tráquea), aclarando ~90% del moco en 24 h.", "En alvéolos sin cilios opera el efecto stop and go (para y sigue) del surfactante y los macrófagos alveolares (85%–95% del LBA [Lavado Broncoalveolar]; vida media 1–5 semanas).", "Factores humorales innatos: lisozima (más abundante), lactoferrina (secuestra hierro y potencia sIgA [Inmunoglobulina A secretora]), defensinas, catelicidina LL-37, colectinas SP-A (Proteína del Surfactante A) y SP-D (Proteína del Surfactante D), fibronectina, antioxidantes y AAT (Alfa-1 Antitripsina, umbral protector ≥11 mmol/L o 57 mg/dL)."]}, {"id": "C", "short": "C. Sobrepaso / Adapt.", "sub": "PMN • sIgA • IgG", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo C: Sobrepaso de la Correa Mucociliar y Respuesta Adaptativa", "bullets": ["Si la capa gel supera 5 μm, se deshidrata (defecto CFTR [Regulador de Conductancia Transmembrana de la Fibrosis Quística] en FQ [Fibrosis Quística]), falla el batido ciliar (DCP [Disquinesia Ciliar Primaria] o tubo endotraqueal) o ingresa un alto inóculo, los PRRs (Receptores de Reconocimiento de Patrón: TLRs [Receptores Tipo Toll] 1–11 y NLRs [Receptores Tipo NOD] 1–2) activan NF-κB (Factor Nuclear Kappa B), IL-8 (Interleuquina-8) y C5a reclutando PMN (Polimorfonucleares Neutrófilos) cuyo ADN libre dispara la viscosidad del esputo.", "Inmunidad adaptativa: sIgA (Inmunoglobulina A secretora) en bronquios impide la adhesión microbiana; IgG (Inmunoglobulina G; 5% de proteínas del LBA [Lavado Broncoalveolar]: IgG1/IgG3 fijan complemento, IgG2 contra encapsulados, IgG4 alérgica) domina en alvéolos junto a NALT (Tejido Linfoide Asociado a la Nariz), BALT (Tejido Linfoide Asociado al Bronquio) y ejes Th1/Th2/Th17/Treg."]}, {"id": "D", "short": "D. Evaluación Clínica", "sub": "PFT • Esputo • Pruebas", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Evaluación Clínica, Funcional y Pruebas Específicas", "bullets": ["Tos y expectoración: >100 mL/día orienta a supuración pulmonar (cucharada grande ≈ 20 mL; taza ≈ 150–200 mL). PFT (Flujo Pico de Tos) normal >300 L/min, riesgo en infecciones <270 L/min y tos ineficaz <160 L/min; ausencia de espigas tusígenas en curva flujo/volumen correlaciona con PEM (Presión Espiratoria Máxima) <40 cmH₂O.", "Pruebas específicas: DCP (Disquinesia Ciliar Primaria) con sacarina (≥10–12 años: ≥60 min anormal), Tc-99 (<10–12 años), FENO (Fracción Exhalada de Óxido Nítrico) nasal bajo (>105 ppb improbable) y biopsia/cepillado (motilidad + ≥20% sin dineína); FQ (Fibrosis Quística) con test del sudor >60 mEq/L y TCAR (Tomografía Computarizada de Alta Resolución); AAT (Alfa-1 Antitripsina) <57 mg/dL."]}, {"id": "E", "short": "E. Intervención ACT", "sub": "Lenta vs. Tos Asistida", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: ACT (Terapia de Limpieza de la Vía Aérea) Dirigida por Nivel", "bullets": ["Vías medias/distales (volumen-dependiente): ELPr (Espiración Lenta Prolongada) en <24 meses hasta 8–10 años; DA (Drenaje Autógeno) desde 5–6 años; ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral) desde 10–12 años; coadyuvantes PEP (Presión Espiratoria Positiva: 10–25 cmH₂O) / OPEP (PEP Oscilatoria) y vibraciones (5–20 Hz, efecto tixótropo).", "Vía proximal y tos débil (débito-dependiente): TP (Tos Provocada) en <3–4 años, BTE (Bombeo Traqueal Espiratorio) si falta reflejo tusígeno en <2 años neuromusculares, TD (Tos Dirigida)/TEF (Técnica de Espiración Forzada) en colaboradores, y AS (Apilamiento de Aire) + compresión manual (~292–302 L/min) o Cough Assist® (+40/−40 cmH₂O) en PFT <160–270 L/min."]}], "levels": [{"id": "anat", "label": "1. Barrera Anatómica y Física", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Barrera Anatómica, Acondicionamiento y Depósito Físico", "items": ["Exposición diaria: ~10.000 L de aire sobre 50–100 m² (típico 80 m², equivalente a una cancha de tenis). El aire alcanza 37 °C y 100% de HR (Humedad Relativa; 44 mg/L) desde la carina.", "Uniones estrechas intercelulares y ramificación dicotómica angulada desvían corrientes favoreciendo el depósito proximal.", "Impactación (>5 μm en primeras 7–10 generaciones, flujo turbulento >30 L/min), sedimentación (1–5 μm tras 8ª generación, flujo laminar + pausa inspiratoria) y difusión browniana (<3 μm en alvéolos; 0,1–0,5 μm se exhala hasta 80%; <0,1 μm mayor retención)."]}, {"id": "muco", "label": "2. Aparato Mucociliar y Surfactante", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Escalera Mucociliar, Reología del Moco y Efecto Stop and Go", "items": ["Producción basal de 10–100 mL/día (hasta 300 mL/día en estrés; 90% eliminado en 24 h), pH 6,6–6,9, 97% agua y 3% solutos (mucinas secretadas MUC5AC/MUC5B y mucinas de membrana MUC1/MUC4/MUC11/MUC13/MUC15/MUC20).", "Bicapa: capa sol periciliar acuosa (~7 μm) + capa gel superficial viscoelástica (0,5–5 μm; si supera 5 μm la correa mucociliar es sobrepasada).", "Ultraestructura ciliar: ~200 cilios/célula (~6 μm largo, 0,2 μm diámetro), axonema 9+2 unido por nexina y brazos de dineína (dependientes de ATP [Trifosfato de Adenosina] y Mg²⁺), onda metacrónica a 13–27 Hz (15–21 mm/min en tráquea; 0,5–1 mm/min en bronquiolos).", "Efecto stop and go (para y sigue): en alvéolos sin cilios, la asimetría de tensión superficial del surfactante durante el ciclo respiratorio impulsa líquido y macrófagos hacia bronquiolos respiratorios y reduce la adhesividad del moco."]}, {"id": "tos", "label": "3. Reflejo Tusígeno (3 Fases Motoras)", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Arco Reflejo, Mecánica de la Tos y Límite Generacional", "items": ["Receptores de adaptación rápida en laringe, carina y grandes bronquios (escasos >4ª generación) + sitios extrarrespiratorios (conducto auditivo externo, nariz, pericardio, diafragma, estómago). Aferentes por nervio vago (fibras mielinizadas rápidas), laríngeo, frénico y trigémino hacia centro bulbar.", "Fases (tras irritación): (1) Inspiratoria (1–2 L o 60–90% de CPT [Capacidad Pulmonar Total]; <1.500 mL reduce PFT), (2) Compresiva (~0,2 s con glotis cerrada elevando presión intratorácica a >100–300 mmHg / >136 cmH₂O) y (3) Expulsiva (apertura glótica súbita, velocidades hasta 85% de la del sonido [360 m/s en laringe adulta, ~60 m/s en niño] y compresión dinámica que estrecha la tráquea 60% distal al PIP [Punto de Igual Presión]).", "Límite anatómico: pierde eficacia más allá de la 5ª–7ª generación en pediatría y 7ª–10ª generación en adulto por caída de la velocidad lineal (v = V̇/A)."]}, {"id": "innata", "label": "4. Inmunidad Innata (Humoral y Celular)", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Factores Antimicrobianos, Colectinas, PRRs y Macrófagos", "items": ["Humorales: lisozima (muramidasa más abundante, Gram+/Gram-), lactoferrina (secuestra hierro, daña Gram- liberando LPS [Lipopolisacáridos], sinérgica con lisozima y sIgA), defensinas (α HNP-1 a 6, β hBD-1/2, θ), catelicidina LL-37, histatinas, fibronectina, antioxidantes y AAT (Alfa-1 Antitripsina, umbral ≥11 mmol/L o 57 mg/dL).", "Colectinas del surfactante: SP-A (Proteína del Surfactante A) y SP-D (Proteína del Surfactante D) opsonizan virus, bacterias y hongos y modulan radicales libres en macrófagos alveolares.", "Celulares: epitelio (ciliadas, células de Clara, neumocitos II), PRRs (TLRs 1–11 y NLRs 1–2) que detectan PAMPs (Patrones Moleculares Asociados a Patógenos) activando NF-κB, IL-1, IL-8 y TNF-α; macrófagos alveolares (85%–95% del LBA [Lavado Broncoalveolar], ~600 millones en pulmón sano, 4× en fumadores, migran por poros de Köhn), PMN (Polimorfonucleares Neutrófilos), células NK (Células Citocidas Naturales, CD16) y células dendríticas."]}, {"id": "adapt", "label": "5. Inmunidad Adaptativa y Microbioma", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "sIgA, Subclases de IgG, NALT/BALT, Linfocitos T y Microbioma", "items": ["Tejido linfoide mucoso (MALT): NALT (Tejido Linfoide Asociado a la Nariz) y BALT (Tejido Linfoide Asociado al Bronquio), muy activos en la infancia para respuesta rápida e involucionan en adultos.", "Humoral: sIgA (Inmunoglobulina A secretora, dímero con proteína J y componente secretor) lidera en bronquios impidiendo adhesión; IgG (Inmunoglobulina G, 5% de proteínas del LBA) domina en alvéolos: IgG1 (65%) e IgG3 (<10%) fijan complemento, IgG2 contra encapsulados (S. pneumoniae, H. influenzae) e IgG4 en alergia.", "Celular y microbioma: CD8+ intraepiteliales y CD4+ diferenciados en Th1 (IFN-γ), Th2 (IL-4/5/13, IgE, eosinófilos), Th17 (IL-17, neutrófilos) y Tregs (IL-10, TGF-β1, óxido nítrico para tolerancia). El pulmón sano posee un microbioma simbiótico (Proteobacterias, Firmicutes, Bacteroidetes, Actinobacteria) que regula la inmunidad local."]}], "scenarios": {"sano": {"label": "Sano Basal", "gelStatus": "Gel 2 μm / Sol 7 μm (Óptimo)", "cilia": "15–20 Hz (15–21 mm/min)", "glottis": "Íntegra (PFT >300 L/min)", "cls": "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800", "act": "Defensas fisiológicas intactas (~90% del moco aclarado en 24 h). Mantener hidratación, evitar humo de tabaco y promover actividad física (estimula batido ciliar).", "blocked": "No requiere mucolíticos rutinarios ni humidificadores ambientales prolongados.", "coadjOff": "Aclaramiento basal normal sin intervención.", "coadjOn": "Ejercicio físico moderado y buena hidratación potencian la frecuencia del batido ciliar."}, "bronquiolitis": {"label": "Bronquiolitis (<24 m)", "gelStatus": "Edema + Gel >5 μm (Sobrepasada)", "cilia": "Inflamación viral / Vía complaciente", "glottis": "Respirador nasal (<4 m) / TP activa", "cls": "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800", "act": "DRR (Desobstrucción Rinofaríngea Retrógrada) + ELPr (Espiración Lenta Prolongada) en Fowler 35° + TP (Tos Provocada) sobre escotadura esternal.", "blocked": "PROHIBIDO: TEF (Técnica de Espiración Forzada) rutinaria (colapso dinámico y atrapamiento), antitusivos en tos productiva, rhDNasa (sin beneficio en bronquiolitis) y mucolíticos orales rutinarios.", "coadjOff": "ELPr + TP movilizan secreciones de vías medias y proximales respetando la vía aérea inmadura.", "coadjOn": "Coadyuvante activo: Solución salina hipertónica al 3% asociada a ELPr + TP ha demostrado reducir puntajes clínicos y estadía hospitalaria en bronquiolitis aguda."}, "fq": {"label": "FQ (Fibrosis Quística) >6 a", "gelStatus": "Capa sol deshidratada (CFTR) + ADN PMN", "cilia": "Batido ciliar estructuralmente NORMAL", "glottis": "Inestabilidad bronquial avanzada", "cls": "bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800", "act": "Secuencia estricta: (1) Broncodilatador → (2) Mucoactivo (rhDNasa y/o salina hipertónica 7%) → (3) KTR (DA [Drenaje Autógeno], ELTGOL [>10–12 a] o PEP/OPEP 10–25 cmH₂O) → (4) Antibiótico inhalado.", "blocked": "BLOQUEADO: Salina hipertónica 7% sin broncodilatador previo (<10% broncoespasmo); nebulizador ultrasónico para rhDNasa (desnaturaliza proteínas por calor); TEF vigorosa si hay broncomalacia/colapso distal al PIP; distancia <1 metro entre pacientes con FQ.", "coadjOff": "Sin hidratación/mucolisis previa, el moco adherente rico en ADN neutrofílico ofrece alta resistencia al barrido.", "coadjOn": "Coadyuvante activo: rhDNasa (dornasa alfa) fragmenta el ADN neutrofílico y la salina hipertónica al 7% (pos-salbutamol) rehidrata la capa periciliar, multiplicando la eficacia de DA/ELTGOL."}, "dcp": {"label": "DCP (Disquinesia Ciliar) 8–12 a", "gelStatus": "Estasis mucosa (Gel >5 μm)", "cilia": "Falla primaria (≥20% sin dineína)", "glottis": "Tos compensatoria conservada", "cls": "bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800", "act": "Técnicas espiratorias lentas y regulares: DA (Drenaje Autógeno, desde 5–6 años), ELTGOL (desde 10–12 años), PEP/OPEP y ejercicio físico para suplir la ausencia de escalera mucociliar.", "blocked": "SIN EVIDENCIA / EVITAR: No existe evidencia para uso crónico de rhDNasa, solución salina hipertónica ni N-acetilcisteína en DCP (Disquinesia Ciliar Primaria); nunca suprimir la tos productiva con antitusivos.", "coadjOff": "La higiene bronquial diaria (DA / ELTGOL) reemplaza mecánicamente la correa mucociliar paralizada.", "coadjOn": "Dispositivos PEP (10–25 cmH₂O) / OPEP (Flutter®, Acapella®) y vibraciones (5–20 Hz, efecto tixótropo) potencian la depuración mecánica sin fármacos sin evidencia."}, "uci": {"label": "Intubado en UCI (Tubo ET)", "gelStatus": "Deshidratación (sin acondic. nasal)", "cilia": "Bloqueada por cuff + FiO₂/opioides", "glottis": "Glotis abierta (sin fase compresiva)", "cls": "bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800", "act": "Asegurar humidificación activa (37 °C, 100% HR, 44 mg/L), aerosolterapia con NaCl 0,9% isotónico, técnicas de desobstrucción bronquial (variación de flujo / drenaje selectivo) y aspiración antes del reclutamiento alveolar.", "blocked": "ALERTA: Aire seco, FiO₂ alta sostenida sin necesidad y opioides/anestésicos deprimen el batido ciliar; el tubo anula el cierre glótico y la fase compresiva de la tos.", "coadjOff": "Tapones mucosos densos y atelectasias dependientes por triple falla (humedad, cuff y glotis abierta).", "coadjOn": "Coadyuvante activo: Humidificación activa al punto de saturación isotérmica + NaCl 0,9% (nebulizador jet 4–5 mL a 6–8 L/min) restituyen la capa sol antes de aspirar."}, "enm": {"label": "ENM con PFT 130 L/min", "gelStatus": "Moco normal pero retenido proximalmente", "cilia": "Batido ciliar conservado", "glottis": "Tos ineficaz (<160 L/min; PEM <40)", "cls": "bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800", "act": "Protocolo regular de asistencia tusígena: AS (Apilamiento de Aire / Air Stacking) con bolsa de reanimación + válvula unidireccional + compresión toracoabdominal manual, o in-exsuflación mecánica (Cough Assist®).", "blocked": "BLOQUEADO: Antitusivos centrales; Cough Assist® contraindicado si hay antecedentes de barotrauma o bulas; en <2 años sin reflejo tusígeno reemplazar TP por BTE (Bombeo Traqueal Espiratorio).", "coadjOff": "PFT basal: 130 L/min (<160 L/min) y ausencia de espigas en curva flujo/volumen → alto riesgo de atelectasia y neumonía.", "coadjOn": "Coadyuvante activo: AS + compresión manual elevan el PFT hasta ~292–302 L/min; Cough Assist® (titulado +10/−10 hasta +40/−40 cmH₂O) eleva el éxito de extubación de 17% a 48%."}}, "sputumTypes": {"serosa": {"label": "Serosa / Rosada", "meaning": "Fluida y espumosa; si es rosada orienta a edema pulmonar agudo."}, "mucosa": {"label": "Mucosa (clara/blanca)", "meaning": "Transparente o blanquecina filante; propia de asma, alergia o infecciones virales."}, "mucopurulenta": {"label": "Mucopurulenta / Amarilla en asma", "meaning": "Hilos purulentos o tono amarillo/verdoso. ⚠ Trampa de examen: en asma, la destrucción de eosinófilos tiñe el esputo de amarillo SIN que exista pus bacteriano (describir como «mucosa amarilla»)."}, "purulenta": {"label": "Purulenta / Herrumbrosa", "meaning": "Cremosa amarillo-verdosa (infección bacteriana); el aspecto herrumbroso es clásico de la neumonía neumocócica."}, "hemoptoica": {"label": "Hemoptoica", "meaning": "Rojo vivo (sangrado fresco) o rojo oscuro/negro (sangre cuajada). Contraindica ELTGOL y exige estudio etiológico."}, "fetida": {"label": "Fétida / Fecaloídea", "meaning": "Altamente indicativa de infección por bacterias anaerobias o absceso pulmonar."}}, "traps": [{"myth": "«La expectoración amarilla o verdosa en un asmático confirma infección bacteriana»", "truth": "Trampa semiológica clásica (Cruz Mena). La destrucción masiva de eosinófilos en asma tiñe el esputo de amarillo sin pus bacteriano; describir como «expectoración mucosa amarilla o verde» si no hay infección confirmada."}, {"myth": "«La tos limpia eficientemente los bronquiolos terminales y alvéolos»", "truth": "Falso. La tos depende de alta velocidad lineal (v = V̇/A) y compresión dinámica; pierde eficacia más allá de la 5ª–7ª generación en pediatría (7ª–10ª en adulto). La periferia depende de la escalera mucociliar y técnicas lentas (ELPr, DA, ELTGOL)."}, {"myth": "«El drenaje postural clásico con percusiones sigue siendo primera línea de higiene bronquial»", "truth": "Desactualizado desde el Consenso de Lyon y Postiaux. Se priorizan técnicas de variación lenta del flujo aéreo (ELPr, ELTGOL, DA) y PEP/OPEP, salvo indicaciones cavitarias/supurativas específicas."}, {"myth": "«En la FQ (Fibrosis Quística) los cilios baten más lento por un defecto ciliar estructural primario»", "truth": "Falso. En la FQ el batido ciliar es normal; el defecto está en el canal CFTR (Regulador de Conductancia Transmembrana de la Fibrosis Quística) que deshidrata la capa periciliar alterando la reología del moco."}, {"myth": "«Un FENO (Fracción Exhalada de Óxido Nítrico) nasal elevado o un solo examen alterado confirma DCP (Disquinesia Ciliar Primaria)»", "truth": "Doble trampa. En DCP el FENO nasal es muy bajo (>105 ppb la hace improbable), y el diagnóstico de certeza exige alterar AMBOS (motilidad y ultraestructura ≥20% sin dineína) tras 4–6 semanas sin infección aguda."}, {"myth": "«Se puede nebulizar agua destilada o suero hipertónico al 7% libremente para fluidificar secreciones»", "truth": "Falso. Ambos solventes (hipotónico e hipertónico) son potentes inductores de broncoespasmo en asmáticos; la salina hipertónica al 7% en FQ exige broncodilatador previo y en nebulización estándar se usa NaCl 0,9% isotónico."}], "discrepancies": [{"title": "1. Diámetro de partículas depositadas por mecanismo físico y región", "detail": "Egan's Cap. 40 (>5 μm impactación [nariz >10, orofaringe 5–10], 1–5 μm sedimentación, <3 μm difusión con exhalación en 0,1–0,5 μm) y Levitzky (2–5 μm sedimentación, ≤0,1–0,5 μm difusión, ~80% exhalado en 0,1–0,5 μm) vs. Sánchez y Concha Tabla 2 (≥11 μm nasofaringe, 4,7–7 faringe, 3,3–4,7 tráquea/primarios, 2,1–3,3 secundarios, 1,1–2,5 terminales, 0,65–1,1 alvéolos).", "rule": "Jerarquía: prevalecen Egan's y Levitzky para los umbrales biofísicos generales (>5, 1–5, <3 μm), usando Sánchez y Concha como referencia topográfica detallada."}, {"title": "2. Frecuencia de batido ciliar y velocidad del transporte mucociliar", "detail": "Egan's (~15 Hz, ~20 mm/min en tráquea), Levitzky (10–15 Hz / 600–900 latidos/min, 5–20 mm/min tráquea, 0,5–1 mm/min vía pequeña), Hough (~20 Hz, 20 mm/min), Bertrand & Sánchez (13–27 Hz), Cruz Mena (21 mm/min) y Postiaux (10–15 mm/min).", "rule": "Jerarquía fisiológica: prevalece el rango de Egan's y Levitzky (10–20 Hz; ~15–20 mm/min en tráquea), reconociendo el rango chileno de 13–27 Hz."}, {"title": "3. Rol fagocítico de la SP-D (Proteína del Surfactante D)", "detail": "García-Bellmunt & Sibila (34. MECANISMOS DE DEFENSA PULMONAR) afirman que SP-A induce fagocitosis de Gram- pero «La SP-D no induce fagocitosis» vs. Levitzky Cap. 2 y Bertrand (IV): tanto SP-A como SP-D se unen a patógenos potenciando la fagocitosis y radicales libres macrofágicos.", "rule": "Jerarquía fisiológica: prevalece Levitzky (SP-A y SP-D actúan como colectinas opsonizantes potenciadoras de la respuesta macrofágica innata)."}, {"title": "4. Límite generacional de eficacia de la tos y número de fases", "detail": "Límite distal: Postiaux (5ª–6ª generación), Bertrand (7ª generación), Hough (10ª generación). Fases: Egan's describe 4 fases (irritación, inspiración, compresión, expulsión) vs. Cruz Mena y Torres-Castro (3 fases motoras).", "rule": "Jerarquía: 3 fases motoras precedidas por irritación; la tos depura solo vías centrales/proximales (~5ª–7ª en pediatría y hasta ~10ª en adulto)."}, {"title": "5. Porcentaje de macrófagos alveolares en el LBA (Lavado Broncoalveolar) normal", "detail": "García-Bellmunt (85%), Bertrand (90%) y Egan's Cap. 22 (95%, con linfocitos 3% y granulocitos 1–2%).", "rule": "Referencia de examen: 85% a 95% de las células del LBA normal corresponden a macrófagos alveolares."}], "cases": [{"q": "Varón de 34 años, no fumador, consulta por disnea progresiva de esfuerzo. Una TCAR (Tomografía Computarizada de Alta Resolución) muestra enfisema panacinar predominante en bases y bronquiectasias cilíndricas basales; su AAT (Alfa-1 Antitripsina) sérica es de 38 mg/dL. ¿Cuál es el mecanismo patogénico exacto y qué manejo corresponde?", "hint": "Compara 38 mg/dL con el umbral protector de antiproteasas frente a la elastasa neutrofílica.", "a": "Presenta un déficit grave de AAT (Alfa-1 Antitripsina) bajo el umbral protector de 57 mg/dL (11 mmol/L). Al fallar la principal antiproteasa, la elastasa neutrofílica degrada sin oposición la elastina alveolar produciendo enfisema panacinar basal precoz incluso sin tabaquismo. Manejo: evitación estricta de humo de tabaco, tamizaje a familiares de primer grado, evaluación para terapia de aumento intravenoso con AAT purificada e higiene bronquial para las bronquiectasias."}, {"q": "Niña de 8 años con sinusitis crónica, otitis media recurrente, bronquiectasias basales y dextrocardia (situs inversus). Una prueba de sacarina a los 6 años fue dudosa. ¿Cuál es el diagnóstico sindromático, qué pruebas de tamizaje y certeza corresponden a su edad y cuál es la terapia adecuada?", "hint": "Considera el límite de edad para sacarina vs. Tc-99, el valor de FENO nasal y los dos requisitos de certeza en DCP (Disquinesia Ciliar Primaria).", "a": "Síndrome de Kartagener (variante de DCP [Disquinesia Ciliar Primaria] con situs inversus, sinusitis y bronquiectasias). Al tener 8 años (<10–12 años), la prueba de sacarina no es válida: se tamiza con coloide de albúmina marcada con Tc-99 (anormal si no migra en 10 min) y FENO (Fracción Exhalada de Óxido Nítrico) nasal (esperado muy bajo; >105 ppb lo descarta). La confirmación de certeza (tras 4–6 semanas sin infección) exige cepillado nasal con alteración de motilidad Y ultraestructura por microscopía electrónica (≥20% sin brazos de dineína). Terapia: técnicas lentas como DA (Drenaje Autógeno, desde 5–6 años); evitar rhDNasa, salina hipertónica o N-acetilcisteína crónicas por falta de evidencia en DCP."}, {"q": "Paciente de 62 años en UCI (Unidad de Cuidados Intensivos) intubado hace 5 días bajo sedación con opioides y FiO₂ (Fracción Inspirada de Oxígeno) de 0,70 presenta tapones mucosos densos y atelectasia lobar inferior izquierda. ¿Por qué mecanismos simultáneos se anulan la escalera mucociliar y la tos, y qué estrategia precede al reclutamiento alveolar?", "hint": "Evalúa el cuff, el cierre glótico, la FiO₂, los opioides y el punto de saturación isotérmica.", "a": "El tubo endotraqueal salta el acondicionamiento nasal (deshidratando el moco si falta humidificación activa a 37 °C y 44 mg/L), su cuff bloquea mecánicamente la escalera mucociliar erosionando la mucosa, y mantiene la glotis abierta anulando la fase compresiva de la tos; además, la FiO₂ alta y los opioides deprimen el batido ciliar. Antes de reclutar, optimizar humidificación activa, administrar aerosolterapia previa (NaCl 0,9% isotónico / mucolítico indicado) y aplicar desobstrucción bronquial seguida de aspiración."}, {"q": "Adolescente de 15 años con FQ (Fibrosis Quística) colonizado por P. aeruginosa consulta afebril con aumento de tos húmeda, esputo verdoso más espeso y menor tolerancia al esfuerzo. Usa rhDNasa, salina hipertónica 7% y salbutamol. ¿Por qué no se descarta exacerbación estando afebril y cuál es el orden exacto de su terapia?", "hint": "Revisa la presentación de exacerbaciones en FQ y la secuencia cronológica de broncodilatador, mucoactivos, KTR y antibiótico inhalado.", "a": "En la FQ (Fibrosis Quística) la fiebre y la leucocitosis son raras y tardías; el aumento de tos, cambio del esputo y caída funcional bastan para diagnosticar exacerbación e iniciar antibióticos precoces (~50% mayor dosis por 14–21 días). Orden cronológico estricto: (1) Broncodilatador (salbutamol, obligatorio antes de salina 7% para prevenir broncoespasmo); (2) Mucoactivos (rhDNasa / salina hipertónica 7% sin usar nebulizador ultrasónico para rhDNasa); (3) KTR (DA o ELTGOL, evitando TEF vigorosa si hay colapso bronquial); y (4) Antibiótico inhalado al final con la vía despejada."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente adulto con EPOC (Enfermedad Pulmonar Obstructiva Crónica) y bronquiectasias refiere eliminar «poca flema», pero al pedirle medirla por equivalentes domésticos describe dos cucharadas grandes en la mañana y media taza en la tarde. ¿A qué volumen diario aproximado corresponde esta expectoración?", "options": ["~15 mL/día (normal).", "~40 mL/día.", "~115 a 140 mL/día (criterio de supuración pulmonar >100 mL/día).", "~400 mL/día."], "correct": 2, "exp": "Según Cruz Mena, una cucharada grande equivale a ~20 mL (2 × 20 = 40 mL) y una taza a 150–200 mL (media taza = 75–100 mL), sumando 115–140 mL/día, superando el umbral de 100 mL/día típico de supuración pulmonar."}, {"q": "Durante la evaluación de un paciente de 14 años con sospecha de DCP (Disquinesia Ciliar Primaria), ¿qué combinación de resultados confirma un diagnóstico de certeza?", "options": ["Prueba de sacarina en 20 minutos y FENO (Fracción Exhalada de Óxido Nítrico) nasal de 150 ppb.", "Ausencia de brazos de dineína en el 25% de los cilios por microscopía electrónica junto a alteración de la motilidad ciliar en muestra tomada tras 4–6 semanas sin infección aguda.", "Presencia aislada de microtúbulos alterados en el 10% de los cilios durante un resfrío común agudo.", "Test del sudor en 75 mEq/L con bronquiectasias en lóbulos superiores."], "correct": 1, "exp": "El diagnóstico de certeza en DCP (Disquinesia Ciliar Primaria) exige alterar tanto la motilidad como la ultraestructura ciliar (≥20% sin brazos de dineína) tomadas fuera de infección respiratoria alta (4–6 semanas); FENO >105 ppb y sacarina <30 min alejan el diagnóstico."}, {"q": "¿Cuál es el rango de diámetro de partículas que se deposita principalmente por sedimentación gravitacional en bronquiolos y vías aéreas pequeñas, y qué maniobra ventilatoria lo optimiza?", "options": [">10 μm; flujo inspiratorio rápido turbulento.", "1 a 5 μm; inhalación bucal lenta seguida de pausa inspiratoria.", "0,1 a 0,5 μm; espiración forzada rápida sin pausa.", ">20 μm; respiración nasal exclusiva a alta frecuencia."], "correct": 1, "exp": "Las partículas de 1–5 μm sedimentan en flujos laminares después de la 8ª generación bronquial, optimizándose mediante inhalación bucal lenta seguida de pausa inspiratoria."}, {"q": "Un paciente con ENM (Enfermedad Neuromuscular) presenta un PFT (Flujo Pico de Tos) de 140 L/min y ausencia de espigas de tos en su curva flujo/volumen. ¿Qué afirmación es correcta?", "options": ["Su PEM (Presión Espiratoria Máxima) probablemente supera los 100 cmH₂O.", "Su tos es ineficaz (<160 L/min), presenta debilidad espiratoria grave (PEM [Presión Espiratoria Máxima] <40 cmH₂O) y requiere protocolo regular de tos asistida (AS [Apilamiento de Aire] + compresión o in-exsuflación mecánica).", "Solo necesita asistencia de la tos si su PFT (Flujo Pico de Tos) cae bajo 50 L/min durante una neumonía.", "Está indicado el uso de antitusivos centrales para evitar la fatiga glótica."], "correct": 1, "exp": "La ausencia de espigas tusígenas en la curva flujo/volumen se correlaciona con PEM (Presión Espiratoria Máxima) <40 cmH₂O, y un PFT (Flujo Pico de Tos) <160 L/min indica tos ineficaz para aclarar secreciones, requiriendo asistencia tusígena regular."}, {"q": "¿Cuál de los siguientes factores NO deprime ni bloquea directamente el transporte mucociliar en un paciente hospitalizado?", "options": ["Presencia de un tubo endotraqueal con cuff inflado y humidificación insuficiente.", "Concentraciones elevadas de FiO₂ (Fracción Inspirada de Oxígeno), anestésicos generales y opioides.", "Administración de agonistas β₂ y ejercicio físico moderado.", "Espesor de la capa gel del moco superior a 5 μm."], "correct": 2, "exp": "Los agonistas β₂, el ejercicio físico y las vibraciones aumentan la frecuencia de batido ciliar, mientras que el tubo endotraqueal, el aire seco, la FiO₂ alta, los anestésicos, los opioides y la capa gel >5 μm sobrepasan o deprimen el aparato mucociliar."}, {"q": "En un adulto joven no fumador con enfisema panacinar basal precoz, ¿por debajo de qué concentración sérica de AAT (Alfa-1 Antitripsina) se supera el umbral de riesgo por desbalance proteasa-antiproteasa?", "options": ["<220 mg/dL.", "<150 mg/dL.", "<11 mmol/L (<57 mg/dL).", "<5 mg/dL únicamente."], "correct": 2, "exp": "El umbral protector sérico de AAT (Alfa-1 Antitripsina) es 11 mmol/L (~57 mg/dL; rango normal 100–220 mg/dL), por debajo del cual la elastasa neutrofílica degrada la elastina alveolar."}, {"q": "En un paciente con FQ (Fibrosis Quística) que utiliza solución salina hipertónica al 7% nebulizada, ¿qué precaución obligatoria debe indicarse antes de su administración?", "options": ["Administrar un broncodilatador previo para reducir el riesgo de broncoespasmo.", "Nebulizarla con agua destilada hipotónica para potenciar la hidratación.", "Administrarlo después de los antibióticos inhalados y antes de despertar.", "Reemplazar el compresor por un nebulizador ultrasónico para todas las proteínas (rhDNasa)."], "correct": 0, "exp": "La salina hipertónica al 7% requiere broncodilatador previo para prevenir broncoespasmo; las proteínas biológicas (rhDNasa) no deben nebulizarse en equipos ultrasónicos porque el calor las desnaturaliza, y el orden es broncodilatador → mucoactivo → KTR → antibiótico."}, {"q": "¿Por qué razón fisiopatológica la enfermedad pulmonar de la FQ (Fibrosis Quística) enlentece severamente el aclaramiento mucociliar desde etapas tempranas?", "options": ["Porque existe aplasia congénita completa de los cilios bronquiales.", "Porque la falla del canal CFTR (Regulador de Conductancia Transmembrana de la Fibrosis Quística) disminuye la secreción de cloro y aumenta la reabsorción de sodio, deshidratando las secreciones y alterando las propiedades de superficie del moco.", "Porque se produce un exceso de capa sol periciliar que inunda el espacio alveolar.", "Porque los pacientes carecen de glándulas submucosas y células caliciformes."], "correct": 1, "exp": "En la FQ (Fibrosis Quística) el batido ciliar es normal, pero el defecto de CFTR impide la secreción de cloro y eleva la absorción de sodio, deshidratando la capa periciliar y volviendo el moco hiperviscoso y adherente."}, {"q": "¿En qué condición clínica está específicamente contraindicada la ELTGOL (Espiración Lenta Total con Glotis Abierta en Decúbito Lateral)?", "options": ["Bronquiectasias estables con secreciones en vías medias en un adolescente de 14 años.", "Hemoptisis activa, inestabilidad hemodinámica, absceso/cavidad pulmonar o pulmón sometido a radioterapia.", "Discinesia traqueobronquial crónica con colapso proximal ante maniobras forzadas.", "Pacientes con EPOC (Enfermedad Pulmonar Obstructiva Crónica) estable con hipersecreción matinal."], "correct": 1, "exp": "La ELTGOL está indicada en secreciones medias de >10–12 años, EPOC, bronquiectasias y discinesia traqueobronquial, pero contraindicada en hemoptisis, inestabilidad hemodinámica, cavidades/abscesos y anomalía vascular unilateral (ej. pulmón irradiado)."}, {"q": "Según el Manual Operativo de Programas de Salud Respiratoria del MINSAL (Ministerio de Salud), ¿qué define a un «sintomático respiratorio» que requiere pesquisa activa en Atención Primaria y qué medida de control de infecciones aplica entre pacientes con FQ (Fibrosis Quística)?", "options": ["Tos seca de 3 días; compartir nebulizadores tras enjuague con agua potable.", "Tos con expectoración por más de 2 semanas; mantener una distancia mínima de al menos 1 metro entre pacientes con FQ (Fibrosis Quística) para evitar infecciones cruzadas.", "Hemoptisis única en menor de 2 años; uso rutinario de humidificador ambiental nocturno.", "Disnea de esfuerzo >10 años; aislamiento domiciliario por 1 año tras bronquiolitis."], "correct": 1, "exp": "La normativa chilena define sintomático respiratorio como tos con expectoración >2 semanas (pesquisa de tuberculosis), y el control de infecciones en FQ (Fibrosis Quística) exige lavado de manos, manejo de fómites y distancia ≥1 metro entre pacientes."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['arquitectura', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 NIVELES ESCALONADOS
+let activeLevel = 'anat';
+function renderLevels() {
+  document.getElementById('levelButtons').innerHTML = APP.levels.map(l => `<button onclick="activeLevel='${l.id}'; renderLevels();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${l.id===activeLevel ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${l.label}</button>`).join('');
+  const l = APP.levels.find(x => x.id === activeLevel);
+  const box = document.getElementById('levelDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${l.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${l.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${l.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (DEPÓSITO DE PARTÍCULAS Y AEROSOLTERAPIA)
+const DAMM_STEPS = [
+  { val: '0,08 μm', mech: 'Difusión browniana (nanopartículas)', fast: [10, 15, 45, 30], slow: [5, 15, 65, 15], note: 'Nanopartículas (<0,1 μm): mayor retención alveolar por difusión browniana.' },
+  { val: '0,3 μm', mech: 'Difusión browniana (mínimo depósito)', fast: [5, 8, 7, 80], slow: [5, 10, 15, 70], note: 'Rango 0,1–0,5 μm: partículas muy estables en suspensión; hasta el 80% se exhala sin depositarse.' },
+  { val: '1,0 μm', mech: 'Sedimentación distal / Difusión', fast: [15, 30, 35, 20], slow: [8, 34, 48, 10], note: 'Rango alveolar-distal (0,65–1,1 μm en Sánchez y Concha): excelente depósito periférico con pausa inspiratoria.' },
+  { val: '3,0 μm', mech: 'Sedimentación gravitacional óptima (1–5 μm)', fast: [45, 35, 12, 8], slow: [15, 58, 22, 5], note: 'Diámetro ideal para aerosolterapia bronquial (1–5 μm): la inhalación bucal lenta + pausa de 10 s maximiza la sedimentación tras la 8ª generación.' },
+  { val: '6,0 μm', mech: 'Impactación inercial proximal (>5 μm)', fast: [78, 18, 2, 2], slow: [52, 38, 6, 4], note: 'Rango 5–10 μm: predomina impactación en orofaringe, hipofaringe y grandes bronquios, agravada por flujo turbulento >30 L/min.' },
+  { val: '10,0 μm', mech: 'Impactación inercial nasofaríngea', fast: [92, 7, 0, 1], slow: [78, 18, 2, 2], note: 'Partículas ≥10 μm: prácticamente todas quedan retenidas por impactación en nariz y nasofaringe.' },
+  { val: '14,0 μm', mech: 'Filtración nasal / vestíbulo', fast: [98, 2, 0, 0], slow: [92, 7, 0, 1], note: 'Partículas ≥11 μm: filtradas en la nasofaringe y deglutidas en el moco.' }
+];
+let aeroPattern = 'slow';
+let aeroSolvent = 'iso';
+function setAeroPattern(p) { aeroPattern = p; updateParticleSim(); }
+function setSolvent(s) { aeroSolvent = s; updateParticleSim(); }
+function updateParticleSim() {
+  document.getElementById('btnPatFast').className = aeroPattern === 'fast' ? 'px-2.5 py-2 rounded-xl border text-[11px] font-bold bg-amber-500 text-white border-amber-500' : 'px-2.5 py-2 rounded-xl border text-[11px] font-bold bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  document.getElementById('btnPatSlow').className = aeroPattern === 'slow' ? 'px-2.5 py-2 rounded-xl border text-[11px] font-bold bg-emerald-600 text-white border-emerald-600' : 'px-2.5 py-2 rounded-xl border text-[11px] font-bold bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  ['iso', 'hipo', 'hiper'].forEach(k => {
+    const id = 'btnSol' + k.charAt(0).toUpperCase() + k.slice(1);
+    document.getElementById(id).className = aeroSolvent === k
+      ? `px-2 py-2 rounded-xl border text-[11px] font-bold ${k === 'iso' ? 'bg-sky-600 border-sky-600' : 'bg-rose-600 border-rose-600'} text-white`
+      : 'px-2 py-2 rounded-xl border text-[11px] font-bold bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  });
+
+  const idx = Number(document.getElementById('dammSlider').value);
+  const st = DAMM_STEPS[idx];
+  document.getElementById('dammTxt').textContent = st.val;
+  document.getElementById('dammBadge').textContent = `DAMM: ${st.val}`;
+  const vals = aeroPattern === 'fast' ? st.fast : st.slow;
+  const rows = [
+    { label: 'Nasofaringe / Grandes bronquios (Impactación)', pct: vals[0], color: 'bg-amber-500' },
+    { label: 'Vías aéreas medias y distales (Sedimentación)', pct: vals[1], color: 'bg-sky-500' },
+    { label: 'Región alveolar (Difusión browniana)', pct: vals[2], color: 'bg-emerald-500' },
+    { label: 'Fracción exhalada sin depositarse', pct: vals[3], color: 'bg-slate-400' }
+  ];
+  document.getElementById('particleBars').innerHTML = `
+    <div class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Mecanismo dominante: <span class="text-sky-600 dark:text-sky-400">${st.mech}</span></div>
+    ${rows.map(r => `
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between font-bold"><span>${r.label}</span><span class="font-mono">${r.pct}%</span></div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="h-full ${r.color} transition-all duration-300" style="width:${r.pct}%"></div></div>
+      </div>
+    `).join('')}
+  `;
+
+  let solvAlert = '';
+  let cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-900';
+  if (aeroSolvent === 'hipo') {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    solvAlert = '<div class="mt-1.5 font-bold text-rose-700 dark:text-rose-400">🚨 Alerta solvente hipotónico (Agua destilada): potente inductor de broncoespasmo en asmáticos y contraindicado en DRR (Desobstrucción Rinofaríngea Retrógrada). Usar NaCl 0,9% isotónico.</div>';
+  } else if (aeroSolvent === 'hiper') {
+    cls = 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800';
+    solvAlert = '<div class="mt-1.5 font-bold text-amber-800 dark:text-amber-300">⚠ Alerta Salina hipertónica 7%: indicada en FQ (Fibrosis Quística &gt;6 años) para rehidratar capa periciliar, pero EXIGE broncodilatador previo (riesgo de broncoespasmo en &lt;10% y asmáticos).</div>';
+  } else {
+    solvAlert = '<div class="mt-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">✓ Solvente NaCl 0,9% isotónico estándar (nebulizador jet: 4–5 mL a 6–8 L/min, volumen residual &lt;0,5–1 mL).</div>';
+  }
+  const fb = document.getElementById('particleFeedback');
+  fb.className = `p-3.5 rounded-2xl border text-xs leading-relaxed ${cls}`;
+  fb.innerHTML = `<div>${st.note}</div>${solvAlert}`;
+}
+
+// TAB 2: SIMULADOR 2 (ESCENARIOS DE FALLA Y ACT)
+let activeScenario = 'fq';
+function selectScenario(k) { activeScenario = k; renderScenarioSim(); }
+function renderScenarioSim() {
+  const keys = ['sano', 'bronquiolitis', 'fq', 'dcp', 'uci', 'enm'];
+  document.getElementById('scenarioButtons').innerHTML = keys.map(k => `<button onclick="selectScenario('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${k===activeScenario ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${APP.scenarios[k].label}</button>`).join('');
+  const sc = APP.scenarios[activeScenario];
+  const coadj = document.getElementById('chkCoadj').checked;
+  document.getElementById('scenarioPanel').innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Capa Sol / Gel</div><div class="font-extrabold mt-0.5">${sc.gelStatus}</div></div>
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Estado Ciliar</div><div class="font-extrabold mt-0.5">${sc.cilia}</div></div>
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Glotis / Tos / PIP</div><div class="font-extrabold mt-0.5">${sc.glottis}</div></div>
+    </div>
+    <div class="p-4 rounded-2xl border-2 text-xs sm:text-sm space-y-2 ${sc.cls}">
+      <div><strong>ACT / Estrategia indicada:</strong> ${sc.act}</div>
+      <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs"><strong>Impacto del coadyuvante:</strong> ${coadj ? sc.coadjOn : sc.coadjOff}</div>
+      <div class="p-2.5 rounded-xl bg-rose-100/80 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200"><strong>🚫 Contraindicado / Precaución:</strong> ${sc.blocked}</div>
+    </div>
+  `;
+}
+
+// TAB 2: SIMULADOR 3 (EXPECTORACIÓN Y MACROSCOPÍA)
+function updateSputumCalc() {
+  const sp = Number(document.getElementById('spSpoon').value);
+  const qCups = Number(document.getElementById('spCup').value); // quarters of a cup
+  const cups = qCups * 0.25;
+  const minVol = sp * 20 + Math.round(cups * 150);
+  const maxVol = sp * 20 + Math.round(cups * 200);
+  document.getElementById('spSpoonTxt').textContent = `${sp} (${sp * 20} mL)`;
+  document.getElementById('spCupTxt').textContent = `${cups.toFixed(2).replace('.', ',')} taza (${Math.round(cups * 150)}–${Math.round(cups * 200)} mL)`;
+  const box = document.getElementById('spResultBox');
+  if (minVol > 100 || maxVol > 100) {
+    box.className = 'p-3.5 rounded-2xl border text-xs leading-relaxed bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    box.innerHTML = `<strong>⚠ Volumen estimado: ${minVol}–${maxVol} mL/día (&gt;100 mL/día):</strong> supera el umbral de <strong>supuración pulmonar</strong> (sugiere bronquiectasias o absceso pulmonar).`;
+  } else {
+    box.className = 'p-3.5 rounded-2xl border text-xs leading-relaxed bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-900';
+    box.innerHTML = `<strong>Volumen estimado: ${minVol}–${maxVol} mL/día:</strong> bajo el umbral de 100 mL/día de supuración pulmonar masiva (producción basal de moco traqueobronquial: 10–100 mL/día, normalmente deglutido).`;
+  }
+}
+
+let activeSputumType = 'mucopurulenta';
+function renderSputumTypes() {
+  const keys = Object.keys(APP.sputumTypes);
+  document.getElementById('sputumTypeButtons').innerHTML = keys.map(k => `<button onclick="activeSputumType='${k}'; renderSputumTypes();" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${k===activeSputumType ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${APP.sputumTypes[k].label}</button>`).join('');
+  const st = APP.sputumTypes[activeSputumType];
+  document.getElementById('sputumTypeCard').innerHTML = `<div class="font-extrabold mb-1">${st.label}</div><p class="text-slate-700 dark:text-slate-300">${st.meaning}</p>`;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.1.4</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('arquitectura');
+renderFlow();
+renderLevels();
+updateParticleSim();
+renderScenarioSim();
+updateSputumCalc();
+renderSputumTypes();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
