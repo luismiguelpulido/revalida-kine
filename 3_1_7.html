@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1.7 Captación y Transporte de Oxígeno (O₂) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-mono">3.1.7</span>
+        <span>Área 3 • Cuidados Respiratorios</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky 8ª • West • Hough • Patiño • Cruz Mena • Cristancho • MINSAL [Ministerio de Salud])</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Captación y transporte de oxígeno (O₂)</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        La captación y el transporte de O₂ integran la renovación del gas alveolar (PAO₂ [Presión Alveolar de Oxígeno]), la difusión pasiva por la membrana alvéolo-capilar (ley de Fick), la unión cooperativa a la Hb (Hemoglobina) y el flujo convectivo impulsado por el GC (Gasto Cardíaco) hacia la mitocondria. Dominar la curva de disociación (P₅₀ [Presión Parcial de Oxígeno al 50% de Saturación], efecto Bohr, 2,3-DPG [2,3-Difosfoglicerato]), el CaO₂ (Contenido Arterial de Oxígeno), la DO₂ (Entrega Tisular de Oxígeno), la SvO₂ (Saturación Venosa Mixta de Oxígeno) y la pulsioximetría permite titular la oxigenoterapia con precisión clínica.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Tránsito capilar y equilibrio</div>
+          <div class="text-lg font-black mt-0.5">0,75 s (equilibra en 0,25 s)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">0,25 s en ejercicio intenso • DLCO normal ~40 mL/min/mmHg</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Cascada de O₂ (FiO₂ 0,21)</div>
+          <div class="text-lg font-black mt-0.5">PIO₂ 150 → PAO₂ 100 → PaO₂ 95</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">DA-aO₂ normal 5–15 mmHg (&lt;20 en &gt;60 a) • PvO₂ 40 mmHg</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Capacidad Hb y CaO₂ normal</div>
+          <div class="text-lg font-black mt-0.5">1,34 mL/g • 19,8–20,4 mL/dL</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">1,39 teórico puro • disuelto 0,003 × PaO₂ (0,3 mL/dL a 100)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Curva HbO₂: P₅₀ y Rodilla Crítica</div>
+          <div class="text-lg font-black mt-0.5">P₅₀ 27 mmHg • 90% ↔ 60 mmHg</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">100 mmHg ↔ 97,5% • 40 mmHg ↔ 75% (SvO₂)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">DO₂ • VO₂ • REO₂</div>
+          <div class="text-lg font-black mt-0.5">1.000 • 250 mL/min • 21–32%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">DO₂ crítico: 300–330 mL/min/m² • DavO₂: 3–5 vol%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Pulsioximetría y POA MINSAL</div>
+          <div class="text-lg font-black mt-0.5">660 / 940 nm • PaO₂ ≤55 mmHg</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Error ±2–3% • meta aguda 88–95% (EPOC 88–92%)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('cascada')" id="tab-cascada" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Cascada, Flujo y Biofísica</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Cascada/HbO₂/DO₂ • Pulsioximetría/Sistemas • DLCO/Edad)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Diferenciales</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Oxigenoterapia, POA MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: CASCADA, FLUJO Y BIOFÍSICA ==================== -->
+    <section id="panel-cascada" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta del Oxígeno desde el Alvéolo a la Mitocondria (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo para integrar captación, transporte sistémico y oxigenoterapia</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Biofísicos del Oxígeno</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Fick • Gas Alveolar • Curva HbO₂ • CaO₂/DO₂/SvO₂ • Pulsioximetría)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE FÓRMULAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Formulario Cuantitativo de Captación y Transporte de O₂</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1.5">
+            <div class="font-bold text-sky-300 text-sm">Difusión y Gas Alveolar</div>
+            <div class="font-mono">V̇gas = [A·D·(P₁−P₂)]/T • 1/DL = 1/DM + 1/(θ·Vc)</div>
+            <div class="font-mono">PAO₂ = FiO₂·(PB−47) − (PaCO₂ / 0,8)</div>
+            <div class="font-mono">DA-aO₂ = PAO₂ − PaO₂ • IaAO₂ = 1 − (DA-aO₂/PaO₂)</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1.5">
+            <div class="font-bold text-amber-300 text-sm">Contenido Arterial y Edad</div>
+            <div class="font-mono">CaO₂ = (1,34 × Hb × SaO₂) + (0,003 × PaO₂)</div>
+            <div class="font-mono">PaO₂ esperada = 100 − (0,323 × Edad)</div>
+            <div class="text-slate-300 pt-0.5">Normal: CaO₂ 19,8–20,4 mL/dL • CvO₂ ~15,2 mL/dL.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1.5">
+            <div class="font-bold text-emerald-300 text-sm">Entrega, Consumo y Extracción</div>
+            <div class="font-mono">DO₂ = CaO₂ × GC (L/min) × 10</div>
+            <div class="font-mono">VO₂ = GC × (CaO₂ − CvO₂) × 10</div>
+            <div class="font-mono">REO₂ = DavO₂ / CaO₂ = VO₂ / DO₂ (21–32%)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: CASCADA INTEGRADA DEL OXÍGENO (PAO2 -> CURVA HBO2 -> CAO2 -> DO2 -> SVO2) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Cascada Integrada del Oxígeno y Curva de Disociación HbO₂</span>
+            <h2 class="text-lg font-extrabold">Manipula PAO₂ → PaO₂ → Curva HbO₂ (P₅₀) → CaO₂ → DO₂ → SvO₂</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setO2Preset(21,40,15,5.0,2,250,'normal')" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal</button>
+            <button onclick="setO2Preset(21,40,6,6.5,2,250,'right')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Anemia (Hb 6)</button>
+            <button onclick="setO2Preset(80,35,14,5.5,38,250,'normal')" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Shunt 38%</button>
+            <button onclick="setO2Preset(40,40,13,2.4,5,300,'right')" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Bajo GC (Shock)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <div class="flex justify-between font-bold"><span>FiO₂ (%)</span><span id="o2Fio2Txt" class="font-mono text-sky-600">21%</span></div>
+                  <input id="o2Fio2" type="range" min="21" max="100" value="21" oninput="updateO2Cascade()" class="w-full accent-sky-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>PaCO₂ (mmHg)</span><span id="o2Co2Txt" class="font-mono">40</span></div>
+                  <input id="o2Co2" type="range" min="20" max="80" value="40" oninput="updateO2Cascade()" class="w-full accent-slate-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <div class="flex justify-between font-bold"><span>Hb (g/dL)</span><span id="o2HbTxt" class="font-mono text-rose-600">15</span></div>
+                  <input id="o2Hb" type="range" min="5" max="18" value="15" oninput="updateO2Cascade()" class="w-full accent-rose-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>GC (L/min)</span><span id="o2GcTxt" class="font-mono text-violet-600">5,0</span></div>
+                  <input id="o2Gc" type="range" min="20" max="100" step="2" value="50" oninput="updateO2Cascade()" class="w-full accent-violet-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <div class="flex justify-between font-bold"><span>Shunt (%)</span><span id="o2ShuntTxt" class="font-mono text-amber-600">2%</span></div>
+                  <input id="o2Shunt" type="range" min="0" max="40" value="2" oninput="updateO2Cascade()" class="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>VO₂ (mL/min)</span><span id="o2Vo2Txt" class="font-mono">250</span></div>
+                  <input id="o2Vo2" type="range" min="150" max="500" step="10" value="250" oninput="updateO2Cascade()" class="w-full accent-slate-600" />
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-bold">Desplazamiento Curva HbO₂ (pH / Temp / 2,3-DPG):</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btnShiftLeft" onclick="setShift('left')" class="px-2 py-1.5 rounded-xl border text-[11px] font-bold">← Izq. (P₅₀ 21)</button>
+                <button id="btnShiftNorm" onclick="setShift('normal')" class="px-2 py-1.5 rounded-xl border text-[11px] font-bold">Normal (P₅₀ 27)</button>
+                <button id="btnShiftRight" onclick="setShift('right')" class="px-2 py-1.5 rounded-xl border text-[11px] font-bold">Der. (P₅₀ 34) →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 440 205" class="w-full h-auto" id="o2CurveSvg"></svg>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PAO₂ / PaO₂</div><div id="outPaoPa" class="text-xs font-black font-mono mt-0.5">100 / 95</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">DA-aO₂</div><div id="outGrad" class="text-sm font-black font-mono mt-0.5">5</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">SaO₂</div><div id="outSao2" class="text-sm font-black font-mono mt-0.5 text-sky-600">97%</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">CaO₂</div><div id="outCao2" class="text-sm font-black font-mono mt-0.5">19,8</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">DO₂</div><div id="outDo2" class="text-sm font-black font-mono mt-0.5">990</div></div>
+              <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">REO₂ / SvO₂</div><div id="outSvo2" class="text-xs font-black font-mono mt-0.5">25% / 75%</div></div>
+            </div>
+            <div id="o2CascadeFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: TRAMPA DE PULSIOXIMETRÍA Y SISTEMAS DE BAJO VS ALTO FLUJO -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2A • Brecha de Saturación (660/940 nm)</span>
+            <h3 class="text-base font-extrabold">Trampas de Pulsioximetría: Monitor (SpO₂) vs. Cooximetría Real</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="disHbButtons"></div>
+          <div id="disHbPanel" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 2B • Bajo Flujo vs. Alto Flujo</span>
+            <h3 class="text-base font-extrabold">Efecto del Volumen Minuto sobre la FiO₂ Entregada</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="devButtons"></div>
+          <div class="text-xs space-y-1">
+            <div class="flex justify-between font-bold"><span>Volumen Minuto del Paciente (VT × FR):</span><span id="veTxt" class="font-mono text-sky-600">8 L/min</span></div>
+            <input id="veSlider" type="range" min="5" max="20" value="8" oninput="updateDeviceSim()" class="w-full accent-sky-600" />
+          </div>
+          <div id="devPanel" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 3: PAO2 POR EDAD + MODIFICADORES DE DLCO -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Calculadora Clínica • Egan's</span>
+            <h3 class="text-base font-extrabold">PaO₂ (Presión Arterial de Oxígeno) Esperada por Edad</h3>
+          </div>
+          <div class="text-xs space-y-1.5">
+            <div class="flex justify-between font-bold"><span>Edad del adulto:</span><span id="ageO2Txt" class="font-mono text-violet-600">65 años</span></div>
+            <input id="ageO2Slider" type="range" min="20" max="90" value="65" oninput="updateAgeO2()" class="w-full accent-violet-600" />
+          </div>
+          <div id="ageO2Box" class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-900 text-xs leading-relaxed"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Pregunta Frecuente de Laboratorio</span>
+              <h3 class="text-base font-extrabold">Factores que Disminuyen vs. Aumentan la DLCO</h3>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700">
+              <button id="btnDlcoDown" onclick="setDlcoMode('down')" class="px-2.5 py-1 rounded-lg text-xs font-bold">↓ DLCO</button>
+              <button id="btnDlcoUp" onclick="setDlcoMode('up')" class="px-2.5 py-1 rounded-lg text-xs font-bold">↑ DLCO</button>
+            </div>
+          </div>
+          <div id="dlcoBox" class="p-3.5 rounded-2xl border text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y DIFERENCIALES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnóstico Diferencial de Causas de Hipoxemia e Hipoxia Tisular</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mecanismo / Hipoxia</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">PaO₂</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">DA-aO₂</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">CaO₂ y SvO₂</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Respuesta a FiO₂ 1,0 / Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-400">Baja PIO₂ / Hipoventilación</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ (↑PaCO₂ si hipov.)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-emerald-700 dark:text-emerald-400">Normal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ CaO₂, ↓ SvO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Buena • Altitud, sobredosis SNC, fatiga</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-400">Desequilibrio V/Q / Difusión</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ (dif. peor en ejerc.)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-600 dark:text-rose-400">Aumentada</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ CaO₂, ↓ SvO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Buena • EPOC, asma, fibrosis intersticial</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-700 dark:text-rose-400">Cortocircuito (Shunt)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓↓</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-600 dark:text-rose-400">Muy aumentada</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓↓ CaO₂, ↓ SvO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Mínima / Refractaria</strong> • SDRA, atelectasia</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-violet-700 dark:text-violet-400">Anémica / HbCO</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓↓ CaO₂ (SaO₂ N en anemia), ↓ SvO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Pobre en anemia; útil en CO • Hemorragia, incendio</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-orange-700 dark:text-orange-400">Hipoperfusión (Bajo GC)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CaO₂ N, ↓ DO₂, ↓↓ SvO₂, ↑ REO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Tratar GC • Shock cardiogénico / hipovolémico</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-pink-700 dark:text-pink-400">Histotóxica (Cianuro)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal / Alta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CaO₂ N, <strong>↑ SvO₂ (&gt;75–85%)</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Bloqueo mitocondrial + acidosis láctica severa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Fisiología: West/Levitzky/Egan's)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA CHILENA, POA MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Metas de Oxigenoterapia y Monitoreo en UCI</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Metas de SpO₂ (Saturación Periférica de Oxígeno):</strong> adultos agudos <strong>88%–95%</strong> (PaO₂ 55–80 mmHg); riesgo hipercápnico / EPOC <strong>88%–92%</strong>; ECV hipoxémica sin riesgo hipercápnico <strong>94%–98%</strong>; RN en sala de parto <strong>85%–92%</strong> (primeros 10 min, inicio FiO₂ 30%); período neonatal precoz <strong>91%–95%</strong> hasta 36 sem y <strong>93%–95%</strong> luego; residentes &gt;2.500 msnm (OMS): indicar O₂ si SpO₂ ≤87%.</li>
+            <li>• <strong>Escalonamiento a PEEP / VNI:</strong> si requiere FiO₂ &gt;0,5–0,6, añadir PEEP/CPAP vigilando GC y DO₂; confirmar con GSA si SpO₂ ≤87% o discordante. En ENM con desaturación: primero tos asistida y VNI, nunca O₂ aislado.</li>
+            <li>• <strong>Oximetría venosa mixta (SvO₂):</strong> ≥75% normal; 50–75% extracción aumentada; 30–50% inicio de acidosis láctica; 25–30% acidosis láctica severa; &lt;25% muerte celular.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 POA (Programa Oxigenoterapia Ambulatoria) y Red MINSAL</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Criterio de inclusión adulto (FONASA):</strong> insuficiencia respiratoria crónica <strong>estable</strong> con PaO₂ ≤55 mmHg aire ambiente (o 56–59/60 mmHg con HTP, cor pulmonale o policitemia; nunca por saturación aislada en exacerbación).</li>
+            <li>• <strong>Flujo operativo MINSAL:</strong> indicación por broncopulmonar/médico capacitado con registro en <strong>respiratorio.minsal.cl</strong> → evaluación domiciliaria por equipo APS (Salas IRA-ERA) dentro de los primeros <strong>7 días hábiles</strong> y al menos <strong>2 visitas domiciliarias anuales</strong>.</li>
+            <li>• <strong>Destete pediátrico domiciliario (ej. DBP):</strong> suspender primero diurno y luego nocturno tras ≥1 mes de estabilidad y ganancia ponderal; alta exige estudio continuo nocturno de 8 h sin O₂ con <strong>SpO₂ promedio ≥93%</strong> y tiempo bajo 90% <strong>&lt;3% del registro</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Toxicidad por O₂ y Seguridad Domiciliaria</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Falla grave y reclutamiento</strong>PaO₂/FiO₂ &lt;200 o DA-aO₂ &gt;350 con FiO₂ 1,0 → intubación/VM. Detener reclutamiento si SpO₂ &lt;85%, FC &lt;60 o &gt;140, PAM &lt;60 (o caída &gt;20) o arritmias.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Toxicidad y atelectasias</strong>FiO₂ &gt;0,5–0,6 por &gt;24–48 h genera radicales libres que lesionan epitelio/surfactante (limitar O₂ 100% a &lt;24 h sin privar a hipoxémicos) y lava N₂ causando atelectasias por reabsorción.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Contraindicado en normoxia</strong>No administrar O₂ de rutina en pacientes normoxémicos con ECV o IAM (estrés oxidativo y vasoconstricción empeoran pronóstico; rec. B/C).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Vuelos, combustión y EPOC</strong>En vuelos (cabina 1.525–2.440 m) oxigenodependientes duplican flujo; esperar 2 sem tras neumotórax. Prohibido grasas/chispas en equipos de O₂. En EPOC FiO₂ &gt;40% precipita narcosis.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia en intercambio alveolar, difusión (DLCO) y transporte sistémico (patrones D, E y F de la APTA [Asociación Americana de Terapia Física]) → ↓ PaO₂, CaO₂ o DO₂ y desacople V/Q.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación al ejercicio y AVD por desaturación de esfuerzo y disnea (mMRC, Borg, Test de Marcha); en lactantes con hipoxemia crónica compromete alimentación y ganancia ponderal.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción familiar, escolar, laboral y recreativa por dependencia de oxígeno; POA MINSAL y rehabilitación respiratoria monitorizan y recuperan calidad de vida (PedQL, CAT, EQ5D).</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.1.7 (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.1.7", "topicTitle": "Captación y transporte de oxígeno (O₂)", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Gas Alveolar / Fick", "sub": "PAO₂ 100 • 0,25 s", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Ecuación del Gas Alveolar y Difusión (Ley de Fick)", "bullets": ["A nivel del mar (PB [Presión Barométrica] 760 mmHg, FiO₂ [Fracción Inspirada de Oxígeno] 0,21, PH₂O [Presión de Vapor de Agua] 47 mmHg), PIO₂ (Presión Inspirada de Oxígeno) = 149–150 mmHg y PAO₂ (Presión Alveolar de Oxígeno) = PIO₂ − (PaCO₂ / 0,8) ≈ 100–104 mmHg.", "Difusión pasiva por primera ley de Fick: V̇gas = [A × D × (P₁ − P₂)] / T = DL × (P₁ − P₂), sumando resistencia de membrana y reacción con Hb (Hemoglobina) (1/DL = 1/DM + 1/[θ·Vc]).", "En reposo, el eritrocito permanece 0,75 s en el capilar y equilibra su PO₂ (Presión Parcial de Oxígeno) en el primer tercio (~0,25 s, limitado por perfusión). En fibrosis o ejercicio intenso (tránsito ~0,25 s) puede volverse limitado por difusión (evaluado por DLCO [Capacidad de Difusión Pulmonar de Monóxido de Carbono])."]}, {"id": "B", "short": "B. DA-aO₂ y O₂ 100%", "sub": "5–15 mmHg • Shunt", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo B: Gradiente DA-aO₂ (Diferencia Alvéolo-Arterial de Oxígeno) y Prueba de Hiperoxia", "bullets": ["DA-aO₂ (Diferencia Alvéolo-Arterial de Oxígeno) normal: 5–15 mmHg en adultos jóvenes (hasta 20 mmHg en >60 años o fumadores; >20 mmHg señala causa pulmonar de intercambio). Complementar con PaO₂/FiO₂ (LPA [Lesión Pulmonar Aguda] <300; SDRA [Síndrome de Distrés Respiratorio Agudo] <200; severa <100) e IaAO₂ (Índice Arterioalveolar de Oxígeno, normal 0,74–0,77).", "DA-aO₂ normal discrimina hipoventilación alveolar pura y baja PIO₂ (gran altitud).", "Prueba de hiperoxia (FiO₂ 1,0 por 15–20 min): corrige eficazmente el desequilibrio V/Q (Ventilación/Perfusión) y la limitación de difusión, pero falla ante cortocircuito (shunt) verdadero intra o extrapulmonar."]}, {"id": "C", "short": "C. Curva HbO₂ / CaO₂", "sub": "P₅₀ 27 • 90%↔60", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo C: Carga de Hemoglobina, Curva Sigmoidea y CaO₂ (Contenido Arterial de Oxígeno)", "bullets": ["CaO₂ (Contenido Arterial de Oxígeno) = (1,34 [in vivo] × Hb × SaO₂) + (0,003 × PaO₂), normal 19,8–20,4 mL/dL (98–99% unido a Hb [Hemoglobina]; solo 0,3 mL/dL disuelto a 100 mmHg).", "Morfología sigmoidea (transición estado T → R): meseta protectora sobre 60–70 mmHg y caída abrupta bajo el punto crítico SpO₂ (Saturación Periférica de Oxígeno) 90% ↔ PaO₂ (Presión Arterial de Oxígeno) 60 mmHg.", "P₅₀ (Presión Parcial de Oxígeno al 50% de Saturación) normal: 27–28 mmHg. Derecha (↑P₅₀, mayor descarga): acidosis (efecto Bohr), ↑PaCO₂, hipertermia, ↑2,3-DPG (2,3-Difosfoglicerato). Izquierda (↓P₅₀, mayor afinidad): alcalosis, hipocapnia, hipotermia, ↓2,3-DPG (sangre de banco), HbF (Hemoglobina Fetal), metahemoglobina y HbCO (Carboxihemoglobina)."]}, {"id": "D", "short": "D. DO₂ / VO₂ / SvO₂", "sub": "1.000 • 250 • ≥75%", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Entrega Tisular (DO₂), Consumo (VO₂) y Extracción (REO₂)", "bullets": ["DO₂ (Entrega Tisular de Oxígeno) = CaO₂ × GC (Gasto Cardíaco) × 10 ≈ 990–1.000 mL/min (550–650 mL/min/m²). VO₂ (Consumo de Oxígeno) basal: 200–250 mL/min (3,4 mL/kg/min). DavO₂ (Diferencia Arteriovenosa de Oxígeno): 3–5 vol%.", "REO₂ (Tasa de Extracción de Oxígeno) = VO₂ / DO₂ = 21–32% (~25%), retornando sangre venosa mixta con PvO₂ (Presión Venosa Mixta de Oxígeno) 40 mmHg y SvO₂ (Saturación Venosa Mixta de Oxígeno) ≥75%.", "Bajo el DO₂ crítico (300–330 mL/min/m²), el VO₂ se vuelve dependiente del aporte: SvO₂ 30–50% inicia acidosis láctica; 25–30% acidosis láctica severa; <25% muerte celular. (Ojo: en intoxicación por cianuro la SvO₂ sube a ~85% con acidosis láctica)."]}, {"id": "E", "short": "E. Oxigenoterapia / POA", "sub": "88–95% • ≤55 mmHg", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Titulación Segura de O₂ y Normativa Chilena MINSAL (Ministerio de Salud)", "bullets": ["Titular menor FiO₂ (Fracción Inspirada de Oxígeno) para meta SpO₂ 88–95% en agudos (88–92% en EPOC [Enfermedad Pulmonar Obstructiva Crónica] o riesgo hipercápnico; 94–98% en ECV [Enfermedad Cerebrovascular] hipoxémica; 91–95% en neonatos hasta 36 semanas; ≤87% umbral en >2.500 msnm). Evitar FiO₂ >0,5–0,6 por >24–48 h (toxicidad oxidativa y atelectasias por reabsorción).", "Si requiere FiO₂ >0,5–0,6, agregar PEEP (Presión Positiva al Final de la Espiración) / CPAP (Presión Positiva Continua en la Vía Aérea) vigilando GC (Gasto Cardíaco) y DO₂. En ENM (Enfermedad Neuromuscular) no dar O₂ aislado sin tos asistida/VNI (Ventilación No Invasiva).", "POA (Programa Oxigenoterapia Ambulatoria) MINSAL / FONASA (Fondo Nacional de Salud): criterio estable PaO₂ ≤55 mmHg (o 56–59/60 con HTP [Hipertensión Pulmonar]/cor pulmonale/policitemia), registro en respiratorio.minsal.cl, visita APS (Atención Primaria de Salud) en ≤7 días hábiles y ≥2 visitas anuales."]}], "pillars": [{"id": "fick", "label": "1. Ley de Fick y Perfusión vs. Difusión", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Barrera Aire-Sangre, Resistencia Total y Gases Trazadores", "items": ["Trayecto del O₂ (<1 mm en zona alveolar): película de surfactante → epitelio alveolar tipo I → intersticio (láminas basales fusionadas) → endotelio capilar → plasma → membrana eritrocitaria → Hb (Hemoglobina).", "Primera ley de Fick: V̇gas = [A × D × (P₁ − P₂)] / T = DL × (P₁ − P₂). Resistencia total: 1/DL = 1/DM (membrana) + 1/(θ·Vc) (reacción cinética con Hb y volumen capilar).", "N₂O (Óxido Nitroso): puramente limitado por perfusión (se equilibra de inmediato). CO (Monóxido de Carbono): puramente limitado por difusión (altísima afinidad por Hb, no genera presión parcial plasmática → gas ideal para DLCO [Capacidad de Difusión Pulmonar de Monóxido de Carbono]).", "O₂: en reposo (0,75 s) equilibra en ~0,25 s (limitado por perfusión); se vuelve limitado por difusión ante membrana engrosada (fibrosis/edema), ejercicio intenso (tránsito ~0,25 s) o hipoxia de altitud."]}, {"id": "gasalv", "label": "2. Ecuación del Gas Alveolar y DA-aO₂", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Cálculo de PAO₂, Gradiente Alvéolo-Arterial e Índices de Oxigenación", "items": ["A nivel del mar (PB 760 mmHg, 37 °C → PH₂O 47 mmHg): PIO₂ = FiO₂ × (PB − 47) = 149–150 mmHg. PAO₂ = PIO₂ − (PaCO₂ / 0,8) ≈ 100–104 mmHg. Toda elevación de PaCO₂ por hipoventilación desplaza O₂ alveolar.", "DA-aO₂ (Diferencia Alvéolo-Arterial de Oxígeno) = PAO₂ − PaO₂: normal 5–15 mmHg (hasta 20 mmHg en >60 años o fumadores) debido al cortocircuito anatómico fisiológico (venas bronquiales y de Tebesio) y heterogeneidad V/Q normal.", "PaO₂ esperada por edad (Egan's): 100 − (0,323 × edad en años). IaAO₂ (Índice Arterioalveolar de Oxígeno) = 1 − (DA-aO₂ / PaO₂): normal 0,74–0,77 (independiente de FiO₂).", "Relación PaO₂/FiO₂: leve 200–300 (LPA <300), moderada 100–199 (SDRA <200), severa <100. DLCO normal: ~40 mL/min/mmHg (DLCO/VA 6,6)."]}, {"id": "curva", "label": "3. Curva HbO₂, P₅₀, Efecto Bohr y 2,3-DPG", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Cooperatividad Alostérica (Estados T y R) y Moduladores de Afinidad", "items": ["HbA (dos cadenas α y dos β con 4 grupos hemo Fe²⁺) cambia de estado T (tenso, baja afinidad) a estado R (relajado, alta afinidad) generando la curva sigmoidea: meseta protectora >60–70 mmHg y descarga eficiente <60 mmHg (entre 40 y 20 mmHg entrega de 15,2 a 6,49 mL/dL).", "Puntos clave de Severinghaus: PaO₂ 100 mmHg ↔ SaO₂ 97,4–97,5%; PaO₂ 60 mmHg ↔ SaO₂ 90%; PvO₂ 40 mmHg ↔ SvO₂ 75%; P₅₀ (50% saturación) = 27–28 mmHg.", "Desviación a la DERECHA (↑P₅₀, menor afinidad, mayor descarga tisular): ↓pH (efecto Bohr), ↑PaCO₂, ↑temperatura y ↑2,3-DPG (hipoxia crónica, altitud, anemia, ejercicio prolongado).", "Desviación a la IZQUIERDA (↓P₅₀, mayor afinidad, menor descarga): ↑pH (alcalosis), ↓PaCO₂, hipotermia, ↓2,3-DPG (sangre almacenada en banco de sangre), HbF (Hemoglobina Fetal), metahemoglobina (Fe³⁺) y HbCO (Carboxihemoglobina)."]}, {"id": "transporte", "label": "4. CaO₂, DO₂, VO₂, REO₂ y Oximetría Venosa", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Cuantificación del Transporte Sistémico y Umbrales de SvO₂", "items": ["O₂ disuelto (ley de Henry: 0,003 × PaO₂) aporta solo 0,3 mL/dL a 100 mmHg; 98–99% viaja unido a Hb (1,34 mL/g in vivo; 1,39 teórico puro). CaO₂ normal con Hb 15 g/dL = 19,8–20,4 mL/dL.", "DO₂ (Entrega Tisular de Oxígeno) = CaO₂ × GC × 10 ≈ 990–1.000 mL/min (550–650 mL/min/m²). VO₂ (Consumo de Oxígeno) = GC × (CaO₂ − CvO₂) × 10 = 200–250 mL/min. REO₂ (Tasa de Extracción de Oxígeno) = VO₂ / DO₂ = 21–32%.", "DO₂ crítico: 300–330 mL/min/m². Por debajo, la extracción se satura y el VO₂ cae haciéndose dependiente del aporte (metabolismo anaerobio).", "Zonas de SvO₂ (Saturación Venosa Mixta de Oxígeno): ≥75% normal; 50–75% demanda aumentada o aporte disminuido; 30–50% inicio de acidosis láctica; 25–30% acidosis láctica severa; <25% muerte celular."]}, {"id": "pulsi", "label": "5. Pulsioximetría (660/940 nm) y Sistemas de O₂", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Espectrofotometría, Artefactos y Sistemas de Bajo vs. Alto Flujo", "items": ["Principio biofísico: espectrofotometría de doble longitud de onda aislando el componente pulsátil arterial; desoxihemoglobina absorbe más luz roja (660 nm) y HbO₂ (Oxihemoglobina) absorbe más luz infrarroja (940 nm). Error ±2–3% (pierde precisión bajo 80%).", "Limitaciones críticas: artefactos de movimiento, mala perfusión, luz ambiental, piel muy pigmentada, esmalte de uñas, colorantes, anemia severa, HbCO (lectura falsamente normal/alta) y metahemoglobina (tiende a fijar lectura en ~85%). No informa PaCO₂, pH ni hiperoxia (SpO₂ 100% puede ser PaO₂ 100–600 mmHg).", "Sistemas de BAJO flujo (cánula nasal, mascarilla simple, mascarilla con reservorio): aportan flujo menor al volumen minuto → FiO₂ variable e inversamente proporcional al volumen minuto (↑VT/FR diluye O₂).", "Sistemas de ALTO flujo (Venturi 24–50%, CNAF [Cánula Nasal de Alto Flujo], halo): superan 3–4× el volumen minuto garantizando FiO₂ precisa e independiente del patrón respiratorio."]}], "traps": [{"myth": "«En anemia severa (Hb 6 g/dL) con pulmones sanos, la PaO₂ y la SaO₂ caen gravemente»", "truth": "Falso. PaO₂ depende del O₂ disuelto y SaO₂ refleja el porcentaje ocupado de la Hb disponible: ambas son normales en anemia pura, pero el CaO₂ (Contenido Arterial de Oxígeno) y la DO₂ (Entrega Tisular de Oxígeno) caen a menos de la mitad (hipoxia anémica)."}, {"myth": "«Un rescatado de incendio con SpO₂ 99% y PaO₂ 200 mmHg no tiene hipoxia relacionada con hemoglobina ni toxicidad celular»", "truth": "Trampa mortal. El pulsioxímetro (660/940 nm) no distingue HbCO (Carboxihemoglobina) de HbO₂ (dando SpO₂ falsamente normal mientras cae CaO₂ y la curva se desvía a la izquierda), y la intoxicación por cianuro causa hipoxia histotóxica con SvO₂ elevada (~85%) y acidosis láctica."}, {"myth": "«Si el VO₂ (Consumo de Oxígeno) se duplica en ejercicio, la PaO₂ cae proporcionalmente en un sujeto sano»", "truth": "Falso. Aunque el tránsito capilar baja de 0,75 s a ~0,25 s, la difusión normal se completa antes de 0,25 s y el reclutamiento capilar eleva la DL; solo cae la PaO₂ en ejercicio si hay membrana engrosada (fibrosis/edema) o altitud extrema."}, {"myth": "«Una SpO₂ de 100% en ventilación mecánica indica que la PaO₂ es ~100 mmHg»", "truth": "Falso. Por la meseta plana superior de la curva HbO₂, una SpO₂ de 100% puede ocultar cualquier PaO₂ entre 100 y 600 mmHg (riesgo de hiperoxemia tóxica, radicales libres y atelectasias por reabsorción)."}, {"myth": "«Una SpO₂ de 96% con cánula nasal en un paciente con EPOC asegura que está bien ventilado»", "truth": "Falso. La pulsioximetría no mide PaCO₂ ni pH; un retenedor crónico recibiendo O₂ suplementario puede mantener SpO₂ normal/alta mientras desarrolla hipercapnia grave y narcosis."}, {"myth": "«El O₂ al 100% corrige por igual toda hipoxemia de origen pulmonar»", "truth": "Falso. Corrige hipoventilación, difusión y desigualdad V/Q baja, pero NO corrige el cortocircuito (shunt) verdadero, donde la sangre desviada evita los alvéolos ventilados y solo se suma una mínima fracción disuelta (0,003 × PaO₂)."}], "discrepancies": [{"title": "1. Capacidad de transporte de O₂ por gramo de Hb (1,34 vs. 1,39 mL/g)", "detail": "Egan's, Levitzky, Cruz Mena, Postiaux y Bertrand usan 1,34 mL O₂/g Hb vs. West, Hough y un capítulo de Cristancho que usan 1,39 mL O₂/g Hb.", "rule": "Jerarquía fisiológica (West/Egan's): 1,39 mL/g es la capacidad teórica de Hb pura; 1,34 mL/g refleja la capacidad real in vivo (por trazas fisiológicas de metahemoglobina/HbCO) y es el estándar clínico en UCI."}, {"title": "2. Ecuación simplificada del gas alveolar (÷ 0,8 vs. R = 1)", "detail": "West, Egan's, Cruz Mena y XI dividen PaCO₂ por el cociente respiratorio (PAO₂ = PIO₂ − PaCO₂ / 0,8) vs. ejemplos simplificados en VIII y IX que restan PaCO₂ directamente (R = 1; aunque VIII luego aplica 1,25 × PaCO₂).", "rule": "Jerarquía fisiológica: prevalece PAO₂ = PIO₂ − (PaCO₂ / 0,8) (West, Egan's) para cálculo preciso."}, {"title": "3. Rango normal de DA-aO₂ y PO₂ de saturación completa (100%)", "detail": "DA-aO₂: West (10–15 mmHg), Patiño (5–10; hasta 20 en >60 a/fumadores), 9. Indicaciones (10–20; >20 patológico). Saturación 100%: Patiño (150 mmHg), Cruz Mena (>240 mmHg), Levitzky (~250 mmHg).", "rule": "Jerarquía: 5–15 mmHg normal en adulto joven (>20 mmHg inequívocamente pulmonar) y ~250 mmHg para saturación 100% fisiológica (Levitzky)."}, {"title": "4. Coeficiente de solubilidad del O₂ en plasma en Hough", "detail": "West, Levitzky, Egan's y textos en español usan 0,003 mL O₂/dL/mmHg vs. Hough que imprime 0,023 (factor equivalente en unidades SI por kPa).", "rule": "Jerarquía: prevalece 0,003 mL/dL/mmHg para todos los cálculos en mmHg."}], "cases": [{"q": "Varón de 58 años en UCI (Unidad de Cuidados Intensivos) por hemorragia digestiva alta aguda y neumonía basal, en VM (Ventilación Mecánica) con FiO₂ 0,70. Presenta PaO₂ 60 mmHg, SaO₂ 90%, Hb 8 g/dL, GC (Gasto Cardíaco) 6 L/min y VO₂ 200 mL/min. ¿Cuál es su CaO₂, su DO₂ y su REO₂, y qué factor limita principalmente su oxigenación tisular?", "hint": "Aplica CaO₂ = (1,34 × Hb × SaO₂) + (0,003 × PaO₂), DO₂ = CaO₂ × GC × 10 y REO₂ = VO₂ / DO₂.", "a": "CaO₂ = (1,34 × 8 × 0,90) + (0,003 × 60) = 9,65 + 0,18 = 9,83 mL/dL. DO₂ = 9,83 × 6 × 10 ≈ 590 mL/min (muy por debajo de ~1.000 mL/min) y REO₂ = 200 / 590 ≈ 34% (elevada compensatoriamente). Aunque hay hipoxemia grave (PaO₂/FiO₂ = 85,7), el determinante mayor de la caída de DO₂ es la anemia aguda (Hb 8 g/dL) sumada a la desaturación; corregir Hb y optimizar PEEP/SaO₂ impacta mucho más que intentar subir el O₂ disuelto."}, {"q": "Mujer de 40 años no fumadora con disnea progresiva de 6 meses, crepitantes finos bibasales, restricción espirométrica y DLCO <50% predicho. En reposo mantiene PaO₂ normal, pero al caminar vigorosamente desatura a SpO₂ 84%. ¿Qué mecanismo biofísico explica este comportamiento y por qué FiO₂ 0,40 corrige la hipoxemia?", "hint": "Relaciona el grosor T en la ley de Fick con el tiempo de tránsito capilar (0,75 s → 0,25 s) y el gradiente P₁ − P₂.", "a": "El engrosamiento intersticial (↑T en ley de Fick) enlentece la difusión. En reposo, los 0,75 s de tránsito bastan para equilibrar la PO₂ capilar; en ejercicio, al aumentar el GC, el tránsito cae a ~0,25 s e impide el equilibrio completo (limitación por difusión). Administrar FiO₂ 0,40 eleva marcadamente el gradiente impulsor (P₁ − P₂), acelerando la tasa de difusión y corrigiendo la hipoxemia."}, {"q": "Varón de 46 años rescatado de un incendio en bodega de muebles evoluciona con compromiso de conciencia. Con O₂ suplementario presenta SpO₂ 99%, PaO₂ 200 mmHg, Hb 15 g/dL, ácido láctico muy elevado y SvO₂ (Saturación Venosa Mixta de Oxígeno) en arteria pulmonar de 85%. ¿Por qué SpO₂ y PaO₂ son normales/altas y qué dato confirma el diagnóstico?", "hint": "Analiza el significado de una SvO₂ anormalmente elevada (85% vs. 75% normal) junto a acidosis láctica severa.", "a": "En hipoperfusión o anemia la SvO₂ cae (<75%) por mayor extracción tisular; aquí, la SvO₂ anormalmente alta (85%) con PaO₂ 200 mmHg y acidosis láctica severa confirma hipoxia histotóxica por intoxicación por cianuro (combustión de plásticos/muebles), que bloquea la citocromo oxidasa mitocondrial impidiendo la utilización celular del O₂ (recordar además que el pulsioxímetro también puede ocultar HbCO concomitante)."}, {"q": "Paciente de 65 años con EPOC (Enfermedad Pulmonar Obstructiva Crónica) atendido hace 1 mes en SAPU por exacerbación (saturó 86%) acude hoy asintomático en fase estable a Sala ERA en APS (Atención Primaria de Salud), con GSA basal en aire ambiente que muestra PaO₂ de 53 mmHg. ¿Cuándo correspondió indicar oxígeno domiciliario, qué programa MINSAL lo gestiona y qué plazos aplican en APS?", "hint": "Diferencia saturación en exacerbación vs. PaO₂ estable para POA (Programa Oxigenoterapia Ambulatoria) y recuerda los plazos de visita domiciliaria.", "a": "La desaturación aislada en exacerbación no indica oxígeno domiciliario crónico; el criterio exige condición estable con PaO₂ ≤55 mmHg aire ambiente (53 mmHg hoy). El especialista/médico capacitado lo ingresa al POA (Programa Oxigenoterapia Ambulatoria) de FONASA registrándolo en respiratorio.minsal.cl; el equipo de APS (Sala ERA) debe realizar la primera visita domiciliaria dentro de los primeros 7 días hábiles y ejecutar al menos 2 visitas domiciliarias anuales para control de flujo y seguridad."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con neumonía grave presenta PaO₂ (Presión Arterial de Oxígeno) de 51 mmHg respirando aire ambiente (FiO₂ 0,21) y apenas sube a 55 mmHg al recibir FiO₂ 0,80, con PaCO₂ de 33 mmHg. ¿Cuál es el mecanismo predominante de su hipoxemia?", "options": ["Hipoventilación alveolar pura.", "Desigualdad V/Q (Ventilación/Perfusión) leve sin admisión venosa.", "Cortocircuito (shunt) intrapulmonar.", "Limitación aislada de la difusión alveolar."], "correct": 2, "exp": "La hipoxemia refractaria que prácticamente no responde a incrementos marcados de FiO₂ (0,21 → 0,80) caracteriza al cortocircuito (shunt), pues la sangre venosa desviada no contacta alvéolos ventilados."}, {"q": "Un paciente con sepsis y fiebre de 39 °C mantiene una PaO₂ de 72 mmHg idéntica a la del día anterior (afebril a 37 °C), sin cambios en pH ni PaCO₂. ¿Qué cambio fisiológico ocurre en su transporte de O₂?", "options": ["Disminuye la P₅₀ (Presión Parcial de Oxígeno al 50% de Saturación) y aumenta la afinidad de la Hb (Hemoglobina).", "Aumenta la P₅₀ (desviación a la derecha de la curva HbO₂ [Oxihemoglobina]), facilitando la descarga tisular de O₂.", "Aumenta la saturación arterial de O₂ para la misma PaO₂.", "Desaparece la fracción de O₂ disuelto en plasma."], "correct": 1, "exp": "La hipertermia desplaza la curva de disociación de la oxihemoglobina hacia la derecha, elevando la P₅₀ y reduciendo la afinidad de la Hb para facilitar la descarga de O₂ hacia los tejidos."}, {"q": "Al comparar dos pacientes con patrón obstructivo en espirometría (VEF₁/CVF <0,70), ¿qué examen permite diferenciar el predominio de enfisema pulmonar frente a bronquitis crónica pura?", "options": ["La PaCO₂ arterial aislada.", "La DLCO (Capacidad de Difusión Pulmonar de Monóxido de Carbono), que disminuye en el enfisema por destrucción de la superficie alvéolo-capilar.", "La pulsioximetría en reposo.", "La capacidad inspiratoria en espirometría simple."], "correct": 1, "exp": "El enfisema destruye tabiques alveolares y superficie de intercambio reduciendo la DLCO (Capacidad de Difusión Pulmonar de Monóxido de Carbono), mientras la bronquitis crónica pura conserva la membrana."}, {"q": "Un paciente respira aire a nivel del mar (PB 760 mmHg, FiO₂ 0,21) y presenta PaO₂ de 49 mmHg y PaCO₂ de 48 mmHg, con cociente respiratorio R = 0,8. ¿Cuál es aproximadamente su DA-aO₂ (Diferencia Alvéolo-Arterial de Oxígeno)?", "options": ["10 mmHg.", "20 mmHg.", "40 mmHg.", "60 mmHg."], "correct": 2, "exp": "PAO₂ = 0,21 × (760 − 47) − (48 / 0,8) = 149,7 − 60 = 89,7 mmHg. Luego DA-aO₂ = 89,7 − 49 = 40,7 mmHg (~40 mmHg)."}, {"q": "¿Cuál de los siguientes factores AUMENTA la DLCO (Capacidad de Difusión Pulmonar de Monóxido de Carbono) medida en el laboratorio?", "options": ["Anemia severa y fibrosis pulmonar difusa.", "Enfisema pulmonar y embolia pulmonar.", "Policitemia, ejercicio físico, insuficiencia cardíaca congestiva y hemorragia alveolar.", "Intoxicación por monóxido de carbono (HbCO [Carboxihemoglobina])."], "correct": 2, "exp": "La policitemia, el ejercicio (reclutamiento capilar), la insuficiencia cardíaca izquierda congestiva y la hemorragia alveolar aumentan el volumen sanguíneo o la Hb capilar disponible, elevando la DLCO."}, {"q": "En un paciente que recibe O₂ mediante un sistema de bajo flujo (cánula nasal a 4 L/min), ¿qué ocurre con la FiO₂ efectivamente inspirada si el paciente duplica su volumen minuto (VT o FR)?", "options": ["La FiO₂ aumenta proporcionalmente.", "La FiO₂ permanece constante como en una mascarilla Venturi.", "La FiO₂ disminuye, porque el flujo fijo de O₂ se diluye en un mayor volumen de aire ambiental arrastrado.", "Se produce reinhalación inmediata de CO₂."], "correct": 2, "exp": "En sistemas de bajo flujo, la FiO₂ entregada es inversamente proporcional al volumen minuto del paciente: al subir VT o FR ingresa más aire ambiental (FiO₂ 0,21) diluyendo el aporte fijo de O₂."}, {"q": "¿Cuál es el mecanismo principal por el cual la administración prolongada de FiO₂ ≥0,5–0,6 produce atelectasias por reabsorción en unidades pulmonares con relación V/Q (Ventilación/Perfusión) baja?", "options": ["Aumento brusco de la síntesis de surfactante por los neumocitos tipo II.", "Lavado del nitrógeno (N₂) alveolar, haciendo que el O₂ restante difunda hacia el capilar más rápido de lo que se repone por ventilación hasta colapsar el alvéolo.", "Vasoconstricción pulmonar hipóxica exagerada.", "Parálisis ciliar irreversible en los primeros 10 minutos."], "correct": 1, "exp": "El nitrógeno actúa como férula alveolar por su baja solubilidad; al ser desplazado por O₂ en zonas con V/Q bajo, el O₂ se absorbe hacia el capilar más rápido de lo que ingresa, colapsando la unidad."}, {"q": "Un paciente crítico monitorizado con catéter de arteria pulmonar presenta una caída progresiva de su SvO₂ (Saturación Venosa Mixta de Oxígeno) desde 76% hasta 42%, manteniéndose estable su SaO₂ en 96% y su Hb en 13 g/dL. ¿Qué indica este hallazgo?", "options": ["Disminución de la extracción periférica de oxígeno.", "Que el aporte (DO₂) es inferior a la demanda (VO₂) (ej. caída del gasto cardíaco o hipermetabolismo) con aumento de REO₂ e inicio de acidosis láctica.", "Intoxicación por cianuro con bloqueo mitocondrial.", "Hiperoxemia benigna sin repercusión tisular."], "correct": 1, "exp": "Una SvO₂ entre 30% y 50% refleja desequilibrio crítico (DO₂ < VO₂) con aumento compensatorio de la REO₂ (Tasa de Extracción de Oxígeno) e inicio de acidosis láctica."}, {"q": "En neonatos prematuros que requieren oxigenoterapia, ¿por qué debe evitarse la hiperoxia y las fluctuaciones amplias de FiO₂, y qué rango objetivo de SpO₂ se recomienda tras la sala de parto?", "options": ["Para prevenir fibrosis quística; mantener SpO₂ 98–100%.", "Para prevenir retinopatía del prematuro y displasia broncopulmonar sin aumentar mortalidad; mantener SpO₂ entre 91–95% hasta las 36 semanas de edad gestacional (y 93–95% después).", "Para estimular la producción de HbCO; mantener SpO₂ 75–80%.", "Porque la pulsioximetría sobrestima la hiperoxia por sobre 100 mmHg; mantener FiO₂ fija en 1,0."], "correct": 1, "exp": "La hiperoxia y las oscilaciones lesionan capilares retinianos (retinopatía del prematuro) y pulmón en desarrollo (displasia broncopulmonar), mientras metas muy bajas aumentan mortalidad; se recomienda 91–95% hasta 36 semanas."}, {"q": "En el marco del POA (Programa Oxigenoterapia Ambulatoria) del MINSAL (Ministerio de Salud) en Chile, ¿cuál enunciado es correcto respecto al criterio de inclusión adulto y al seguimiento en APS?", "options": ["Se indica por una SpO₂ aislada <90% durante una exacerbación en SAPU, sin requerir visitas domiciliarias.", "Se indica en insuficiencia respiratoria crónica estable (PaO₂ ≤55 mmHg, o 56–59 mmHg con cor pulmonale/policitemia), realizando visita domiciliaria en los primeros 7 días hábiles y al menos 2 visitas anuales desde Salas IRA-ERA.", "Lo indica exclusivamente el kinesiólogo de Sala ERA sin registro en plataforma ministerial.", "Solo se otorga a pacientes con asma leve intermitente."], "correct": 1, "exp": "El ingreso al POA exige condición crónica estable (PaO₂ ≤55 mmHg o 56–59 mmHg con repercusión), indicación médica registrada en respiratorio.minsal.cl y seguimiento desde APS con primera visita en ≤7 días hábiles y ≥2 visitas anuales."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['cascada', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'fick';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (CASCADA INTEGRADA + CURVA HBO2)
+let curveShift = 'normal';
+function setShift(s) { curveShift = s; updateO2Cascade(); }
+function setO2Preset(fio2, co2, hb, gc, shunt, vo2, shift) {
+  document.getElementById('o2Fio2').value = fio2;
+  document.getElementById('o2Co2').value = co2;
+  document.getElementById('o2Hb').value = hb;
+  document.getElementById('o2Gc').value = Math.round(gc * 10);
+  document.getElementById('o2Shunt').value = shunt;
+  document.getElementById('o2Vo2').value = vo2;
+  curveShift = shift;
+  updateO2Cascade();
+}
+function hillSat(po2, p50) {
+  const n = 2.7;
+  const p = Math.max(0.1, po2);
+  return Math.pow(p, n) / (Math.pow(p, n) + Math.pow(p50, n));
+}
+function invHill(sat, p50) {
+  const s = Math.max(0.02, Math.min(0.995, sat));
+  return p50 * Math.pow(s / (1 - s), 1 / 2.7);
+}
+function updateO2Cascade() {
+  ['left', 'normal', 'right'].forEach(k => {
+    const id = k === 'left' ? 'btnShiftLeft' : (k === 'normal' ? 'btnShiftNorm' : 'btnShiftRight');
+    document.getElementById(id).className = curveShift === k
+      ? 'px-2 py-1.5 rounded-xl border text-[11px] font-bold bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600'
+      : 'px-2 py-1.5 rounded-xl border text-[11px] font-bold bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  });
+
+  const fio2 = Number(document.getElementById('o2Fio2').value);
+  const co2 = Number(document.getElementById('o2Co2').value);
+  const hb = Number(document.getElementById('o2Hb').value);
+  const gc = Number(document.getElementById('o2Gc').value) / 10;
+  const shuntPct = Number(document.getElementById('o2Shunt').value);
+  const vo2 = Number(document.getElementById('o2Vo2').value);
+
+  document.getElementById('o2Fio2Txt').textContent = fio2 + '%';
+  document.getElementById('o2Co2Txt').textContent = co2;
+  document.getElementById('o2HbTxt').textContent = hb;
+  document.getElementById('o2GcTxt').textContent = gc.toFixed(1).replace('.', ',');
+  document.getElementById('o2ShuntTxt').textContent = shuntPct + '%';
+  document.getElementById('o2Vo2Txt').textContent = vo2;
+
+  const p50 = curveShift === 'left' ? 21 : (curveShift === 'right' ? 34 : 27);
+  const pao2 = Math.max(30, (fio2 / 100) * (760 - 47) - (co2 / 0.8));
+
+  // Modelo simplificado de mezcla venosa por shunt sobre contenido capilar final
+  const capSat = hillSat(pao2, p50);
+  const cCap = 1.34 * hb * capSat + 0.003 * pao2;
+  const qsQt = shuntPct / 100;
+  // Estimación iterativa de CaO2 y CvO2 en estado estacionario
+  let cArt = cCap;
+  let cVen = Math.max(1.5, cArt - vo2 / (gc * 10));
+  for (let it = 0; it < 6; it++) {
+    cArt = (1 - qsQt) * cCap + qsQt * cVen;
+    cVen = Math.max(1.2, cArt - vo2 / (gc * 10));
+  }
+  const boundMax = 1.34 * hb;
+  const saO2 = Math.max(0.15, Math.min(0.998, (cArt - 0.003 * Math.min(pao2, 120)) / Math.max(1, boundMax)));
+  const paO2 = qsQt <= 0.03 ? Math.max(25, pao2 - 5) : Math.min(pao2 - 5, invHill(saO2, p50));
+  const grad = Math.max(0, Math.round(pao2 - paO2));
+  const do2 = Math.round(cArt * gc * 10);
+  const reo2 = Math.min(95, Math.round((vo2 / Math.max(1, do2)) * 100));
+  const svO2 = Math.max(10, Math.min(95, Math.round(((cVen) / Math.max(1, boundMax)) * 100)));
+  const pvO2 = invHill(svO2 / 100, p50);
+
+  document.getElementById('outPaoPa').textContent = `${Math.round(pao2)} / ${Math.round(paO2)}`;
+  document.getElementById('outGrad').textContent = grad;
+  document.getElementById('outSao2').textContent = Math.round(saO2 * 100) + '%';
+  document.getElementById('outCao2').textContent = cArt.toFixed(1).replace('.', ',');
+  document.getElementById('outDo2').textContent = do2;
+  document.getElementById('outSvo2').textContent = `${reo2}% / ${svO2}%`;
+
+  // Dibujar Curva HbO2 (PO2: 0..120 -> x: 45..415; Sat: 0..100% -> y: 175..22)
+  const mapX = (p) => 45 + (Math.min(120, Math.max(0, p)) / 120) * 370;
+  const mapY = (sPct) => 175 - (Math.min(100, Math.max(0, sPct)) / 100) * 153;
+  let normPts = [], actPts = [];
+  for (let p = 0; p <= 120; p += 3) {
+    normPts.push(`${mapX(p).toFixed(1)},${mapY(hillSat(p, 27) * 100).toFixed(1)}`);
+    actPts.push(`${mapX(p).toFixed(1)},${mapY(hillSat(p, p50) * 100).toFixed(1)}`);
+  }
+  const ax = mapX(paO2), ay = mapY(saO2 * 100);
+  const vx = mapX(pvO2), vy = mapY(svO2);
+
+  document.getElementById('o2CurveSvg').innerHTML = `
+    <line x1="45" y1="175" x2="420" y2="175" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="45" y1="20" x2="45" y2="175" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Rodilla crítica 60 mmHg / 90% -->
+    <line x1="${mapX(60).toFixed(1)}" y1="22" x2="${mapX(60).toFixed(1)}" y2="175" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="45" y1="${mapY(90).toFixed(1)}" x2="415" y2="${mapY(90).toFixed(1)}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="${mapX(60).toFixed(1)}" y="191" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">60</text>
+    <text x="415" y="${(mapY(90) - 4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="800" fill="#d97706">90% ↔ 60 mmHg</text>
+    <!-- Curva normal de referencia -->
+    <polyline points="${normPts.join(' ')}" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- Curva activa -->
+    <polyline points="${actPts.join(' ')}" fill="none" stroke="#0284c7" stroke-width="3.2"/>
+    <!-- P50 -->
+    <circle cx="${mapX(p50).toFixed(1)}" cy="${mapY(50).toFixed(1)}" r="4" fill="#64748b"/>
+    <text x="${(mapX(p50) + 7).toFixed(1)}" y="${(mapY(50) + 4).toFixed(1)}" font-size="9.5" font-weight="800" fill="#475569">P₅₀ ${p50}</text>
+    <!-- Punto arterial y venoso -->
+    <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6.5" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+    <text x="415" y="168" text-anchor="end" font-size="9" font-weight="800" fill="#e11d48">● Arterial (SaO₂ ${Math.round(saO2*100)}%)</text>
+    <text x="415" y="155" text-anchor="end" font-size="9" font-weight="800" fill="#7c3aed">● Venoso (SvO₂ ${svO2}%)</text>
+    <text x="45" y="191" text-anchor="middle" font-size="9" fill="#64748b">0</text>
+    <text x="${mapX(100).toFixed(1)}" y="191" text-anchor="middle" font-size="9" fill="#64748b">100 mmHg</text>
+    <text x="14" y="98" text-anchor="middle" transform="rotate(-90 14 98)" font-size="9.5" font-weight="700" fill="#64748b">SaO₂ (%)</text>
+  `;
+
+  let alerts = [], cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  const boundPart = (1.34 * hb * saO2).toFixed(1).replace('.', ',');
+  const dissPart = (0.003 * paO2).toFixed(2).replace('.', ',');
+  if (svO2 < 50 || do2 < 550) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    alerts.push(`<strong>🚨 Riesgo de Hipoxia Tisular / Acidosis Láctica (SvO₂ ${svO2}% • DO₂ ${do2} mL/min • REO₂ ${reo2}%):</strong> el aporte se acerca o cae bajo el umbral crítico.`);
+  }
+  if (saO2 < 0.90) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    alerts.push(`<strong>⚠ Bajo el punto crítico (SaO₂ ${Math.round(saO2*100)}% &lt;90% • PaO₂ ${Math.round(paO2)} mmHg):</strong> en la zona vertical de la curva, pequeños descensos de PaO₂ precipitan desaturación severa.`);
+  }
+  if (shuntPct >= 25) {
+    alerts.push(`<strong>Shunt significativo (${shuntPct}%):</strong> incluso con FiO₂ alta (${fio2}%), el gradiente DA-aO₂ (${grad} mmHg) permanece muy elevado y la hipoxemia es refractaria (indicación de PEEP / reclutamiento).`);
+  }
+  if (hb <= 8) {
+    alerts.push(`<strong>Hipoxia anémica (Hb ${hb} g/dL):</strong> aunque la PaO₂ (${Math.round(paO2)} mmHg) y SaO₂ sean normales, el CaO₂ cayó a ${cArt.toFixed(1).replace('.', ',')} mL/dL.`);
+  }
+  if (alerts.length === 0) alerts.push(`<strong>✓ Transporte de O₂ equilibrado:</strong> unido a Hb = ${boundPart} mL/dL + disuelto = ${dissPart} mL/dL (DO₂ ${do2} mL/min, REO₂ ${reo2}%, SvO₂ ${svO2}%).`);
+  const fb = document.getElementById('o2CascadeFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = alerts.map(a => `<div>${a}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2A (DISHEMOGLOBINAS / PULSIOXIMETRÍA)
+const DISHB = {
+  norm: { label: 'Normal', spo2: '98%', coox: '98%', svo2: '75%', cls: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msg: 'Sin brecha de saturación: la lectura de 660/940 nm concuerda con la cooximetría arterial (±2–3%).' },
+  hbco: { label: 'HbCO 30% (Incendio)', spo2: '99% (FALSA)', coox: '68% (Real)', svo2: '52%', cls: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800', msg: '🚨 Trampa clásica: la HbCO (Carboxihemoglobina) absorbe luz similar a HbO₂, mostrando SpO₂ 99% falsamente normal mientras el CaO₂ real cae y la curva se desvía a la izquierda. Exige cooximetría arterial y O₂ al 100%.' },
+  met: { label: 'MetaHb 30%', spo2: '~85% (Fija)', coox: '69% (Real)', svo2: '55%', cls: 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800', msg: '⚠ En metahemoglobinemia (Fe³⁺), la absorción iguala ambas longitudes de onda tendiendo a fijar la SpO₂ en ~85% independientemente de la PaO₂ real; además desvía la curva a la izquierda.' },
+  cn: { label: 'Cianuro (Histotóxica)', spo2: '99%', coox: '99%', svo2: '85% (ALTA)', cls: 'bg-violet-50 dark:bg-violet-950/40 border-violet-300 dark:border-violet-800', msg: '🚨 Hipoxia histotóxica: PaO₂ y SaO₂ son normales/altas pero el bloqueo mitocondrial (citocromo oxidasa) impide extraer O₂, elevando paradójicamente la SvO₂ a ~85% con acidosis láctica severa.' }
+};
+let activeDisHb = 'hbco';
+function selectDisHb(k) {
+  activeDisHb = k;
+  document.getElementById('disHbButtons').innerHTML = Object.keys(DISHB).map(id => `<button onclick="selectDisHb('${id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${id===activeDisHb ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${DISHB[id].label}</button>`).join('');
+  const d = DISHB[activeDisHb];
+  document.getElementById('disHbPanel').innerHTML = `
+    <div class="grid grid-cols-3 gap-2 text-center text-xs">
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Monitor SpO₂</div><div class="text-sm font-black font-mono mt-0.5">${d.spo2}</div></div>
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Cooximetría SaO₂</div><div class="text-sm font-black font-mono mt-0.5 text-rose-600">${d.coox}</div></div>
+      <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">SvO₂ Venosa</div><div class="text-sm font-black font-mono mt-0.5 text-violet-600">${d.svo2}</div></div>
+    </div>
+    <div class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${d.cls}">${d.msg}</div>
+  `;
+}
+
+// TAB 2: SIMULADOR 2B (BAJO VS ALTO FLUJO)
+let activeDev = 'canula';
+const DEVS = {
+  canula: { label: 'Cánula Nasal 4 L/min (Bajo Flujo)', type: 'low' },
+  venturi: { label: 'Mascarilla Venturi 35% (Alto Flujo)', type: 'high' },
+  reservorio: { label: 'Mascarilla Reservorio (Bajo Flujo)', type: 'res' }
+};
+function selectDev(k) { activeDev = k; updateDeviceSim(); }
+function updateDeviceSim() {
+  document.getElementById('devButtons').innerHTML = Object.keys(DEVS).map(id => `<button onclick="selectDev('${id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${id===activeDev ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${DEVS[id].label}</button>`).join('');
+  const ve = Number(document.getElementById('veSlider').value);
+  document.getElementById('veTxt').textContent = ve + ' L/min';
+  let fio2Est = 35, cls = '', txt = '';
+  if (activeDev === 'canula') {
+    // Estimación ilustrativa de dilución con flujo fijo de 4 L/min O2 100% + aire ambiente 21%
+    const o2Flow = 4;
+    const airFlow = Math.max(0, ve * 2 - o2Flow); // pico inspiratorio ~2x VE
+    fio2Est = Math.round(((o2Flow * 1.0 + airFlow * 0.21) / (o2Flow + airFlow)) * 100);
+    cls = ve >= 14 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800' : 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800';
+    txt = `<strong>FiO₂ estimada entregada: ~${fio2Est}%</strong> (inversamente proporcional al volumen minuto). Al subir el volumen minuto a ${ve} L/min, el paciente arrastra más aire ambiente (21%) diluyendo el flujo fijo de 4 L/min.`;
+  } else if (activeDev === 'venturi') {
+    fio2Est = 35;
+    cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+    txt = `<strong>FiO₂ garantizada: 35% constante</strong> (independiente del volumen minuto de ${ve} L/min). Los sistemas de alto flujo (Venturi 24–50%, CNAF, halo) superan 3–4× el volumen minuto del paciente; ideales en EPOC para titular con precisión sin hiperoxia.`;
+  } else {
+    fio2Est = Math.max(60, Math.round(90 - (ve - 5) * 1.6));
+    cls = 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800';
+    txt = `<strong>FiO₂ alta (~${fio2Est}%):</strong> aporta concentraciones elevadas en hipoxemia aguda severa, pero sigue siendo un sistema de bajo flujo cuya FiO₂ varía con el patrón respiratorio y exige precaución en retenedores crónicos de CO₂.`;
+  }
+  const panel = document.getElementById('devPanel');
+  panel.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${cls}`;
+  panel.innerHTML = txt;
+}
+
+// TAB 2: PAO2 POR EDAD + DLCO
+function updateAgeO2() {
+  const age = Number(document.getElementById('ageO2Slider').value);
+  document.getElementById('ageO2Txt').textContent = age + ' años';
+  const exp = (100 - 0.323 * age).toFixed(1).replace('.', ',');
+  document.getElementById('ageO2Box').innerHTML = `<strong>PaO₂ esperada (100 − 0,323 × ${age}):</strong> <span class="text-base font-black font-mono text-violet-700 dark:text-violet-300">${exp} mmHg</span>.<div class="mt-1 text-slate-600 dark:text-slate-400">El envejecimiento reduce levemente la PaO₂ basal y eleva el límite superior normal de la DA-aO₂ hasta ~20 mmHg en mayores de 60 años.</div>`;
+}
+function setDlcoMode(m) {
+  const down = m === 'down';
+  document.getElementById('btnDlcoDown').className = down ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnDlcoUp').className = !down ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white' : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+  const box = document.getElementById('dlcoBox');
+  box.className = `p-3.5 rounded-2xl border text-xs leading-relaxed ${down ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900' : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900'}`;
+  box.innerHTML = down
+    ? '<strong>↓ Disminuyen la DLCO (Capacidad de Difusión Pulmonar de Monóxido de Carbono):</strong> fibrosis pulmonar intersticial (↑ grosor T), edema alveolar, <strong>enfisema</strong> (↓ superficie A; lo diferencia de bronquitis crónica pura), embolia pulmonar, anemia y HbCO (Carboxihemoglobina).'
+    : '<strong>↑ Aumentan la DLCO (Capacidad de Difusión Pulmonar de Monóxido de Carbono):</strong> policitemia (↑ Hb capilar), ejercicio físico (reclutamiento capilar), insuficiencia cardíaca izquierda congestiva y <strong>hemorragia alveolar</strong> (Hb libre alveolar capta CO).';
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.1.7</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('cascada');
+renderFlow();
+renderPillars();
+updateO2Cascade();
+selectDisHb('hbco');
+updateDeviceSim();
+updateAgeO2();
+setDlcoMode('down');
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
