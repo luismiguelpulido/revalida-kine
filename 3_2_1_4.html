@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.4 Neumonía Adquirida en la Comunidad (NAC) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.4</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • ATS/IDSA • Hough • Ruiz Carmona HCUCH • SER • Cruz Mena • Postiaux • Bertrand • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Neumonía adquirida en la comunidad (NAC)</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Infección aguda del parénquima pulmonar adquirida fuera del ámbito hospitalario (excluyendo hospitalizaciones en los 3 meses previos y asilos en el enfoque chileno), confirmada por infiltrado radiológico. Constituye la tercera causa de mortalidad en Chile; su consolidación alveolar genera shunt intrapulmonar refractario a oxígeno y exige triaje riguroso (SER / ATS-IDSA / CURB-65) y selección kinésica guiada por evidencia y estadio.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Letalidad NAC en Chile (MINSAL)</div>
+          <div class="text-lg font-black mt-0.5">112 (65–79) • 1.034 (&gt;80 a)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Por 100.000 hab. • 3ª causa de muerte • UCI hasta 50%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Hospitalización / UCI / Pediatría</div>
+          <div class="text-lg font-black mt-0.5">~20% Hosp. → ~20% UCI</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Hasta 60% en adultos mayores • 52% egresos &lt;2 años</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Agentes Principales</div>
+          <div class="text-lg font-black mt-0.5">S. pneumoniae 20–30% (65%)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Atípicos 10–20% • Virus hasta 50% • H. influenzae 30% β-lact.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">CURB-65 y ATS/IDSA UCI</div>
+          <div class="text-lg font-black mt-0.5">≥2 Hosp. • 1 Mayor / ≥3 Men.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">CURB-65 4–5 = &gt;40% mort. • baja sensibilidad para UCI</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Evidencia KTR (Cochrane)</div>
+          <div class="text-lg font-black mt-0.5">PEP: −1,4 d estadía / −0,7 fiebre</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">CPT convencional NO acelera curación • EDIC / ELTGOL por estadio</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Respuesta ATB y Empiema</div>
+          <div class="text-lg font-black mt-0.5">ATB &lt;4 h • Evaluar 48–72 h</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Empiema pH &lt;7,20 (locula en 6 h) • Rx control ≥4 sem</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Fisiopatología, Flujo y Estadios</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Triaje CURB-65/SER/ATS • Selector Kinésico por Estadio)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Perfiles</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Manejo, Evidencia KTR, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO Y ESTADIOS ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Fisiopatológica y Clínica de la NAC (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la microaspiración hasta la kinesiología y red GES</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Integrales de la NAC</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Etiología • 4 Estadios • Shunt V/Q=0 • Empiema • Diagnóstico/Lab)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: FÓRMULA P(A-a)O2, PSI, CURB-65 Y BIOQUÍMICA PLEURAL -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Fórmulas, Escalas Pronósticas y Criterios Bioquímicos de Empiema</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">P(A-a)O₂ y Escala PSI (Fine)</div>
+            <div class="font-mono">P(A-a)O₂ normal = (Edad / 4) + 4 mmHg</div>
+            <div>• <strong>PSI I (&lt;51):</strong> 0,1% • <strong>II (≤70):</strong> 0,6% (ambulat.).</div>
+            <div>• <strong>PSI III (71–90):</strong> 2,8% • <strong>IV (91–130):</strong> 8,2% • <strong>V (&gt;130):</strong> 29,2%.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">CURB-65 y ATS/IDSA (UCI)</div>
+            <div>• <strong>CURB-65:</strong> 0 (0,7%) • 1 (2,1%) • 2 (9,2% sala) • 3 (14,5%) • 4–5 (&gt;40% UCI).</div>
+            <div>• <strong>ATS Mayores (≥1):</strong> VM invasiva o shock con vasopresores.</div>
+            <div>• <strong>ATS Menores (≥3):</strong> FR ≥30, PaFi ≤250, multilobar, confusión, BUN ≥20, GB &lt;4.000, Plaq &lt;100.000, T° &lt;36 °C, hipotensión.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Derrame Simple vs. Empiema</div>
+            <div>• <strong>Simple (estéril):</strong> pH &gt;7,20 • glucosa &gt;40 mg/dL • LDH &lt;1.000 UI/L.</div>
+            <div>• <strong>Empiema (drenaje):</strong> pus, Gram/cultivo +, <strong>pH &lt;7,20</strong> (&lt;7,1 adulto), glucosa &lt;40, LDH &gt;1.000, lactato &gt;5 mmol/L.</div>
+            <div>• Toracocentesis si &gt;10 mm en decúbito lateral.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: TRIAJE INTERACTIVO (CURB-65 + PAUTA SER + ATS/IDSA) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Triaje Clínico Completo (Chile + Internacional)</span>
+            <h2 class="text-lg font-extrabold">CURB-65 vs. Pauta SER (Hospitalización) vs. Criterios ATS/IDSA (UCI)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setTriajePreset(35,16,120,76,84,97,14,37.8,11000,240000,340,false,false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Ambulatorio</button>
+            <button onclick="setTriajePreset(42,31,105,68,125,88,24,35.7,3400,95000,230,false,false,true,false,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Trampa CURB 2 → UCI</button>
+            <button onclick="setTriajePreset(74,33,92,60,112,90,40,35.8,3000,90000,210,true,true,true,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 1 (7 Menores)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>Edad (años)</span><span id="trAgeTxt" class="font-mono">74</span></div>
+              <input id="trAge" type="range" min="18" max="95" value="74" oninput="updateTriaje()" class="w-full accent-sky-600" />
+              <div class="flex justify-between font-bold"><span>FR (rpm)</span><span id="trFrTxt" class="font-mono">33</span></div>
+              <input id="trFr" type="range" min="12" max="42" value="33" oninput="updateTriaje()" class="w-full accent-amber-600" />
+              <div class="flex justify-between font-bold"><span>PAS / PAD (mmHg)</span><span id="trPaTxt" class="font-mono">92 / 60</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="trPas" type="range" min="70" max="150" value="92" oninput="updateTriaje()" class="w-full accent-rose-600" />
+                <input id="trPad" type="range" min="40" max="95" value="60" oninput="updateTriaje()" class="w-full accent-rose-600" />
+              </div>
+              <div class="flex justify-between font-bold"><span>FC (lpm) • SaO₂ (%)</span><span id="trFcO2Txt" class="font-mono">112 • 90%</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="trFc" type="range" min="60" max="150" value="112" oninput="updateTriaje()" class="w-full accent-slate-600" />
+                <input id="trO2" type="range" min="78" max="99" value="90" oninput="updateTriaje()" class="w-full accent-sky-600" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="flex justify-between font-bold"><span>BUN (mg/dL) • PaO₂/FiO₂</span><span id="trBunPafiTxt" class="font-mono">40 • 210</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="trBun" type="range" min="8" max="60" value="40" oninput="updateTriaje()" class="w-full accent-violet-600" />
+                <input id="trPafi" type="range" min="100" max="400" step="10" value="210" oninput="updateTriaje()" class="w-full accent-rose-600" />
+              </div>
+              <div class="flex justify-between font-bold"><span>Temp (°C) • GB (/mm³)</span><span id="trTmpGbTxt" class="font-mono">35,8 • 3.000</span></div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="trTmp" type="range" min="345" max="405" step="1" value="358" oninput="updateTriaje()" class="w-full accent-amber-600" />
+                <input id="trGb" type="range" min="1500" max="20000" step="500" value="3000" oninput="updateTriaje()" class="w-full accent-slate-600" />
+              </div>
+              <div class="flex justify-between font-bold"><span>Plaquetas (/mm³)</span><span id="trPlaqTxt" class="font-mono">90.000</span></div>
+              <input id="trPlaq" type="range" min="40000" max="300000" step="10000" value="90000" oninput="updateTriaje()" class="w-full accent-slate-600" />
+              <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px] font-bold">
+                <label class="flex items-center gap-1 cursor-pointer"><input id="trConf" type="checkbox" checked onchange="updateTriaje()" class="accent-rose-600" /> Confusión</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="trComorb" type="checkbox" checked onchange="updateTriaje()" class="accent-amber-600" /> Comorb. desc.</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="trMulti" type="checkbox" checked onchange="updateTriaje()" class="accent-rose-600" /> Multilobar/Derr.</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="trVm" type="checkbox" onchange="updateTriaje()" class="accent-rose-600" /> Req. VM (Mayor)</label>
+                <label class="flex items-center gap-1 cursor-pointer col-span-2"><input id="trShock" type="checkbox" onchange="updateTriaje()" class="accent-rose-600" /> Shock séptico con vasopresores (Mayor)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">CURB-65</div><div id="outCurb" class="text-xl font-black font-mono text-rose-600">4 / 5</div></div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">ATS May / Men</div><div id="outAts" class="text-xl font-black font-mono text-rose-600">0 / 7</div></div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Criterios SER</div><div id="outSer" class="text-xl font-black font-mono text-amber-600">6</div></div>
+            </div>
+            <div id="triajeBox" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: SELECTOR KINÉSICO ESTETOACÚSTICO POR ESTADIOS Y CONTRAINDICACIONES -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Simulador Visual 2 • Estetoacústica y Selección Kinésica (Postiaux / Cochrane)</span>
+          <h2 class="text-lg font-extrabold">Elige el Estadio de la Neumonía y Verifica Contraindicaciones</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="stageButtons"></div>
+
+        <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 flex flex-wrap gap-4 text-xs font-bold">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="ciDolor" type="checkbox" onchange="renderStageSim()" class="accent-rose-600" /> Dolor pleural intenso / Fatiga</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="ciNeumo" type="checkbox" onchange="renderStageSim()" class="accent-rose-600" /> Neumotórax no tratado</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="ciHemo" type="checkbox" onchange="renderStageSim()" class="accent-rose-600" /> Hemoptisis activa</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="ciNeumonec" type="checkbox" onchange="renderStageSim()" class="accent-rose-600" /> Post-neumonectomía</label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 310 120" class="w-full h-auto" id="stageWaveSvg"></svg>
+          </div>
+          <div class="lg:col-span-7" id="stageSimBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y PERFILES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Perfiles Clínico-Fisiopatológicos de la NAC y Empiema</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Dimensión</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">NAC Típica (Alveolar)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">NAC Atípica</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">NAC Viral</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Empiema Pleural</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Agentes</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">S. pneumoniae, H. influenzae, S. aureus</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">M. pneumoniae, C. pneumoniae, Legionella</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Influenza, VRS, adenovirus, SARS-CoV-2</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Invasión pleural (S. pneumoniae, S. aureus, anaerobios)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clínica y Semiología</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Agudo, fiebre alta, esputo purulento, condensación + broncograma</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Subagudo, tos seca, <strong>disociación clínico-radiológica</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Síntomas altos previos, crepitaciones/sibilancias, intersticial</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Fiebre &gt;39 °C persistente, escoliosis antiálgica, matidez hídrica</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Intercambio</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Shunt (V/Q = 0) refractario a O₂</strong> + ↓ distensibilidad</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ciliostasis (adhesina P1) + alteración V/Q</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Alteración V/Q y atelectasias en parche</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Compresión parenquimatosa → restricción y shunt</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Kinesiología</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PEP + EDIC (roja) → ELTGOL/ELPr (gris) → TEF/tos (resol.)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>No requiere</strong> (resolución linfática improductiva)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Solo si hipersecreción o sobreinfección bacteriana</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Drenaje urgente</strong> → ventilación dirigida ipsilateral</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (Chile SER / ATS-IDSA / Cochrane / Postiaux)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANEJO, EVIDENCIA KTR, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Manejo Antimicrobiano, Oxigenoterapia y Evidencia KTR</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Antibioticoterapia empírica (&lt;4 h):</strong> en ≥65 años o comorbilidad en Chile (30% H. influenzae β-lactamasa) → amoxicilina/clavulánico (500/125 c/8 h o 875/125 c/12 h × 7 d) o cefuroxima (500 mg c/12 h × 7 d). En UCI siempre terapia combinada cubriendo Legionella (± doble cobertura antipseudomónica si hay riesgo).</li>
+            <li>• <strong>Oxigenoterapia y VNI:</strong> O₂ si SaO₂ &lt;90% / PaO₂ &lt;60 (meta 94–98%, o 88–92% en EPOC). Restringir uso rutinario de VNI a NAC con EPOC; vigilar fracaso si PaO₂/FiO₂ &lt;200 mmHg.</li>
+            <li>• <strong>Evidencia kinésica real:</strong> CPT convencional y ciclo activo NO aceleran curación (Cochrane 2009); <strong>PEP (10–20 cmH₂O)</strong> reduce estadía (−1,4 d) y fiebre (−0,7 d). En UCI: cabecera 30–45°, cambios posturales c/2 h, aspiración, movilización precoz y EEM previenen NAV y polineuropatía.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena MINSAL y Garantías GES</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Apoyo Radiológico en APS:</strong> el Manual Operativo implementa el Programa de Apoyo Diagnóstico Radiológico en el nivel primario para resolución eficiente de NAC.</li>
+            <li>• <strong>Red GES (Neumonía ≥65 años e IRA baja &lt;5 años):</strong> derivación coordinada desde SAPU/SUR/SAR hacia APS (Salas ERA / IRA) asegurando continuidad terapéutica y acceso a kinesiólogo en plazos GES.</li>
+            <li>• <strong>Prevención y vigilancia:</strong> vacuna neumocócica polisacárida y antiinfluenza en ≥65 años, baciloscopía semestral en sintomáticos respiratorios (tos productiva &gt;2 semanas para descartar TBC) y auditorías estandarizadas de muerte domiciliaria por neumonía.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Contraindicaciones y Vulnerabilidad</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">UCI y Pleura</strong>≥1 mayor o ≥3 menores ATS/IDSA → UCI. Fiebre &gt;48–72 h pese a ATB o derrame pH &lt;7,20 → drenaje urgente (se locula en 6 h).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">EDIC y PEP/OPEP</strong>EDIC prohibido en post-neumonectomía (torsión vascular), neumotórax no tratado, dolor pleural intenso o fatiga. PEP/OPEP prohibido en neumotórax, HTEC, hemoptisis o rotura timpánica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">TEF, ELTGOL, IPPB y LBA</strong>TEF prohibida en broncoespasmo/hemoptisis; ELTGOL sin abscesos/cavidades ni &lt;10–12 a; IPPB sin evidencia y prohibida en neumotórax; LBA limitado en hipoxemia severa.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Adulto Mayor y Diferenciales</strong>En &gt;65 años debut insidioso (confusión, incontinencia). Si no resuelve o cavita descartar TBC, neoplasia obstructiva, edema cardiogénico, SDRA o TEP.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia grave parenquimatosa (consolidación, ↓ distensibilidad, shunt V/Q=0, hipoxemia y potencial falla ventilatoria) → patrones C y F de la guía APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación moderada a grave de actividades motoras, tolerancia al esfuerzo, tos efectiva y AVD (agravada por desacondicionamiento si se prolonga el reposo en cama).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción transitoria completa (en hospitalizados) o parcial en la vida laboral, social y familiar, reversible con antibióticos oportunos y movilización/rehabilitación progresiva.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.4 NAC (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.4", "topicTitle": "Neumonía adquirida en la comunidad (NAC): etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Inoculación / Inm.", "sub": "Microasp. • Macrófago", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Inoculación, Vías de Acceso y Respuesta Alveolar", "bullets": ["Mecanismo dominante: microaspiración orofaríngea (S. pneumoniae, H. influenzae, bacilos Gram negativos), facilitada por depresión del reflejo tusígeno, edad, alcohol, sedantes y colonización previa. Inhalación de aerosoles en atípicos (Mycoplasma, Chlamydophila, Legionella) y virus; vía hematógena en S. aureus.", "Diferenciar de la aspiración masiva de contenido gástrico (neumonitis química inicial por HCl y neumonía necrotizante tardía por anaerobios).", "Cuando la carga microbiana supera la depuración silenciosa del macrófago alveolar, este libera citoquinas, quimioquinas, leucotrienos y C5a (Fracción C5a del Complemento), reclutando neutrófilos al espacio alveolar."]}, {"id": "B", "short": "B. Consolidación / Shunt", "sub": "Kohn • V/Q = 0", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Consolidación Alveolar (4 Estadios) y Shunt Intrapulmonar", "bullets": ["Diseminación centrífuga por los poros de Kohn sin respetar límites segmentarios hasta las cisuras, conservando permeables los bronquios tributarios (signo de broncograma aéreo). Evoluciona en 4 estadios: congestión/obstrucción → hepatización roja → hepatización gris → resolución.", "Los alvéolos ocupados por exudado o colapsados por pérdida de surfactante generan shunt fisiológico derecha-izquierda (V/Q = 0): eleva P(A-a)O₂, causa insuficiencia respiratoria tipo I (PaO₂ <60 mmHg) y responde escasamente o nada a FiO₂ 100%.", "Se suman engrosamiento funcional de la barrera difusional, caída de distensibilidad pulmonar, mayor trabajo respiratorio y riesgo de derrame paraneumónico (33% adultos, 40% niños) o empiema (pH <7,20)."]}, {"id": "C", "short": "C. Triaje / Escalas", "sub": "Rx • SER • ATS/IDSA", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo C: Confirmación Radiológica y Estratificación de Riesgo", "bullets": ["Radiografía de tórax obligatoria (ATS/IDSA) ante sospecha clínica: confirma infiltrado, extensión (unilobar vs. multilobar) y complicaciones (cavitación, derrame, neumatoceles por S. aureus). No repetir antes de 4 semanas si hay buena evolución.", "CURB-65 (≥2 hospitalizar, mortalidad 9,2%; 4–5 UCI, >40%) y PSI de Fine (I–V). Recordar que CURB-65 tiene baja sensibilidad para detectar NAC grave tributaria de UCI.", "Estándar clínico en Chile: pauta SER (Sociedad Chilena de Enfermedades Respiratorias) para decidir hospitalización desde APS (edad >65, comorbilidad descompensada, FC >120, FR ≥20, PA <90/60, SaO₂ <90%, Rx multilobar/derrame) y criterios ATS/IDSA (1 mayor o ≥3 menores) para UCI."]}, {"id": "D", "short": "D. Terapia y Soporte", "sub": "ATB <4 h • Empiema", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Antibioterapia Precoz, Drenaje Pleural y Soporte Ventilatorio", "bullets": ["Antibioticoterapia empírica dentro de las primeras 4 horas en hospitalizados (en >65 a o comorbilidad en Chile: amoxicilina/clavulánico o cefuroxima por 7 días considerando 30% de H. influenzae productor de β-lactamasa; en UCI siempre terapia combinada cubriendo Legionella). Evaluar respuesta a las 48–72 horas.", "Derrame pleural >10 mm en decúbito lateral exige toracocentesis: si es empiema (pH <7,20, glucosa <40, LDH >1.000, pus o Gram +) drenaje pleural urgente (puede locularse en 6 horas).", "O₂ (meta 94–98%, o 88–92% si EPOC). Limitar uso rutinario de VNI a NAC con EPOC/falla global (vigilar fracaso si PaO₂/FiO₂ <200 mmHg para no retrasar intubación)."]}, {"id": "E", "short": "E. KTR y Red GES", "sub": "PEP • EDIC • Sala ERA", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Kinesiología Basada en Evidencia y Normativa Chilena (GES)", "bullets": ["Evidencia Cochrane 2009: la CPT convencional (percusión, vibración, drenaje postural) y el ciclo activo NO aceleran la curación ni la resolución radiológica; en cambio, PEP (10–20 cmH₂O) acortó la estadía hospitalaria en 1,4 días y la fiebre en 0,7 días.", "Guía por estadio: viral/atípica improductiva → no KTR; hepatización roja / atelectasia → EDIC supralateral (apnea 3–5 s); hepatización gris secretora → ELTGOL (>10–12 a) o ELPr (lactantes); resolución proximal → TEF/tos; UCI → cabecera 30–45°, cambios posturales, movilización precoz y EEM.", "MINSAL / GES: Programa de Apoyo Diagnóstico Radiológico en APS, derivación SAPU/SUR/SAR → Sala ERA para GES neumonía ≥65 años, vacunación neumocócica/antiinfluenza y auditorías de muerte domiciliaria."]}], "pillars": [{"id": "etio", "label": "1. Epidemiología, Vías y Agentes Etiológicos", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Carga en Chile, Microaspiración y Microbiología Típica/Atípica/Viral", "items": ["Impacto en Chile (MINSAL): 3ª causa de mortalidad (112/100.000 en 65–79 años y 1.034/100.000 en >80 años; letalidad UCI hasta 50%). En pediatría explica hasta 52% de los egresos en <2 años y es 1ª causa de mortalidad infantil tardía (0,18/1.000 en <1 año).", "Vías de infección: microaspiración orofaríngea (más frecuente), inhalación de aerosoles (atípicos y virus), diseminación hematógena (S. aureus desde endocarditis/catéteres) y contigüidad. En Chile se excluye hospitalización en los 3 meses previos y residentes de asilos.", "Bacterias típicas: S. pneumoniae (20–30% Chile; hasta 60–65% series internacionales), H. influenzae (EPOC; 30% β-lactamasa en Chile), M. catarrhalis, S. aureus (pos-influenza y empiema en lactantes) y Gram negativos / P. aeruginosa en UCI.", "Atípicos (10–20%: Mycoplasma [sin pared celular, adhesina P1 → ciliostasis y citotoxicidad por H₂O₂], Chlamydophila, Legionella en UCI) y Virus (hasta 50%: influenza ~10% adultos, VRS, adenovirus, rinovirus, SARS-CoV-2)."]}, {"id": "estadios", "label": "2. Estadios Anatomoclínicos y Estetoacústica", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Poros de Kohn, 4 Fases Evolutivas y Correlato Auscultatorio (Postiaux)", "items": ["Diseminación centrífuga por poros de Kohn (bacterias capsuladas como S. pneumoniae/Klebsiella) hasta las cisuras, respetando bronquios permeables → broncograma aéreo en radiografía.", "Fase 1 — Congestión / Obstrucción inicial: exudado serofibrinoso (edema y fibrina) → crujidos telefásicos inspiratorios de alta frecuencia aislados sobre ruidos normales.", "Fase 2 — Hepatización roja (matidez): acúmulo masivo de eritrocitos dando consistencia hepática → síndrome de condensación (matidez, ↑ vibraciones vocales, broncofonía, soplo tubario / ruidos bronquiales) → EDIC supralateral.", "Fase 3 — Hepatización gris (defervescencia): neutrófilos y fibrina en lisis → ruidos bronquiales atenuados y crujidos de frecuencia media al migrar secreciones → ELTGOL / ELPr. Fase 4 — Resolución: licuefacción y crujidos de baja frecuencia proximales → TEF / tos dirigida."]}, {"id": "shunt", "label": "3. Intercambio Gaseoso (Shunt V/Q = 0) y Mecánica", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Shunt Intrapulmonar Refractario, P(A-a)O₂ y Falla Ventilatoria", "items": ["Shunt fisiológico derecha-izquierda: alvéolos rellenos de exudado o colapsados por pérdida de surfactante tienen V/Q = 0 con perfusión persistente → mezcla venosa que genera insuficiencia respiratoria tipo I (PaO₂ <60 mmHg) y eleva P(A-a)O₂ sobre el esperado para la edad ([Edad/4] + 4).", "Refractariedad al oxígeno: a diferencia del desequilibrio V/Q simple, el shunt puro no corrige con FiO₂ al 100% hasta que se resuelva la consolidación o se recluten unidades colapsadas. Además, el exudado engrosa funcionalmente la barrera difusional.", "Impacto mecánico: la consolidación «paraliza» unidades lobares/multilobares, desploma la distensibilidad pulmonar y el volumen funcionante, aumenta el trabajo respiratorio y el consumo de O₂.", "Progresión grave: en compromiso extenso, sepsis o pérdida de vasoconstricción pulmonar hipóxica (SDRA), aparece fatiga muscular con hipercapnia (tipo II, PaCO₂ >45–50 mmHg) y riesgo de polineuropatía del paciente crítico (pérdida de 1,3–3% de fuerza diaria en UCI)."]}, {"id": "pleura", "label": "4. Derrame Paraneumónico Simple vs. Empiema", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Progresión Pleural, Ecografía y Urgencia de Drenaje (<6 horas)", "items": ["Prevalencia: ~1/3 de adultos hospitalizados y ~40% de niños hospitalizados con NAC desarrollan derrame paraneumónico ipsilateral.", "Derrame paraneumónico simple (estéril): exudado por aumento de permeabilidad pleural; pH >7,20, glucosa >40 mg/dL, LDH <1.000 UI/L → resuelve con antibiótico sistémico.", "Empiema pleural (invasión bacteriana por S. pneumoniae, S. aureus, S. pyogenes, Gram − o anaerobios): consumo de glucosa y producción de lactato acidifican el líquido → pus franco, Gram/cultivo +, pH <7,20 (<7,1 adulto), glucosa <40 mg/dL, LDH >1.000 UI/L, lactato >5 mmol/L.", "Criterio diagnóstico y urgencia: radiografía en decúbito lateral >10 mm (o ecografía 1/4–1/2 hemitórax) exige toracocentesis. Ante empiema, drenaje pleural urgente porque un derrame libre puede locularse en apenas 6 horas."]}, {"id": "lab", "label": "5. Imagenología, Biomarcadores y Microbiología", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Sensibilidad de Hemocultivos, Antígeno Urinario, PCT y TCAR", "items": ["Imagenología: Rx obligatoria al diagnóstico; decúbito lateral y ecografía para derrame/tabiques; TCAR reservada para casos sin respuesta inflamatoria, lesiones ocultas o diferenciar empiema lenticular. Sin Rx de control antes de 4 semanas si evoluciona bien.", "Hemocultivos: baja sensibilidad (<5% ambulatorios, 10–20% adultos hospitalizados, 1,6% lactantes, <10% niños), pero obligatorios (×2 pre-ATB) en graves porque la bacteriemia triplica la letalidad.", "Antígeno urinario de S. pneumoniae: alta sensibilidad/especificidad en adultos (persiste 4 semanas aun con ATB), pero NO recomendado en niños por falsos positivos (colonización/vacuna). PCR viral/Mycoplasma: sensibilidad 73%, especificidad 94%.", "Esputo válido: ≥25 leucocitos y <25 células epiteliales/campo (pediatría). LBA: rendimiento >50% en inmunocomprometidos (limitado en hipoxemia grave). PCT normal en hospitalizados ayuda a descartar bacteria y acortar ATB; PCR baja a las 48 h."]}], "stages": {"atipica": {"label": "1. Viral / Atípica Improductiva", "sound": "Normal o escasas crepitaciones difusas (disociación clínico-radiológica)", "cls": "border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800/70", "pos": "No requiere posicionamiento de drenaje", "tech": "NO INDICADA fisioterapia respiratoria de limpieza bronquial (resolución linfática/intersticial sin exudado bronquial).", "wave": "M25 60 L55 58 L80 62 L115 57 L145 61 L185 59 L220 62 L255 58 L285 60", "detail": "Las neumonías virales y por Mycoplasma pneumoniae tienen resolución linfática con tos seca. Suspender KTR tras constatar ausencia de ruidos bronquiales secretivos y educar sobre hidratación y signos de alarma."}, "roja": {"label": "2. Hepatización Roja (Condensación)", "sound": "Soplo tubario / ruidos bronquiales + crujidos teleinspiratorios alta frecuencia", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "pos": "Decúbito lateral con zona afectada en SUPRALATERAL", "tech": "EDIC (inspiración lenta a bajo flujo hasta CPT + apnea teleinspiratoria 3–5 s) + PEP (10–20 cmH₂O) + movilización precoz.", "wave": "M25 60 L45 35 L65 82 L85 32 L105 84 L125 40 L145 78 L185 60 L215 34 L235 84 L265 36 L285 60", "detail": "En consolidación pura la CPT convencional (percusión/drenaje) y TEF son ineficaces. El EDIC supralateral promueve expansión regional vía ventilación colateral y la PEP acorta la estadía hospitalaria (−1,4 días) y fiebre (−0,7 días)."}, "gris": {"label": "3. Hepatización Gris (Exudado Movilizable)", "sound": "Ruidos bronquiales atenuados + crujidos de frecuencia media", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "pos": "Decúbito lateral con zona afectada en INFRALATERAL (ELTGOL) o Fowler (ELPr)", "tech": "ELTGOL (>10–12 años y adultos) o ELPr (lactantes/niños pequeños) + PEP (10–20 cmH₂O).", "wave": "M25 60 L45 48 L60 72 L78 44 L96 76 L120 46 L142 74 L170 52 L195 70 L225 42 L250 76 L285 60", "detail": "Al iniciarse la lisis fibrino-leucocitaria las secreciones migran hacia las vías aéreas medias; las maniobras espiratorias lentas desinsuflan selectivamente movilizando el exudado sin provocar colapso."}, "resolucion": {"label": "4. Fase de Resolución (Vía Proximal)", "sound": "Crujidos de baja frecuencia proximales ± sibilancias y retorno del murmullo", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "pos": "Sedestación o semi-Fowler", "tech": "TEF (Técnica de Espiración Forzada / huffing) en colaboradores, Tos Dirigida / Asistida (o TP en <3–4 años) + reacondicionamiento físico.", "wave": "M25 60 L48 25 L68 92 L95 58 L135 62 L160 28 L182 90 L210 60 L250 56 L285 60", "detail": "Las secreciones licuadas alcanzan vías proximales donde la alta velocidad lineal de la tos dirigida o TEF logra evacuarlas eficazmente."}, "empiema": {"label": "5. Post-Drenaje de Empiema Pleural", "sound": "Murmullo en recuperación tras evacuación por tubo pleural", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "pos": "Decúbito lateral IPSILATERAL (sobre el lado de la lesión, zona III de West)", "tech": "Ventilación dirigida en decúbito ipsilateral + reexpansión pulmonar progresiva y movilización precoz.", "wave": "M25 60 Q75 34 125 60 Q175 86 225 60 Q255 44 285 60", "detail": "Solo DESPUÉS del drenaje pleural médico urgente (pH <7,20): el decúbito sobre el lado afectado optimiza la excursión diafragmática en zona III de West y acelera la reexpansión pulmonar."}}, "traps": [{"myth": "«En una consolidación alveolar lobar con SpO₂ 84%, dar O₂ al 100% normalizará por completo la PaO₂»", "truth": "Falso. La consolidación alveolar genera un shunt fisiológico derecha-izquierda (V/Q = 0) refractario a FiO₂ 100%, pues la sangre atraviesa unidades no ventiladas sin oxigenarse."}, {"myth": "«La fisioterapia torácica convencional (percusión, vibración, drenaje postural) acelera la curación radiológica de la NAC»", "truth": "Falso. La revisión Cochrane (2009) mostró que ni la CPT convencional ni el ciclo activo aceleran la curación ni la resolución radiológica; en cambio, la PEP sí redujo estadía (−1,4 d) y fiebre (−0,7 d)."}, {"myth": "«Un puntaje CURB-65 de 1 o 2 puntos descarta necesidad de UCI»", "truth": "Trampa clásica. CURB-65 tiene baja sensibilidad para detectar NAC grave en jóvenes o con criterios menores; para UCI prevalecen los criterios ATS/IDSA (1 mayor o ≥3 menores) y en APS chilena la pauta SER."}, {"myth": "«Si a las 72 horas de antibiótico el paciente está afebril, debe repetirse la radiografía antes del alta para confirmar curación»", "truth": "Falso. La resolución radiológica demora semanas o meses tras la mejoría clínica; no se repite radiografía de rutina antes de las 4 semanas salvo mala evolución, atelectasia o recurrencia."}, {"myth": "«La VNI es el tratamiento de primera línea en toda NAC con insuficiencia respiratoria hipoxémica grave»", "truth": "Falso. En NAC pura la VNI tiene resultados mixtos; se recomienda limitarla rutinariamente a pacientes con EPOC asociada y vigilar estrictamente fracaso si PaO₂/FiO₂ <200 mmHg para no retrasar la intubación."}, {"myth": "«El antígeno urinario de Streptococcus pneumoniae tiene el mismo valor diagnóstico en lactantes que en adultos»", "truth": "Falso. En adultos tiene alta sensibilidad/especificidad (persiste 4 semanas), pero en niños NO se recomienda por falsos positivos por colonización nasofaríngea o vacunación reciente."}], "discrepancies": [{"title": "1. Criterio temporal de exclusión hospitalaria para definir NAC", "detail": "Ruiz Carmona / Chile (17. NAC) excluye hospitalizaciones en los 3 meses previos y clasifica asilos/cuidados crónicos como nosocomial vs. Cristancho (IX) y XI (7 días previos sin hospitalización o debut en primeras 48 h).", "rule": "Jerarquía clínica chilena: prevalece el criterio estricto de 3 meses sin hospitalización y exclusión de hogares de larga estadía para no subestimar gérmenes resistentes."}, {"title": "2. Nomenclatura (neumonía vs. neumonitis/bronconeumonía) y valor de la clínica", "detail": "Cruz Mena describe patrones alveolar/bronconeumonía/intersticial y síndromes típico/atípico vs. 17. NAC que desaconseja diferenciar neumonía/neumonitis/bronconeumonía por falta de correlación germen-patrón.", "rule": "Consenso ATS/IDSA: la clínica aislada tiene baja especificidad, por lo que la radiografía de tórax es obligatoria ante toda sospecha clínica."}, {"title": "3. Escalas de gravedad para hospitalización y UCI (CURB-65 vs. SER y ATS/IDSA)", "detail": "Egan's y Cristancho usan CURB-65 (≥2 sala, 4–5 UCI) vs. 17. NAC que advierte baja sensibilidad de CURB-65 ≥3 para UCI y destaca pauta SER (hospitalización ambulatoria) y criterios ATS/IDSA (UCI).", "rule": "Jerarquía en Chile: pauta SER para decidir hospitalización desde APS y criterios ATS/IDSA (1 mayor o ≥3 menores) para ingreso a UCI."}, {"title": "4. Rol de la fisioterapia respiratoria en neumonía (Cochrane/Egan's vs. PEP/Postiaux)", "detail": "Cochrane 2009 / Egan's / Hough: CPT convencional y ciclo activo no aceleran curación de consolidación pura vs. Cochrane PEP (−1,4 días estadía, −0,7 días fiebre), Postiaux (técnicas por estadio) y UCI multimodal/movilización precoz.", "rule": "Síntesis práctica: NO aplicar CPT convencional rutinaria ni KTR en atípicas improductivas; usar PEP, EDIC en condensación/atelectasia, ELTGOL/ELPr en fase secretora y movilización precoz."}, {"title": "5. Punto de corte bioquímico de empiema pleural", "detail": "Bertrand y Sánchez (IV, pediatría) define empiema con pH <7,20 (simple: pH >7,2 y LDH <1.000) vs. Cruz Mena (adulto: pH <7,1 y lactato >5 mmol/L).", "rule": "Jerarquía de seguridad clínica: prevalece el umbral más precoz de pH <7,20 (o pus/Gram positivo) para drenaje urgente antes de la loculación (<6 h)."}], "cases": [{"q": "Varón de 74 años, diabético y fumador, consulta por 5 días de fiebre, tos seca y desorientación: T° 35,8 °C, PA 92/60 mmHg, FR 33 rpm, SpO₂ 90%, infiltrados en ambos lóbulos inferiores, leucocitos 3.000/mm³, plaquetas 90.000/mm³ y BUN 40 mg/dL. ¿Cuál es su CURB-65, cuántos criterios menores ATS/IDSA cumple y cuál es la conducta?", "hint": "Puntúa CURB-65 (edad, confusión, BUN, FR, PAD) y contabiliza los 9 posibles criterios menores ATS/IDSA.", "a": "CURB-65 = 4 puntos (Confusión + BUN >20 + FR ≥30 + Edad ≥65; PA en límite 92/60) y cumple 7 criterios menores ATS/IDSA (FR ≥30, infiltrados multilobares, confusión, BUN ≥20, leucopenia <4.000, trombocitopenia <100.000 e hipotermia <36 °C). Al superar ampliamente ≥3 criterios menores, corresponde a NAC grave con indicación de ingreso a UCI e inicio en <4 horas de antibioterapia IV combinada cubriendo S. pneumoniae y patógenos atípicos (Legionella spp.)."}, {"q": "Mujer de 69 años hospitalizada por NAC del lóbulo inferior derecho con PaO₂ 54 mmHg a FiO₂ 40%, estable hemodinámicamente. Auscultación: soplo tubario (ruidos bronquiales) y crujidos teleinspiratorios de alta frecuencia en base derecha, sin expectoración movilizable. ¿Por qué responde mal al O₂, en qué estadio está y qué técnica kinésica corresponde?", "hint": "Asocia soplo tubario con hepatización roja, shunt V/Q = 0 y posición supralateral del EDIC.", "a": "Se encuentra en estadio de hepatización roja (consolidación alveolar), generando un shunt fisiológico (V/Q = 0) refractario al aumento de FiO₂. No corresponde CPT convencional ni TEF (sin secreciones proximales); en esta fase está indicado EDIC en decúbito lateral izquierdo (dejando la base derecha en supralateral) con apnea teleinspiratoria de 3–5 s —verificando ausencia de dolor pleural intenso o fatiga— junto a terapia PEP (10–20 cmH₂O) y movilización precoz."}, {"q": "Escolar de 8 años hospitalizado por neumonía del lóbulo superior derecho persiste a las 48 h con fiebre >39 °C, dolor torácico y abolición del murmullo derecho. Rx en decúbito lateral: derrame libre de 16 mm; ecografía: 1/3 del hemitórax sin tabiques; toracocentesis: pH 7,14 y glucosa 28 mg/dL. ¿Qué diagnóstico tiene, cuál es el plazo crítico y la KTR posterior?", "hint": "Cruza espesor >10 mm, pH <7,20 y glucosa <40 mg/dL con riesgo de loculación y decúbito post-drenaje.", "a": "Cumple criterios de empiema pleural (>10 mm, pH <7,20 y glucosa <40 mg/dL). Exige drenaje urgente con tubo pleural más antibióticos IV (un derrame libre puede locularse en apenas 6 horas). Tras resolver el derrame, la kinesiología aplica ventilación dirigida en decúbito lateral ipsilateral (sobre el lado afectado, zona III de West) y reexpansión pulmonar."}, {"q": "Paciente de 28 años sano consulta por 6 días de tos seca paroxística, febrícula, cefalea y mialgias. Auscultación con escasas crepitaciones basales frente a radiografía con infiltrados intersticio-alveolares bilaterales extensos. A las 48 h solicitan KTR de limpieza bronquial. ¿Cuál es la etiología probable y qué decisión kinésica corresponde?", "hint": "Evalúa la disociación clínico-radiológica y el mecanismo de resolución de las neumonías atípicas.", "a": "Neumonía atípica (clásicamente Mycoplasma pneumoniae o viral), caracterizada por tos seca persistente y disociación clínico-radiológica. Su resolución es predominantemente linfática e intersticial con escaso exudado bronquial; al ser improductiva sin ruidos de acumulación secretora, la fisioterapia de limpieza bronquial NO está indicada y debe suspenderse tras la evaluación estetoacústica."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente de 67 años consulta por NAC (Neumonía Adquirida en la Comunidad) con PA 100/65 mmHg, FR 32 rpm, BUN 24 mg/dL y lúcido. ¿Cuál es su puntaje CURB-65 y la recomendación de manejo?", "options": ["1 punto — Manejo ambulatorio.", "3 puntos — Hospitalización en sala (evaluar gravedad).", "2 puntos — Alta inmediata sin antibióticos.", "5 puntos — Intubación inmediata."], "correct": 1, "exp": "Suma 3 puntos: BUN >20 mg/dL (+1), FR ≥30 rpm (+1) y edad ≥65 años (+1), indicando hospitalización (mortalidad estimada 14,5% con 3 puntos)."}, {"q": "¿Cuál de los siguientes hallazgos constituye por sí solo un criterio MAYOR de la ATS/IDSA para ingreso directo a UCI (Unidad de Cuidados Intensivos) en NAC?", "options": ["Edad mayor de 65 años.", "Infiltrados multilobares en la radiografía.", "Choque séptico con requerimiento de vasopresores o necesidad de VM (Ventilación Mecánica).", "BUN de 22 mg/dL."], "correct": 2, "exp": "Los dos criterios mayores ATS/IDSA son necesidad de ventilación mecánica y choque séptico con vasopresores; los demás son criterios menores (se exigen ≥3)."}, {"q": "Según la revisión sistemática Cochrane (2009) sobre fisioterapia respiratoria en adultos con neumonía, ¿qué intervención demostró reducir significativamente la estancia hospitalaria (−1,4 días) y la duración de la fiebre (−0,7 días)?", "options": ["Percusión torácica y drenaje postural (CPT convencional).", "Ciclo activo de técnicas respiratorias.", "PEP (Presión Espiratoria Positiva).", "IPPB (Respiración con Presión Positiva Intermitente)."], "correct": 2, "exp": "La revisión Cochrane concluyó que la CPT convencional y el ciclo activo no mejoran curación ni estadía, mientras que la PEP redujo la estancia hospitalaria en 1,4 días y la fiebre en 0,7 días."}, {"q": "Al realizar EDIC (Ejercicio de Débito Inspiratorio Controlado) en un paciente con condensación neumónica localizada en el lóbulo inferior derecho, ¿en qué posición debe ubicarse al paciente y cómo se ejecuta?", "options": ["En decúbito lateral derecho (pulmón afectado infralateral) con espiración forzada rápida.", "En decúbito lateral izquierdo (situando la zona afectada en supralateral), ejecutando inspiración lenta a bajo flujo hasta CPT con apnea teleinspiratoria de 3–5 s.", "En Trendelenburg estricto durante 30 minutos.", "En decúbito prono con maniobra de TEF."], "correct": 1, "exp": "El EDIC posiciona la región a expandir en supralateral con inspiración lenta a bajo flujo hasta CPT y apnea teleinspiratoria de 3–5 s para reclutar vía ventilación colateral."}, {"q": "¿Cuál es la recomendación actual de Egan's respecto al uso de VNI (Ventilación No Invasiva) en pacientes con NAC grave?", "options": ["Usarla de rutina en toda neumonía hipoxémica independientemente de la comorbilidad.", "Limitar su uso rutinario a pacientes con NAC que además padecen EPOC (o comorbilidad tributaria), manteniendo extrema cautela si PaO₂/FiO₂ <200 mmHg.", "Contraindicarla absolutamente incluso en pacientes con EPOC e hipercapnia.", "Aplicarla exclusivamente tras fracaso de VM invasiva."], "correct": 1, "exp": "La VNI muestra resultados mixtos en NAC pura, recomendándose restringir su uso rutinario a pacientes con EPOC asociada y vigilar fracaso en hipoxemia severa (PaO₂/FiO₂ <200) sin retrasar intubación."}, {"q": "En un niño hospitalizado con neumonía y derrame pleural paraneumónico, ¿qué conjunto de hallazgos confirma empiema y obliga a drenaje pleural urgente?", "options": ["Derrame <10 mm en decúbito lateral, pH 7,35 y LDH 400 UI/L.", "Pus franco, bacterias al Gram o pH <7,20 (con glucosa <40 mg/dL y LDH >1.000 UI/L).", "Radiografía con derrame laminar sin fiebre ni síntomas.", "Auscultación de crepitaciones basales bilaterales con radiografía normal."], "correct": 1, "exp": "El empiema se define por pus franco, Gram/cultivo positivo o pH <7,20 (glucosa <40 mg/dL, LDH >1.000 UI/L, lactato >5 mmol/L), exigiendo drenaje urgente antes de locularse en ~6 horas."}, {"q": "¿Cuál de las siguientes situaciones es una contraindicación absoluta para aplicar EDIC en decúbito lateral?", "options": ["Atelectasia laminar basal en paciente cooperador.", "Postoperatorio de una neumonectomía (por riesgo de torsión de la red cardiovascular), además de neumotórax no tratado o inestabilidad hemodinámica.", "Neumonía bacteriana en estadio de hepatización roja estable.", "Paciente adulto con tos productiva leve."], "correct": 1, "exp": "En el postoperatorio de neumonectomía el decúbito lateral está absolutamente contraindicado por torsión cardiovascular, sumado a neumotórax no tratado, fatiga inspiratoria e inestabilidad hemodinámica."}, {"q": "Según la pauta de la SER (Sociedad Chilena de Enfermedades Respiratorias) para decidir hospitalización desde APS en Chile, ¿cuál parámetro NO corresponde a un criterio de hospitalización?", "options": ["FC >120 lpm.", "FR ≥20 rpm y SaO₂ <90% con FiO₂ ambiental.", "Edad >65 años, comorbilidad o compromiso de conciencia.", "Paciente de 35 años previamente sano con infiltrado unilobar único, SaO₂ 97% y FR 16 rpm."], "correct": 3, "exp": "La pauta SER incluye edad >65 años, comorbilidad descompensada, estado mental alterado, FC >120, PA <90/60, FR ≥20, lesión multilobar/cavitada/derrame y SaO₂ <90%."}, {"q": "En la red de salud pública chilena (Manual Operativo MINSAL), ¿qué garantía y seguimiento aplica a la NAC en adultos mayores?", "options": ["No tiene cobertura GES ni relación con APS.", "Los SAPU, SUR y SAR deben derivar coordinadamente a los pacientes GES (Neumonía en ≥65 años) hacia la APS / Sala ERA para continuidad de tratamiento y seguimiento.", "Se prohíbe realizar radiografía de tórax en el nivel primario de atención.", "Solo se vacuna contra neumococo a menores de 5 años."], "correct": 1, "exp": "El manual operativo MINSAL incluye el Programa de Apoyo Diagnóstico Radiológico en APS y la derivación coordinada urgencias → APS / Sala ERA para GES neumonía ≥65 años, además de vacunación neumocócica y antiinfluenza."}, {"q": "De acuerdo con la clasificación CIF y la Guía de la APTA, ¿cómo se tipifica al paciente con NAC grave?", "options": ["Deficiencia exclusivamente tegumentaria sin compromiso de actividad.", "Deficiencia grave en estructuras/funciones respiratorias (patrón C por limpieza/intercambio o patrón F si hay falla respiratoria con VM), limitación moderada-grave en actividades y restricción completa en participación (discapacidad transitoria).", "Discapacidad permanente irreversible desde el primer día en todos los casos.", "Exclusivamente patrón D cardiovascular sin componente respiratorio."], "correct": 1, "exp": "La NAC grave se tipifica en la CIF como deficiencia grave pulmonar con discapacidad transitoria, y en la guía APTA bajo los patrones C y F."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'etio';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (TRIAJE CURB-65 + SER + ATS/IDSA)
+function setTriajePreset(age, fr, pas, pad, fc, o2, bun, tmp, gb, plaq, pafi, conf, comorb, multi, vm, shock) {
+  document.getElementById('trAge').value = age;
+  document.getElementById('trFr').value = fr;
+  document.getElementById('trPas').value = pas;
+  document.getElementById('trPad').value = pad;
+  document.getElementById('trFc').value = fc;
+  document.getElementById('trO2').value = o2;
+  document.getElementById('trBun').value = bun;
+  document.getElementById('trTmp').value = Math.round(tmp * 10);
+  document.getElementById('trGb').value = gb;
+  document.getElementById('trPlaq').value = plaq;
+  document.getElementById('trPafi').value = pafi;
+  document.getElementById('trConf').checked = conf;
+  document.getElementById('trComorb').checked = comorb;
+  document.getElementById('trMulti').checked = multi;
+  document.getElementById('trVm').checked = vm;
+  document.getElementById('trShock').checked = shock;
+  updateTriaje();
+}
+function updateTriaje() {
+  const age = Number(document.getElementById('trAge').value);
+  const fr = Number(document.getElementById('trFr').value);
+  const pas = Number(document.getElementById('trPas').value);
+  const pad = Number(document.getElementById('trPad').value);
+  const fc = Number(document.getElementById('trFc').value);
+  const o2 = Number(document.getElementById('trO2').value);
+  const bun = Number(document.getElementById('trBun').value);
+  const tmp = Number(document.getElementById('trTmp').value) / 10;
+  const gb = Number(document.getElementById('trGb').value);
+  const plaq = Number(document.getElementById('trPlaq').value);
+  const pafi = Number(document.getElementById('trPafi').value);
+  const conf = document.getElementById('trConf').checked;
+  const comorb = document.getElementById('trComorb').checked;
+  const multi = document.getElementById('trMulti').checked;
+  const vm = document.getElementById('trVm').checked;
+  const shock = document.getElementById('trShock').checked;
+
+  document.getElementById('trAgeTxt').textContent = age;
+  document.getElementById('trFrTxt').textContent = fr;
+  document.getElementById('trPaTxt').textContent = `${pas} / ${pad}`;
+  document.getElementById('trFcO2Txt').textContent = `${fc} • ${o2}%`;
+  document.getElementById('trBunPafiTxt').textContent = `${bun} • ${pafi}`;
+  document.getElementById('trTmpGbTxt').textContent = `${tmp.toFixed(1).replace('.', ',')} • ${gb.toLocaleString('es-CL')}`;
+  document.getElementById('trPlaqTxt').textContent = plaq.toLocaleString('es-CL');
+
+  // CURB-65
+  const curb = (conf ? 1 : 0) + (bun > 20 ? 1 : 0) + (fr >= 30 ? 1 : 0) + (pas < 90 || pad <= 60 ? 1 : 0) + (age >= 65 ? 1 : 0);
+  const curbMort = ['0,7%', '2,1%', '9,2%', '14,5%', '40%', '57%'][curb];
+
+  // ATS/IDSA
+  const atsMaj = (vm ? 1 : 0) + (shock ? 1 : 0);
+  let atsMin = 0;
+  if (fr >= 30) atsMin++;
+  if (pafi <= 250) atsMin++;
+  if (multi) atsMin++;
+  if (conf) atsMin++;
+  if (bun >= 20) atsMin++;
+  if (gb < 4000) atsMin++;
+  if (plaq < 100000) atsMin++;
+  if (tmp < 36.0) atsMin++;
+  if (pas < 90) atsMin++;
+
+  // SER Chile
+  let serList = [];
+  if (age > 65) serList.push('Edad >65 a');
+  if (comorb) serList.push('Comorbilidad desc.');
+  if (conf) serList.push('Estado mental alterado');
+  if (fc > 120) serList.push('FC >120 lpm');
+  if (pas < 90 || pad < 60) serList.push('PA <90/60');
+  if (fr >= 20) serList.push('FR ≥20 rpm');
+  if (multi) serList.push('Rx multilobar/derrame');
+  if (o2 < 90) serList.push('SaO₂ <90%');
+
+  document.getElementById('outCurb').textContent = `${curb} / 5`;
+  document.getElementById('outAts').textContent = `${atsMaj} / ${atsMin}`;
+  document.getElementById('outSer').textContent = serList.length;
+
+  let dest = '', cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', extra = '';
+  if (atsMaj >= 1 || atsMin >= 3 || curb >= 4) {
+    dest = '🚨 INGRESO A UCI (NAC Grave — ATS/IDSA positivo)';
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    extra = 'Antibioterapia IV combinada en <4 horas (cubriendo S. pneumoniae + Legionella), hemocultivos ×2 pre-ATB y evaluación de soporte ventilatorio (VNI solo si coexiste EPOC; cuidado si PaFi <200).';
+    if (curb <= 2) extra = '<strong>⚠ Alerta de discrepancia:</strong> CURB-65 es bajo (' + curb + ' pts), pero cumple ≥3 criterios menores ATS/IDSA (' + atsMin + '), demostrando la baja sensibilidad del CURB-65 para UCI. ' + extra;
+  } else if (curb >= 2 || serList.length >= 1) {
+    dest = '🏥 HOSPITALIZACIÓN EN SALA (Pauta SER / CURB-65)';
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    extra = `Criterios SER activados: ${serList.length ? serList.join(', ') : 'CURB-65 ≥2'}. Iniciar antibiótico <4 h, O₂ si SaO₂ <90%, descartar derrame paraneumónico y reevaluar a las 48–72 h.`;
+  } else {
+    dest = '🏠 MANEJO AMBULATORIO EN APS / SALA ERA';
+    extra = 'Bajo riesgo (CURB-65 0–1, sin criterios SER ni ATS/IDSA). Antibiótico oral, educación en signos de alarma, control clínico en 48–72 h (GES ≥65 años si aplica) y sin Rx antes de 4 semanas si evoluciona bien.';
+  }
+  const box = document.getElementById('triajeBox');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-2 ${cls}`;
+  box.innerHTML = `<div class="font-extrabold">${dest}</div><div><strong>CURB-65:</strong> ${curb}/5 (mortalidad estimada ${curbMort}) • <strong>ATS/IDSA:</strong> ${atsMaj} mayores, ${atsMin} menores.</div><div>${extra}</div>`;
+}
+
+// TAB 2: SIMULADOR 2 (SELECTOR KINÉSICO POR ESTADIO)
+let activeStage = 'roja';
+function selectStage(k) { activeStage = k; renderStageSim(); }
+function renderStageSim() {
+  document.getElementById('stageButtons').innerHTML = Object.keys(APP.stages).map(k => `<button onclick="selectStage('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${k===activeStage ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${APP.stages[k].label}</button>`).join('');
+  const st = APP.stages[activeStage];
+  const dolor = document.getElementById('ciDolor').checked;
+  const neumo = document.getElementById('ciNeumo').checked;
+  const hemo = document.getElementById('ciHemo').checked;
+  const neumonec = document.getElementById('ciNeumonec').checked;
+
+  const col = activeStage === 'roja' ? '#e11d48' : (activeStage === 'gris' ? '#d97706' : (activeStage === 'resolucion' ? '#059669' : '#6366f1'));
+  document.getElementById('stageWaveSvg').innerHTML = `
+    <line x1="20" y1="60" x2="295" y2="60" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <path d="${st.wave}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>
+    <text x="155" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="${col}">Perfil estetoacústico: ${st.label}</text>
+    <text x="155" y="110" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">${st.sound}</text>
+  `;
+
+  let blocks = [];
+  if (neumo) blocks.push('Neumotórax no tratado: PROHIBIDOS EDIC, PEP/OPEP e IPPB.');
+  if (hemo) blocks.push('Hemoptisis activa: PROHIBIDOS PEP/OPEP, TEF y ELTGOL.');
+  if (dolor && (activeStage === 'roja' || activeStage === 'resolucion')) blocks.push('Dolor pleural intenso / Fatiga inspiratoria: contraindicados EDIC y TEF.');
+  if (neumonec && (activeStage === 'roja' || activeStage === 'gris' || activeStage === 'empiema')) blocks.push('Postoperatorio de neumonectomía: CONTRAINDICACIÓN ABSOLUTA de decúbito lateral (riesgo de torsión vascular).');
+
+  const cls = blocks.length ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' : st.cls;
+  document.getElementById('stageSimBox').innerHTML = `
+    <div class="p-4 rounded-2xl border-2 text-xs sm:text-sm space-y-2 ${cls}">
+      <div class="font-extrabold">${st.label}</div>
+      <div><strong>Posicionamiento:</strong> ${st.pos}</div>
+      <div><strong>Técnica indicada:</strong> ${st.tech}</div>
+      <div class="text-xs text-slate-700 dark:text-slate-300">${st.detail}</div>
+      ${blocks.length ? `<div class="p-2.5 rounded-xl bg-rose-100/90 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200 font-bold">🚫 BLOQUEO POR CONTRAINDICACIÓN: ${blocks.join(' ')}</div>` : ''}
+    </div>
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.4 NAC</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateTriaje();
+renderStageSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
