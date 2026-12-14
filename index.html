@@ -275,27 +275,31 @@ const SYLLABUS = [
       {
         id: '3.2', title: '3.2 Fisiopatología y Semiología del Sistema Respiratorio',
         topics: [
-          { id: '3.2.1', file: '3_2_1.html', title: 'Patologías obstructivas y crónicas (Asma, EPOC, SBO, Bronquiolitis obliterante, FQ, Bronquiectasias)' },
-          { id: '3.2.2', file: '3_2_2.html', title: 'Patologías infecciosas, restrictivas y ENM (NAC, atelectasia, enfermedades neuromusculares)' },
-          { id: '3.2.3', file: '3_2_3.html', title: 'Alteraciones del equilibrio ácido-base' },
-          { id: '3.2.4', file: '3_2_4.html', title: 'Insuficiencia respiratoria' },
-          { id: '3.2.5', file: '3_2_5.html', title: 'Mecánica ventilatoria en condiciones de enfermedad' },
-          { id: '3.2.6', file: '3_2_6.html', title: 'Alteraciones de la ventilación-perfusión (V/Q) y apneas-hipoapneas' },
-          { id: '3.2.7', file: '3_2_7.html', title: 'Semiología respiratoria y examen físico general y torácico alterado' },
-          { id: '3.2.8', file: '3_2_8.html', title: 'Exámenes de laboratorio y radiología torácica básica' },
-          { id: '3.2.9', file: '3_2_9.html', title: 'Espirometría y flujometría' }
+          { id: '3.2.1', file: '3_2_1.html', title: 'Etiopatogenia y fisiopatología de las 9 patologías (Asma, EPOC, SBO/Bronquiolitis, NAC, FQ, BO, ENM, Atelectasia, Bronquiectasias)' },
+          { id: '3.2.2', file: '3_2_2.html', title: 'Alteraciones del equilibrio ácido-base' },
+          { id: '3.2.3', file: '3_2_3.html', title: 'Insuficiencia respiratoria' },
+          { id: '3.2.4', file: '3_2_4.html', title: 'Mecánica ventilatoria en condiciones de enfermedad' },
+          { id: '3.2.5', file: '3_2_5.html', title: 'Alteraciones de la ventilación-perfusión (V/Q)' },
+          { id: '3.2.6', file: '3_2_6.html', title: 'Apneas-hipoapneas' },
+          { id: '3.2.7', file: '3_2_7.html', title: 'Semiología respiratoria' },
+          { id: '3.2.8', file: '3_2_8.html', title: 'Examen físico general en relación al impacto de las enfermedades respiratorias' },
+          { id: '3.2.9', file: '3_2_9.html', title: 'Examen físico-torácico alterado' },
+          { id: '3.2.10', file: '3_2_10.html', title: 'Exámenes de laboratorio utilizados en enfermedades respiratorias' },
+          { id: '3.2.11', file: '3_2_11.html', title: 'Radiología torácica básica' },
+          { id: '3.2.12', file: '3_2_12.html', title: 'Espirometría y flujometría' }
         ]
       },
       {
         id: '3.3', title: '3.3 Estrategias de Intervención Kinesiológica',
         topics: [
-          { id: '3.3.1', file: '3_3_1.html', title: 'Kinesiterapia respiratoria: ejercicios respiratorios y técnicas manuales' },
+          { id: '3.3.1', file: '3_3_1.html', title: 'Kinesiterapia respiratoria basada en ejercicios respiratorios y técnicas manuales' },
           { id: '3.3.2', file: '3_3_2.html', title: 'Kinesiterapia respiratoria basada en dispositivos mecánicos' },
           { id: '3.3.3', file: '3_3_3.html', title: 'Aerosolterapia' },
           { id: '3.3.4', file: '3_3_4.html', title: 'Oxigenoterapia' },
           { id: '3.3.5', file: '3_3_5.html', title: 'Ventilación mecánica no invasiva (VNI)' },
           { id: '3.3.6', file: '3_3_6.html', title: 'Ventilación mecánica invasiva (VMI)' },
-          { id: '3.3.7', file: '3_3_7.html', title: 'Rehabilitación pulmonar y educación a usuarios' }
+          { id: '3.3.7', file: '3_3_7.html', title: 'Rehabilitación pulmonar' },
+          { id: '3.3.8', file: '3_3_8.html', title: 'Estrategias de educación a usuarios' }
         ]
       }
     ]
@@ -599,11 +603,16 @@ async function detectFiles(force = false) {
     if (list) {
       list.forEach(name => {
         found.add(name);
+        const SUB_LABELS = {
+          '3_2_1_1.html': '1. Asma', '3_2_1_2.html': '2. EPOC', '3_2_1_3.html': '3. SBO/Bronq.',
+          '3_2_1_4.html': '4. NAC', '3_2_1_5.html': '5. FQ', '3_2_1_6.html': '6. BO',
+          '3_2_1_7.html': '7. ENM', '3_2_1_8.html': '8. Atelectasia', '3_2_1_9.html': '9. Bronquiect.'
+        };
         const m = name.match(/^(\d+_\d+_\d+)_(.+)\.html$/);
         if (m) {
           const parentFile = m[1] + '.html';
           if (!subs[parentFile]) subs[parentFile] = [];
-          subs[parentFile].push({ file: name, label: m[2].replace(/_/g, ' ') });
+          subs[parentFile].push({ file: name, id: name.replace('.html', '').replace(/_/g, '.'), label: SUB_LABELS[name] || m[2].replace(/_/g, ' ') });
         }
       });
     } else {
@@ -617,6 +626,7 @@ async function detectFiles(force = false) {
     }
   } catch {}
   ui.availableFiles = found;
+  Object.keys(subs).forEach(k => subs[k].sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true })));
   ui.submodulesByTopic = subs;
   ui.scanning = false;
   render();
@@ -681,12 +691,19 @@ async function startSimulacro() {
   }
 
   const allTopics = getAllTopics();
-  const targetTopics = allTopics.filter(t => {
+  const targetFiles = [];
+  allTopics.forEach(t => {
     const matchArea = ui.simScope === 'all' || t.areaId === ui.simScope;
-    return matchArea && ui.availableFiles.has(t.file);
+    if (!matchArea) return;
+    const subs = ui.submodulesByTopic[t.file] || [];
+    if (subs.length > 0) {
+      subs.forEach(s => targetFiles.push({ id: s.id || t.id, file: s.file, title: s.label, areaId: t.areaId }));
+    } else if (ui.availableFiles.has(t.file)) {
+      targetFiles.push(t);
+    }
   });
 
-  if (targetTopics.length === 0) {
+  if (targetFiles.length === 0) {
     ui.simLoading = false;
     ui.simErrorMsg = 'No hay micro-apps publicadas en el alcance seleccionado todavía.';
     render();
@@ -694,7 +711,7 @@ async function startSimulacro() {
   }
 
   const pool = [];
-  await Promise.all(targetTopics.map(async t => {
+  await Promise.all(targetFiles.map(async t => {
     try {
       const res = await fetch(t.file);
       if (!res.ok) return;
