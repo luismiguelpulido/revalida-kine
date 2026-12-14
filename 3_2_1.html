@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1 Etiopatogenia y Fisiopatología de las 9 Patologías — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="summaryPill" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold">0/9 dominadas</span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología del Sistema Respiratorio</span>
+        <span>•</span>
+        <span>9 Micro-Apps Atomizadas • 90 Preguntas • 36 Casos Clínicos</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sub-Portal 3.2.1: Etiopatogenia, Fisiopatología y Clínica de las 9 Patologías Respiratorias</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Cada patología cuenta con micro-app independiente (5 pestañas, diagramas SVG, simuladores manipulables, discrepancias bibliográficas, normativa chilena, modelo CIF, 4 casos clínicos y examen de 10 preguntas) sincronizada automáticamente con el progreso global de tu Portal Maestro.
+      </p>
+
+      <div class="mt-5 space-y-2">
+        <div class="flex justify-between text-xs font-bold">
+          <span>Avance consolidado del módulo 3.2.1</span>
+          <span id="progressTxt" class="font-mono text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 pt-2 text-center text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Apps visitadas</div><div id="kpiApp" class="text-lg font-black font-mono text-sky-600">0/9</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Tests ≥80%</div><div id="kpiExam" class="text-lg font-black font-mono text-emerald-600">0/9</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-500">Promedio Notas</div><div id="kpiAvg" class="text-lg font-black font-mono text-violet-600">—</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-2">
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+<script id="items-data" type="application/json">[{"id": "3.2.1.1", "file": "3_2_1_1.html", "icon": "🌬️", "title": "Asma bronquial", "tags": "IgE-Th2 • HRB • GINA/GEMA • Tuxen • Salas IRA-ERA", "color": "sky"}, {"id": "3.2.1.2", "file": "3_2_1_2.html", "icon": "🫁", "title": "EPOC (Enfermedad Pulmonar Obstructiva Crónica)", "tags": "AAT • Enfisema/BC • HD • GOLD ABE • BODE • VNI 88–92%", "color": "amber"}, {"id": "3.2.1.3", "file": "3_2_1_3.html", "icon": "👶", "title": "Bronquitis obstructiva aguda, SBO y Bronquiolitis", "tags": "VRS • Poiseuille • Tal MINSAL 2024 • HERES • ELPr/SOCHINEP", "color": "emerald"}, {"id": "3.2.1.4", "file": "3_2_1_4.html", "icon": "🦠", "title": "Neumonía adquirida en la comunidad (NAC)", "tags": "Poros de Kohn • Shunt V/Q=0 • CURB-65/SER/ATS • PEP • Empiema", "color": "rose"}, {"id": "3.2.1.5", "file": "3_2_1_5.html", "icon": "🧬", "title": "Fibrosis quística (FQ)", "tags": "CFTR I–VI • Sudor ≥60 • Biofilm P.a. • DNasa/NaCl 7% • PEP", "color": "violet"}, {"id": "3.2.1.6", "file": "3_2_1_6.html", "icon": "🧩", "title": "Bronquiolitis obliterante (BO / BOPI)", "tags": "ADV 7h (OR 49) • Constrictiva • Mosaico TCAR • Colom ≥7 • RGE 54%", "color": "indigo"}, {"id": "3.2.1.7", "file": "3_2_1_7.html", "icon": "⚡", "title": "Enfermedades neuromusculares (ENM)", "tags": "DMD/AME/ELA/SGB/MG • PIM/CVF supina • PCF • AS/MIE • AVNI 24 h", "color": "cyan"}, {"id": "3.2.1.8", "file": "3_2_1_8.html", "icon": "🫧", "title": "Atelectasia", "tags": "Laplace • Lavado N₂ (3–5 m) • CRF<CC • EDIC supralateral • CPAP", "color": "teal"}, {"id": "3.2.1.9", "file": "3_2_1_9.html", "icon": "🔄", "title": "Bronquiectasias", "tags": "Ciclo de Cole • Reid • Anillo de sello B/A>1 • ELTGOL/DA • Hemoptisis", "color": "fuchsia"}]</script>
+<script>
+const ITEMS = JSON.parse(document.getElementById('items-data').textContent);
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+
+function renderSubportal() {
+  const p = loadProgress();
+  let visited = 0, passed = 0, mastered = 0, scoreSum = 0, scoreCnt = 0;
+
+  const html = ITEMS.map(it => {
+    const c = p.checklist[it.id] || { app: false, exam: false, recall: false };
+    const sc = p.scores[it.id];
+    const done = !!(c.app && c.exam && c.recall);
+    if (c.app) visited++;
+    if (c.exam) passed++;
+    if (done) mastered++;
+    if (sc) { scoreSum += Number(sc.score10 || 0); scoreCnt++; }
+
+    let badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Pendiente</span>';
+    if (done) badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">✓ Dominada</span>';
+    else if (sc && sc.pct >= 80) badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">Test ≥80%</span>';
+    else if (c.app || sc) badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">En progreso</span>';
+
+    return `
+      <a href="${it.file}" class="group block bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 p-5 shadow-sm hover:shadow-md transition">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${it.icon}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">${it.id}</span>
+          </div>
+          ${badge}
+        </div>
+        <h2 class="font-extrabold text-base group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">${it.title}</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">${it.tags}</p>
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-bold">
+          <div class="flex gap-1.5">
+            <span class="${c.app ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'}">${c.app ? '●' : '○'} App</span>
+            <span class="${c.exam ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">${c.exam ? '●' : '○'} Test</span>
+            <span class="${c.recall ? 'text-violet-600 dark:text-violet-400' : 'text-slate-400'}">${c.recall ? '●' : '○'} Recall</span>
+          </div>
+          <span class="font-mono text-slate-700 dark:text-slate-300">${sc ? sc.score10 + '/10' : 'Abrir →'}</span>
+        </div>
+      </a>
+    `;
+  }).join('');
+
+  document.getElementById('cardsGrid').innerHTML = html;
+  const pct = Math.round(((visited + passed + mastered) / (ITEMS.length * 3)) * 100);
+  document.getElementById('summaryPill').textContent = `${mastered}/${ITEMS.length} dominadas`;
+  document.getElementById('progressTxt').textContent = `${pct}%`;
+  document.getElementById('progressBar').style.width = `${pct}%`;
+  document.getElementById('kpiApp').textContent = `${visited}/${ITEMS.length}`;
+  document.getElementById('kpiExam').textContent = `${passed}/${ITEMS.length}`;
+  document.getElementById('kpiAvg').textContent = scoreCnt ? `${(scoreSum / scoreCnt).toFixed(1)}/10` : '—';
+
+  // Sincronizar estado agregado hacia el nodo 3.2.1 del Portal Maestro
+  if (!p.checklist['3.2.1']) p.checklist['3.2.1'] = { app: true, exam: false, recall: false };
+  else p.checklist['3.2.1'].app = true;
+  if (scoreCnt > 0) {
+    const avg10 = Number((scoreSum / scoreCnt).toFixed(1));
+    const avgPct = Math.round(avg10 * 10);
+    p.scores['3.2.1'] = { correct: Math.round(avg10), total: 10, pct: avgPct, score10: avg10 };
+  }
+  if (passed === ITEMS.length) p.checklist['3.2.1'].exam = true;
+  if (mastered === ITEMS.length) {
+    p.checklist['3.2.1'].recall = true;
+    p.completed['3.2.1'] = true;
+  }
+  p.lastReviewed['3.2.1'] = new Date().toISOString();
+  saveProgress(p);
+}
+
+applyTheme();
+renderSubportal();
+</script>
+</body>
+</html>

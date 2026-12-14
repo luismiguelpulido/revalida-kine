@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.7 Enfermedades Neuromusculares (ENM) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.7</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Pinchak/Prado/Bach • Torres-Castro • Bertrand • Egan's 13ª • Hough • SOCHINEP • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Enfermedades neuromusculares (ENM) en el sistema respiratorio</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Trastornos con parénquima pulmonar inicialmente sano en los que la debilidad inspiratoria, espiratoria y/o bulbar genera falla de bomba ventilatoria: defecto restrictivo extrapulmonar, microatelectasias, pérdida de distensibilidad, tos ineficaz (PCF ≤160 L/min) e hipoventilación nocturna silente en sueño REM sin disnea en pacientes no deambulantes.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Epidemiología Pediátrica</div>
+          <div class="text-lg font-black mt-0.5">63/100k • AME 1:6k • DMD 1:3,5k</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">DMD &gt;10 años: 100% compromiso • AME 1: 100% mort. &lt;1 a sin AVNI</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Umbrales de Tos (PCF / PFT)</div>
+          <div class="text-lg font-black mt-0.5">&lt;270 riesgo • ≤160 ineficaz</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PCF ≈ PEF = falla bulbar • MIE +40/−40 cmH₂O</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Presiones Estáticas (PIM / PEM)</div>
+          <div class="text-lg font-black mt-0.5">PIM &lt;60 VNI • &lt;30 falla</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PIM cae ~75% antes que CVF • PEM &lt;40 = tos ineficaz</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Hitos de CVF (% predicho)</div>
+          <div class="text-lg font-black mt-0.5">&lt;75% AS • &lt;50% VNI • &lt;40% noc.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">&lt;25% diurna • DMD &lt;1 L = 8% sobrevida 5 años</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Caída Postural Supina CVF</div>
+          <div class="text-lg font-black mt-0.5">&gt;7% incip. • &gt;25% (30–50%)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Debilidad diafragmática e hipoxemia nocturna probable</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">SGB Agudo y Extubación MIE</div>
+          <div class="text-lg font-black mt-0.5">~30% VM (28 d) • CV &lt;15 mL/kg</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">MIE en UCI elevó éxito extubación 17% → 48%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚡ Fisiopatología, Flujo y Umbrales</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Algoritmo Tos/AVNI • Supino/REM y P(A-a)O₂)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Patologías</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Tos Asistida, AVNI 24 h, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO Y UMBRALES ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta de Falla de Bomba y Soporte Neuromuscular (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la debilidad muscular hasta el protocolo AVNI y MINSAL</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Respiratorios de las ENM</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Perfiles • Mecánica/Supino • Tos/Bulbar • Sueño REM/GSA • AS/MIE/AVNI)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: ECUACIONES Y PUNTOS DE CORTE -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones y Puntos de Corte Críticos en Enfermedades Neuromusculares</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Ecuaciones Mecánica y Gases</div>
+            <div class="font-mono">ΔP = (Elastancia × ΔV) + (R × V̇)</div>
+            <div class="font-mono">P(A-a)O₂ = PAO₂ − PaO₂ (Normal en ENM pura)</div>
+            <div>• <strong>CVF normal:</strong> 60–70 mL/kg • Grave &lt;30 • VM &lt;15 mL/kg.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Presiones Estáticas y Tos (PCF)</div>
+            <div>• <strong>PIM:</strong> &gt;80 excluye • &lt;60 VNI (&lt;40 niños) • &lt;30 (≤20–25 agudo) falla.</div>
+            <div>• <strong>PEM:</strong> &lt;40 cmH₂O = tos ineficaz / riesgo fracaso.</div>
+            <div>• <strong>PCF (&gt;12 a):</strong> ≥270 bajo riesgo • &lt;270 protocolo • ≤160 ineficaz.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Oximetría Nocturna y Destete SGB</div>
+            <div>• <strong>AVNI nocturna:</strong> SpO₂ &lt;88% &gt;5 min o PetCO₂/PtcCO₂ ≥50 mmHg.</div>
+            <div>• <strong>MIE efectivo:</strong> +40 cmH₂O (1–3 s) a −40 cmH₂O (2–3 s), ~5 ciclos.</div>
+            <div>• <strong>Destete SGB:</strong> CV &gt;15 mL/kg y PIM &gt;30 cmH₂O.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: ALGORITMO DE TOS ASISTIDA Y AVNI POR PATOLOGÍA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Algoritmo Clínico Integrado (Torres-Castro / Bach / Egan's)</span>
+            <h2 class="text-lg font-extrabold">Decisión de AS, Tos Manual, MIE, AVNI y Seguridad por Patología</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setEnmPreset('dmd',46,48,150,51,false,false,false)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Caso 1 (DMD 18 a)</button>
+            <button onclick="setEnmPreset('ela_b',48,42,125,49,false,false,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 2 (ELA Bulbar)</button>
+            <button onclick="setEnmPreset('sgb',22,18,130,43,false,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 3 (SGB Agudo)</button>
+            <button onclick="setEnmPreset('ame1',55,32,110,46,false,false,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 4 (AME 1)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Patología neuromuscular:</label>
+                <select id="enmDx" onchange="updateEnmSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="dmd" selected>DMD (Distrofia Muscular de Duchenne)</option>
+                  <option value="ame1">AME tipo 1 (Atrofia Muscular Espinal)</option>
+                  <option value="ela_nb">ELA (sin compromiso bulbar severo)</option>
+                  <option value="ela_b">ELA con disfunción bulbar espástica</option>
+                  <option value="sgb">SGB (Síndrome de Guillain-Barré agudo)</option>
+                  <option value="mg">MG (Crisis Miasténica sin secreciones copiosas)</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>CVF (% predicho):</span><span id="eFvcTxt" class="font-mono text-sky-600">46%</span></div>
+                <input id="eFvc" type="range" min="15" max="100" value="46" oninput="updateEnmSim()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PIM (cmH₂O absoluto):</span><span id="ePimTxt" class="font-mono text-amber-600">48 cmH₂O</span></div>
+                <input id="ePim" type="range" min="12" max="100" value="48" oninput="updateEnmSim()" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PCF (Flujo Pico de Tos):</span><span id="ePcfTxt" class="font-mono text-rose-600">150 L/min</span></div>
+                <input id="ePcf" type="range" min="80" max="380" step="10" value="150" oninput="updateEnmSim()" class="w-full accent-rose-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PaCO₂ (mmHg):</span><span id="eCo2Txt" class="font-mono text-violet-600">51 mmHg</span></div>
+                <input id="eCo2" type="range" min="36" max="66" value="51" oninput="updateEnmSim()" class="w-full accent-violet-600" />
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 space-y-1.5 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="eOsteo" type="checkbox" onchange="updateEnmSim()" class="accent-rose-600" /> Osteoporosis / Tórax inestable</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="eBullas" type="checkbox" onchange="updateEnmSim()" class="accent-rose-600" /> Enfisema bulloso / Neumotórax previo</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="eO2Solo" type="checkbox" onchange="updateEnmSim()" class="accent-rose-600" /> Administrar O₂ por naricera aislado (sin VNI)</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3" id="enmSimOut"></div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: ESPIROMETRÍA SEDENTE VS SUPINA + SUEÑO REM + P(A-a)O2 -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Mecánica Postural, Sueño REM y Gradiente P(A-a)O₂</span>
+            <h2 class="text-lg font-extrabold">Curva Flujo-Volumen (Sedente vs. Supino) e Intercambio Gaseoso</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btnPosSed" onclick="setEnmPos('sed')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">Sedestación</button>
+            <button id="btnPosSup" onclick="setEnmPos('sup')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">Decúbito Supino</button>
+            <button id="btnStateVig" onclick="setEnmState('vig')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">Vigilia</button>
+            <button id="btnStateRem" onclick="setEnmState('rem')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">Sueño REM</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>Fuerza diafragmática residual (%):</span><span id="diafTxt" class="font-mono text-violet-600">40%</span></div>
+                <input id="diafSlider" type="range" min="15" max="100" step="5" value="40" oninput="updatePostureSim()" class="w-full accent-violet-600" />
+              </div>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="chkTapon" type="checkbox" onchange="updatePostureSim()" class="accent-rose-600 w-4 h-4" /> Agregar tapón mucoso / atelectasia (alteración V/Q)</label>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center" id="postureStats"></div>
+            <div id="postureFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 440 185" class="w-full h-auto" id="postureSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y PATOLOGÍAS ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Perfiles Fisiopatológicos de las 5 ENM Clave</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Patología</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Nivel y Evolución</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Músculos y Signo Clave</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Conducta Ventilatoria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">DMD (Duchenne)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Fibra muscular (ligada al X; 1:3.500 varones)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Inspiratorios + espiratorios (&gt;8–10 a), escoliosis, CVF &lt;1 L (8% 5 a)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">AVNI nocturna + pieza bucal diurna + AS / MIE (evita TQT)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">AME (1, 2 y 3)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Motoneurona asta anterior (1:6.000 RN)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Espiratorios/intercostales → paradoja torácica y pectus excavatum (tipo 1)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">AVNI precoz ante respiración paradójica (crecimiento torácico) + MIE</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">ELA</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Motoneurona superior e inferior (hiperreflexia)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Inspiratorios + espiratorios + bulbar (espasticidad faríngea, aspiración)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">VNI prolonga vida; <strong>prohibido marcapasos diafragmático</strong>; TQT solo si bulbar espástica severa</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">SGB (Guillain-Barré)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Nervio periférico (aguda ascendente)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Vía aérea alta + inspiratorios + espiratorios (~30% VM, med. 28 d)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>VNI inicial desaconsejada</strong>; intubar si CV &lt;15 mL/kg / PIM ≤20; destete CV &gt;15 y PIM &gt;30</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">MG (Miastenia Gravis)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Placa neuromuscular (fluctuante; ROT conservados)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Fatiga bulbar y respiratoria; espirometría errática</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>VNI útil como rescate precoz</strong> en crisis sin secreciones copiosas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Bach/Prado / Torres-Castro / Egan's / Hough)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TOS ASISTIDA, AVNI 24H, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Seguimiento, Tos Asistida y AVNI 24 h</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Controles multidisciplinarios:</strong> cada <strong>6–12 meses</strong> en evolución lenta (síntomas, espirometría sedente/supina, GSA, PIM/PEM/SNIP, oximetría) y cada <strong>2–4 meses</strong> en evolución rápida (ELA: añadir PCF y videofluoroscopia para disfagia). Usar máscara oronasal en debilidad peribucal.</li>
+            <li>• <strong>Reclutamiento y tos:</strong> CVF &lt;1.500 mL (&lt;75%) → AS (2–3 veces × 3/día) y RGF (10 ciclos/día). PCF &lt;270 L/min → tos asistida manual (Fowler/sedente, hiperinsuflación + compresión sincronizada). Si falla manual, compromiso bulbar o PCF ≤160 L/min → <strong>MIE +40/−40 cmH₂O</strong> (1–3 s / 2–3 s, ~5 ciclos) o modos LIAM hasta 50 cmH₂O.</li>
+            <li>• <strong>Protocolo AVNI (Tzeng y Bach):</strong> BiPAP o volumen (800–1.500 mL); nasal nocturna (lipseal si fuga) + <strong>pieza bucal diurna (sip/kiss trigger)</strong> + MIE c/20 min o si SpO₂ &lt;95% (&lt;90% en crisis), evitando TQT.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena MINSAL (AVNI/AVI) y SOCHINEP</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Programas AVNI/AVI (niños) y AVNIA/AVIA (adultos):</strong> para beneficiarios FONASA con insuficiencia ventilatoria crónica estable. Selección por médico especialista del nivel secundario con registro en <strong>respiratorio.minsal.cl</strong> para transferir equipamiento e insumos domiciliarios.</li>
+            <li>• <strong>Red articulada y Visitas Domiciliarias Integrales:</strong> coordinación entre APS, SAMU y nivel secundario, garantizando un mínimo de <strong>2 visitas domiciliarias anuales</strong> en APS más controles secundarios y apoyo kinésico ante exacerbaciones.</li>
+            <li>• <strong>Estándares pediátricos (SOCHINEP 2016/2018):</strong> norman tos asistida manual, RGF, precauciones de TEF y evaluación objetiva de PIM/PEM/SNIP.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">O₂ Aislado y Alarma Aguda</strong>PROHIBIDO O₂ aislado en desaturación hipercápnica (narcosis CO₂ y paro). Alarma: ortopnea, flexores cuello débiles, FR &gt;35, paradoja abdominal, CV &lt;15–20 mL/kg, PIM ≤20–25.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Exclusión VNI / AVNI</strong>Paro, inestabilidad hemodinámica, secreciones no aclarables, alteración conciencia, neumotórax no drenado, FiO₂ &gt;40%, ELA bulbar espástica severa y SGB agudo progresivo.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">MIE y Tos Manual</strong>MIE prohibido en enfisema bulloso y barotrauma previo (neumotórax/neumomediastino). Compresión costal prohibida en osteoporosis/flail chest; epigástrica prohibida en embarazo, abdomen agudo, AAA, hernia hiatal y postprandial.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">EMR, TEF y ELA</strong>Evitar EMR si hipercapnia, CVF &lt;25% o progresión rápida; TEF prohibida en broncoespasmo/hemoptisis y precaución extrema en fatiga muscular; marcapasos diafragmático contraindicado en ELA.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia neuromusculoesquelética, cifoescoliosis/pectus excavatum, falla de bomba restrictiva hipodinámica (↓PIM/PEM/CVF), tos ineficaz, disfunción bulbar, hipercapnia y cor pulmonale.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación grave a completa para marcha, transferencias, sedestación, alimentación segura (disfagia/fatiga), intensidad del habla y autocuidado de la higiene bronquial.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción escolar, laboral y social por dependencia ventilatoria y de cuidadores, revertida mediante sillas motorizadas con AVNI portátil/pieza bucal y Programa AVNI-AVI MINSAL.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.7 ENM (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.7", "topicTitle": "Enfermedades neuromusculares (ENM) en el sistema respiratorio", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Falla de Bomba", "sub": "PIM <60 • PEM <40", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Lesión Neuromuscular y Falla de Bomba Ventilatoria", "bullets": ["Pulmón inicialmente sano con falla en cualquier eslabón motor: motoneurona superior/inferior (ELA [Esclerosis Lateral Amiotrófica]), asta anterior (AME [Atrofia Muscular Espinal], 1:6.000), nervio periférico (SGB [Síndrome de Guillain-Barré]), placa neuromuscular (MG [Miastenia Gravis]) o fibra muscular (DMD [Distrofia Muscular de Duchenne], 1:3.500 varones).", "La PIM (Presión Inspiratoria Máxima, maniobra de Müller desde VR) y la PEM (Presión Espiratoria Máxima, Valsalva desde CPT) junto con la SNIP son más sensibles y caen antes que la CVF (se requiere ~75% de caída de PIM para reducir significativamente la CVF).", "Umbrales clave: PIM >80 cmH₂O excluye debilidad relevante; PIM <60 cmH₂O (<40 pediatría) indica VNI nocturna; PIM <30 cmH₂O (≤20–25 en falla aguda) o PEM <40 cmH₂O señalan alto riesgo de hipoventilación/fracaso."]}, {"id": "B", "short": "B. Restricción / Sup.", "sub": "↓CVF >25% • Microat.", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Restricción Extrapulmonar, Microatelectasias y Caída Supina", "bullets": ["Incapacidad para alcanzar la CPT y pérdida de suspiros fisiológicos generan microatelectasias difusas, rigidez parietal y cifoescoliosis progresiva (DMD), reduciendo secundariamente la distensibilidad toracopulmonar.", "Patrón restrictivo (CPT y CVF <80%, VEF₁/CVF normal/alta). Si predomina debilidad espiratoria cae el VRE y sube el VR (VR/CPT alto SIN atrapamiento aéreo). Curva flujo-volumen sin peak definido, final abrupto y caída marcada en decúbito supino (>7% debilidad diafragmática; >25% a 30–50% debilidad profunda e hipoxemia nocturna).", "La fatiga diafragmática aguda progresa de respiración rápida-superficial hacia respiración alternante y paradoja abdominal (depresión torácica con expansión abdominal en AME tipo 1)."]}, {"id": "C", "short": "C. Tos / Sueño REM", "sub": "PCF ≤160 • P(A-a) N", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Disfunción Tusígena e Hipoventilación Alveolar Nocturna", "bullets": ["Deterioro de las 3 fases de la tos (inspiratoria → compresiva/glótica → expulsiva): PCF (Flujo Pico de Tos) <270 L/min = riesgo ante infecciones; ≤160 L/min = tos ineficaz con retención de secreciones, atelectasias y neumonías recurrentes. Si PCF ≈ PEF sugiere disfunción bulbar grave.", "Debut silente durante el sueño REM (atonía fisiológica de accesorios e intercostales, quedando dependiente del diafragma débil) + SAOS por pérdida de tono faríngeo. Pacientes no deambulantes suelen NO referir disnea (pesquisar ortopnea, cefalea matutina, pesadillas y somnolencia).", "Gasometría en hipoventilación pura: hipercapnia (PaCO₂ >45–50 mmHg), acidosis respiratoria compensada con bicarbonato alto e hipocloremia y P(A-a)O₂ normal (se eleva si hay atelectasia o aspiración) → riesgo de HTP y cor pulmonale."]}, {"id": "D", "short": "D. Algoritmo KTR", "sub": "AS • Manual • MIE ±40", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Reclutamiento de Volumen y Protocolo Escalonado de Tos", "bullets": ["Reclutamiento diario si CVF <1.500 mL o <75%: AS (Estancamiento de Aire / Air Stacking con bolsa Ambu o ventilador volumétrico 700–1.500 mL, 2–3 veces × 3/día; requiere indemnidad bulbar/glótica) y RGF (Respiración Glosofaríngea, 10 ciclos/día).", "Algoritmo Torres-Castro et al.: PCF ≥270 L/min → control c/3 m; PCF >160–270 L/min (con CV ≤80%) o ≤160 L/min → tos asistida manual (hiperinsuflación + compresión toracoabdominal sincronizada; en DMD eleva PCF de 171 → 225 → 292–302 L/min).", "MIE (Insuflador-Exsuflador Mecánico) si falla manual, compromiso bulbar o CV <1.500 mL (<50%): presiones +40 cmH₂O (1–3 s) a −40 cmH₂O (2–3 s), ~5 ciclos (en UCI elevó éxito de extubación de 17% a 48% y redujo VM de 18 a 12 días)."]}, {"id": "E", "short": "E. AVNI y MINSAL", "sub": "Pieza bucal • No O₂ solo", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Soporte AVNI (Nocturno / 24 h) y Red Chilena MINSAL", "bullets": ["Inicio AVNI: síntomas de hipoventilación, CVF <50%, PIM <60 (<40 niños), PCF <150, PaCO₂ ≥50 mmHg, EB >4 mEq/L, SpO₂ nocturna <88% >5 min (o PetCO₂/PtcCO₂ ≥50 mmHg), o AME tipo 1 desde la aparición de respiración paradójica.", "Interfases: nasal de noche y pieza bucal (sip/kiss trigger) de día permitiendo AVNI continua 24 h + MIE sin TQT (protocolo Bach/Prado). TQT reservada a ELA bulbar espástica severa; en SGB agudo con CV <15 mL/kg → intubación directa (VNI suele fallar). NUNCA administrar O₂ aislado en desaturación hipercápnica.", "Programas AVNI/AVI y AVNIA/AVIA del MINSAL (FONASA): ingreso por especialista secundario en respiratorio.minsal.cl, equipamiento domiciliario, articulación APS/SAMU y mínimo 2 visitas domiciliarias integrales anuales."]}], "pillars": [{"id": "etio", "label": "1. Topografía y Perfiles (DMD, AME, ELA, SGB, MG)", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Distribución Anatómica y Curso Clínico según Patología Neuromuscular", "items": ["DMD (Distrofia Muscular de Duchenne — 1:3.500 RN varones, ligada al X): debilidad miopática similar de inspiratorios y espiratorios desde 8–10 años (100% compromiso >10 años), escoliosis y requerimiento ventilatorio <20 años. CVF <1 L conlleva sobrevida de 8% a 5 años sin soporte.", "AME (Atrofia Muscular Espinal — 1:6.000 RN, motoneurona asta anterior): debilidad espiratoria e intercostal predominante con diafragma inicialmente preservado → respiración paradójica y pectus excavatum. AME tipo 1 tiene 100% mortalidad <1 año sin AVNI precoz.", "ELA (Esclerosis Lateral Amiotrófica — motoneurona superior e inferior): debilidad inspiratoria, espiratoria y bulbar simultánea con hiperreflexia; espasticidad/distonía faríngea colapsa vía aérea alta. Marcapasos diafragmático contraindicado (↑ mortalidad).", "Cuadros agudos/subagudos: SGB (polineuropatía ascendente; ~30% requiere intubación y VM con mediana de 28 días; VNI inicial desaconsejada) y MG (placa neuromuscular, fatiga fluctuante, reflejos conservados, buena respuesta a VNI precoz en crisis sin secreciones copiosas)."]}, {"id": "mecanica", "label": "2. Mecánica Restrictiva, Supino y Fatiga Muscular", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Volúmenes Pulmonares, Curva Flujo-Volumen y Desbalance Carga-Capacidad", "items": ["Ecuación de movimiento: ΔPresión = (Elastancia × ΔVolumen) + (Resistencia × Flujo). Falla Pmus y la ausencia de suspiros genera microatelectasias + anquilosis costal, aumentando secundariamente la elastancia (↓ distensibilidad).", "Pletismografía: patrón restrictivo (↓CPT, ↓CI, ↓CVF, VEF₁/CVF normal/alta). La debilidad espiratoria reduce VRE y eleva VR → VR/CPT alto NO indica atrapamiento aéreo obstructivo sino incapacidad de vaciamiento.", "Curva flujo-volumen y prueba postural: flujos dependientes del esfuerzo (FIM y FEM) reducidos, sin peak definido y final abrupto. Al pasar a decúbito supino, las vísceras desplazan el diafragma cefálicamente: caída de CVF >7% alerta debilidad diafragmática y >25% (30–50%) indica debilidad profunda e hipoxemia nocturna.", "Debilidad vs. Fatiga (Egan's): debilidad es incapacidad del músculo descansado; fatiga es reversible con reposo ante carga excesiva, progresando de taquipnea superficial (↑VD/VT) a respiración alternante y paradoja abdominal."]}, {"id": "tos", "label": "3. Fisiopatología de la Tos (3 Fases) y Disfunción Bulbar", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Deterioro Tusígeno, Umbrales de PCF y Relación PCF / PEF", "items": ["Tres fases de la tos: (1) Inspiratoria (llenado cercano a CPT optimizando longitud-tensión y retracción elástica), (2) Compresiva (cierre glótico + contracción espiratoria) y (3) Expulsiva (apertura glótica súbita con alto flujo lineal).", "Umbrales de PCF (Flujo Pico de Tos, medir desde los 12 años con mascarilla/boquilla, mejor de 3–5 intentos): ≥270 L/min bajo riesgo; <270 L/min riesgo ante infecciones (iniciar protocolo); ≤160 L/min tos ineficaz incapaz de aclarar secreciones.", "Indemnidad bulbar y relación PCF/PEF: normalmente PCF > PEF. Cuando existe disfunción bulbar severa (ELA, AME 1, SGB), falla el cierre glótico y PCF se iguala a PEF; si el PCF asistido sigue <160 L/min pese a CIM >1 L, sospechar colapso hipofaríngeo o estenosis fija.", "Complicaciones de la falla bulbar: disfagia (estudiar con videofluoroscopia), sialorrea, pérdida ponderal y broncoaspiración crónica."]}, {"id": "sueno", "label": "4. Hipoventilación en Sueño REM y Gasometría", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Progresión Silente Nocturna, P(A-a)O₂ Normal y Cor Pulmonale", "items": ["Progresión por hitos de CVF: <60% altera sueño REM → <50–55% riesgo de hipercapnia e inicio de VNI → <40% hipoventilación nocturna continua → <25% hipoventilación diurna → <15–20 mL/kg criterio de VM invasiva en cuadros agudos.", "Por qué inicia en sueño REM: la atonía fisiológica de accesorios e intercostales deja la ventilación a cargo exclusivo del diafragma debilitado, sumado a pérdida de tono faríngeo (SAOS) y apneas/hipopneas centrales.", "Clínica sin disnea: los pacientes no deambulantes rara vez refieren disnea incluso próximos al paro; pesquisar ortopnea, sueño fragmentado, pesadillas, cefalea matutina, somnolencia diurna, fatiga y alteración de memoria/juicio.", "Gasometría: hipercapnia (PaCO₂ >45–50 mmHg), acidosis respiratoria compensada (↑HCO₃⁻, ↓Cl⁻) y P(A-a)O₂ normal en hipoventilación pura (se eleva si hay atelectasia/aspiración). Crónicamente conduce a desensibilización al CO₂, HTP, cor pulmonale y poliglobulia."]}, {"id": "terapia", "label": "5. AS/RGF, Tos Asistida, MIE y AVNI (Protocolo Bach/MINSAL)", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Reclutamiento, Asistencia Mecánica y Ventilación No Invasiva 24 h", "items": ["Hiperinsuflación (si CVF <1.500 mL o <75%): AS (Air Stacking con bolsa Ambu con válvula unidireccional o ventilador volumétrico 700–1.500 mL, 2–3 veces × 3/día) y RGF (Respiración Glosofaríngea, 10 ciclos/día). En DMD, AS sube PCF de 171 → 225 L/min y con compresión manual a 292–302 L/min.", "MIE (Insuflador-Exsuflador Mecánico): +40 cmH₂O (1–3 s, sin pausa) a −40 cmH₂O (2–3 s), ~5 ciclos por máscara, boquilla o TQT. En UCI, 3 sesiones (8 ciclos) elevaron el éxito de extubación de 17% a 48% y redujeron VM (12 vs. 18 d). En ELA bulbar titular desde presiones bajas.", "AVNI y protocolo 24 h (Tzeng y Bach): BiPAP o volumen (800–1.500 mL); máscara/almohadillas nasales nocturnas (lipseal si hay fuga) + pieza bucal diurna (sip/kiss trigger) + MIE si SpO₂ <95% (<90% en crisis), evitando TQT en DMD >30 años y AME 1 >20 años.", "Red MINSAL: programas AVNI/AVI y AVNIA/AVIA (registro en respiratorio.minsal.cl), equipamiento domiciliario, articulación APS/SAMU y mínimo 2 visitas domiciliarias anuales. Controles cada 6–12 m (lenta) o 2–4 m (rápida/ELA)."]}], "traps": [{"myth": "«Si un paciente neuromuscular no refiere disnea ni usa musculatura accesoria, su ventilación es adecuada»", "truth": "Falso. Los pacientes no deambulantes suelen NO experimentar disnea y muestran escaso esfuerzo visible por su debilidad; pueden llegar al paro respiratorio tras síntomas sutiles como cefalea matutina, ortopnea o alteración del juicio."}, {"myth": "«Ante SpO₂ 88% en un paciente con DMD o ELA, la primera medida es dar oxígeno por naricera a 3 L/min»", "truth": "Error grave. El problema cardinal es la hipoventilación alveolar hipercápnica; el O₂ aislado inhibe el estímulo hipóxico, agrava la hipercapnia y precipita paro respiratorio. Conducta: despejar secreciones (MIE/tos asistida) e iniciar VNI."}, {"myth": "«Una relación VR/CPT elevada en pletismografía de un paciente con ENM indica atrapamiento aéreo obstructivo»", "truth": "Falso. Por debilidad espiratoria cae el VRE y sube proporcionalmente el VR por incapacidad de vaciamiento espiratorio activo, SIN existir obstrucción bronquial ni atrapamiento aéreo."}, {"myth": "«Para pesquisa precoz del compromiso respiratorio en ENM basta con medir la CVF en sedestación»", "truth": "Falso. La PIM (y SNIP) cae antes que la CVF (que recién desciende cuando se pierde ~75% de la fuerza), y la CVF debe medirse también en decúbito supino para pesquisar debilidad diafragmática (>7% a >25%)."}, {"myth": "«En un SGB agudo ascendente con CV <15 mL/kg debe intentarse primero VNI prolongada para evitar intubar»", "truth": "Falso. A diferencia de la crisis miasténica (MG) o ENM crónicas, en el SGB agudo la VNI suele fracasar y retrasar peligrosamente la intubación endotraqueal (~30% requiere VM invasiva)."}, {"myth": "«Todo paciente con ENM cuya autonomía ventilatoria baja de 12 horas requiere traqueostomía obligatoria»", "truth": "Falso (Bach/Prado 2018). Pacientes colaboradores con DMD o AME pueden manejarse con AVNI hasta 24 h/día (nasal nocturna + pieza bucal diurna) y MIE, reservando la TQT casi exclusivamente para ELA bulbar espástica severa."}], "discrepancies": [{"title": "1. Punto de corte de caída postural de CVF en decúbito supino (debilidad diafragmática)", "detail": "XI. Fisioterapia establece que >7% ya indica debilidad diafragmática desproporcionada y >25% predice hipoxemia nocturna vs. Egan's (Cap. 33) que destaca caídas de 30–50% (−52% en Tabla 33.3) en debilidad diafragmática profunda.", "rule": "Jerarquía práctica en Chile: >20–25% se considera umbral de debilidad diafragmática relevante y predictor de hipoxemia nocturna, valorando caídas >7% como señal incipiente."}, {"title": "2. Umbral de PCF (Flujo Pico de Tos) para indicar asistencia tusígena", "detail": "Torres-Castro et al., Egan's y 28. VNI definen <160 L/min como tos ineficaz que exige asistencia permanente vs. AARC y protocolo preventivo que fijan <270 L/min como umbral de riesgo ante infecciones.", "rule": "Jerarquía escalonada chilena (Torres-Castro): ≤160 L/min → asistencia regular obligatoria; >160–270 L/min (con CV ≤80%) → ingreso preventivo a protocolo de tos asistida."}, {"title": "3. Rol de la VNI en SGB agudo frente a ENM crónicas (DMD / AME)", "detail": "13. Actualización (Bach/Prado) demuestra que casi ningún paciente colaborador con ENM crónica requiere TQT con AVNI 24 h + MIE vs. Egan's (Cap. 33) que advierte que en SGB agudo la VNI suele fracasar y no previene la intubación.", "rule": "Jerarquía clínica: AVNI 24 h + MIE en ENM crónicas (y rescate en crisis de MG sin secreciones copiosas); intubación oportuna en SGB agudo (CV <15 mL/kg, PIM ≤20 cmH₂O), reservando VNI para el destete."}, {"title": "4. Umbral gasométrico de hipercapnia en falla ventilatoria tipo II", "detail": "Egan's Cap. 45 define falla tipo II con PaCO₂ >45 mmHg vs. resumen Egan's, Hough y 13. Actualización que usan PaCO₂ >50 mmHg (o PetCO₂/PtcCO₂ ≥50 mmHg para iniciar AVNI).", "rule": "Síntesis clínica: >45 mmHg define hipercapnia gasométrica general; ≥50 mmHg (o SpO₂ <88% >5 min) actúa como gatillante operativo clásico de AVNI domiciliaria en ENM."}], "cases": [{"q": "Joven de 18 años con DMD en silla de ruedas desde los 11 años consulta por cefalea matutina, somnolencia diurna y pesadillas, sin disnea. CVF 46% (1.380 mL), PIM −48 cmH₂O, PCF 150 L/min, función bulbar conservada y oximetría nocturna con SpO₂ 86% durante 14 min. ¿Qué trastornos presenta, qué manejo inmediato corresponde y qué error debe evitarse?", "hint": "Cruza CVF (<50%, <1.500 mL), PIM (<60), PCF (≤160), SpO₂ (<88% >5 min) y la regla del O₂ aislado.", "a": "Presenta hipoventilación alveolar nocturna (CVF <50%, PIM <60 cmH₂O, SpO₂ <88% >5 min y síntomas clásicos sin disnea) y tos ineficaz (PCF ≤160 L/min). Corresponde iniciar AVNI nocturna por interfase nasal (ingreso a programa AVNI MINSAL), maniobras diarias de AS (Air Stacking por CVF <1.500 mL) combinadas con tos asistida manual y/o MIE (+40/−40 cmH₂O). Debe EVITARSE el O₂ aislado sin soporte ventilatorio por riesgo de narcosis hipercápnica y paro respiratorio."}, {"q": "Varón de 60 años con ELA de 14 meses de evolución, disfagia moderada, voz débil e incapacidad de cerrar herméticamente labios y glotis: PCF espontáneo 125 L/min, PCF tras AS 140 L/min (similar a su PEF), CVF 48% con caída del 32% en supino. ¿Por qué fracasó el AS y qué conducta ventilatoria y tusígena corresponde?", "hint": "Relaciona PCF ≈ PEF con disfunción bulbar glótica y revisa la titulación de MIE e indicación de TQT en ELA bulbar.", "a": "El AS fracasó por disfunción bulbar (disfagia y PCF ≈ PEF con PCF <160 L/min), que impide cerrar la glotis para retener emboladas y sella mal la boquilla. Indicar VNI nocturna con máscara nasal/oronasal (prolonga sobrevida y alivia ortopnea por caída supina >25%) y ensayar MIE con máscara nasobucal titulando desde presiones bajas; si la espasticidad/distonía faríngea colapsa la vía aérea impidiendo aclarar secreciones, constituye la indicación excepcional de TQT."}, {"q": "Mujer de 34 años con SGB ascendente post-gastroenteritis evoluciona a las 12 h con debilidad de flexores del cuello, voz hipofónica, CV de 14 mL/kg y PIM de −18 cmH₂O, pero con PaCO₂ aún en 43 mmHg. ¿Debe esperarse hipercapnia en la GSA o probar VNI de primera línea?", "hint": "Evalúa CV <15 mL/kg y PIM ≤20 cmH₂O junto a la evidencia de VNI en SGB agudo.", "a": "NO debe esperarse hipercapnia ni intentar VNI para diferir la vía aérea invasiva. En el SGB agudo progresivo, una CV <15 mL/kg y una PIM ≤20 cmH₂O son criterios directos de intubación endotraqueal y VM invasiva; la hipercapnia es un hallazgo tardío y la VNI suele fracasar en SGB agudo por compromiso de vía aérea alta y rápida progresión."}, {"q": "Lactante de 5 meses con AME tipo 1 presenta respiración paradójica (depresión torácica inspiratoria con expansión abdominal) y pectus excavatum incipiente, sin falla respiratoria aguda grave aún. Sus padres preguntan si esperar a que tenga hipercapnia diurna para iniciar ventilación. ¿Qué corresponde?", "hint": "Revisa el criterio de inicio precoz de AVNI en AME tipo 1 y su impacto sobre la anatomía torácica.", "a": "NO debe esperarse a la hipercapnia diurna. En AME tipo 1, la aparición de respiración paradójica ya indica el inicio precoz de AVNI nocturna: además de prevenir la falla ventilatoria (100% mortalidad <1 año sin soporte), las insuflaciones movilizan volúmenes mayores al VT, favoreciendo el crecimiento normal de los pulmones y de la caja torácica y evitando el agravamiento del pectus excavatum."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "En la evaluación secuencial de la función respiratoria de un niño con ENM (Enfermedad Neuromuscular) crónica, ¿cuál parámetro se altera MÁS PRECOZMENTE ante el compromiso inicial de la bomba ventilatoria?", "options": ["La PaCO₂ diurna en reposo.", "La PIM (Presión Inspiratoria Máxima) (y PEM / SNIP), que desciende antes de que caiga la CVF (Capacidad Vital Forzada).", "El gradiente P(A-a)O₂ (Diferencia Alvéolo-Arterial de Oxígeno).", "La DLCO (Capacidad de Difusión de Monóxido de Carbono)."], "correct": 1, "exp": "La PIM (y SNIP/PEM) es el indicador más sensible de debilidad de la bomba respiratoria y desciende mucho antes que la CVF (la CVF recién cae cuando se pierde ~75% de la fuerza)."}, {"q": "Un paciente con ELA (Esclerosis Lateral Amiotrófica) presenta CVF de 2,4 L en sedestación y de 1,7 L (caída de 29%) al repetirla en decúbito supino. ¿Qué traduce este hallazgo?", "options": ["Atrapamiento aéreo por broncoconstricción aguda.", "Debilidad diafragmática desproporcionada con alta probabilidad de hipoventilación e hipoxemia nocturna.", "Falla cardíaca izquierda aguda.", "Error técnico exclusivo por exceso de esfuerzo espiratorio."], "correct": 1, "exp": "Una caída postural de CVF >7% alerta debilidad diafragmática y >25% (30–50% en Egan's) indica debilidad diafragmática profunda e hipoxemia nocturna probable."}, {"q": "¿Cuál es el umbral de PCF (Flujo Pico de Tos) que define una tos INEFICAZ incapaz de movilizar secreciones de la vía aérea en pacientes con ENM?", "options": ["<360 L/min.", "<270 L/min.", "<160 L/min (≤160 L/min).", "<60 L/min."], "correct": 2, "exp": "Valores ≤160 L/min definen tos ineficaz incapaz de depurar secreciones; <270 L/min corresponde al umbral de riesgo para ingresar a protocolo preventivo de tos asistida."}, {"q": "Un paciente con DMD (Distrofia Muscular de Duchenne) tiene CVF de 1.200 mL (42%) y función bulbar indemne. ¿Cuál es el requisito anatómico indispensable para realizar maniobras de AS (Estancamiento de Aire / Air Stacking) con resucitador manual?", "options": ["Tener una traqueostomía con manguito inflado.", "Poseer una adecuada función bulbar que permita el cierre activo de la glotis para retener las emboladas sucesivas de aire.", "Presentar un VEF₁/CVF <0,70.", "Realizar la maniobra con válvula PEEP de 20 cmH₂O."], "correct": 1, "exp": "El Air Stacking exige cerrar activamente la glotis tras cada embolada hasta alcanzar la CIM (Capacidad de Insuflación Máxima), por lo que requiere indemnidad bulbar y cooperación."}, {"q": "En un paciente con ENM y PCF de 110 L/min que no mejora con técnicas manuales se indica MIE (Insuflador-Exsuflador Mecánico). ¿Qué presiones son efectivas y qué antecedente lo CONTRAINDICA?", "options": ["Presiones de +15 a −15 cmH₂O; contraindicado en escoliosis leve.", "Presiones de al menos +40 a −40 cmH₂O (1–3 s / 2–3 s); contraindicado en enfisema bulloso y barotrauma previo (neumotórax/neumomediastino).", "Presiones de +60 a −10 cmH₂O; contraindicado en AME tipo 2.", "Presiones de +20 a 0 cmH₂O; contraindicado en pieza bucal."], "correct": 1, "exp": "Presiones inferiores a ±40 cmH₂O tienen escasa eficacia; el MIE está contraindicado en enfisema bulloso y antecedentes de barotrauma (neumotórax o neumomediastino)."}, {"q": "¿Qué patrón gasométrico caracteriza a la hipoventilación alveolar pura secundaria a una ENM sin atelectasias ni neumonía aspirativa?", "options": ["Hipocapnia con alcalosis respiratoria y P(A-a)O₂ muy elevado.", "Hipercapnia (PaCO₂ aumentada), acidosis respiratoria compensada con bicarbonato elevado y gradiente P(A-a)O₂ normal.", "Hipoxemia refractaria con PaCO₂ <25 mmHg.", "Acidosis metabólica láctica con P(A-a)O₂ >350 mmHg."], "correct": 1, "exp": "En un pulmón sano con falla de bomba, la hipoventilación pura eleva la PaCO₂ (compensada con bicarbonato) manteniendo un gradiente P(A-a)O₂ normal."}, {"q": "¿Cuál situación contraindica específicamente la aplicación de compresión costal lateral durante la tos asistida manual en un paciente neuromuscular?", "options": ["CVF de 1.100 mL.", "Osteoporosis o tórax inestable (flail chest) por alto riesgo de fracturas costales.", "Uso nocturno de BiPAP.", "Presencia de tos productiva matutina."], "correct": 1, "exp": "La compresión costal lateral está contraindicada en osteoporosis y tórax inestable; la compresión epigástrica está contraindicada en vía aérea desprotegida, embarazo, abdomen agudo, aneurisma aórtico y hernia hiatal."}, {"q": "Según las guías de rehabilitación y entrenamiento muscular respiratorio (EMR) en adultos, ¿en qué situación de una ENM debe EVITARSE el entrenamiento específico de los músculos respiratorios?", "options": ["Cuando la PIM es 75 cmH₂O.", "Cuando existe hipercapnia, CVF <25% del predicho o una rápida progresión de la enfermedad.", "Cuando el paciente camina 400 m en TM6M.", "Cuando usa AS (Air Stacking) 3 veces al día."], "correct": 1, "exp": "Debe evitarse el EMR en enfermedades neuromusculares o restrictivas si existe hipercapnia, CVF <25% o rápida progresión."}, {"q": "¿En qué patología neuromuscular aguda está DESACONSEJADA la VNI como medida inicial para evitar la intubación por riesgo de fracaso y retraso en asegurar la vía aérea?", "options": ["Distrofia Muscular de Duchenne estable con hipoventilación nocturna.", "Crisis miasténica leve sin secreciones abundantes.", "SGB (Síndrome de Guillain-Barré) agudo progresivo con compromiso de vía aérea superior y caída rápida de CV (<15 mL/kg).", "AME tipo 2 en control ambulatorio."], "correct": 2, "exp": "En el SGB agudo progresivo la VNI suele fracasar y retrasar peligrosamente la intubación (~30% requiere VM invasiva con mediana de 28 días)."}, {"q": "En Chile, ¿qué programa del Manual Operativo MINSAL entrega ventiladores, insumos estandarizados y visitas domiciliarias integrales (mínimo 2 anuales en APS) a pacientes FONASA con ENM e insuficiencia respiratoria crónica?", "options": ["Programa ERA de espirometría básica únicamente.", "Programas AVNI/AVI (AVNIA/AVIA) de Asistencia Ventilatoria No Invasiva e Invasiva en domicilio.", "Programa de cesación tabáquica comunal.", "Solo hospitalización de urgencia sin contrarreferencia."], "correct": 1, "exp": "Los programas AVNI/AVI y AVNIA/AVIA del MINSAL transfieren equipamiento e insumos mediante registro en respiratorio.minsal.cl y coordinan APS, SAMU y nivel secundario con al menos 2 visitas domiciliarias anuales."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'etio';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (ALGORITMO TOS ASISTIDA Y AVNI POR PATOLOGÍA)
+function setEnmPreset(dx, fvc, pim, pcf, co2, osteo, bullas, o2solo) {
+  document.getElementById('enmDx').value = dx;
+  document.getElementById('eFvc').value = fvc;
+  document.getElementById('ePim').value = pim;
+  document.getElementById('ePcf').value = pcf;
+  document.getElementById('eCo2').value = co2;
+  document.getElementById('eOsteo').checked = osteo;
+  document.getElementById('eBullas').checked = bullas;
+  document.getElementById('eO2Solo').checked = o2solo;
+  updateEnmSim();
+}
+function updateEnmSim() {
+  const dx = document.getElementById('enmDx').value;
+  const fvc = Number(document.getElementById('eFvc').value);
+  const pim = Number(document.getElementById('ePim').value);
+  const pcf = Number(document.getElementById('ePcf').value);
+  const co2 = Number(document.getElementById('eCo2').value);
+  const osteo = document.getElementById('eOsteo').checked;
+  const bullas = document.getElementById('eBullas').checked;
+  const o2solo = document.getElementById('eO2Solo').checked;
+
+  document.getElementById('eFvcTxt').textContent = fvc + '%';
+  document.getElementById('ePimTxt').textContent = pim + ' cmH₂O';
+  document.getElementById('ePcfTxt').textContent = pcf + ' L/min';
+  document.getElementById('eCo2Txt').textContent = co2 + ' mmHg';
+
+  const bulbar = dx === 'ela_b';
+  let asTxt = fvc < 75
+    ? (bulbar ? '⚠ AS (Air Stacking) ineficaz por falla del cierre glótico bulbar.' : '✓ AS (Air Stacking) diario (2–3 veces × 3/día) + RGF (10 ciclos/día) por CVF <75%.')
+    : 'No requerido aún (CVF ≥75%).';
+
+  let tosTxt = '';
+  if (pcf >= 270) tosTxt = '✓ Bajo riesgo en estabilidad (PCF ≥270 L/min): reevaluar cada 3 meses.';
+  else if (pcf > 160) tosTxt = `⚠ Umbral de riesgo (PCF ${pcf} L/min): ingresar a protocolo de tos asistida manual${osteo ? ' (BLOQUEADA compresión costal lateral por osteoporosis)' : ''}.`;
+  else tosTxt = `🚨 Tos INEFICAZ (PCF ${pcf} ≤160 L/min): ${bullas ? '🚫 MIE BLOQUEADO por enfisema bulloso / barotrauma previo' : (bulbar ? 'Ensayar MIE titulando desde presiones bajas por riesgo de colapso faríngeo bulbar; evaluar TQT si falla.' : 'Indicar MIE (+40/−40 cmH₂O, ~5 ciclos) + tos asistida manual' + (osteo ? ' SIN compresión costal lateral' : '') + '.')}`;
+
+  let ventTxt = '';
+  let ventCls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  if (dx === 'sgb' && (fvc <= 30 || pim <= 22)) {
+    ventCls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    ventTxt = '🚨 <strong>INTUBACIÓN Y VM INVASIVA DIRECTA (SGB agudo):</strong> CV crítica / PIM ≤20–25 cmH₂O. NO esperar hipercapnia ni retrasar con VNI (suele fracasar en SGB agudo). Destete futuro con CV >15 mL/kg y PIM >30 cmH₂O.';
+  } else if (dx === 'ame1') {
+    ventCls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    ventTxt = '<strong>✓ AVNI precoz obligatoria (AME tipo 1):</strong> iniciar desde la aparición de respiración paradójica (sin esperar hipercapnia diurna) para permitir crecimiento pulmonar/torácico y evitar pectus excavatum.';
+  } else if (dx === 'mg' && (fvc < 50 || pim < 40 || co2 > 45)) {
+    ventCls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+    ventTxt = '<strong>✓ VNI de rescate precoz (Crisis Miasténica):</strong> eficaz para evitar intubación en MG cuando no hay exceso de secreciones ni falla de vía aérea.';
+  } else if (fvc < 50 || pim < 60 || co2 >= 50) {
+    ventCls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    ventTxt = bulbar
+      ? '<strong>⚠ AVNI nocturna (máscara nasal/oronasal):</strong> prolonga sobrevida en ELA; si la espasticidad bulbar impide limpiar secreciones o colapsa la vía aérea con MIE, considerar TQT.'
+      : '<strong>✓ AVNI nocturna indicada (Programa AVNI/AVNIA MINSAL):</strong> BiPAP o volumen (800–1.500 mL) nasal nocturna → evolucionar a pieza bucal diurna (hasta 24 h/día) evitando TQT.';
+  } else {
+    ventTxt = '✓ Sin indicación inmediata de AVNI: mantener control periódico (6–12 m lenta; 2–4 m ELA) con PIM/SNIP, CVF supina y oximetría nocturna.';
+  }
+
+  let alerts = [];
+  if (o2solo && (co2 >= 45 || fvc < 50)) alerts.push('🚨 <strong>ERROR GRAVE — OXIGENOTERAPIA AISLADA:</strong> administrar O₂ por naricera sin VNI ni despeje de secreciones inhibe el estímulo hipóxico, empeora la hipercapnia y puede desencadenar paro respiratorio.');
+  if (co2 >= 45 || fvc < 25 || dx === 'ela_nb' || dx === 'ela_b') alerts.push('⚠ <strong>EMR (Entrenamiento Muscular Respiratorio):</strong> EVITAR por presencia de hipercapnia, CVF <25% o enfermedad rápidamente progresiva.');
+  if (dx === 'ela_nb' || dx === 'ela_b') alerts.push('🚫 <strong>Marcapasos diafragmático contraindicado en ELA</strong> (la evidencia demuestra aumento de mortalidad).');
+
+  document.getElementById('enmSimOut').innerHTML = `
+    <div class="p-4 rounded-2xl border-2 text-xs sm:text-sm space-y-2 ${ventCls}">
+      <div>${ventTxt}</div>
+      <div><strong>Reclutamiento (CVF &lt;75%):</strong> ${asTxt}</div>
+      <div><strong>Protocolo de Tos (PCF):</strong> ${tosTxt}</div>
+    </div>
+    ${alerts.length ? `<div class="p-3.5 rounded-2xl bg-rose-100/85 dark:bg-rose-950/60 border-2 border-rose-300 dark:border-rose-800 text-xs space-y-1.5">${alerts.map(a => `<div>${a}</div>`).join('')}</div>` : ''}
+  `;
+}
+
+// TAB 2: SIMULADOR 2 (POSTURA SUPINA, SUEÑO REM Y P(A-a)O2)
+let enmPos = 'sup';
+let enmState = 'rem';
+function setEnmPos(p) { enmPos = p; updatePostureSim(); }
+function setEnmState(s) { enmState = s; updatePostureSim(); }
+function updatePostureSim() {
+  document.getElementById('btnPosSed').className = enmPos === 'sed' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  document.getElementById('btnPosSup').className = enmPos === 'sup' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-rose-600 text-white border-rose-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  document.getElementById('btnStateVig').className = enmState === 'vig' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  document.getElementById('btnStateRem').className = enmState === 'rem' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+
+  const diaf = Number(document.getElementById('diafSlider').value);
+  const tapon = document.getElementById('chkTapon').checked;
+  document.getElementById('diafTxt').textContent = diaf + '%';
+
+  // CVF sedente y caída postural supina
+  const fvcSed = Math.min(100, Math.round(25 + diaf * 0.75));
+  const dropPct = Math.round((100 - diaf) * 0.48); // hasta ~40% caída en debilidad severa
+  const fvcAct = enmPos === 'sup' ? Math.max(15, Math.round(fvcSed * (1 - dropPct / 100))) : fvcSed;
+
+  // PaCO2, SpO2 y P(A-a)O2
+  let paco2 = 40;
+  if (fvcAct < 60) paco2 += Math.round((60 - fvcAct) * 0.45);
+  if (enmState === 'rem') paco2 += Math.round((100 - diaf) * 0.16);
+  const paO2Alv = Math.max(40, 150 - paco2 / 0.8);
+  const grad = tapon ? 34 : 12; // Normal en hipoventilación pura; sube con tapón/atelectasia
+  const pao2 = Math.max(38, Math.round(paO2Alv - grad));
+  const spo2 = Math.min(99, Math.max(74, Math.round(100 - Math.max(0, (92 - pao2) * 0.42))));
+
+  document.getElementById('postureStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">CVF (${enmPos === 'sup' ? 'Supino' : 'Sedente'})</div><div class="text-base font-black font-mono ${fvcAct < 50 ? 'text-rose-600' : 'text-sky-600'}">${fvcAct}% ${enmPos === 'sup' ? '(−' + dropPct + '%)' : ''}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaCO₂ / SpO₂</div><div class="text-base font-black font-mono ${paco2 >= 50 ? 'text-rose-600' : 'text-emerald-600'}">${paco2} / ${spo2}%</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 col-span-2"><div class="text-[10px] font-bold text-slate-500">Gradiente P(A-a)O₂</div><div class="text-sm font-black font-mono ${tapon ? 'text-rose-600' : 'text-emerald-600'}">${grad} mmHg — ${tapon ? 'ELEVADO (Atelectasia / V/Q)' : 'NORMAL (Hipoventilación Pura)'}</div></div>
+  `;
+
+  // Curva Flujo-Volumen restrictiva (estrechada, sin peak afilado, final abrupto)
+  const wSed = Math.round(80 + (fvcSed / 100) * 240);
+  const hSed = Math.round(25 + (diaf / 100) * 70);
+  const wAct = Math.round(65 + (fvcAct / 100) * 240);
+  const hAct = Math.round(20 + (fvcAct / 100) * 70);
+  const x0 = 365; // VR a la derecha
+  const col = enmPos === 'sup' && dropPct > 25 ? '#e11d48' : '#7c3aed';
+
+  document.getElementById('postureSvg').innerHTML = `
+    <line x1="45" y1="115" x2="395" y2="115" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="45" y1="18" x2="45" y2="165" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Normal punteada -->
+    <path d="M75 115 L112 24 Q225 60 365 115 Q220 162 75 115" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <!-- Sedente -->
+    <path d="M${x0 - wSed} 115 Q${x0 - wSed * 0.72} ${115 - hSed} ${x0 - wSed * 0.25} ${115 - hSed * 0.65} L${x0} 115 Q${x0 - wSed * 0.5} ${115 + hSed * 0.55} ${x0 - wSed} 115" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3"/>
+    <!-- Actual (Supino o Sedente) -->
+    <path d="M${x0 - wAct} 115 Q${x0 - wAct * 0.72} ${115 - hAct} ${x0 - wAct * 0.22} ${115 - hAct * 0.65} L${x0} 115 Q${x0 - wAct * 0.5} ${115 + hAct * 0.55} ${x0 - wAct} 115" fill="none" stroke="${col}" stroke-width="3.4"/>
+    <text x="390" y="28" text-anchor="end" font-size="9.5" font-weight="800" fill="${col}">— Curva actual (${enmPos === 'sup' ? 'Supino' : 'Sedente'} • CVF ${fvcAct}%)</text>
+    <text x="390" y="42" text-anchor="end" font-size="9" font-weight="700" fill="#0284c7">-- Sedente (CVF ${fvcSed}%)</text>
+    <text x="75" y="176" font-size="9" fill="#64748b">CPT ↓ (Restrictiva)</text>
+    <text x="365" y="176" text-anchor="end" font-size="9" fill="#64748b">VR ↑ (Debilidad espiratoria)</text>
+  `;
+
+  let cls = paco2 >= 50 || spo2 < 88 ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' : 'bg-sky-50 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800';
+  let fb = '';
+  if (enmPos === 'sup' && dropPct > 25) fb += `<strong>⚠ Caída postural severa (−${dropPct}% &gt;25%):</strong> confirma debilidad diafragmática profunda (vísceras empujan el diafragma) e hipoxemia nocturna probable. `;
+  if (enmState === 'rem' && spo2 < 88) fb += `<strong>🚨 Desaturación en sueño REM (SpO₂ ${spo2}% &lt;88%, PaCO₂ ${paco2} mmHg):</strong> atonía fisiológica de accesorios/intercostales desencadena hipoventilación → indica AVNI nocturna. `;
+  if (!fb) fb = `Curva restrictiva sin peak afilado y final abrupto. ${tapon ? 'El tapón mucoso agrega desequilibrio V/Q elevando P(A-a)O₂.' : 'En hipoventilación pura el pulmón está sano y P(A-a)O₂ permanece normal.'}`;
+  const box = document.getElementById('postureFb');
+  box.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${cls}`;
+  box.innerHTML = fb;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.7 ENM</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateEnmSim();
+updatePostureSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

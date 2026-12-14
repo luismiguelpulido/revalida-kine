@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.8 Atelectasia — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.8</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky • West • Hough • Postiaux • Cristancho • Cruz Mena • SOCHINEP)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Atelectasia: etiopatogenia, fisiopatología y clínica</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Disminución del volumen pulmonar o colapso alveolar sin reemplazo por sólido ni líquido por ruptura del equilibrio entre la retracción elástica pulmonar y la pared torácica (obstructiva/reabsorción, pasiva/compresiva, adhesiva o cicatrizal). Reduce la distensibilidad y la CRF, produce shunt intrapulmonar derecha-izquierda con hipoxemia refractaria y exige estrategias diferenciadas según el mecanismo.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Incidencia Clínica</div>
+          <div class="text-lg font-black mt-0.5">90% Anest. • 40–70% Cir.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">85% ENM • 74% lesión medular • ~24% muertes ≤6 d postop.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Colapso: Aire vs. O₂ 100%</div>
+          <div class="text-lg font-black mt-0.5">18–24 h vs. 3–5 min (60×)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Gradiente ~60 mmHg • FiO₂ &gt;0,50 lava la férula de N₂</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Caída Postoperatoria (24–48 h)</div>
+          <div class="text-lg font-black mt-0.5">CRF ↓34–75% • CV ↓40–55%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PaO₂ ↓10–20% • recuperación 7–14 d • suspiros c/5–10 min</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Volumen de Cierre (VC/CC)</div>
+          <div class="text-lg font-black mt-0.5">~60% niño vs. ~30% adulto</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Poros de Kohn / Lambert inmaduros en &lt;3–4 años</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Umbrales EI, EDIC y CPAP</div>
+          <div class="text-lg font-black mt-0.5">EI: CV &gt;10 • CPAP 8–10</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">EDIC supralateral (apnea 3–5 s) • CPAP pierde CRF en 10 min</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">FBC y Control Pediátrico</div>
+          <div class="text-lg font-black mt-0.5">FBC ~70% éxito • Rx 4 sem</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">30% de cuerpos extraños radiolúcidos tienen Rx insp. normal</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫧 Biofísica, Mecanismos y Flujo</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Posicionamiento EDIC/ELTGOL/VM • Lavado N₂ y CRF)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y 4 Tipos</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Evaluación, Reexpansión, SOCHINEP, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: BIOFÍSICA, MECANISMOS Y FLUJO ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Fisiopatológica y Clínica de la Atelectasia (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la ruptura biofísica hasta el seguimiento en espejo</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Integrales de la Atelectasia</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Laplace • 4 Mecanismos/N₂ • Postoperatorio/Niño • Semiología/Rx • Reexpansión)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: FÓRMULAS BIOFÍSICAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones Biofísicas y Parámetros de Referencia</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Ley de Laplace</div>
+            <div class="font-mono text-sm">P = 2T / r</div>
+            <div>• Agua pura: T ≈ <strong>72 dinas/cm</strong>; surfactante reduce T al caer r.</div>
+            <div>• Déficit surfactante → colapso de alvéolos pequeños hacia grandes.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Presión Transpulmonar y Cierre</div>
+            <div class="font-mono text-sm">Ptp = Palv − Ppl</div>
+            <div>• Si CRF &lt; CC o Ppl ↑ (derrame/neumotórax) → colapso vías &lt;1 mm.</div>
+            <div>• CC adulto joven ~<strong>30%</strong> CPT • Lactante ~<strong>60%</strong> CPT.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Gradiente de Reabsorción (N₂)</div>
+            <div class="font-mono">ΣPalv (760) − ΣPv (700) ≈ 60 mmHg</div>
+            <div>• Aire (PAN₂ 573 mmHg): <strong>18–24 h</strong>.</div>
+            <div>• O₂ 100% (sin férula N₂): <strong>3–5 min</strong> (60× más rápido).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: POSICIONAMIENTO PULMONAR (EDIC vs ELTGOL vs VM vs V/Q) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Regla Posicional y Seguridad en Decúbito Lateral</span>
+            <h2 class="text-lg font-extrabold">Posicionamiento en EDIC vs. ELTGOL vs. VM vs. Preservación V/Q</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="posModeBtns"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold">Pulmón afectado (atelectasia):</span>
+                <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-700">
+                  <button id="btnSideDer" onclick="setPosSide('der')" class="px-2.5 py-1 rounded-lg font-bold">Derecho</button>
+                  <button id="btnSideIzq" onclick="setPosSide('izq')" class="px-2.5 py-1 rounded-lg font-bold">Izquierdo</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-bold">Edad del paciente:</span>
+                <div class="inline-flex rounded-xl bg-white dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-700">
+                  <button id="btnAgePed" onclick="setPosAge('lt8')" class="px-2.5 py-1 rounded-lg font-bold">&lt;8 años</button>
+                  <button id="btnAgeAd" onclick="setPosAge('ge12')" class="px-2.5 py-1 rounded-lg font-bold">≥12 / Adulto</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 space-y-1.5 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="posNeumonec" type="checkbox" onchange="updatePosSim()" class="accent-rose-600" /> Postoperatorio de neumonectomía</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="posNeumo" type="checkbox" onchange="updatePosSim()" class="accent-rose-600" /> Neumotórax no tratado / no drenado</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="posDolor" type="checkbox" onchange="updatePosSim()" class="accent-amber-600" /> Dolor pleural intenso / Fatiga inspiratoria</label>
+            </div>
+            <div id="posFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 440 185" class="w-full h-auto" id="posSvg"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: CINÉTICA DE LAVADO DE N2 Y PÉRDIDA DE CRF POSTOPERATORIA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Cinética de Reabsorción (N₂) y CRF vs. CC Postoperatoria</span>
+            <h2 class="text-lg font-extrabold">Efecto de FiO₂, Dolor/Supino, Espirometría Incentivada y CPAP Continua</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setAtelPreset(21,false,1,false,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Sano (Aire)</button>
+            <button onclick="setAtelPreset(100,true,6,false,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 3 (FiO₂ 1,0 + Oclusión)</button>
+            <button onclick="setAtelPreset(40,false,8,true,false,false)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Analgesia + Movil./EI</button>
+            <button onclick="setAtelPreset(40,false,8,false,true,true)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Suspender CPAP (10 min)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>FiO₂ administrada (%):</span><span id="atFio2Txt" class="font-mono text-rose-600">40%</span></div>
+                <input id="atFio2" type="range" min="21" max="100" value="40" oninput="updateAtelSim()" class="w-full accent-rose-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Dolor incisional / Decúbito supino (0–10):</span><span id="atPainTxt" class="font-mono text-amber-600">7 / 10</span></div>
+                <input id="atPain" type="range" min="0" max="10" value="7" oninput="updateAtelSim()" class="w-full accent-amber-600" />
+              </div>
+              <div class="space-y-1.5 pt-1 font-bold">
+                <label class="flex items-center gap-2 cursor-pointer"><input id="atPlug" type="checkbox" onchange="updateAtelSim()" class="accent-rose-600" /> Tapón mucoso / Intubación selectiva (Oclusión)</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input id="atEi" type="checkbox" onchange="updateAtelSim()" class="accent-emerald-600" /> Analgesia + Cabecera 30–45° + Movilización / EI</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input id="atCpap" type="checkbox" onchange="updateAtelSim()" class="accent-sky-600" /> CPAP continua (8–10 cmH₂O)</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input id="atCpapOff" type="checkbox" onchange="updateAtelSim()" class="accent-amber-600" /> Interrumpir CPAP (&gt;10 min)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Tiempo al colapso</div><div id="outAtTime" class="text-sm font-black font-mono text-rose-600 mt-0.5">40 min</div></div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">CRF (% basal)</div><div id="outAtFrc" class="text-sm font-black font-mono mt-0.5">64%</div></div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Shunt est.</div><div id="outAtShunt" class="text-sm font-black font-mono mt-0.5">18%</div></div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">SpO₂ est.</div><div id="outAtSpo2" class="text-sm font-black font-mono mt-0.5">90%</div></div>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 430 110" class="w-full h-auto" id="frcBarSvg"></svg>
+            </div>
+            <div id="atelFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y 4 TIPOS ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Los 4 Tipos Fisiopatológicos de Atelectasia</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Característica</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Obstructiva / Reabsorción</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Pasiva / Compresiva</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Adhesiva / Retracción</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cicatrizal / Contracción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mecanismo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Oclusión bronquial (moco, CE, TET) o lavado N₂ (FiO₂ &gt;0,50)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↑ Ppl por neumotórax, derrame, ascitis o masa</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Déficit/inactivación de <strong>surfactante</strong> (↑T en Laplace)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Fibrosis parenquimatosa irreversible (TBC/fibrosis)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Bronquio y Broncograma</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Ocluido; SIN broncograma aéreo</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Permeable; broncograma posible en pulmón retraído</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Permeable; broncograma frecuente (ej. SDR neonatal)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Permeable o distorsionado por fibrosis</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Semiología y Tiempo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Murmullo y VV abolidos • <strong>18–24 h (aire) / 3–5 min (O₂ 100%)</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Respiración bronquial (o abolición por líquido/aire interpuesto)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Murmullo ↓ + crepitaciones finas teleinspiratorias</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Crónica (semanas/años); soplo tubario si contacta tráquea</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Rol KTR</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Primera línea:</strong> desobstrucción + reexpansión (EDIC/PEP)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>No responde sola:</strong> drenar pleura primero, luego expandir</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PEEP / CPAP / reclutamiento alveolar + surfactante</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Irreversible; manejo de secreciones si hay bronquiectasias</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Diagnóstico Diferencial Radiológico y Semiológico Crítico</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Signo</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Atelectasia Masiva</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Derrame Pleural Masivo</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Condensación Neumónica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Volumen y Mediastino</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ Volumen • <strong>Desviación HOMOLATERAL</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↑ Volumen • <strong>Desviación CONTRALATERAL</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Conservado / leve ↑ • Mediastino central</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Rx y Ecografía</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Sin broncograma (obstructiva), hemidiafragma alto, 1 proyección</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Curva Damoiseaux, Hoover unilateral, líquido en ecografía</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Broncograma aéreo frecuente, visible en AP y lateral</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (West / Egan's / Hough / Cruz Mena / Postiaux)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EVALUACIÓN, REEXPANSIÓN, SOCHINEP, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Protocolo de Reexpansión (Espontánea y UCI)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Postoperatorio base:</strong> analgesia previa + cabecera <strong>30–45°</strong> + sedestación/deambulación día 1. <strong>EI volumétrica</strong> si CV &gt;10 mL/kg (meta 15 mL/kg, pausa ≥3 s, 5–10×/h). Si CV &lt;10 mL/kg → IPPB (~15 min) o <strong>CPAP continuo (8–10 cmH₂O)</strong> (la CRF cae a los 10 min de suspenderla).</li>
+            <li>• <strong>EDIC y desobstrucción:</strong> EDIC en <strong>supralateral</strong> (apnea 3–5 s, hasta 30 min) para atelectasia localizada (&gt;3–4 años y adultos); continuar hasta desaparición de crujidos teleinspiratorios de alta frecuencia (espejo). Complementar con ELPr 35° (&lt;8–12 a), ELTGOL infralateral, DA, bloqueos o PEP (10–20 cmH₂O).</li>
+            <li>• <strong>UCI / VM y FBC:</strong> pulmón afectado arriba + reclutamiento (PIM × TI: CPAP 40–45 cmH₂O × 30–40 s) + PEEP suficiente + hiperinsuflación manual (3–5 min). En lobar/masiva por tapón mucoso, <strong>FBC</strong> reexpande ~<strong>70%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Guías Chilenas (SOCHINEP y Red IRA/ERA/GES)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Consenso Chileno SOCHINEP (2018):</strong> estandariza ELPr, ELTGOL, DA, CAR, bloqueos y TEF; en bronquiolitis aguda sin hipersecreción o Wang 9–12 sin soporte ventilatorio NO está indicada la KTR rutinaria.</li>
+            <li>• <strong>Seguimiento radiológico pediátrico:</strong> control radiológico precoz ante mala respuesta o atelectasia lobar en neumonía, <strong>control sistemático a las 4 semanas</strong> en toda atelectasia y <strong>FBC rígida de urgencia</strong> ante sospecha de cuerpo extraño con atelectasia masiva.</li>
+            <li>• <strong>Enmarque MINSAL:</strong> gestionada dentro de los programas IRA/ERA y guía AUGE/GES de SDR neonatal (CPAP precoz y ventilación gentil).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Urgencia / UCI / EMH</strong>Atelectasia masiva con desviación mediastínica, SatO₂ &lt;90%, cuerpo extraño (batería/espiga → FBC rígida inmediata), altas dosis de vasopresores, isquemia/arritmia o HTEC. Evitar KTR agresiva en EMH grave las primeras 36 h.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">EDIC (Decúbito Lateral)</strong>Contraindicación ABSOLUTA en <strong>postoperatorio de neumonectomía</strong> (torsión vascular) y neumotórax no tratado; también evitar en fatiga inspiratoria, dolor pleural intenso o inestabilidad hemodinámica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Presión Positiva (PEP/CPAP)</strong>Prohibido en <strong>neumotórax no drenado</strong> (riesgo a tensión), hipovolemia/inestabilidad hemodinámica o PIC elevada. PEP &gt;30–40 cmH₂O arriesga barotrauma/hemorragia.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Fajas, Bloqueos y EI</strong>PROHIBIDAS fajas/vendajes circulares torácicos (precipitan atelectasia/neumonía). Bloqueos prohibidos en RN extremo bajo peso, fracturas, trombocitopenia y osteoporosis. EI ineficaz si CV &lt;10 mL/kg.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Colapso alveolar segmentario/lobar/total, caída de CRF, CV y distensibilidad, ↑ trabajo respiratorio, ↑ RVP, shunt intrapulmonar con hipoxemia refractaria y riesgo de sobreinfección.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-sky-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación de la movilidad en cama, transferencias y deambulación precoz por hipoxemia, disnea y dolor incisional, más dificultad para toser eficazmente y expandir profundamente.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Prolongación de estadía hospitalaria y en UCI, retraso en el destete de la VM y demora en la reincorporación laboral, escolar y de AVD.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.8 Atelectasia (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.8", "topicTitle": "Atelectasia: etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Ruptura Equil.", "sub": "N₂ • Laplace • CRF<CC", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Disrupción de Fuerzas y 4 Mecanismos de Colapso", "bullets": ["Obstructiva / Reabsorción: oclusión bronquial (tapón mucoso, cuerpo extraño, TET selectivo) o FiO₂ >0,50 (lavado de N₂). Con aire ambiente tarda 18–24 h (férula de N₂ = 573 mmHg; gradiente ~60 mmHg); con O₂ 100% tarda 3–5 min (60× más rápido).", "Pasiva / Compresiva: neumotórax, derrame pleural, ascitis, obesidad o masa elevan Ppl (Presión Intrapleural), reduciendo la presión transpulmonar (Ptp = Palv − Ppl).", "Adhesiva (déficit de surfactante → ↑ tensión superficial T en Ley de Laplace P = 2T/r; SDR neonatal, SDRA, monotonía postoperatoria sin suspiros cada 5–10 min) y Cicatrizal (fibrosis/TBC). Postoperatorio: CRF cae 34–75% quedando bajo la CC (Capacidad de Cierre)."]}, {"id": "B", "short": "B. Colapso y Shunt", "sub": "↓C • ↑RVP • Hipoxemia", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Consecuencias Mecánicas, Histéresis y Shunt Intrapulmonar", "bullets": ["El colapso alveolar reduce drásticamente la distensibilidad pulmonar y exige presiones de reapertura mucho mayores que las de mantenimiento (histéresis pulmonar).", "Las unidades colapsadas pero perfundidas generan un cortocircuito (shunt) intrapulmonar derecha-izquierda con hipoxemia refractaria al oxígeno y sin retención inicial de CO₂ (PaCO₂ solo sube si hay fatiga o hipoventilación asociada).", "La pérdida de volumen comprime vasos extraalveolares elevando la RVP (Resistencia Vascular Pulmonar) y predispone a retención de secreciones y sobreinfección bacteriana."]}, {"id": "C", "short": "C. Diagnóstico", "sub": "Vía ocl./perm. • Rx/Eco", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Semiología Diferenciada e Imagenología Multimodal", "bullets": ["Semiología según permeabilidad bronquial (Hough): vía aérea ocluida → murmullo y vibraciones vocales disminuidos/abolidos; vía aérea permeable → respiración bronquial, broncofonía y crepitaciones finas teleinspiratorias de reapertura. La matidez a la percusión tiene baja sensibilidad (Cruz Mena).", "Radiografía (AP y lateral): opacidad homogénea SIN broncograma aéreo (si es obstructiva) + signos de pérdida de volumen hacia el foco (desviación homolateral de tráquea, mediastino, hilio y cisuras, ascenso hemidiafragmático, estrechamiento intercostal y «columna desnuda» izquierda). En niños suele verse mejor en una sola proyección.", "Ecografía torácica portátil diferencia rápidamente atelectasia de derrame pleural en hemitórax opaco; TAC detecta colapsos ocultos y FBC (Fibrobroncoscopía) confirma/extrae tapones o cuerpo extraño."]}, {"id": "D", "short": "D. Reexpansión", "sub": "EDIC • EI • CPAP/VM", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Selección Terapéutica según Mecanismo y Contexto", "bullets": ["Pasiva/compresiva: drenar espacio pleural primero (fisioterapia sola es ineficaz). Obstructiva/postoperatoria: analgesia eficaz + cabecera 30–45° + movilización precoz + desobstrucción lenta (ELPr, ELTGOL, DA, PEP 10–20 cmH₂O).", "Reexpansión espontánea: EI (Espirometría Incentivada volumétrica si CV >10 mL/kg, meta 15 mL/kg, pausa ≥3 s, 5–10×/h), EDIC en supralateral (apnea 3–5 s, hasta 30 min). Si CV <10 mL/kg → IPPB (~15 min) o CPAP continuo (8–10 cmH₂O; la CRF ganada se pierde a los 10 min de suspenderla).", "En VM: zona afectada arriba + reclutamiento (PIM × TI; ej. CPAP 40–45 cmH₂O × 30–40 s) + PEEP suficiente + hiperinsuflación manual (3–5 min). En lobar/masiva por tapón mucoso, FBC reexpande ~70%."]}, {"id": "E", "short": "E. Seguimiento", "sub": "Espejo • Rx 4 sem", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Evolución Estetoacústica en Espejo y Normativa Chilena", "bullets": ["Evolución en espejo (Postiaux): al reexpandir una atelectasia, los crujidos teleinspiratorios de alta frecuencia aparecen sobre el ruido bronquial y persisten incluso tras normalizarse la radiografía; mantener EDIC en supralateral hasta su desaparición.", "Seguridad estricta: prohibido decúbito lateral (EDIC) en post-neumonectomía (torsión vascular); prohibida presión positiva (PEP/CPAP/reclutamiento) en neumotórax no drenado; prohibidas fajas torácicas compresivas.", "Guías pediátricas chilenas y SOCHINEP: control radiológico precoz ante mala evolución/atelectasia lobar, control sistemático a las 4 semanas en toda atelectasia y FBC rígida urgente ante sospecha de cuerpo extraño con atelectasia masiva."]}], "pillars": [{"id": "biofis", "label": "1. Biofísica Alveolar, Laplace y Surfactante", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Equilibrio en CRF, Ley de Laplace (P = 2T/r) e Histéresis", "items": ["Equilibrio toracopulmonar: al final de una espiración tranquila (CRF ~3.000 mL o ~40% CPT en adulto), la retracción elástica pulmonar iguala la fuerza expansiva torácica, manteniendo una Ppl subatmosférica (Ptp = Palv − Ppl > 0).", "Ley de Laplace (P = 2T / r): sin surfactante (tensión superficial agua ~72 dinas/cm), al disminuir el radio alveolar r aumenta la presión de colapso P y los alvéolos pequeños se vacían en los grandes.", "Rol del surfactante (neumocitos tipo II): se concentra al espirar reduciendo T y estabilizando radios desiguales. Si se inactiva o se suprimen los suspiros fisiológicos (1 hasta CPT cada 5–10 min), el alvéolo cae bajo su volumen crítico y se adhiere por fuerzas líquido-líquido.", "Histéresis pulmonar: reabrir un alvéolo colapsado exige una presión transpulmonar inspiratoria mucho más alta que la necesaria para mantenerlo abierto en espiración."]}, {"id": "mecanismos", "label": "2. Los 4 Mecanismos y Lavado de Nitrógeno", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Reabsorción (Efecto Férula N₂), Compresión, Adhesión y Cicatrización", "items": ["Obstructiva / Reabsorción: la más frecuente (tapón mucoso, cuerpo extraño completo, TET selectivo derecho). Al ocluirse el bronquio, la suma de gases alveolares (~760 mmHg) supera a la sangre venosa mixta (~700 mmHg), creando un gradiente neto de absorción de ~60 mmHg.", "Cinética del nitrógeno (N₂): con aire ambiente, el N₂ (573 mmHg, baja solubilidad) actúa como «férula» gaseosa retrasando el colapso lobar a 18–24 horas. Con FiO₂ >0,50 (y sobre todo O₂ 100%) ocurre desnitrogenación y el pulmón colapsa en 3–5 minutos (60× más rápido), incluso con bronquio permeable en zonas V/Q <1.", "Pasiva / Compresiva: neumotórax, derrame pleural, ascitis, obesidad o decúbito supino elevan Ppl y anulan la presión transpulmonar → requiere drenar la causa pleural antes de fisioterapia.", "Adhesiva (déficit de surfactante en SDR neonatal, SDRA y postoperatorio monótono) y Cicatrizal (fibrosis irreversible post-TBC o enfermedad intersticial)."]}, {"id": "postop", "label": "3. Cascada Postoperatoria y Vulnerabilidad Pediátrica", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Pérdida de CRF bajo CC y Ausencia de Ventilación Colateral Infantil", "items": ["Epidemiología: ocurre en 90% bajo anestesia general, 40–70% (hasta 90% cardíaca) tras cirugía torácica/abdominal alta, 85% en ENM y 74% en lesión medular aguda (causa ~24% de muertes en los primeros 6 días postquirúrgicos; fumadores tienen 6× más riesgo).", "Modificaciones postoperatorias (pico 24–48 h, recuperación 7–14 d): caída de CRF hasta 34–75% basal, caída de CV y VEMS de 40–55% y caída de PaO₂ de 10–20% por disquinesia diafragmática, dolor incisional, sedación, supino y ausencia de suspiros.", "Cierre de pequeña vía (<1 mm): al caer la CRF por debajo de la CC (Capacidad de Cierre), colapsan las unidades en zonas dependientes (bases en sedestación; regiones posteriores en supino).", "Vulnerabilidad pediátrica: volumen de cierre ~60% de CPT (vs. 30% adulto), caja complaciente y ausencia de poros de Kohn (3 μm) y canales de Lambert (30 μm) hasta los 3–4 años (maduran hacia 6–13 años). Alta predilección por lóbulo medio (síndrome del lóbulo medio) y lóbulo superior derecho neonatal."]}, {"id": "diagnostico", "label": "4. Semiología, Imagenología y Evolución en Espejo", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Vía Ocluida vs. Permeable, Signos Radiológicos y Eco/TAC/FBC", "items": ["Disociación semiológica (Hough Tabla 2.4): vía aérea OCLUIDA → abolición/disminución de murmullo pulmonar y vibraciones vocales; vía aérea PERMEABLE → respiración bronquial, broncofonía y crepitaciones teleinspiratorias finas de reapertura. Cruz Mena advierte baja sensibilidad de la matidez a la percusión.", "Radiografía: opacidad homogénea SIN broncograma aéreo (obstructiva) + signos de pérdida de volumen hacia la lesión (desviación homolateral de tráquea, mediastino, hilio y cisuras, ascenso hemidiafragmático, estrechamiento intercostal y «columna desnuda» izquierda). Microatelectasias = opacidades en banda basales (o Rx inicialmente negativa).", "Ultrasonografía torácica portátil distingue de inmediato atelectasia frente a derrame pleural en hemitórax opaco sin radiación; TAC identifica colapsos ocultos; FBC aspira tapones (reexpande ~70%) y extrae cuerpos extraños (Rx inspiratoria es normal en hasta 30% de cuerpos extraños radiolúcidos).", "Espejo estetoacústico (Postiaux): al contrario que en la neumonía, en la atelectasia los crujidos teleinspiratorios de alta frecuencia aparecen al reabrir y persisten incluso tras normalizarse la radiografía."]}, {"id": "reexp", "label": "5. Estrategias de Reexpansión, Posicionamiento y UCI", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "EI, EDIC, PEP, CPAP Continua y Maniobras de Reclutamiento en VM", "items": ["Base postoperatoria: analgesia eficaz previa + cabecera 30–45° + movilización/deambulación precoz desde día 1 (prohibidas fajas torácicas compresivas).", "EI (Espirometría Incentivada volumétrica): requiere CV >10 mL/kg (meta 15 mL/kg, pausa ≥3 s, 5–10×/h). Insuficiente en atelectasia lobar/total (hiperventila solo el pulmón sano → FBC). Si CV <10 mL/kg → IPPB (~15 min) o CPAP continuo (8–10 cmH₂O; al suspenderla, la CRF ganada se pierde a los 10 min).", "EDIC y posicionamiento: en atelectasia localizada (>3–4 años y adultos), pulmón afectado en SUPRALATERAL + inspiración lenta hasta CPT + apnea 3–5 s (hasta 30 min). En VM, también zona afectada arriba + maniobras PIM × TI (ej. CPAP 40–45 cmH₂O × 30–40 s) + PEEP suficiente + hiperinsuflación manual (3–5 min).", "Desobstrucción y edad: ELPr a 35° (<8–12 a), ELTGOL en infralateral y DA (>10–12 a), PEP (10–20 cmH₂O, I:E 1:3–1:4). Ojo en <8 años con afección unilateral: acostar sobre el lado sano REDUCE la oxigenación (inverso al adulto)."]}], "traps": [{"myth": "«En toda atelectasia el broncograma aéreo está ausente y el murmullo pulmonar abolido»", "truth": "Falso. Es propio de la atelectasia OBSTRUCTIVA (vía ocluida); en las atelectasias pasivas/compresivas o adhesivas con bronquio permeable puede haber broncograma aéreo, respiración bronquial y broncofonía."}, {"myth": "«La ausencia de matidez a la percusión descarta una atelectasia»", "truth": "Falso (Cruz Mena). Las atelectasias suelen no dar matidez franca porque su volumen es reducido y la retracción parenquimatosa o el pulmón hiperinsuflado vecino las separan de la pared torácica."}, {"myth": "«Si la radiografía postquirúrgica normaliza al 5° día, debe suspenderse de inmediato el EDIC»", "truth": "Falso (Postiaux). Por la evolución estetoacústica en espejo, los crujidos teleinspiratorios de alta frecuencia persisten tras la mejoría radiológica; continuar EDIC en supralateral hasta normalizar la auscultación."}, {"myth": "«La posición del pulmón afectado para tratar atelectasia es opuesta en VM respecto a EDIC espontáneo»", "truth": "Falso. En AMBOS casos para reexpandir (VM y EDIC a volumen alto) la zona afectada va en SUPRALATERAL (arriba); en cambio, en ELTGOL (drenaje bronquial medio) la zona objetivo va en INFRALATERAL."}, {"myth": "«En una atelectasia lobar o pulmonar total postoperatoria basta con intensificar la espirometría incentivada (EI)»", "truth": "Falso. En colapsos lobares o totales la EI solo hiperventila el pulmón sano contralateral; se requiere fibrobroncoscopía (FBC) aspirativa (reexpande ~70%)."}, {"myth": "«Administrar FiO₂ al 100% previene siempre el empeoramiento de una atelectasia»", "truth": "Falso. La FiO₂ 1,0 produce lavado de nitrógeno (desnitrogenación) eliminando la férula gaseosa y acelerando 60× el colapso por reabsorción (3–5 minutos para todo un pulmón)."}], "discrepancies": [{"title": "1. Edad de aparición de los canales de ventilación colateral (poros de Kohn y canales de Lambert)", "detail": "Sánchez y Concha (2018) señalan 3–4 años vs. Postiaux (poros de Kohn comienzan hacia 6 años y maduran a los 12–13 años) vs. XI. Fisioterapia (canales de Lambert hacia 7–8 años).", "rule": "Jerarquía pediátrica chilena: prevalece 3–4 años como inicio funcional, coincidiendo todos en que lactantes y menores de 3 años carecen de ventilación colateral efectiva."}, {"title": "2. Clasificación de la atelectasia por desnitrogenación (FiO₂ alta)", "detail": "Cristancho (IX, Cap. 8) la agrupa dentro de la atelectasia adhesiva vs. West, Egan's y Postiaux que separan estrictamente la atelectasia por reabsorción/absorción (difusión gaseosa y lavado de N₂) de la adhesiva (déficit de surfactante).", "rule": "Jerarquía fisiológica (West / Egan's): diferenciar reabsorción/lavado de N₂ de adhesiva (surfactante), recordando que la hiperoxia también puede dañar secundariamente el surfactante."}, {"title": "3. Semiología auscultatoria y transmisión de la voz", "detail": "Cristancho y Cruz Mena enfatizan abolición de murmullo y vibraciones vocales (con soplo tubario en lóbulos superiores cercanos a tráquea) vs. Hough (Tabla 2.4) que sistematiza vía ocluida (silencio/frémito abolido) frente a vía permeable (respiración bronquial/broncofonía).", "rule": "Síntesis clínica: preguntar siempre si el bronquio está ocluido (obstructiva) o permeable (compresiva/adhesiva) para predecir los ruidos respiratorios."}, {"title": "4. Sensibilidad de la matidez a la percusión", "detail": "Hough y Cristancho consignan matidez en el área colapsada vs. Cruz Mena que advierte que rara vez hay matidez notoria por el volumen reducido y retracción alejada de la pared.", "rule": "Criterio semiológico: la ausencia de matidez NO descarta atelectasia; confirmar con radiografía (pérdida de volumen) o ecografía torácica."}], "cases": [{"q": "Varón de 64 años en 2° día post-colecistectomía abierta (abdominal alta), fumador activo, con dolor 7/10 en decúbito supino plano, respiración superficial sin suspiros, SpO₂ 88% con FiO₂ 0,40 y Rx con opacidad laminar bibasal y ascenso del hemidiafragma derecho. Su CV medida es 14 mL/kg. ¿Qué mecanismo ocurre, qué medida previa es indispensable y qué secuencia kinésica corresponde?", "hint": "Cruza CRF < CC, necesidad de analgesia previa, cabecera 30–45° y el umbral CV >10 mL/kg para EI.", "a": "Dolor incisional, anestesia y decúbito supino desplazaron el diafragma cefálicamente y suprimieron los suspiros, bajando la CRF por debajo de la CC con colapso basal y shunt intrapulmonar. Es indispensable analgesia eficaz previa y elevar cabecera a 30–45°. Con CV 14 mL/kg (>10 mL/kg) se indica movilización precoz (sedestación/deambulación) y EI volumétrica (meta 15 mL/kg, pausa ≥3 s, 5–10×/h), prohibiendo fajas toracoabdominales."}, {"q": "Escolar de 7 años evoluciona con atelectasia del lóbulo medio y segmento posterobasal derecho tratada con EDIC. Al 5° día la radiografía muestra reventilación casi completa, pero persisten crujidos teleinspiratorios de alta frecuencia en base derecha y escasa expectoración. ¿En qué decúbito lateral se aplica el EDIC y debe suspenderse ya la KTR?", "hint": "Aplica la posición supralateral del EDIC y la evolución estetoacústica en espejo de Postiaux.", "a": "Se posiciona en decúbito lateral izquierdo (lóbulo medio y base derecha en SUPRALATERAL) con inspiraciones lentas hasta CPT y apnea de 3–5 s. NO debe suspenderse todavía: por la evolución estetoacústica en espejo de la atelectasia, los crujidos teleinspiratorios de alta frecuencia indican despliegue intersticial periférico activo, debiendo continuar EDIC hasta su desaparición y cese de secreciones."}, {"q": "Paciente de 48 años en UCI en VM con FiO₂ 1,0 tras aspiración presenta caída súbita de SpO₂ de 97% a 83% y Rx portátil con opacificación homogénea de TODO el pulmón izquierdo, desviación traqueal/mediastínica hacia la izquierda y signo de la «columna desnuda». ¿Cuál es la primera sospecha mecánica y por qué ocurrió tan rápido?", "hint": "Piensa en la posición del TET y el efecto del lavado de nitrógeno a FiO₂ 1,0.", "a": "Primera sospecha: intubación selectiva del bronquio fuente derecho, generando atelectasia obstructiva masiva izquierda. El colapso completo en solo 3–5 minutos (60× más rápido que con aire ambiente) se debe al lavado de nitrógeno (desnitrogenación) inducido por FiO₂ 1,0 al perderse la férula de N₂. Conducta inmediata: retirar el TET a posición sobre carina y reexpandir."}, {"q": "Lactante de 14 meses consulta tras episodio asfíctico breve jugando con maní. La radiografía de tórax en inspiración normal es informada como «normal», pero persiste disminución focal del murmullo pulmonar derecho y sibilancias localizadas. ¿Descarta cuerpo extraño y qué conducta corresponde?", "hint": "Recuerda el porcentaje de radiografías inspiratorias normales en cuerpo extraño radiolúcido y la proyección complementaria / broncoscopía.", "a": "NO descarta cuerpo extraño: hasta en 30% de los cuerpos extraños radiolúcidos la radiografía inspiratoria es normal. Solicitar radiografía en espiración forzada o decúbito lateral para pesquisar hiperinsuflación localizada valvular (que precede a la atelectasia si se completa la obstrucción), pero ante sospecha clínica firme manda la clínica e indica fibrobroncoscopía/broncoscopía rígida urgente para extracción."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente en VM (Ventilación Mecánica) con FiO₂ de 1,0 sufre obstrucción completa de un bronquio lobar por tapón mucoso. Comparado con aire ambiente (FiO₂ 0,21), ¿en cuánto tiempo aproximado ocurre el colapso completo distal?", "options": ["En el mismo tiempo (18–24 horas), porque el gradiente de difusión es idéntico.", "En 3–5 minutos (60 veces más rápido), debido al lavado de nitrógeno que elimina la «férula» gaseosa alveolar.", "En 72 horas, porque el oxígeno estabiliza el surfactante.", "No se produce colapso si la FiO₂ es 1,0."], "correct": 1, "exp": "El N₂ alveolar (573 mmHg) posee baja solubilidad y retarda la reabsorción (18–24 h); con FiO₂ 1,0 se lava el N₂ y la rápida captación de O₂ colapsa el territorio en 3–5 minutos (60× más rápido)."}, {"q": "Según la Ley de Laplace (P = 2T / r), ¿qué ocurre en los alvéolos más pequeños cuando disminuye o se inactiva el surfactante pulmonar (atelectasia adhesiva)?", "options": ["Su presión interna disminuye y reciben aire desde los alvéolos grandes.", "La tensión superficial (T) aumenta desproporcionadamente al caer el radio (r), generando mayor presión de colapso y vaciamiento hacia alvéolos mayores.", "El radio (r) aumenta espontáneamente hasta igualar la CPT.", "Se transforman en poros de Kohn."], "correct": 1, "exp": "Sin surfactante que disminuya T al reducirse el radio espiratorio, los alvéolos pequeños generan mayor presión interna y se vacían hacia los grandes hasta colapsar."}, {"q": "En la radiografía AP de tórax de un paciente con atelectasia lobar inferior derecha de origen obstructivo, ¿qué combinación de signos es característica?", "options": ["Aumento del volumen del hemitórax derecho, descenso del hemidiafragma y broncograma aéreo prominente.", "Opacidad homogénea sin broncograma aéreo, ascenso del hemidiafragma derecho, desviación mediastínica/traqueal homolateral y estrechamiento intercostal.", "Desviación contralateral de la tráquea y curva de Damoiseaux.", "Hiperclaridad bilateral con aplanamiento diafragmático."], "correct": 1, "exp": "La pérdida de volumen tracciona las estructuras hacia el lado colapsado (signos indirectos homolaterales) y la reabsorción completa de gas hace desaparecer el broncograma aéreo en la obstructiva."}, {"q": "¿Por qué los lactantes y menores de 3–4 años presentan una vulnerabilidad anatómica especial para desarrollar atelectasias obstructivas?", "options": ["Porque tienen exceso de poros de Kohn que colapsan la vía aérea.", "Porque su volumen de cierre es alto (~60% de la CPT) y carecen de canales de ventilación colateral (poros de Kohn y canales de Lambert) desarrollados.", "Porque poseen un surfactante hiperactivo desde el nacimiento.", "Porque su diafragma posee mayor proporción de fibras tipo I que el adulto."], "correct": 1, "exp": "Antes de los 3–6 años la ventilación colateral es prácticamente inexistente y el volumen de cierre (~60% CPT) supera con facilidad a la CRF."}, {"q": "En el examen físico torácico, ¿qué diferencia semiológica distingue una atelectasia con vía aérea OCLUIDA de una atelectasia (o consolidación) con vía aérea PERMEABLE?", "options": ["En la vía aérea ocluida hay hiperresonancia y sibilancias inspiratorias.", "En la vía aérea ocluida el murmullo pulmonar y las vibraciones vocales están disminuidos o abolidos, mientras que con vía aérea permeable hay respiración bronquial y aumento de transmisión vocal.", "En la vía aérea permeable siempre hay desviación contralateral del mediastino.", "No existe ninguna diferencia auscultatoria entre ambas."], "correct": 1, "exp": "Según Hough (Tabla 2.4), el bronquio permeable transmite el sonido laringotraqueal (respiración bronquial y broncofonía), mientras que su oclusión impide la transmisión sonora y vibratoria."}, {"q": "¿Qué posición del paciente debe indicarse para ejecutar EDIC (Ejercicios de Débito Inspiratorio Controlado) en una atelectasia basal izquierda?", "options": ["Decúbito lateral izquierdo (zona afectada abajo / infralateral).", "Decúbito lateral derecho (zona afectada arriba / supralateral) con inspiración lenta hasta CPT y apnea teleinspiratoria de 3–5 segundos.", "Posición de Trendelenburg a 45° con espiración forzada rápida.", "Decúbito prono estricto con compresión torácica inspiratoria."], "correct": 1, "exp": "Los EDIC posicionan la región afectada en supralateral para reducir localmente la Ppl, aumentar el diámetro transversal y reclutar alvéolos periféricos con apnea de 3–5 s."}, {"q": "¿Cuál de las siguientes situaciones constituye una contraindicación ABSOLUTA para aplicar EDIC en decúbito lateral?", "options": ["Neumonía lobar media en un escolar de 8 años.", "Postoperatorio de neumonectomía (por riesgo de torsión de la red cardiovascular) y neumotórax no tratado.", "Atelectasia postoperatoria de colecistectomía con dolor controlado.", "Secreciones en lóbulo inferior derecho en paciente colaborador."], "correct": 1, "exp": "El postoperatorio de neumonectomía (torsión vascular) y el neumotórax no tratado son contraindicaciones absolutas de EDIC en decúbito lateral."}, {"q": "Un paciente postoperado de cirugía torácica desarrolla atelectasia y su CV (Capacidad Vital) medida es de 8 mL/kg (<10 mL/kg). Según Egan's y Postiaux, ¿qué conducta corresponde?", "options": ["Insistir exclusivamente con EI de flujo cada 5 minutos.", "La EI no aporta beneficio con CV <10 mL/kg; iniciar IPPB titulada para entregar 15 mL/kg o considerar CPAP / VNI si persiste.", "Colocar una faja elástica compresiva en el tórax para aliviar el dolor.", "Realizar TEF vigorosa sin analgesia."], "correct": 1, "exp": "Con CV <10 mL/kg (o CI <1/3 predicho) la espirometría incentivada fracasa, indicándose IPPB (~15 min buscando 15 mL/kg) o CPAP/VNI si el colapso persiste."}, {"q": "Al utilizar CPAP a 8–10 cmH₂O para revertir una atelectasia postoperatoria severa, ¿por qué se recomienda mantener su aplicación continua hasta la recuperación clínica?", "options": ["Porque provoca fibrosis cicatricial irreversible si se suspende.", "Porque el incremento de CRF (Capacidad Residual Funcional) logrado con la CPAP puede perderse dentro de los 10 minutos siguientes a la interrupción del tratamiento.", "Porque la CPAP solo funciona después de 48 horas continuas de uso.", "Porque sustituye a la nutrición enteral."], "correct": 1, "exp": "La ganancia de CRF lograda con CPAP (8–10 cmH₂O) es transitoria y se pierde a los ~10 minutos de interrumpir la presión positiva."}, {"q": "En un paciente pediátrico que ha cursado con una atelectasia secundaria a neumonía adquirida en la comunidad, ¿en qué plazo indican las guías pediátricas chilenas realizar el control radiológico para verificar resolución?", "options": ["A las 12 horas de iniciar kinesiterapia.", "A las 4 semanas (y de forma precoz si hay mala respuesta clínica o atelectasia lobar).", "A los 2 años de edad escolar.", "Nunca se repite radiografía tras una atelectasia pediátrica."], "correct": 1, "exp": "Las guías pediátricas chilenas indican control radiológico precoz ante mala evolución/atelectasia lobar y control sistemático a las 4 semanas en toda atelectasia."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'biofis';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (POSICIONAMIENTO PULMONAR EDIC / ELTGOL / VM / VQ)
+let posMode = 'edic', posSide = 'der', posAge = 'ge12';
+const POS_MODES = {
+  edic: 'EDIC (Reexpansión)',
+  eltgol: 'ELTGOL (Drenaje Medio)',
+  vm: 'VM Invasiva (Reclutamiento)',
+  vq: 'Preservar V/Q (Oxigenación)'
+};
+function setPosMode(m) { posMode = m; updatePosSim(); }
+function setPosSide(s) { posSide = s; updatePosSim(); }
+function setPosAge(a) { posAge = a; updatePosSim(); }
+function updatePosSim() {
+  document.getElementById('posModeBtns').innerHTML = Object.keys(POS_MODES).map(k => `<button onclick="setPosMode('${k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${k===posMode ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${POS_MODES[k]}</button>`).join('');
+  document.getElementById('btnSideDer').className = posSide === 'der' ? 'px-2.5 py-1 rounded-lg font-bold bg-sky-600 text-white' : 'px-2.5 py-1 rounded-lg font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnSideIzq').className = posSide === 'izq' ? 'px-2.5 py-1 rounded-lg font-bold bg-sky-600 text-white' : 'px-2.5 py-1 rounded-lg font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnAgePed').className = posAge === 'lt8' ? 'px-2.5 py-1 rounded-lg font-bold bg-violet-600 text-white' : 'px-2.5 py-1 rounded-lg font-bold text-slate-600 dark:text-slate-300';
+  document.getElementById('btnAgeAd').className = posAge === 'ge12' ? 'px-2.5 py-1 rounded-lg font-bold bg-violet-600 text-white' : 'px-2.5 py-1 rounded-lg font-bold text-slate-600 dark:text-slate-300';
+
+  const neumonec = document.getElementById('posNeumonec').checked;
+  const neumo = document.getElementById('posNeumo').checked;
+  const dolor = document.getElementById('posDolor').checked;
+
+  const affectedLabel = posSide === 'der' ? 'Pulmón DERECHO (Atelectasia)' : 'Pulmón IZQUIERDO (Atelectasia)';
+  const healthyLabel = posSide === 'der' ? 'Pulmón IZQUIERDO (Sano)' : 'Pulmón DERECHO (Sano)';
+
+  // ¿Cuál va arriba (supralateral)?
+  // EDIC, VM y V/Q (adulto) ponen el afectado ARRIBA (supralateral).
+  // ELTGOL pone el afectado ABAJO (infralateral).
+  const affUp = posMode !== 'eltgol';
+  const decubito = affUp
+    ? (posSide === 'der' ? 'Decúbito Lateral IZQUIERDO' : 'Decúbito Lateral DERECHO')
+    : (posSide === 'der' ? 'Decúbito Lateral DERECHO' : 'Decúbito Lateral IZQUIERDO');
+
+  const topLung = affUp ? affectedLabel : healthyLabel;
+  const botLung = affUp ? healthyLabel : affectedLabel;
+  const topCol = affUp ? '#e11d48' : '#059669';
+  const botCol = affUp ? '#059669' : '#e11d48';
+
+  document.getElementById('posSvg').innerHTML = `
+    <text x="220" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">${decubito} (${POS_MODES[posMode]})</text>
+    <!-- Camilla -->
+    <rect x="45" y="152" width="350" height="12" rx="6" fill="#94a3b8"/>
+    <text x="220" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Superficie de apoyo (Zona dependiente / infralateral • Mayor Ppl y mayor perfusión)</text>
+    <!-- Pulmón Superior (Supralateral) -->
+    <rect x="75" y="34" width="290" height="50" rx="16" fill="${topCol}" fill-opacity="0.18" stroke="${topCol}" stroke-width="2.5"/>
+    <text x="220" y="57" text-anchor="middle" font-size="11" font-weight="900" fill="${topCol}">▲ SUPRALATERAL: ${topLung}</text>
+    <text x="220" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Ppl más negativa → mayor Ptp y expansión a volumen alto</text>
+    <!-- Pulmón Inferior (Infralateral) -->
+    <rect x="75" y="94" width="290" height="50" rx="16" fill="${botCol}" fill-opacity="0.18" stroke="${botCol}" stroke-width="2.5"/>
+    <text x="220" y="117" text-anchor="middle" font-size="11" font-weight="900" fill="${botCol}">▼ INFRALATERAL: ${botLung}</text>
+    <text x="220" y="133" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Mayor desinsuflación espiratoria y mayor perfusión (Zona III)</text>
+  `;
+
+  let msgs = [], cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  if (posMode === 'edic') msgs.push(`<strong>✓ EDIC (${decubito}):</strong> pulmón afectado en <strong>SUPRALATERAL</strong> + inspiración lenta hasta CPT + apnea 3–5 s (sesiones hasta 30 min).`);
+  else if (posMode === 'eltgol') msgs.push(`<strong>✓ ELTGOL (${decubito}):</strong> pulmón afectado en <strong>INFRALATERAL</strong> para maximizar desinsuflación y drenaje bronquial medio.`);
+  else if (posMode === 'vm') msgs.push(`<strong>✓ VM Invasiva (${decubito}):</strong> pulmón afectado ARRIBA + maniobra de reclutamiento (PIM × TI) + PEEP para evitar desreclutamiento.`);
+  else msgs.push(`<strong>✓ Preservación V/Q (${decubito}):</strong> en adultos, pulmón SANO abajo mejora acoplamiento ventilación-perfusión.`);
+
+  if (posAge === 'lt8' && posMode === 'eltgol') {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push('<strong>🚫 EDAD &lt;8–12 AÑOS:</strong> ELTGOL carece de indicación en niños pequeños (usar ELPr a 35° si no hay RGE sin tratar).');
+  }
+  if (posAge === 'lt8' && posMode === 'vq') {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>⚠ AVISO PEDIÁTRICO (&lt;8 años):</strong> en niños menores de 8 años con patología unilateral, el decúbito sobre el lado sano REDUCE la oxigenación (comportamiento inverso al adulto).');
+  }
+  if (neumonec) {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    msgs.push('<strong>🚫 BLOQUEO ABSOLUTO (Post-neumonectomía):</strong> prohibido el decúbito lateral por riesgo de torsión de la red cardiovascular.');
+  }
+  if (neumo && (posMode === 'edic' || posMode === 'vm')) {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    msgs.push('<strong>🚫 BLOQUEO ABSOLUTO (Neumotórax no drenado):</strong> prohibidos EDIC y presión positiva/reclutamiento (riesgo de neumotórax a tensión).');
+  }
+  if (dolor && posMode === 'edic') {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>⚠ CONTRAINDICACIÓN EDIC:</strong> controlar dolor pleural / fatiga inspiratoria antes de aplicar inspiraciones lentas profundas.');
+  }
+
+  const fb = document.getElementById('posFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (CINÉTICA N2 Y CRF POSTOPERATORIA)
+function setAtelPreset(fio2, plug, pain, ei, cpap, cpapOff) {
+  document.getElementById('atFio2').value = fio2;
+  document.getElementById('atPlug').checked = plug;
+  document.getElementById('atPain').value = pain;
+  document.getElementById('atEi').checked = ei;
+  document.getElementById('atCpap').checked = cpap;
+  document.getElementById('atCpapOff').checked = cpapOff;
+  updateAtelSim();
+}
+function updateAtelSim() {
+  const fio2 = Number(document.getElementById('atFio2').value);
+  const plug = document.getElementById('atPlug').checked;
+  const pain = Number(document.getElementById('atPain').value);
+  const ei = document.getElementById('atEi').checked;
+  const cpap = document.getElementById('atCpap').checked;
+  const cpapOff = document.getElementById('atCpapOff').checked;
+
+  document.getElementById('atFio2Txt').textContent = fio2 + '%';
+  document.getElementById('atPainTxt').textContent = pain + ' / 10';
+
+  // Tiempo estimado de reabsorción
+  let timeTxt = 'Estable';
+  if (plug || fio2 >= 50) {
+    if (fio2 >= 90) timeTxt = '3–5 min (60×)';
+    else if (fio2 >= 50) timeTxt = '~20–40 min';
+    else timeTxt = '18–24 horas';
+  } else if (pain >= 6) {
+    timeTxt = '24–48 h postop.';
+  }
+
+  // CRF % basal (CC línea de cierre en 72% de CRF basal)
+  let frc = 100 - pain * 4.6 - (plug ? 18 : 0) - (fio2 > 50 ? 8 : 0);
+  if (ei) frc += 16;
+  if (cpap && !cpapOff) frc += 22;
+  frc = Math.min(100, Math.max(38, Math.round(frc)));
+
+  const ccLine = 72;
+  const belowCc = frc < ccLine;
+  const shunt = Math.min(42, Math.max(3, Math.round((belowCc ? (ccLine - frc) * 0.75 : 3) + (plug ? 14 : 0))));
+  const spo2 = Math.min(99, Math.max(78, Math.round(99 - shunt * 0.48 + (fio2 > 30 && shunt < 25 ? 2 : 0))));
+
+  document.getElementById('outAtTime').textContent = timeTxt;
+  document.getElementById('outAtFrc').textContent = frc + '%';
+  document.getElementById('outAtShunt').textContent = shunt + '%';
+  document.getElementById('outAtSpo2').textContent = spo2 + '%';
+
+  const barW = Math.round((frc / 100) * 340);
+  const ccX = 45 + Math.round((ccLine / 100) * 340);
+  const col = belowCc ? '#e11d48' : '#059669';
+  document.getElementById('frcBarSvg').innerHTML = `
+    <text x="45" y="18" font-size="10" font-weight="800" fill="#475569">Relación CRF Actual (${frc}%) frente a Capacidad de Cierre (CC = ${ccLine}%)</text>
+    <rect x="45" y="30" width="340" height="32" rx="10" fill="#e2e8f0"/>
+    <rect x="45" y="30" width="${barW}" height="32" rx="10" fill="${col}"/>
+    <line x1="${ccX}" y1="22" x2="${ccX}" y2="74" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <text x="${ccX}" y="88" text-anchor="middle" font-size="9.5" font-weight="900" fill="#7c3aed">Capacidad de Cierre (CC)</text>
+    <text x="45" y="102" font-size="9" font-weight="700" fill="${col}">${belowCc ? '⚠ CRF < CC: colapso de pequeñas vías dependientes (<1 mm) y shunt' : '✓ CRF > CC: unidades alveolares estables y abiertas'}</text>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (plug && fio2 >= 80) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push('<strong>🚨 Colapso fulminante por lavado de N₂ (3–5 min):</strong> la combinación de oclusión bronquial + FiO₂ alta elimina la férula de nitrógeno. Corregir obstrucción/TET y titular FiO₂.');
+  } else if (cpap && cpapOff) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>⚠ Pérdida rápida de CRF al interrumpir CPAP:</strong> el volumen reclutado con CPAP (8–10 cmH₂O) se pierde a los <strong>10 minutos</strong> de suspenderla → mantener uso continuo hasta recuperación.');
+  } else if (belowCc) {
+    cls = 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>Atelectasia postoperatoria / Shunt (${shunt}%):</strong> CRF (${frc}%) cayó bajo CC. Activa <strong>Analgesia + Movilización/EI</strong> (si CV &gt;10 mL/kg) o <strong>CPAP continua</strong> para recuperar CRF.`);
+  } else {
+    msgs.push(`<strong>✓ Equilibrio ventilatorio conservado (CRF ${frc}% &gt; CC):</strong> ${ei ? 'analgesia + cabecera 30–45° + movilización/EI previenen el colapso.' : 'sin colapso significativo.'}`);
+  }
+  const fb = document.getElementById('atelFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${cls}`;
+  fb.innerHTML = msgs.join(' ');
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.8 Atelectasia</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updatePosSim();
+updateAtelSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.1.9 Bronquiectasias — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="3_2_1.html" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 text-xs font-bold transition">
+          Índice 3.2.1
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.1.9</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Lezana/Arancibia • Cruz Mena • Bertrand • Postiaux • Egan's 13ª • Hough • SOCHINEP • ERS 2025)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Bronquiectasias: etiopatogenia, fisiopatología y clínica</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Dilatación anormal, permanente e irreversible de bronquios cartilaginosos (&gt;2 mm, 5ª a 10ª división) con destrucción de tejido elástico, músculo liso y cartílago perpetuada por el ciclo vicioso de Cole (falla mucociliar → infección → inflamación neutrofílica → daño transmural). Se confirma mediante TCAR (signo del anillo de sello, B/A &gt;1) tras descartar Fibrosis Quística y requiere higiene bronquial diaria con flujos lentos.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">TCAR (Estándar de Oro)</div>
+          <div class="text-lg font-black mt-0.5">S 90–96% • E 93–95%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Índice B/A &gt;1 (anillo de sello) • diferir 6–8 sem post-NAC</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Broncorrea e Hipocratismo</div>
+          <div class="text-lg font-black mt-0.5">30–50 mL/d (≥200) • ~33%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">1 cucharada = 20 mL • 1 taza = 150–200 mL • EPOC sin hipocr.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Epidemiología y Etiología</div>
+          <div class="text-lg font-black mt-0.5">Prev. 1/6.000 • 20–50% Idiop.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ADV hasta 50% en Sudamérica • retraso diag. 1 m–11 años</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Secuencia Diaria y ACT</div>
+          <div class="text-lg font-black mt-0.5">BD → NaCl 3–7% → KTR → ATB</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ELTGOL (≥8–12 a, infralateral) • DA (≥5–6 a) • PEP/OPEP</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Hemoptisis Masiva (~5%)</div>
+          <div class="text-lg font-black mt-0.5">&gt;600 mL / 16 h • Sangr. Abajo</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Prohibida toda KTR • Embolización arterial 80% éxito</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Vigilancia y Nutrición</div>
+          <div class="text-lg font-black mt-0.5">Esputo &gt;25 PMN • IMC &lt;18,5</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Test sudor &gt;60 mEq/L • P. aeruginosa &gt;50% = crónica</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🔄 Ciclo de Cole, Morfología y Flujo</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Secuencia/ACT • TCAR B/A y Estudio Etiológico)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Morfología Reid</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Clínica, ACT/SOCHINEP, Hemoptisis, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: CICLO DE COLE, MORFOLOGÍA Y FLUJO ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Fisiopatológica y Terapéutica de las Bronquiectasias (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la agresión inicial hasta las alertas de hemoptisis masiva</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Integrales de las Bronquiectasias</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Etiología • Ciclo de Cole • Reid/TCAR • Clínica/Microbiología • ACT/Hemoptisis)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: CRITERIOS CUANTITATIVOS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Criterios Morfométricos, Microbiológicos y Nutricionales</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Morfometría TCAR</div>
+            <div class="font-mono">Índice B/A = Ø Bronquio / Ø Arteria &gt; 1</div>
+            <div>• Bronquios visibles a <strong>&lt;1 cm</strong> de la pleura costal.</div>
+            <div>• Diferir TC <strong>6–8 semanas</strong> post-neumonía aguda.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Esputo, DCP y ABPA</div>
+            <div>• Esputo válido: <strong>&gt;25 PMN</strong> y <strong>&lt;10 epiteliales</strong>/campo (&lt;2 h).</div>
+            <div>• DCP: microscopía electrónica <strong>&gt;20%</strong> cilios alterados (4–6 sem sin IRA).</div>
+            <div>• ABPA: <strong>IgE &gt;1.000 UI/mL</strong> + prick + A. fumigatus.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Nutrición, Sudor y Hemoptisis</div>
+            <div>• Suplemento oral: <strong>IMC &lt;18,5 kg/m²</strong> o pérdida <strong>&gt;5%</strong>.</div>
+            <div>• Descarte FQ obligatorio: sudor <strong>&gt;60 mEq/L</strong> (×2).</div>
+            <div>• Hemoptisis masiva: <strong>&gt;600 mL/16 h</strong> → embolización (80% éxito).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: SECUENCIA FARMACOLÓGICA Y SELECCIÓN DE ACT -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Secuencia Cronológica y Selección de ACT (SOCHINEP / ERS 2025)</span>
+            <h2 class="text-lg font-extrabold">Validador de Orden Terapéutico, Técnica por Edad y Bloqueos de Seguridad</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setBqPreset('ge10',true,true,'ok',false,false,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Caso 1 (ELTGOL + P.a.)</button>
+            <button onclick="setBqPreset('5to9',false,true,'ok',false,false,true,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 2 (9 a + RGE)</button>
+            <button onclick="setBqPreset('ge10',true,false,'ok',true,false,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 3 (Hemoptisis)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Edad del paciente:</label>
+                <select id="bqAge" onchange="updateBqSeq()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="lt5">Lactante / Preescolar (&lt;5 años)</option>
+                  <option value="5to9">Escolar (5–9 años)</option>
+                  <option value="ge10" selected>Escolar mayor / Adulto (≥10 años)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Orden de administración en la sesión:</label>
+                <select id="bqOrder" onchange="updateBqSeq()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="ok" selected>1° BD → 2° NaCl 3–7% → 3° KTR (ACT) → 4° ATB inhalado</option>
+                  <option value="bad_atb">1° BD → 2° ATB inhalado → 3° KTR (ACT) → 4° NaCl 7%</option>
+                  <option value="bad_bd">1° NaCl 7% → 2° KTR → 3° BD → 4° ATB inhalado</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 pt-1 font-bold">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="bqPa" type="checkbox" checked onchange="updateBqSeq()" class="accent-violet-600" /> P. aeruginosa crónica</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="bqHrb" type="checkbox" checked onchange="updateBqSeq()" class="accent-sky-600" /> Hiperreactividad BD+</label>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="bqHemo" type="checkbox" onchange="updateBqSeq()" class="accent-rose-600" /> Hemoptisis activa</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="bqNeumo" type="checkbox" onchange="updateBqSeq()" class="accent-rose-600" /> Neumotórax no drenado</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="bqRge" type="checkbox" onchange="updateBqSeq()" class="accent-amber-600" /> RGE sintomático</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="bqCav" type="checkbox" onchange="updateBqSeq()" class="accent-amber-600" /> Absceso / Cavidad</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3" id="bqSeqOut"></div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: TCAR (ANILLO DE SELLO B/A) Y ESTUDIO ETIOLÓGICO -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Criterio Morfométrico TCAR y Panel Etiológico</span>
+            <h2 class="text-lg font-extrabold">Signo del Anillo de Sello (B/A &gt;1), Ventana Post-Neumonía y Causas Dirigidas</h2>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btnNac2" onclick="setBqTime('2w')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">2 sem post-NAC</button>
+            <button id="btnNac8" onclick="setBqTime('8w')" class="px-3 py-1.5 rounded-xl text-xs font-bold border">≥6–8 sem post-NAC</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>Relación Bronquio / Arteria (B/A):</span><span id="baTxt" class="font-mono text-violet-600">1,6</span></div>
+                <input id="baSlider" type="range" min="7" max="22" value="16" oninput="updateBaSim()" class="w-full accent-violet-600" />
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Distribución anatómica predominante:</label>
+                <select id="baDist" onchange="updateBaSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="inf" selected>Lóbulos inferiores bilaterales</option>
+                  <option value="sup">Lóbulos superiores (o S. aureus / P. aeruginosa)</option>
+                  <option value="cent">Bronquiectasias centrales (asma corticodependiente)</option>
+                  <option value="med">Focal lóbulo medio / unilateral</option>
+                  <option value="situs">Situs inversus + sinusitis crónica</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Morfología de Reid:</label>
+                <select id="baMorph" onchange="updateBaSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="cil" selected>Cilíndrica (tubular)</option>
+                  <option value="var">Varicosa (collar de perlas)</option>
+                  <option value="qui">Quística / Sacular (racimo de uvas)</option>
+                </select>
+              </div>
+            </div>
+            <div id="baFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 440 185" class="w-full h-auto" id="baSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y MORFOLOGÍA REID ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Clasificación de Reid y Diferencial frente a EPOC</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo / Entidad</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Morfología e Imagen (Rx / TCAR)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clínica y Microbiología</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Implicancia Terapéutica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cilíndricas</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Dilatación uniforme sin adelgazamiento; anillo de sello + rieles de tranvía</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Más frecuente; post-neumonía o adenovirus</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Mejor pronóstico si se rompe ciclo de Cole</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Varicosas</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Irregulares en «collar de perlas»; mayor daño transmural</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Mayor retención; frecuente en ABPA o evolucionadas</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Priorizar flujos lentos (ELTGOL/DA) por malacia</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Quísticas / Saculares</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">«Racimo de uvas» (~1 cm), niveles hidroaéreos, «dedo de guante»</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Broncorrea ≥200 mL/d, P. aeruginosa, hemoptisis, hipocratismo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Higiene intensiva + ATB; cirugía si focal refractaria</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Diferencial: EPOC</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hiperinsuflación y bullas (SIN dilatación bronquial B/A &gt;1)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Tabaquismo, menor esputo purulento, <strong>NO da hipocratismo</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">No rotular bronquiectasias como EPOC; descartar FQ/DCP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">3 Discrepancias entre Autores (Lezana / Cruz Mena / Postiaux / Bertrand / Hough)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLÍNICA, ACT/SOCHINEP, HEMOPTISIS, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Higiene Bronquial Personalizada y Secuencia Diaria</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Secuencia estricta:</strong> 1° BD (salbutamol/formoterol) → 2° Hiperosmolar (NaCl 3–7% o manitol; precaución si VEF₁ &lt;25%) → 3° ACT (cuando hay &gt;20–30 mL/d o dificultad de drenaje) → 4° Antibiótico inhalado (tobramicina, colistimetato o ciprofloxacino).</li>
+            <li>• <strong>Flujos lentos e instrumentales:</strong> ELTGOL (≥8–12 a, infralateral 10–15 min/lado: ↓ exacerbaciones y ↑ calidad de vida), DA (≥5–6 a, 3 fases: VRE → VC → VRI, 30–45 min), ELPr (&lt;8–10 a), CAR (≥8 a; evitar tos repetitiva improductiva), PEP (10–20 cmH₂O), OPEP (12–25 Hz) y HFCWC (5–25 Hz, 20–30 min 2×/d). DP tradicional NO de rutina.</li>
+            <li>• <strong>Coadyuvantes:</strong> hidratación sistémica (mejor expectorante), ejercicio aeróbico (30 min varios días/sem) + fuerza, nutrición (suplemento si IMC &lt;18,5 o ↓ &gt;5%), vacunas (influenza y neumococo) y cirugía/embolización en localizada refractaria.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Estándar Chileno (SOCHINEP 2018 y Red MINSAL)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Consenso Chileno SOCHINEP (2018):</strong> valida ELTGOL, DA, CAR y DP selectivo en pediatría con bronquiectasias no FQ, destacando reducción de exacerbaciones y mejora de calidad de vida con ELTGOL.</li>
+            <li>• <strong>Seguimiento y diagnóstico etiológico:</strong> descartar siempre FQ (test del sudor &gt;60 mEq/L ×2), estudiar inmunoglobulinas, DCP y ABPA (prednisona 0,5 mg/kg/d × 2 sem, luego días alternos 6–8 sem). En DCP: control médico c/2–3 m y cultivo c/3 m.</li>
+            <li>• <strong>Red MINSAL:</strong> sin guía GES exclusiva para bronquiectasias no FQ; el Manual Operativo integra espirometría anual/bianual y test de marcha en pacientes respiratorios crónicos adultos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Hemoptisis Masiva (~5%)</strong>&gt;600 mL/16 h (muerte por asfixia). PROHIBIDA toda KTR, PEP/OPEP, ejercicio y DNasa/ATB nebulizados → <strong>sitio sangrante abajo</strong> + FBC / embolización (80% éxito).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Exacerbación y Derivación</strong>Esputo más verdoso/espeso, fiebre, ↑ disnea, ↓VEF₁ ≥10%, nuevos infiltrados o baja de peso. Derivar si falla terapia inicial, hemoptisis importante o cirugía.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">DP y PEP / OPEP</strong>DP prohibido en PIC &gt;20, inestabilidad, RGE en Trendelenburg, hemoptisis, neumotórax, fístula o broncoespasmo severo. PEP/OPEP prohibido en neumotórax no drenado, hemoptisis, PIC &gt;20, cirugía facial o rotura timpánica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">ELTGOL, TEF y Mucoactivos</strong>ELTGOL prohibido en abscesos, cavidades, hemoptisis e inestabilidad; TEF precaución extrema en malacia/HRB severa; mucoactivos cautela si VEF₁ &lt;25%.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Dilatación bronquial irreversible (&gt;2 mm), destrucción elástica/cartilaginosa, neovascularización bronquial, clearance ~15% normal, patrón mixto, colapso espiratorio, hemoptisis e hipocratismo.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación al ejercicio y AVD por disnea, fatiga y tos paroxística, sumado a la carga diaria de 30–45 min (1–2×/día) para higiene bronquial autónoma y aerosolterapia.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Ausentismo escolar/laboral por exacerbaciones y hospitalizaciones, estigma social por broncorrea crónica y restricción recreativa cuando falta autogestión eficaz.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.1.9 Bronquiectasias (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.1.9", "topicTitle": "Bronquiectasias: etiopatogenia, fisiopatología y clínica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Agresión Inicial", "sub": "ITRI • DCP • ABPA", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Agresión Inicial y Falla del Aclaramiento Mucociliar", "bullets": ["Distribución focal (ITRI [Infección del Tracto Respiratorio Inferior] grave, cuerpo extraño, tumor, adenopatías/síndrome del lóbulo medio) frente a difusa (inmunodeficiencias humorales 0–17%, déficit TAP, DCP [Discinesia Ciliar Primaria] 0–13%, ABPA [Aspergilosis Broncopulmonar Alérgica] 1–14% en asma corticodependiente, RGE/aspiración, EII o artritis reumatoide). 20–50% permanecen idiopáticas.", "En Sudamérica, las infecciones graves por adenovirus explican hasta 50% de las bronquiectasias pediátricas postinfecciosas (junto a Bordetella pertussis, sarampión y TBC [Tuberculosis]).", "La lesión epitelial o el defecto ciliar desploman el aclaramiento mucociliar (~15% de lo normal), generando estasis mucosa."]}, {"id": "B", "short": "B. Ciclo de Cole", "sub": "PMN • Dilat. >2 mm", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Ciclo Vicioso de Cole (Infección–Inflamación–Daño Transmural)", "bullets": ["Estasis de secreciones hiperviscosas → colonización bacteriana crónica (H. influenzae y S. pneumoniae inicialmente; Pseudomonas aeruginosa mucoide con biofilm en estadios avanzados).", "Infiltración sostenida de PMN (Polimorfonucleares / Neutrófilos), linfocitos T y macrófagos que liberan elastasa, colagenasa y especies reactivas del oxígeno → necrosis y destrucción de elastina, músculo liso y cartílago (broncomalacia), reemplazados por fibrosis.", "La tracción radial alveolar tira hacia afuera las paredes debilitadas provocando dilatación permanente e irreversible en bronquios cartilaginosos (>2 mm, 5ª–10ª división), con neovascularización tortuosa de arterias bronquiales (riesgo de hemoptisis)."]}, {"id": "C", "short": "C. TCAR y Estudio", "sub": "B/A >1 • Sudor >60", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Confirmación por TCAR y Estudio Etiológico Obligatorio", "bullets": ["Clínica: broncorrea mucopurulenta (30–50 mL/día, grave ≥200 mL/día; 1 cucharada = 20 mL, 1 taza = 150–200 mL), neumonías recurrentes, hemoptisis e hipocratismo digital (~33%). En lóbulos superiores puede cursar como «bronquiectasia seca» (solo hemoptisis).", "TCAR (Tomografía Computarizada de Alta Resolución — estándar de oro: sensibilidad 90–96%, especificidad 93–95%): índice bronquio-arterial (B/A) >1 (signo del anillo de sello), pérdida de adelgazamiento distal, bronquios a <1 cm de la pleura y engrosamiento parietal. Diferir 6–8 semanas post-neumonía aguda.", "Estudio etiológico: descartar SIEMPRE FQ con test del sudor (>60 mEq/L ×2), cultivo de esputo válido (>25 PMN, <10 células epiteliales/campo 100×, procesado <2 h), inmunoglobulinas, DCP (microscopía >20% cilios alterados tras 4–6 sem sin IRA) y ABPA (IgE >1.000 UI/mL)."]}, {"id": "D", "short": "D. Secuencia y ACT", "sub": "BD→NaCl→KTR→ATB", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Secuencia Terapéutica Diaria y Limpieza Bronquial (SOCHINEP)", "bullets": ["Orden cronológico intocable: 1° Broncodilatador (salbutamol/formoterol) → 2° Mucoactivo/hiperosmolar (NaCl 3–7% o manitol; DNasa solo ensayo en no FQ) → 3° Kinesiterapia de drenaje bronquial → 4° Antibiótico inhalado (tobramicina/colistimetato/ciprofloxacino si P. aeruginosa).", "ACT (indicada con >20–30 mL/día o dificultad de drenaje; individualizada, ERS 2025): priorizar flujos lentos para evitar colapso malácico → ELTGOL en infralateral (≥8–12 años, 10–15 min/lado: ↓ exacerbaciones y ↑ calidad de vida), DA en 3 fases (≥5–6 años, 30–45 min), ELPr (<8–10 a), CAR (≥8 a) y PEP/OPEP (10–20 cmH₂O / 12–25 Hz).", "Coadyuvantes: hidratación sistémica, ejercicio aeróbico (30 min varios días/sem), suplemento hiperproteico/hipercalórico si IMC <18,5 kg/m² o pérdida >5% y vacunas antigripal/antineumocócica."]}, {"id": "E", "short": "E. Alertas / Hemopt.", "sub": "Sangrante Abajo • FBC", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Exacerbaciones y Bandera Roja Máxima (Hemoptisis Masiva)", "bullets": ["Exacerbación aguda: ↑ volumen o cambio de color del esputo, fiebre, ↑ disnea, caída de VEF₁ ≥10%, nuevos infiltrados o baja de peso → antibiótico dirigido según cultivo.", "Hemoptisis masiva (~5% de casos; >600 mL en 16 h; muerte por asfixia, no por exanguinación): SUSPENDER TODA KTR (DA, ELTGOL, DP, PEP/OPEP, HFCWC, ejercicio) y nebulizaciones irritantes (DNasa/ATB).", "Conducta inmediata en hemoptisis masiva: decúbito lateral con el SITIO SANGRANTE HACIA ABAJO (protege pulmón sano contralateral), estabilizar vía aérea, ácido tranexámico, FBC con lavado frío/adrenalina 1:10.000/Fogarty y embolización de arterias bronquiales (80% éxito) o cirugía."]}], "pillars": [{"id": "etio", "label": "1. Definición, Epidemiología y Causas (Focal vs. Difusa)", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Espectro Etiológico de las Bronquiectasias No Asociadas a FQ", "items": ["Definición estructural: dilatación anormal, permanente e irreversible de bronquios cartilaginosos (>2 mm, 5ª a 10ª división) con destrucción de tejido elástico, músculo liso y cartílago.", "Epidemiología: prevalencia pediátrica ~1/6.000 (incidencia <15 años: 3,7/100.000 Nueva Zelanda; 0,5/100.000 Finlandia; sin cifras nacionales en Chile). Inicio medio 1–2,3 años en niños y 14 años en adultos; retraso diagnóstico de 1 mes a 11 años; 20–50% idiopáticas.", "Focales: ITRI graves previas (adenovirus hasta 50% en Sudamérica, B. pertussis, sarampión, TBC) u obstrucción localizada (intraluminal por cuerpo extraño/tapón, parietal por tumor/estenosis o extrínseca por adenopatías/síndrome del lóbulo medio).", "Difusas: inmunodeficiencias humorales (0–17%: XLA, IDCV, subclases IgG, déficit TAP en cromosoma 6), DCP (0–13%: ausencia brazos de dineína, síndrome de Kartagener), ABPA (1–14% asma corticodependiente → bronquiectasias centrales), déficit AAT, aspiración/RGE, EII (66% compromiso vía aérea) y artritis reumatoide (30% en HRCT)."]}, {"id": "cole", "label": "2. Ciclo Vicioso de Cole y Remodelación Parietal", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Infección–Inflamación Neutrofílica–Daño Transmural y Neovascularización", "items": ["Círculo vicioso de Cole: agresión inicial → disfunción mucociliar (~15% del clearance normal) → estasis de moco hiperviscoso → colonización bacteriana persistente.", "Daño proteolítico y oxidativo: PMN reclutados (junto a linfocitos T y macrófagos) liberan elastasa, colagenasa y especies reactivas de oxígeno que destruyen elastina, músculo liso y cartílago (broncomalacia), sustituidos por fibrosis.", "Mecánica de la dilatación: la pared debilitada cede ante la tracción elástica radial del parénquima alveolar circundante, dilatándose irreversiblemente y generando colapso dinámico espiratorio (sibilancias).", "Neovascularización: la inflamación crónica induce hipertrofia y tortuosidad de arterias bronquiales con comunicaciones arteriovenosas → riesgo de hemoptisis recurrente o masiva (~5%) e hipocratismo digital (~33%)."]}, {"id": "reid", "label": "3. Morfología de Reid, Rx y Criterios TCAR", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Cilíndricas, Varicosas y Quísticas + Signos en Imagenología", "items": ["Clasificación de Reid: (1) Cilíndricas/tubulares (más frecuentes, diámetro uniforme sin adelgazamiento distal, post-neumonía/adenovirus); (2) Varicosas/arrosariadas («collar de perlas», daño transmural mayor, ABPA); (3) Quísticas/saculares («racimo de uvas» con niveles hidroaéreos, broncorrea ≥200 mL/d, P. aeruginosa).", "Radiografía simple (baja sensibilidad, puede ser normal al inicio): paredes paralelas en «rieles de tranvía» (tram tracks), anillos agrupados de ~1 cm («racimo de uvas»), imágenes en «dedo de guante» (tapones mucosos) y niveles hidroaéreos.", "4 criterios TCAR (estándar de oro: sensibilidad 90–96%, especificidad 93–95%): (1) índice bronquio-arterial B/A >1 (signo del anillo de sello), (2) pérdida del adelgazamiento distal, (3) visualización de bronquios a <1 cm de la pleura y engrosamiento parietal (>1/3 del diámetro) y (4) signos indirectos («árbol en brote» y patrón en mosaico).", "Ventana temporal (Egan's): diferir la TC 6 a 8 semanas tras neumonía aguda para evitar confundir dilataciones transitorias reversibles; no repetir TCAR seriada de rutina."]}, {"id": "clinica", "label": "4. Clínica, Microbiología y Descarte Etiológico", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Broncorrea, Bronquiectasia Seca, P. aeruginosa y Estudio Dirigido", "items": ["Presentación: tos crónica productiva con broncorrea (30–50 mL/d habitual; ≥200 mL/d grave; aumenta en posturas de drenaje), ITRI recurrentes, crepitaciones gruesas, roncus, sibilancias, dolor pleurítico, hipocratismo (~33%) y desnutrición (IMC <18,5 kg/m²). En lóbulos superiores puede ser «bronquiectasia seca» (solo hemoptisis).", "Microbiología (cultivo positivo en 53–67% niños y 88–100% adultos): H. influenzae y S. pneumoniae inicialmente; Pseudomonas aeruginosa mucoide en avanzados (colonización crónica = >50% de ≥4 controles/año → marcador de mal pronóstico y declive acelerado).", "Calidad del esputo: >25 PMN y <10 células epiteliales por campo 100×, procesado en <2 horas (esputo inducido o LBA si no expectora). En DCP: control médico c/2–3 m y cultivo c/3 m.", "Estudio dirigido: test del sudor (>60 mEq/L ×2) SIEMPRE; inmunoglobulinas; DCP (sacarina/clearance, FENO nasal, microscopía electrónica >20% cilios alterados tras 4–6 sem sin IRA); ABPA (IgE >1.000 UI/mL, prick + y precipitinas a A. fumigatus)."]}, {"id": "act", "label": "5. ACT (SOCHINEP/ERS), Secuencia y Hemoptisis Masiva", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Técnicas de Flujo Lento, Dispositivos PEP/OPEP y Urgencia Hemorrágica", "items": ["Secuencia obligatoria: 1° Broncodilatador (salbutamol/formoterol) → 2° Hiperosmolar (NaCl 3–7% o manitol; cautela si VEF₁ <25%) → 3° Drenaje kinésico → 4° Antibiótico inhalado (tobramicina, colistimetato o ciprofloxacino). Ninguna ACT es universalmente superior (ERS 2025): personalizar según edad y adherencia.", "Flujos lentos (evitan colapso malácico): ELTGOL (≥8–12 años, pulmón afectado en INFRALATERAL 10–15 min/lado: ↓ exacerbaciones y ↑ calidad de vida), DA en 3 fases (≥5–6 años: Despegar en VRE → Recolectar en VC → Evacuar en VRI, 30–45 min), ELPr (<8–10 a) y CAR (≥8 a; evitar tos repetitiva improductiva).", "Instrumentales y DP: PEP (10–20 cmH₂O; 12–15 cmH₂O en mitad de espiración), OPEP (Flutter/Acapella/Cornet 12–25 Hz: ↓ viscosidad y disnea) y HFCWC (5–25 Hz, 20–30 min 2×/d). DP tradicional con Trendelenburg/percusión NO de rutina (riesgo desaturación, broncoespasmo y RGE).", "Hemoptisis masiva (>600 mL/16 h): suspender TODA KTR y nebulizaciones irritantes → decúbito lateral con SITIO SANGRANTE ABAJO → estabilizar vía aérea, ácido tranexámico, FBC (lavado frío/adrenalina 1:10.000/Fogarty) y embolización de arteria bronquial (80% éxito)."]}], "traps": [{"myth": "«Una radiografía de tórax normal descarta bronquiectasias en un paciente con tos crónica purulenta»", "truth": "Falso. La Rx simple tiene baja sensibilidad y suele ser normal al inicio; la confirmación o descarte exige TCAR (sensibilidad 90–96%, especificidad 93–95%)."}, {"myth": "«Si una TC tomada durante una neumonía aguda muestra bronquios dilatados, se confirman bronquiectasias»", "truth": "Falso (Egan's Cap. 25). En fase aguda ocurren dilataciones bronquiales transitorias reversibles; debe diferirse la TC diagnóstica 6 a 8 semanas tras resolver la neumonía."}, {"myth": "«La ausencia de expectoración abundante descarta bronquiectasias»", "truth": "Falso. Las lesiones en lóbulos superiores drenan espontáneamente por gravedad y pueden cursar asintomáticas o como «bronquiectasia seca» (dry bronchiectasis), manifestándose solo con hemoptisis."}, {"myth": "«La kinesiterapia respiratoria debe realizarse DESPUÉS del antibiótico inhalado para ayudar a distribuirlo»", "truth": "Error grave. El orden estricto es: 1° Broncodilatador → 2° Mucoactivo/NaCl 3–7% → 3° Drenaje kinésico → 4° Antibiótico inhalado al final sobre vía aérea despejada."}, {"myth": "«En bronquiectasias varicosas o quísticas, la técnica inicial ideal es la TEF vigorosa o tos repetitiva»", "truth": "Falso. Las paredes debilitadas/malácicas colapsan dinámicamente con espiraciones forzadas precoces; priorizar flujos lentos (ELTGOL infralateral, DA en 3 fases) o PEP/OPEP y reservar huffing controlado para secreciones proximales."}, {"myth": "«Ante hemoptisis masiva en base derecha, acostar sobre el lado izquierdo (sangrante arriba) y aplicar drenaje suave»", "truth": "Error fatal. Está prohibida TODA kinesiterapia y debe posicionarse al paciente sobre el lado sangrante (derecho abajo) para evitar la inundación del pulmón sano contralateral y la asfixia."}], "discrepancies": [{"title": "1. Rendimiento de la TCAR y estatus de «enfermedad huérfana»", "detail": "Lezana & Arancibia (Grenier): sensibilidad 96% y especificidad 93% vs. Cruz Mena: 90% y 95%. Hough la llama aún «enfermedad huérfana» de incidencia desconocida vs. Lezana & Arancibia que reportan 3,7/100.000 (Nueva Zelanda) y prevalencia pediátrica 1/6.000.", "rule": "Síntesis diagnóstica: TCAR es el estándar de oro indiscutible (S 90–96%, E 93–95%), reemplazando por completo a la broncografía."}, {"title": "2. Uso de broncodilatadores y selección de técnicas de higiene bronquial", "detail": "Postiaux (Cap. 7) prioriza DP gravitatorio y afirma que los broncodilatadores son ineficaces vs. Lezana & Arancibia, XI. Fisioterapia y Consenso Chileno SOCHINEP que indican BD ante hiperreactividad o previo a nebulizaciones y priorizan flujos lentos (ELTGOL, DA) y CAR para evitar colapso malácico.", "rule": "Jerarquía chilena (SOCHINEP): objetivar respuesta BD con espirometría (usar previo a NaCl hipertónico/ATB) y preferir ELTGOL/DA/CAR/PEP-OPEP sobre DP con Trendelenburg."}, {"title": "3. Rol de los macrólidos crónicos en bronquiectasias no asociadas a FQ", "detail": "XI. Fisioterapia incluye macrólidos como opción antiinflamatoria vs. Bertrand y Sánchez (Cap. 45 DCP y Cap. 62) que señalan evidencia limitada en bronquiectasias no FQ (roxitromicina 12 sem mejoró viscosidad e HRB sin cambios espirométricos).", "rule": "Jerarquía clínica en Chile: NO indicar macrólidos rutinariamente en toda bronquiectasia no FQ; reservarlos como ensayo supervisado ante fracaso de terapia convencional."}], "cases": [{"q": "Mujer de 34 años con antecedente de coqueluche grave infantil, broncorrea de 60 mL/día y bronquiectasias cilíndricas/varicosas en lóbulo inferior derecho en TCAR. Usa salbutamol, NaCl 7%, ELTGOL y tobramicina inhalada por colonización crónica con P. aeruginosa. ¿En qué decúbito lateral ejecuta ELTGOL y cuál es el orden exacto de las 4 intervenciones?", "hint": "Recuerda que ELTGOL trabaja sobre el pulmón dependiente (infralateral) y el antibiótico inhalado va sobre vía limpia.", "a": "Para tratar el lóbulo inferior derecho con ELTGOL debe acostarse en decúbito lateral DERECHO (pulmón afectado en infralateral), haciendo espiraciones lentas con glotis abierta desde CRF hasta VR por 10–15 min. Orden cronológico estricto: 1° Salbutamol (BD) → 2° NaCl 7% → 3° ELTGOL (drenaje) → 4° Tobramicina inhalada al final."}, {"q": "Escolar de 9 años con DCP (Discinesia Ciliar Primaria) y bronquiectasias bilaterales no tolera DP en Trendelenburg por RGE sintomático, y su kinesiólogo anterior le indicaba series repetidas de tos fuerte desde el inicio de la sesión provocándole sibilancias. ¿Por qué son inadecuados y qué 2 alternativas autónomas convienen a los 9 años?", "hint": "Revisa contraindicaciones de DP, efecto de tos precoz sobre paredes malácicas y edades mínimas de DA y ELTGOL.", "a": "El DP en Trendelenburg está contraindicado en RGE, y la tos repetitiva precoz provoca colapso dinámico de paredes debilitadas, fatiga y broncoespasmo. A los 9 años son ideales el DA (Drenaje Autógeno, desde 5–6 años en 3 fases: despegar VRE → recolectar VC → evacuar VRI) o la ELTGOL (≥8–12 años), asociables a PEP/OPEP (10–20 cmH₂O / 12–25 Hz) y ejercicio aeróbico previo."}, {"q": "Varón de 42 años con bronquiectasias quísticas en lóbulo inferior izquierdo ingresa tras expectorar 350 mL de sangre roja rutilante en 2 h (sangrado activo, FR 28 rpm, SpO₂ 91%). El residente indica OPEP (Flutter) y DP sobre el lado derecho para «vaciar coágulos del pulmón izquierdo». ¿Es correcta la indicación y cuál es el manejo inmediato?", "hint": "Recuerda la causa de muerte en hemoptisis masiva y la posición protectora del pulmón sano.", "a": "Indicación doblemente fatal. Ante hemoptisis activa están contraindicadas TODA KTR (DP, PEP/OPEP, DA, ELTGOL) y nebulizaciones irritantes (DNasa/ATB). Acostarlo sobre el lado derecho inundaría el pulmón sano provocando asfixia; debe ubicarse en decúbito lateral IZQUIERDO (sitio sangrante abajo), asegurar vía aérea, administrar ácido tranexámico y derivar a FBC (lavado frío/adrenalina/Fogarty) y embolización de arterias bronquiales (80% éxito)."}, {"q": "Niño de 6 años con antecedente de ITRI grave por adenovirus al año de vida presenta tos húmeda crónica, crepitaciones basales izquierdas persistentes y 2 neumonías en el último año; una Rx simple reciente solo informa «refuerzo de trama basal». ¿Qué examen de imagen confirma la sospecha y qué prueba de laboratorio es obligatoria antes de clasificarla como post-adenovirus?", "hint": "Compara sensibilidad de Rx vs. TCAR y el descarte obligatorio en toda bronquiectasia pediátrica.", "a": "Solicitar TCAR de tórax (sensibilidad 96%, especificidad 93% en niños) para objetivar dilataciones bronquiales (signo del anillo de sello, B/A >1), ya que la Rx simple suele ser poco sensible. Antes de etiquetarla como secuela exclusiva de adenovirus es OBLIGATORIO descartar Fibrosis Quística mediante test del sudor (>60 mEq/L en 2 muestras) y tomar cultivo de esputo."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "En un paciente adulto con bronquiectasias no FQ colonizado por Pseudomonas aeruginosa que usa broncodilatador, NaCl 7%, kinesiterapia y tobramicina inhalada, ¿cuál es el orden cronológico correcto?", "options": ["Tobramicina inhalada → kinesiterapia → suero hipertónico → broncodilatador.", "Broncodilatador → suero salino hipertónico → kinesiterapia de drenaje bronquial → tobramicina inhalada.", "Suero hipertónico → tobramicina inhalada → broncodilatador → kinesiterapia.", "Kinesiterapia → tobramicina inhalada → suero hipertónico → broncodilatador."], "correct": 1, "exp": "El broncodilatador y el agente hiperosmolar preparan la vía aérea para el drenaje kinésico; el antibiótico inhalado se administra al final sobre vías despejadas para maximizar su depósito."}, {"q": "¿Cuál es el estándar de oro actual para confirmar bronquiectasias y cuál es su criterio morfométrico cardinal?", "options": ["Radiografía de tórax PA buscando aumento del índice cardiotorácico.", "Broncografía con contraste yodado como estudio ambulatorio de primera línea.", "TCAR (Tomografía Computarizada de Alta Resolución), evidenciando un diámetro interno bronquial mayor al de la arteria pulmonar adyacente (signo del anillo de sello, B/A >1).", "Espirometría forzada con relación VEF₁/CVF <0,70."], "correct": 2, "exp": "La TCAR (sensibilidad 90–96%, especificidad 93–95%) es el estándar de oro, confirmando cociente bronquio-arterial >1, pérdida de adelgazamiento distal y visualización bronquial a <1 cm de la pleura."}, {"q": "En un adolescente de 12 años con bronquiectasias en el lóbulo inferior izquierdo, ¿cómo debe posicionarse para realizar la técnica ELTGOL?", "options": ["En decúbito lateral derecho (pulmón izquierdo supralateral).", "En decúbito lateral izquierdo (pulmón afectado infralateral/dependiente), con espiraciones lentas a glotis abierta desde CRF hasta VR.", "En decúbito prono con Trendelenburg a 30°.", "En decúbito supino con espiraciones máximas forzadas a glotis cerrada."], "correct": 1, "exp": "La ELTGOL posiciona el pulmón a drenar en infralateral para maximizar la desinsuflación y movilización desde vías medias y distales sin colapso dinámico."}, {"q": "¿Qué hallazgo microbiológico en el cultivo de esputo de un paciente con bronquiectasias es marcador de gravedad/declive acelerado y obliga a descartar Fibrosis Quística?", "options": ["Streptococcus viridans.", "Pseudomonas aeruginosa.", "Candida albicans en saliva.", "Moraxella catarrhalis en un único control."], "correct": 1, "exp": "La colonización crónica por Pseudomonas aeruginosa (>50% de controles en 1 año) acelera el deterioro clínico/funcional y obliga a descartar FQ con test del sudor."}, {"q": "Según el Consenso Chileno (SOCHINEP), ¿desde qué edad puede indicarse el DA (Drenaje Autógeno) y en qué orden se ejecutan sus tres fases?", "options": ["Desde los 2 años: Evacuar (VRI) → Recolectar (VC) → Despegar (VRE).", "Desde los 5–6 años: 1) Despegar a bajo volumen (VRE), 2) Recolectar a volumen medio (VC), 3) Evacuar a alto volumen (VRI/CPT) con espiración abierta o tos.", "Desde los 15 años: Percusión → TEF máxima → Trendelenburg.", "Solo en lactantes menores de 24 meses."], "correct": 1, "exp": "El DA se enseña desde los 5–6 años y progresa de bajo a alto volumen (VRE → VC → VRI) para despegar, recolectar y evacuar secreciones sin colapsar paredes debilitadas."}, {"q": "En un paciente con bronquiectasias y marcada malacia/inestabilidad parietal, ¿por qué se prefieren técnicas espiratorias lentas (ELTGOL o DA) frente a TEF o tos repetitiva precoces?", "options": ["Porque las técnicas lentas producen mayor presión pleural positiva.", "Porque las espiraciones forzadas y la tos innecesaria generan compresión dinámica excesiva y colapso prematuro de vías debilitadas, atrapando aire.", "Porque las técnicas lentas requieren siempre ventilación mecánica.", "Porque la TEF solo moviliza aire pleural."], "correct": 1, "exp": "El daño transmural debilita el cartílago y la elastina; los flujos espiratorios lentos y controlados mantienen la permeabilidad luminal evitando el colapso dinámico."}, {"q": "¿Cuál condición constituye una CONTRAINDICACIÓN para utilizar dispositivos PEP u OPEP en bronquiectasias?", "options": ["Expectoración mucopurulenta de 40 mL/día.", "Neumotórax no drenado, hemoptisis activa o PIC (Presión Intracraneal) >20 mmHg.", "Uso previo de salbutamol inhalado.", "Escolar de 11 años colaborador."], "correct": 1, "exp": "El neumotórax no drenado, la hemoptisis activa, la inestabilidad hemodinámica y la PIC >20 mmHg contraindican PEP y OPEP."}, {"q": "Un paciente con bronquiectasias en el lóbulo inferior derecho presenta hemoptisis masiva activa (>600 mL en 16 h). Mientras espera FBC o embolización, ¿en qué posición debe mantenerse y qué conducta kinésica corresponde?", "options": ["Decúbito lateral izquierdo (sangrante arriba) e iniciar ELTGOL suave.", "Decúbito lateral derecho (sitio sangrante hacia abajo) y suspender completamente toda kinesiterapia respiratoria.", "Trendelenburg a 45° con vibraciones manuales.", "Sedestación realizando CAR con huffing vigoroso."], "correct": 1, "exp": "La causa de muerte es asfixia por aspiración contralateral; debe colocarse el pulmón sangrante abajo, suspender toda KTR/nebulización irritante y derivar a FBC/embolización (80% éxito)."}, {"q": "Según los criterios nutricionales en pacientes con bronquiectasias evolucionadas, ¿desde qué umbral se indica suplementación oral hiperproteica e hipercalórica?", "options": ["IMC <25 kg/m² sin pérdida de peso.", "IMC <18,5 kg/m² o pérdida de peso superior al 5%.", "Únicamente si requiere ventilación mecánica invasiva.", "Solo cuando la IgE sérica supera 1.000 UI/mL."], "correct": 1, "exp": "Un IMC <18,5 kg/m² o una pérdida ponderal >5% indican suplementación oral hiperproteica e hipercalórica por su impacto sobre la función pulmonar."}, {"q": "Un paciente con asma corticodependiente evoluciona con tapones mucosos pardos, IgE total >1.000 UI/mL, prick test positivo a Aspergillus fumigatus y bronquiectasias centrales en TCAR. ¿Cuál es el diagnóstico y tratamiento pilar?", "options": ["Bronquiolitis obliterante postinfecciosa; oxígeno domiciliario exclusivo.", "ABPA (Aspergilosis Broncopulmonar Alérgica); tratamiento pilar con corticoides sistémicos (prednisona).", "Déficit de TAP; resección pulmonar bilateral.", "Síndrome de Kartagener; antibióticos inhalados de por vida sin corticoides."], "correct": 1, "exp": "Asma + bronquiectasias centrales + IgE >1.000 UI/mL + sensibilización a A. fumigatus confirman ABPA, cuyo tratamiento pilar es prednisona (0,5 mg/kg/d × 2 sem, luego días alternos 6–8 sem)."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'etio';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (SECUENCIA FARMACOLÓGICA Y ACT)
+function setBqPreset(age, pa, hrb, ord, hemo, neumo, rge, cav) {
+  document.getElementById('bqAge').value = age;
+  document.getElementById('bqPa').checked = pa;
+  document.getElementById('bqHrb').checked = hrb;
+  document.getElementById('bqOrder').value = ord;
+  document.getElementById('bqHemo').checked = hemo;
+  document.getElementById('bqNeumo').checked = neumo;
+  document.getElementById('bqRge').checked = rge;
+  document.getElementById('bqCav').checked = cav;
+  updateBqSeq();
+}
+function updateBqSeq() {
+  const age = document.getElementById('bqAge').value;
+  const pa = document.getElementById('bqPa').checked;
+  const hrb = document.getElementById('bqHrb').checked;
+  const ord = document.getElementById('bqOrder').value;
+  const hemo = document.getElementById('bqHemo').checked;
+  const neumo = document.getElementById('bqNeumo').checked;
+  const rge = document.getElementById('bqRge').checked;
+  const cav = document.getElementById('bqCav').checked;
+
+  let seqHtml = ord === 'ok'
+    ? '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-xs"><strong>✓ Secuencia validada:</strong> 1° Broncodilatador → 2° NaCl 3–7% → 3° Drenaje kinésico (ACT) → 4° Antibiótico inhalado sobre vía aérea despejada.</div>'
+    : (ord === 'bad_atb'
+      ? '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200">🚫 ERROR CRÍTICO DE SECUENCIA: el antibiótico inhalado NUNCA va antes de la KTR (el moco impide el depósito bronquial y el drenaje lo expulsa).</div>'
+      : '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200">🚫 ERROR DE SECUENCIA: el broncodilatador precede al suero hipertónico 3–7% para abrir la vía aérea, estimular cilios y prevenir broncoespasmo.</div>');
+
+  const actByAge = {
+    lt5: 'ELPr (a 35°, SOLO si RGE está controlado) + TP o juegos espiratorios lúdicos desde los 2 años. Evitar DP en Trendelenburg.',
+    '5to9': 'DA (Drenaje Autógeno en 3 fases: VRE → VC → VRI, desde 5–6 años) + CAR (desde 8 años) + PEP/OPEP (10–20 cmH₂O / 12–25 Hz). Evitar tos repetitiva precoz.',
+    ge10: 'ELTGOL (pulmón afectado INFRALATERAL, 10–15 min/lado: ↓ exacerbaciones), DA (30–45 min), CAR y/o PEP/OPEP (12–25 Hz) + ejercicio aeróbico 30 min.'
+  };
+
+  let alerts = [];
+  if (hemo) alerts.push('🚨 <strong>HEMOPTISIS ACTIVA / MASIVA:</strong> SUSPENDER TODA KTR (ELTGOL, DA, DP, PEP/OPEP, HFCWC, ejercicio) y nebulizaciones irritantes (DNasa/ATB). Acostar con el <strong>SITIO SANGRANTE HACIA ABAJO</strong> y derivar a FBC / embolización (80% éxito).');
+  if (neumo) alerts.push('🚨 <strong>NEUMOTÓRAX NO DRENADO:</strong> contraindicación absoluta de PEP, OPEP y DP.');
+  if (rge) alerts.push('⚠ <strong>RGE SINTOMÁTICO:</strong> contraindicado DP en Trendelenburg y ELPr sin tratamiento médico previo.');
+  if (cav) alerts.push('⚠ <strong>ABSCESO / CAVIDAD PULMONAR:</strong> contraindicación específica de ELTGOL.');
+  if (pa) alerts.push('🔎 <strong>P. aeruginosa crónica (&gt;50% controles/año):</strong> marcador de declive acelerado → descartar FQ con test del sudor (&gt;60 mEq/L) y considerar antibiótico inhalado (tobramicina/colistimetato/ciprofloxacino) al final de la sesión.');
+
+  document.getElementById('bqSeqOut').innerHTML = `
+    ${seqHtml}
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-2">
+      <div><strong>ACT recomendada por edad:</strong> ${hemo ? '<span class="text-rose-600 font-bold">BLOQUEADA POR HEMOPTISIS ACTIVA.</span>' : actByAge[age]}</div>
+      <div><strong>Broncodilatador previo:</strong> ${hrb ? '✓ Indicado (hiperreactividad / BD+ ≥12% VEF₁).' : 'Evaluar con espirometría pre/post BD; útil antes de NaCl hipertónico.'}</div>
+      <div class="text-xs text-slate-600 dark:text-slate-400"><strong>Coadyuvantes:</strong> hidratación sistémica, ejercicio aeróbico, suplemento si IMC &lt;18,5 kg/m² o ↓ &gt;5% y vacunas anuales.</div>
+    </div>
+    ${alerts.length ? `<div class="p-3.5 rounded-2xl bg-rose-100/80 dark:bg-rose-950/60 border-2 border-rose-300 dark:border-rose-800 text-xs space-y-1.5">${alerts.map(a => `<div>${a}</div>`).join('')}</div>` : ''}
+  `;
+}
+
+// TAB 2: SIMULADOR 2 (TCAR ANILLO DE SELLO B/A + PANEL ETIOLÓGICO)
+let bqTime = '8w';
+function setBqTime(t) { bqTime = t; updateBaSim(); }
+function updateBaSim() {
+  document.getElementById('btnNac2').className = bqTime === '2w' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-amber-600 text-white border-amber-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+  document.getElementById('btnNac8').className = bqTime === '8w' ? 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600' : 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+
+  const ba = Number(document.getElementById('baSlider').value) / 10;
+  const dist = document.getElementById('baDist').value;
+  const morph = document.getElementById('baMorph').value;
+  document.getElementById('baTxt').textContent = ba.toFixed(1).replace('.', ',');
+
+  const artR = 20;
+  const broR = Math.round(artR * ba);
+  const ringPos = ba > 1.0;
+
+  let morphSvg = '';
+  if (morph === 'cil') morphSvg = `<line x1="250" y1="62" x2="410" y2="62" stroke="#7c3aed" stroke-width="5"/><line x1="250" y1="98" x2="410" y2="98" stroke="#7c3aed" stroke-width="5"/><text x="330" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c3aed">Cilíndrica («Rieles de tranvía»)</text>`;
+  else if (morph === 'var') morphSvg = `<path d="M250 64 Q275 48 300 66 T350 62 T410 64" fill="none" stroke="#d97706" stroke-width="5"/><path d="M250 96 Q275 112 300 94 T350 98 T410 96" fill="none" stroke="#d97706" stroke-width="5"/><text x="330" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d97706">Varicosa («Collar de perlas»)</text>`;
+  else morphSvg = `<circle cx="290" cy="78" r="22" fill="#fee2e2" stroke="#e11d48" stroke-width="3.5"/><circle cx="332" cy="64" r="20" fill="#fee2e2" stroke="#e11d48" stroke-width="3.5"/><circle cx="348" cy="96" r="22" fill="#fee2e2" stroke="#e11d48" stroke-width="3.5"/><line x1="270" y1="84" x2="310" y2="84" stroke="#e11d48" stroke-width="2"/><text x="330" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e11d48">Quística («Racimo de uvas» + niveles)</text>`;
+
+  document.getElementById('baSvg').innerHTML = `
+    <text x="115" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">Corte Axial TCAR (B/A = ${ba.toFixed(1).replace('.', ',')})</text>
+    <!-- Arteria pulmonar adyacente (piedra del anillo) -->
+    <circle cx="${115 + broR + artR - 6}" cy="92" r="${artR}" fill="#e11d48" stroke="#9f1239" stroke-width="2"/>
+    <text x="${115 + broR + artR - 6}" y="95" text-anchor="middle" font-size="9" font-weight="900" fill="#ffffff">Art.</text>
+    <!-- Bronquio (aro del anillo) -->
+    <circle cx="115" cy="92" r="${broR}" fill="#ffffff" stroke="${ringPos ? '#7c3aed' : '#059669'}" stroke-width="${ringPos ? 7 : 4}"/>
+    <text x="115" y="95" text-anchor="middle" font-size="9.5" font-weight="900" fill="${ringPos ? '#4c1d95' : '#065f46'}">Bronq.</text>
+    <text x="115" y="168" text-anchor="middle" font-size="10" font-weight="900" fill="${ringPos ? '#7c3aed' : '#059669'}">${ringPos ? '✓ Signo del Anillo de Sello (B/A > 1)' : 'Normal (B/A ≤ 1)'}</text>
+
+    <line x1="230" y1="20" x2="230" y2="170" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="330" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#475569">Patrón Longitudinal (Reid)</text>
+    ${morphSvg}
+  `;
+
+  const distHints = {
+    inf: 'Predominio clásico en bronquiectasias no FQ (ITRI previas, aspiración, inmunodeficiencias). Descartar siempre FQ (test del sudor) e inmunoglobulinas.',
+    sup: '<strong>Alta sospecha de Fibrosis Quística o TBC:</strong> drenan por gravedad (pueden ser «secas» solo con hemoptisis). Obligatorio test del sudor (&gt;60 mEq/L ×2) y baciloscopía.',
+    cent: '<strong>Sospechar ABPA (Aspergilosis Broncopulmonar Alérgica):</strong> solicitar IgE total (&gt;1.000 UI/mL), prick test y precipitinas/IgE específica para A. fumigatus (tratar con prednisona).',
+    med: '<strong>Lesión focal (síndrome del lóbulo medio / unilateral):</strong> solicitar fibrobroncoscopía para descartar cuerpo extraño, tumor endobronquial o adenopatía compresiva.',
+    situs: '<strong>Sospechar DCP (Síndrome de Kartagener):</strong> estudiar FENO nasal, clearance mucociliar y microscopía electrónica (&gt;20% cilios alterados tras 4–6 sem sin IRA).'
+  };
+
+  let cls = ringPos ? (bqTime === '2w' ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800' : 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800') : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  const box = document.getElementById('baFb');
+  box.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1.5 ${cls}`;
+  box.innerHTML = `
+    <div class="font-extrabold">${ringPos ? (bqTime === '2w' ? '⚠ Precaución (2 semanas post-NAC): dilatación potencialmente reversible — diferir TC definitiva 6–8 semanas.' : '✓ Diagnóstico TCAR Confirmado (B/A ' + ba.toFixed(1).replace('.', ',') + ' > 1 — S 90–96%, E 93–95%).') : 'B/A ≤ 1: sin dilatación bronquiectásica diagnóstica.'}</div>
+    <div><strong>Estudio etiológico sugerido:</strong> ${distHints[dist]}</div>
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.1.9 Bronquiectasias</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="3_2_1.html" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold">Índice 3.2.1</a>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateBqSeq();
+updateBaSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
