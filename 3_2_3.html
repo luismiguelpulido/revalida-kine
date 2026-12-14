@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.3 Insuficiencia Respiratoria — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.3</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Berlín 2012 • Hough • West • Levitzky • Cruz Mena • Patiño • Cristancho • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Insuficiencia respiratoria</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Incapacidad del aparato respiratorio (intercambio alveolocapilar y/o bomba ventilatoria) para sostener niveles adecuados de PaO₂ (&lt;60 mmHg, Tipo I) y PaCO₂ (&gt;45–50 mmHg, Tipo II) respirando aire ambiente. Abarca desde la falla hipoxémica refractaria del SDRA (Berlín 2012) y la falla perioperatoria hasta la fatiga de bomba en EPOC y ENM, guiando el escalamiento racional entre O₂, CNAF (ROX), VNI y ventilación protectora.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Umbral Gasométrico (FiO₂ 0,21)</div>
+          <div class="text-lg font-black mt-0.5">PaO₂ &lt;60 • PaCO₂ &gt;45–50</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Aguda ↓0,08 pH vs. Crónica ↓0,03 pH por +10 mmHg PaCO₂</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">SDRA — Criterios de Berlín</div>
+          <div class="text-lg font-black mt-0.5">≤300 • ≤200 • ≤100 mmHg</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Con PEEP/CPAP ≥5 cmH₂O (≤7 d) • Mortalidad 35–47%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Shunt y Regla 50/50</div>
+          <div class="text-lg font-black mt-0.5">PaO₂ &lt;50–60 con FiO₂ ≥0,50</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">QS/QT &gt;50% anula respuesta a O₂ → requiere PEEP/CPAP</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Fatiga de Bomba (20/30/40)</div>
+          <div class="text-lg font-black mt-0.5">&gt;40% Pdi • CV&lt;20 • PIM&lt;30</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PEM &lt;40 • fuerza &lt;30% • VD/VT &gt;0,60 • FR &gt;35 rpm</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">CNAF (ROX) y Destete (SBT)</div>
+          <div class="text-lg font-black mt-0.5">ROX ≥4,88 / &lt;2,85 (2 h)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">SBT: f/VT &lt;105 • P0.1 &lt;6 • PaFi ≥150–200 • PEEP ≤5–8</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Ventilación Protectora y Periop.</div>
+          <div class="text-lg font-black mt-0.5">VT 4–6 • Pplat &lt;30 • DP ≤15</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Prono ≥16 h (PaFi &lt;150) • Postop CRF cae hasta 70–75%</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🫁 Fisiopatología, Flujo y Ecuaciones</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Escalamiento IRA/ROX • SDRA Protector y Prono)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadros</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Soporte, Preop/Destete, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO Y ECUACIONES ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Clínica de la Insuficiencia Respiratoria (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde el ABCDE/GSA hasta la ventilación protectora y destete</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Fisiopatológicos y de Soporte</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Tipo I/II • Falla de Bomba • SDRA Berlín • Perioperatorio • CNAF/VNI/Destete)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE ECUACIONES -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones Fisiológicas y Métricas de Gravedad</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Gas Alveolar y P(A-a)O₂</div>
+            <div class="font-mono">PAO₂ = FiO₂×(PB−47) − PaCO₂/0,8</div>
+            <div class="font-mono">P(A-a)O₂ = PAO₂ − PaO₂</div>
+            <div>• Normal joven: 5–15 • Edad: (Edad/4) + 4 mmHg.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Hipérbola, Bohr y Shunt</div>
+            <div class="font-mono">PaCO₂ = (0,863 × V̇CO₂) / V̇A</div>
+            <div class="font-mono">VD/VT = (PaCO₂ − PĒCO₂) / PaCO₂</div>
+            <div class="font-mono">QS/QT = (CcO₂ − CaO₂)/(CcO₂ − Cv̄O₂)</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">PaFi, DP, DO₂ y ROX</div>
+            <div class="font-mono">PaFi = PaO₂ / FiO₂ • DP = Pplat − PEEPtot</div>
+            <div class="font-mono">ROX = (SpO₂ / FiO₂) / FR</div>
+            <div class="font-mono">DO₂ = CaO₂ × GC × 10 (~1.000 mL/min)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: DECISIÓN CLÍNICA EN IRA (TIPO I/II, BERLÍN, ROX, ESCALAMIENTO) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Triaje y Escalamiento en Insuficiencia Respiratoria Aguda</span>
+            <h2 class="text-lg font-extrabold">Clasificador Tipo I/II, Criterios de Berlín, Índice ROX y Selección de Soporte</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setIraPreset('epoc',48,64,7.28,30,21,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 1 (EPOC VNI)</button>
+            <button onclick="setIraPreset('sdra',68,36,7.43,34,80,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 2 (SDRA Severo)</button>
+            <button onclick="setIraPreset('cnaf',60,34,7.44,38,60,false)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">CNAF / ROX 3,95</button>
+            <button onclick="setIraPreset('enm',58,48,7.31,26,50,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">ENM + O₂ Alto</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Escenario clínico:</label>
+                <select id="iraDx" onchange="updateIraSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="epoc" selected>EPOC exacerbado (retenedor CO₂)</option>
+                  <option value="sdra">SDRA (infiltrados bilaterales ≤7 d, PEEP ≥5)</option>
+                  <option value="cnaf">Hipoxemia aguda pura en CNAF (2 h)</option>
+                  <option value="enm">ENM / Crisis Miasténica / Guillain-Barré</option>
+                  <option value="postop">Atelectasia postoperatoria (Tipo III)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>PaO₂ (mmHg)</span><span id="iPao2Txt" class="font-mono text-sky-600">48</span></div>
+                  <input id="iPao2" type="range" min="35" max="110" value="48" oninput="updateIraSim()" class="w-full accent-sky-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>FiO₂ (%)</span><span id="iFio2Txt" class="font-mono text-rose-600">21%</span></div>
+                  <input id="iFio2" type="range" min="21" max="100" value="21" oninput="updateIraSim()" class="w-full accent-rose-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>PaCO₂ (mmHg)</span><span id="iCo2Txt" class="font-mono text-amber-600">64</span></div>
+                  <input id="iCo2" type="range" min="22" max="90" value="64" oninput="updateIraSim()" class="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>pH</span><span id="iPhTxt" class="font-mono text-violet-600">7,28</span></div>
+                  <input id="iPh" type="range" min="705" max="752" value="728" oninput="updateIraSim()" class="w-full accent-violet-600" />
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FR (rpm)</span><span id="iFrTxt" class="font-mono">30 rpm</span></div>
+                <input id="iFr" type="range" min="10" max="46" value="30" oninput="updateIraSim()" class="w-full accent-slate-600" />
+              </div>
+            </div>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs font-bold cursor-pointer">
+              <input id="iComa" type="checkbox" onchange="updateIraSim()" class="accent-rose-600 w-4 h-4" />
+              Coma (ECG ≤8) / Incapacidad de proteger vía aérea / Shock
+            </label>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs" id="iraStats"></div>
+            <div id="iraOutBox" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: VENTILACIÓN PROTECTORA Y PRONO EN SDRA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • Ventilación Protectora, Curva P-V (LIP/UIP) y Decúbito Prono</span>
+            <h2 class="text-lg font-extrabold">Efecto de VT, PEEP, DP (≤15 cmH₂O) y Prono sobre el «Pulmón Esponja»</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setSdraPreset(6,12,24,true)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Protectora + Prono</button>
+            <button onclick="setSdraPreset(12,10,16,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Volutrauma (ARMA 12)</button>
+            <button onclick="setSdraPreset(6,4,24,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Atelectrauma (&lt;LIP)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>VT (mL/kg peso predicho • meta 4–6):</span><span id="sVtTxt" class="font-mono text-sky-600">6 mL/kg</span></div>
+                <input id="sVt" type="range" min="4" max="12" value="6" oninput="updateSdraSim()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PEEP (cmH₂O • sobre LIP = 10):</span><span id="sPeepTxt" class="font-mono text-violet-600">12 cmH₂O</span></div>
+                <input id="sPeep" type="range" min="2" max="22" value="12" oninput="updateSdraSim()" class="w-full accent-violet-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FR (rpm • hasta 35 rpm):</span><span id="sFrTxt" class="font-mono">24 rpm</span></div>
+                <input id="sFr" type="range" min="12" max="35" value="24" oninput="updateSdraSim()" class="w-full accent-slate-600" />
+              </div>
+              <label class="flex items-center gap-2 pt-1 font-bold cursor-pointer"><input id="sProno" type="checkbox" checked onchange="updateSdraSim()" class="accent-emerald-600 w-4 h-4" /> Decúbito Prono precoz (≥16 h/día)</label>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center" id="sdraStats"></div>
+            <div id="sdraFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 440 185" class="w-full h-auto" id="sdraSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADROS ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">5 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Tipos y Mecanismos de Insuficiencia Respiratoria</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo / Entidad</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Perfil Gasométrico</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mecanismo / Respuesta a O₂</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Causas Representativas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo I: Desequilibrio V/Q</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaO₂ &lt;60, PaCO₂ N/↓, P(A-a)O₂ ↑</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Baja V/Q (mezcla venosa) • <strong>Buena respuesta a O₂</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">EPOC, asma, neumonía, TEP</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo I: Shunt / SDRA</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaO₂ &lt;60, PaCO₂ ↓ (↑ fatiga), P(A-a)O₂ ↑↑</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">V/Q = 0, exudado proteico • <strong>Refractaria (PEEP/CPAP)</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">SDRA (sepsis, trauma), atelectasia lobar, EPA severo</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo II: Falla de Bomba pura</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaO₂ &lt;60, PaCO₂ &gt;45–50, <strong>P(A-a)O₂ normal</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓VA con pulmón sano • O₂ sube PaO₂ pero NO barre CO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Opioides/SNC, ENM (SGB, ELA, DMD), cifoescoliosis</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo II: Aguda vs. Crónica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ag: ↓0,08 pH • Cr: ↓0,03 pH / +10 PaCO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Sobrecarga + fatiga (&gt;40% Pdi) • O₂ 88–92% + VNI/VM</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">EPOC exacerbada, asma agotada, ENM infectada</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Perioperatoria (Tipo III)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaO₂ ↓10–20%, P(A-a)O₂ ↑, PaCO₂ N/↑</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CRF &lt; CC + lavado N₂ • Reexpansión (EI, CPAP, movil.)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Cirugía abdominal alta, torácica y cardíaca</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (Berlín 2012 / AECC / Wood / West / Bertrand)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SOPORTE, PREOP/DESTETE, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Criterios de VM, Preoperatorio y Destete (SBT)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Umbrales de soporte ventilatorio:</strong> PaO₂ &lt;50–60 con FiO₂ ≥0,50, PaFi &lt;200, P(A-a)O₂ &gt;350 (FiO₂ 1,0); PaCO₂ &gt;50–55 con pH &lt;7,20–7,25; regla <strong>20/30/40</strong> (CV &lt;20 mL/kg, PIM &lt;−30, PEM &lt;40), VT &lt;5 mL/kg, FR &gt;35, VD/VT &gt;0,60 y PCF &lt;160 L/min.</li>
+            <li>• <strong>Riesgo preoperatorio de resección pulmonar:</strong> PaCO₂ &gt;45 mmHg en reposo = contraindicación absoluta; VEF₁ ≥2,5 L tolera neumonectomía (≤1 L contraindica). <strong>PPO VEF₁ y PPO DLCO:</strong> &gt;60% bajo riesgo; 30–60% prueba de ejercicio; &lt;30% o VO₂peak &lt;10 mL/kg/min = alto riesgo.</li>
+            <li>• <strong>Destete (SBT):</strong> causa revertida, PaFi ≥150–200 (FiO₂ ≤0,40–0,50, PEEP ≤5–8), pH &gt;7,25–7,35, <strong>f/VT &lt;105</strong>, <strong>P0.1 &lt;6 cmH₂O</strong>, PSV 5–8 o tubo en T, verificando protección de vía aérea y PCF antes de extubar.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena (MINSAL / GES / AVNI)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Manual Operativo MINSAL (2015):</strong> Salas IRA y ERA articulan garantías GES vinculadas (IRA baja &lt;5 a, asma, EPOC y neumonía ≥65 a), Programa de Oxigenoterapia Ambulatoria (2003, PaO₂ ≤55 mmHg) y Programas <strong>AVNI / AVI</strong> (2006).</li>
+            <li>• <strong>Datos nacionales AVNI/AVI:</strong> <strong>69%</strong> de los usuarios &lt;20 años reciben soporte no invasivo (AVNI) y <strong>31%</strong> soporte invasivo (AVI por traqueostomía) con visitas domiciliarias semestrales.</li>
+            <li>• <strong>Consenso Chileno VNI y Guía 2026:</strong> VNI temprana en EPOC hipercápnico (NNT 5) y metas estrictas de oxigenación evitando SpO₂ 100% en retenedores crónicos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas, Regla DOPE y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Intubación Urgente</strong>Paro, ECG ≤8, incapacidad de proteger vía aérea, bradipnea tras taquipnea, paradoja abdominal, shock, pH &lt;7,20–7,25, ROX &lt;2,85 (2 h) o falla tras 1–2 h (máx. 4 h) de VNI.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Distrés Súbito en VM (DOPE)</strong>Desconectar, ventilar manualmente con O₂ 100% y revisar <strong>D</strong>esplazamiento tubo, <strong>O</strong>bstrucción, <strong>P</strong>ulmón (neumotórax a tensión) y <strong>E</strong>quipo.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Contraindicaciones VNI / Reclut.</strong>VNI/CPAP prohibidas en paro, apnea, aspiración, trauma facial/esofágico, secreciones copiosas, PIC &gt;15–20 y <strong>neumotórax no drenado</strong>. Detener reclutamiento si SpO₂ &lt;85%, PAM &lt;60 o arritmia.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">EI, KTR y Vulnerabilidad</strong>EI contraindicada si fatiga, CV &lt;10 mL/kg o falta de cooperación; precaución en plaquetas &lt;50.000/mm³ o vasopresores altos. Alto riesgo en obesidad mórbida (IMC &gt;35), EPOC y ENM.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia grave de intercambio alveolocapilar, permeabilidad capilar (SDRA), colapso/distensibilidad, falla de bomba y DFVM → patrones E y F de la guía APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación grave a completa para transferencias, bipedestación, marcha y AVD por DO₂ insuficiente, disnea severa, ↑WOB, dolor incisional e inmovilidad/polineuropatía crítica.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción completa transitoria en UCI/VM; en formas crónicas, los programas domiciliarios MINSAL (Oxígeno y AVNI/AVI) buscan reintegrar al hogar, escuela y trabajo.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.3 Insuficiencia Respiratoria (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.3", "topicTitle": "Insuficiencia respiratoria", "areaId": "a3", "nodes": [{"id": "A", "short": "A. ABCDE / GSA", "sub": "Tipo I vs. Tipo II", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Evaluación Inicial ABCDE y Perfil Gasométrico", "bullets": ["Impresión cardiopulmonar rápida + ABCDE + GSA (Gases en Sangre Arterial) a nivel del mar (FiO₂ 0,21): Tipo I hipoxémica/parcial (PaO₂ <60 mmHg; SpO₂ 90% ≈ 60 mmHg) frente a Tipo II hipercápnica/global (PaCO₂ >45–50 mmHg).", "Temporalidad: Aguda (<24–48 h, sin compensación renal: pH ↓ 0,08 por +10 mmHg PaCO₂) vs. Crónica (semanas/años; >3 sem en pediatría: pH ↓ 0,03 por +10 mmHg PaCO₂, HCO₃⁻ ↑ y policitemia) vs. Aguda sobre crónica.", "Signos de alarma clínica: taquipnea, disnea, uso de accesorios, cianosis (signo tardío), diaforesis, alteración del estado mental y tríada de fatiga (respiración rápida superficial, paradoja abdominal y alternancia respiratoria)."]}, {"id": "B", "short": "B. Mecanismos", "sub": "V/Q • Shunt • Bomba", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Mecanismos Fisiopatológicos (Tipo I, Tipo II y Perioperatoria)", "bullets": ["Tipo I: Desequilibrio V/Q (causa más frecuente, ↑P(A-a)O₂, responde a O₂), Cortocircuito / Shunt (V/Q = 0, regla 50/50: PaO₂ <50–60 con FiO₂ ≥0,50; QS/QT >50% refractario a O₂ → requiere PEEP/CPAP) y alteración de difusión.", "Tipo II (Falla de bomba): hipérbola metabólica (PaCO₂ = 0,863 × VCO₂ / VA). Fatiga diafragmática al superar >40% Pdi max o fuerza muscular <30%. Regla 20/30/40 en ENM/SGB: CV <20 mL/kg, PIM < −30 cmH₂O (o < −20/−25 agudo) y PEM <40 cmH₂O.", "Perioperatoria (Tipo III de Wood): dolor + disquinesia diafragmática + decúbito supino + lavado de N₂ → CRF cae hasta 70–75% bajo CC (pico 24–48 h) generando microatelectasias y shunt."]}, {"id": "C", "short": "C. CNAF / VNI", "sub": "ROX • IPAP/EPAP", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Escalamiento No Invasivo (CNAF con Índice ROX y VNI)", "bullets": ["CNAF (Cánula Nasal de Alto Flujo) en hipoxemia pura sin hipercapnia (30–60 L/min adultos; 1–2 L/kg/min niños; ~1 cmH₂O PEEP por c/10 L/min): Índice ROX = (SpO₂ / FiO₂) / FR → éxito si ≥4,88; alto riesgo de fracaso/intubación si <2,85 (2 h), <3,47 (6 h) o <3,85 (12 h).", "VNI (Evidencia A en EPOC con pH 7,10–7,35 y en EPA cardiogénico): mascarilla oronasal, cabecera ≥30°, IPAP 10 → 20 cmH₂O (VT 4–6 mL/kg), EPAP 4–5 cmH₂O, meta SpO₂ 88–92% en EPOC; reevaluar clínica y gasométricamente en 1–2 h (máximo 4 h).", "ENM (Enfermedades Neuromusculares): AVNI + air stacking + MIE (+40/−40 cmH₂O) para superar PCF 300 L/min; NUNCA dar O₂ aislado sin soporte ventilatorio."]}, {"id": "D", "short": "D. SDRA / Berlín", "sub": "VT 4–6 • DP ≤15 • Prono", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo D: Ventilación Protectora y Prono en SDRA (Berlín 2012)", "bullets": ["Definición de Berlín (≤7 días, opacidades bilaterales, sin falla cardíaca explicativa, PEEP/CPAP ≥5 cmH₂O): Leve (PaFi 200–300), Moderado (100–200) y Severo (≤100 mmHg; mortalidad 35–47%).", "Ventilación protectora («pulmón de bebé» 20–30% aireado): VT 4–6 mL/kg de peso predicho (4–8), Pplat <28–30 cmH₂O, DP (Pplat − PEEPtotal) ≤15 cmH₂O, PEEP sobre LIP (~5–15 cmH₂O), FR hasta 35 rpm (hipercapnia permisiva pH >7,15–7,25) y SpO₂ 88–95%.", "Rescate en SDRA severo (PaFi <100–150): decúbito prono precoz ≥12–16 h/día (mejora oxigenación en ~80% y aumenta sobrevida), bloqueo neuromuscular (12–48 h), balance hídrico conservador y ECMO venovenosa si PaFi <80 o pH <7,25."]}, {"id": "E", "short": "E. Periop. / Destete", "sub": "SBT • f/VT <105 • AVNI", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo E: Prevención Perioperatoria, Destete (SBT) y Red MINSAL", "bullets": ["Perioperatorio: preop (cese tabáquico, IMT 15 d en alto riesgo, PPO VEF₁/DLCO); postop (analgesia eficaz, cabecera 30–45°, movilización precoz, respiraciones lentas/EI volumétrica con pausa 3–4 s y CPAP/VNI ante hipoxemia).", "Destete de VM: causa revertida, hemodinamia estable, PaFi ≥150–200 (FiO₂ ≤0,40–0,50, PEEP ≤5–8), pH >7,25–7,35, f/VT <105, P0.1 <6 cmH₂O y SBT (PSV 5–8 o tubo en T) + evaluar protección de vía aérea/PCF; considerar extubación a VNI/CNAF.", "Red chilena MINSAL: Salas IRA/ERA, prestaciones GES vinculadas, Oxigenoterapia Ambulatoria (PaO₂ ≤55 mmHg) y Programas AVNI/AVI (69% de <20 años en AVNI domiciliaria con visitas semestrales)."]}], "pillars": [{"id": "clasif", "label": "1. Clasificación Tipo I / II, Temporalidad y 5 Mecanismos", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Intercambio Gaseoso, Hipérbola Metabólica y Diferencia Aguda vs. Crónica", "items": ["Tipo I (Hipoxémica / Parcial): PaO₂ <60 mmHg con PaCO₂ normal o ↓. Cinco mecanismos: (1) desequilibrio V/Q (más frecuente, ↑P(A-a)O₂, responde a O₂); (2) shunt (V/Q = 0, ↑↑P(A-a)O₂, refractario a O₂); (3) difusión (agrava en ejercicio, responde a O₂); (4) hipoventilación (P(A-a)O₂ normal); y (5) ↓PIO₂ en altura (P(A-a)O₂ normal).", "Tipo II (Hipercápnica / Global / de Bomba): PaCO₂ >45–50 mmHg + hipoxemia proporcional por desplazamiento de O₂ alveolar. Regida por la hipérbola metabólica: PaCO₂ = 0,863 × VCO₂ / VA, con VA = VE × (1 − VD/VT) (falla si VD/VT >0,60).", "Regla de temporalidad (Egan's): por cada +10 mmHg de PaCO₂, el pH cae 0,08 en hipercapnia aguda (<24–48 h) frente a solo 0,03 en crónica compensada (>3 semanas en pediatría, con HCO₃⁻ elevado y policitemia). En aguda sobre crónica cae el pH sobre un HCO₃⁻ basal alto.", "Clasificación de Wood (4 tipos en UCI): añade Tipo III (perioperatoria restrictiva por atelectasia y CRF < CC) y Tipo IV (hipoperfusión muscular respiratoria en shock)."]}, {"id": "bomba", "label": "2. Falla de Bomba, Fatiga Muscular y Curva de Shapiro", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Bioenergética Diafragmática, Regla 20/30/40 y Signos de Agotamiento", "items": ["Causas de falla de bomba: SNC (sedantes/opioides, ACV, Ondine, SHO), ENM (SGB, ELA, MG, DMD, polineuropatía crítica, DFVM), caja torácica/pleura (cifoescoliosis, tórax inestable, neumotórax/derrame) y sobrecarga mecánica (auto-PEEP en EPOC/asma o rigidez en fibrosis/edema).", "Debilidad vs. Fatiga (Cruz Mena): debilidad es reducción fija que no revierte con reposo; fatiga es reversible con reposo. En reposo se usa <10% de Pdi max; superar >40% Pdi max (o fuerza muscular <30% normal, shock, hipoxemia o déficit de PO₄³⁻/Mg²⁺/Ca²⁺/K⁺) precipita fatiga.", "Curva de Shapiro (progresión al paro): (A) caída PaO₂ → (B) hiperventilación con hipocapnia/alcalosis → (C) respiración rápida y superficial que eleva VD/VT y lleva PaCO₂ a valores «pseudonormales» (bandera roja crítica) → (D) respiración paradójica, alternancia respiratoria, bradipnea y acidosis mixta letal.", "Umbrales de soporte en ENM / SGB (Regla 20/30/40): CV <20 mL/kg, PIM < −30 cmH₂O (o < −20/−25 agudo) y PEM <40 cmH₂O; además VT <5 mL/kg, FR >35 rpm y PCF <160 L/min (tos inefectiva)."]}, {"id": "sdra", "label": "3. SDRA (Berlín 2012), Pulmón Esponja y Prono", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Edema No Cardiogénico, Histología, Curva P-V y Estrategia Protectora", "items": ["Etiología y membrana alveolocapilar: injuria directa (neumonía, aspiración, contusión) o indirecta (sepsis —causa #1: 20–40% de sépticos—, trauma, shock, pancreatitis). Exudado rico en proteínas (presión en cuña normal <18 mmHg) inactiva surfactante y colapsa alvéolos.", "3 fases histopatológicas: exudativa (1–7 d: edema proteináceo y membranas hialinas), proliferativa (7–21 d: neumocitos tipo II y fibrogénesis) y fibrótica (>21 d: colágeno, ↑VD/VT e HTP). «Pulmón esponja»: solo 20–30% normalmente aireado («pulmón de bebé»).", "Berlín 2012 (≤7 días, opacidades bilaterales, sin falla cardíaca explicativa, PEEP/CPAP ≥5 cmH₂O): Leve (PaFi 200–300), Moderado (100–200) y Severo (≤100 mmHg; mortalidad 35–47%). En >1.000 m corregir PaFi × (PB/760).", "Ventilación protectora y rescate: VT 4–6 mL/kg predicho (estudio ARMA: 31% vs. 39% mortalidad con 12 mL/kg), Pplat <28–30 cmH₂O, DP ≤15 cmH₂O, PEEP sobre LIP (~5–15) evitando UIP (~35). Prono ≥12–16 h/d si PaFi <100–150 (~80% mejora oxigenación y ↑ sobrevida); BNM 12–48 h y ECMO si PaFi <80."]}, {"id": "periop", "label": "4. Insuficiencia Perioperatoria y Riesgo Quirúrgico", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Caída de CRF bajo CC, Evaluación PPO y Kinesiología Postquirúrgica", "items": ["Mecanismos (incidencia 20–40%, hasta 6–70%): dolor incisional, disquinesia/paresia diafragmática refleja (o lesión frénica), pérdida de pared abdominal, anestesia/opioides/supino (abolición de 9–10 suspiros/h) y FiO₂ >90% intraoperatoria (lavado N₂).", "Cinética: CRF cae 20% a las 12 h y hasta 70–75% a las 24–48 h quedando bajo la CC (CV cae 40–60%, PaO₂ cae 10–20% durante 8–10 d, recuperación en 1–2 semanas).", "Evaluación preoperatoria de resección pulmonar: PaCO₂ >45 mmHg en reposo = contraindicación absoluta; VEF₁ ≥2,5 L tolera neumonectomía, ≤1 L contraindica. Valores predichos postoperatorios (PPO VEF₁ y PPO DLCO): >60% bajo riesgo; 30–60% hacer test de ejercicio; <30% o VO₂peak <10 mL/kg/min = alto riesgo.", "Prevención y manejo: preop (cese tabáquico, IMT 15 d en alto riesgo); postop (analgesia eficaz, cabecera 30–45°, movilización precoz, EI volumétrica con pausa 3–4 s [5–10×/h], ejercicios de cintura escapular y CPAP/VNI si persiste hipoxemia)."]}, {"id": "destete", "label": "5. CNAF (ROX), VNI, Destete (SBT) y Emergencia DOPE", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Monitorización de Soporte No Invasivo, Criterios de Weaning y Red Chile", "items": ["CNAF (30–60 L/min adulto; 1–2 L/kg/min niño): lava espacio muerto y genera ~1 cmH₂O PEEP por c/10 L/min. Índice ROX = (SpO₂ / FiO₂) / FR → éxito ≥4,88; fracaso/intubación <2,85 (2 h), <3,47 (6 h) y <3,85 (12 h).", "VNI (Evidencia A en EPOC pH 7,10–7,35 [NNT 5] y EPA cardiogénico): IPAP 10 → 20, EPAP 4–5, SpO₂ 88–92% (EPOC), reevaluar en 1–2 h (máx. 4 h). Recordar que CPAP sola NO barre CO₂ ni reduce el trabajo inspiratorio en EPOC hipercápnico.", "Destete (SBT): causa revertida, hemodinamia estable, PaFi ≥150–200 (FiO₂ ≤0,40–0,50, PEEP ≤5–8), pH >7,25–7,35, f/VT <105, P0.1 <6 cmH₂O (ideal menos negativa que −5) y tolerancia a SBT (PSV 5–8 o tubo en T). SBT exitosa NO garantiza protección de vía aérea ni tos (PCF).", "Deterioro súbito en VM: desconectar, ventilar manualmente con O₂ 100% y aplicar regla DOPE (Desplazamiento tubo, Obstrucción, Pulmón/neumotórax a tensión, Equipo). En Chile: Programa AVNI/AVI (2006) con 69% de <20 años en AVNI domiciliaria y visitas semestrales."]}], "traps": [{"myth": "«En una crisis asmática grave o ENM fatigado, una PaCO₂ de 40 mmHg significa ventilación normal»", "truth": "Falso y mortal. Al inicio de la dificultad respiratoria el paciente hiperventila (PaCO₂ <35 mmHg); subir a valores «pseudonormales» (38–42 mmHg) en un paciente agotado anuncia fatiga muscular e hipoventilación inminente (curva de Shapiro)."}, {"myth": "«La oxigenoterapia aislada es primera línea para corregir hipoxemia e hipercapnia en ENM con pulmón sano»", "truth": "Falso (Actualización ENM 2018). En falla de bomba con pulmón sano, dar O₂ sin soporte ventilatorio (AVNI) empeora la hipercapnia y aumenta la morbimortalidad."}, {"myth": "«Una SBT (Prueba de Ventilación Espontánea) exitosa garantiza extubación segura sin riesgo»", "truth": "Falso (Egan's Cap. 53). La SBT evalúa resistencia ventilatoria pero NO garantiza permeabilidad de vía aérea superior ni eficacia de la tos (PCF), debiendo considerarse extubación directa a VNI o CNAF en alto riesgo."}, {"myth": "«En SDRA con PaO₂ 52 mmHg a FiO₂ 0,80, hay que subir el VT a 10–12 mL/kg para reclutar alvéolos»", "truth": "Falso. En el «pulmón de bebé» (20–30% aireado) subir VT provoca volutrauma y mayor mortalidad (ARMA: 39% con 12 mL/kg vs. 31% con 6 mL/kg). Mantener VT 4–6 mL/kg predicho, Pplat <30, DP ≤15 y optimizar PEEP o prono."}, {"myth": "«Para iniciar VNI en EPOC exacerbado hipercápnico basta usar CPAP sola a 10 cmH₂O»", "truth": "Impreciso (Consenso Chileno VNI). La CPAP sola mejora oxigenación y compensa auto-PEEP, pero NO asiste la inspiración ni barre CO₂; se requiere soporte binivel (IPAP + EPAP)."}], "discrepancies": [{"title": "1. Umbral de PaCO₂ para definir Insuficiencia Respiratoria Tipo II", "detail": "Egan's Cap. 45 (p. 965): >45 mmHg vs. Summary Egan's, Hough y Bertrand & Sánchez (pediatría): >50 mmHg (6,7 kPa) vs. Patiño (>45–50 nivel mar; >45 en Bogotá 2.640 m).", "rule": "Jerarquía aplicada: >45 mmHg con pH <7,35 marca inicio de hipoventilación alveolar; >50 mmHg es el umbral inequívoco de falla ventilatoria en protocolos de soporte."}, {"title": "2. Clasificación en 2 tipos clásicos frente a 4 tipos (Wood)", "detail": "Egan's, Hough, Patiño y GUIA DE ESTUDIO usan Tipo I (hipoxémica) y Tipo II (hipercápnica) vs. Cristancho (Tabla 37.1, Wood) que agrega Tipo III (perioperatoria) y Tipo IV (shock).", "rule": "Jerarquía gasométrica: prevalecen Tipo I y Tipo II, integrando Tipos III y IV como subfenotipos clínicos de UCI y cirugía."}, {"title": "3. Criterios de SDRA: AECC (1994) frente a Definición de Berlín (2012)", "detail": "AECC 1994 separaba LPA (<300) de SDRA (<200), sin PEEP mínima y exigiendo cuña <18 mmHg vs. Berlín 2012 (Egan's Cap. 29 / Cristancho Tabla 12.10): elimina LPA y catéter en cuña, exige PEEP/CPAP ≥5 cmH₂O y plazo ≤7 días (Leve 200–300, Moderado 100–200, Severo ≤100).", "rule": "Jerarquía vigente: prevalece estrictamente la Definición de Berlín (2012)."}, {"title": "4. Respuesta del cortocircuito (shunt) al O₂ 100% y umbral de hipoxemia refractaria", "detail": "West precisa respuesta «limitada» por aumento del O₂ disuelto en sangre no derivada (desaparece cuando QS/QT >50%) vs. Egan's y Cruz Mena que definen hipoxemia refractaria clínica con PaO₂ <50–60 mmHg a FiO₂ ≥0,50 (regla 50/50).", "rule": "Síntesis clínica: fisiológicamente el O₂ disuelto da un alza mínima en shunts pequeños; clínicamente, PaO₂ <50–60 con FiO₂ ≥0,50 exige reclutamiento con PEEP/CPAP."}, {"title": "5. Definición temporal de cronicidad en pediatría vs. adultos", "detail": "Egan's define cronicidad en semanas/meses/años con compensación renal vs. Bertrand & Sánchez que establecen un punto de corte operativo de >3 semanas post-episodio agudo para IRC pediátrica.", "rule": "Aplicación clínica: utilizar >3 semanas como criterio pediátrico chileno y compensación renal (↓0,03 pH / +10 PaCO₂) en adultos."}], "cases": [{"q": "Varón de 64 años con EPOC ingresa vigil y cooperador usando accesorios (FR 30 rpm). GSA aire ambiente: pH 7,28, PaCO₂ 64 mmHg, HCO₃⁻ 30 mEq/L, PaO₂ 48 mmHg, SpO₂ 84%. ¿Qué tipo de insuficiencia presenta, qué soporte inicial y meta de SpO₂ corresponden, y cuándo reevaluar?", "hint": "Cruza HCO₃⁻ elevado (30) con pH acidémico (7,28) y el protocolo de VNI de primera línea en EPOC.", "a": "Insuficiencia respiratoria Tipo II aguda sobre crónica. Primera línea (Evidencia A): VNI con mascarilla oronasal (cabecera ≥30°), IPAP inicial 10 cmH₂O (titular hasta 20 cmH₂O para VT 4–6 mL/kg) y EPAP 4–5 cmH₂O, O₂ titulado para meta SpO₂ 88–92%. Reevaluación clínica y gasométrica obligatoria en 1–2 horas (máximo 4 h); si no mejoran pH, PaCO₂, FR y conciencia → intubación y VM invasiva."}, {"q": "Mujer de 52 años con neumonía multilobar y shock séptico es intubada (1,65 m, peso real 95 kg, peso predicho 57 kg). Infiltrados bilaterales difusos, PaO₂ 68 mmHg con FiO₂ 0,80 y PEEP 10 cmH₂O. ¿Qué categoría de Berlín cumple, sobre qué peso y límites se ventila, y qué postura corresponde?", "hint": "Calcula PaFi = 68 / 0,80, aplica peso corporal predicho (57 kg) y límites Pplat/DP/prono.", "a": "PaO₂/FiO₂ = 85 mmHg (≤100 mmHg con PEEP ≥5 cmH₂O dentro de ≤7 días) → SDRA SEVERO (Berlín 2012). Programar ventilación protectora sobre el PESO PREDICHO (57 kg, NO 95 kg): VT 4–6 mL/kg (~230–340 mL), Pplat <28–30 cmH₂O y DP ≤15 cmH₂O. Por PaFi <100–150 mmHg, indicar decúbito prono precoz ≥12–16 h/día tras optimizar PEEP."}, {"q": "Varón de 28 años con síndrome de Guillain-Barré en intermedio respira aire ambiente con SpO₂ 94%, voz débil y dificultad para toser. CV 17 mL/kg, PIM −26 cmH₂O y PEM 35 cmH₂O. Sugieren esperar hipercapnia en GSA y dar O₂ por naricera si desatura. ¿Por qué es erróneo y qué dicta la regla 20/30/40?", "hint": "Compara los 3 valores contra la regla 20/30/40 y recuerda el riesgo del O₂ aislado en ENM.", "a": "En ENM/SGB la hipercapnia es un evento tardío previo al paro y el O₂ aislado empeora la hipercapnia y aumenta la morbimortalidad. El paciente ya vulneró los 3 umbrales de la regla 20/30/40 (CV 17 <20 mL/kg, PIM 26 <30 cmH₂O, PEM 35 <40 cmH₂O), indicando falla de bomba y tos ineficaz que exigen soporte ventilatorio inmediato (intubación electiva si hay compromiso bulbar/aspiración o progresión rápida en SGB) y protocolo de tos asistida."}, {"q": "Paciente de 65 años, fumador y obeso, en día 1 post-gastrectomía abdominal alta, presenta dolor EVA 7/10, respiración rápida y superficial, murmullo disminuido en base izquierda y SpO₂ 89% ambiental. ¿Qué mecanismo fisiopatológico ocurre y qué secuencia terapéutica corresponde?", "hint": "Relaciona dolor + supino + disfunción diafragmática con CRF < CC y el algoritmo postoperatorio.", "a": "Insuficiencia respiratoria perioperatoria (Tipo III de Wood): dolor abdominal alto, disquinesia diafragmática y decúbito supino bajan la CRF bajo la CC, provocando microatelectasias basales y shunt intrapulmonar. Secuencia: (1) analgesia eficaz previa; (2) cabecera 30–45° y movilización precoz; (3) inspiraciones profundas lentas con pausa 3–4 s / EI volumétrica + tos con contención manual de la herida; (4) CPAP o VNI si persiste hipoxemia refractaria."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con insuficiencia respiratoria hipoxémica aguda recibe CNAF a 50 L/min con FiO₂ 0,60. A las 2 horas presenta SpO₂ 90% y FR 38 rpm. Al calcular el índice ROX ([SpO₂/FiO₂]/FR), ¿cuál es su valor e interpretación?", "options": ["ROX = 5,40; alto éxito, mantener CNAF.", "ROX = 3,95; zona intermedia de vigilancia estrecha (no alcanza ≥4,88 de éxito, pero tampoco es <2,85 de fracaso inmediato a las 2 h).", "ROX = 2,10; fracaso establecido, intubación inmediata.", "ROX = 1,50; debe reducirse el flujo a 10 L/min."], "correct": 1, "exp": "ROX = (90 / 0,60) / 38 = 150 / 38 = 3,95. Éxito ≥4,88; alto riesgo de fracaso/intubación <2,85 (2 h), <3,47 (6 h) y <3,85 (12 h)."}, {"q": "Según la Definición de Berlín (2012) para SDRA (Síndrome de Distrés Respiratorio Agudo), ¿cuál afirmación es CORRECTA?", "options": ["Requiere obligatoriamente catéter de Swan-Ganz con presión en cuña <18 mmHg.", "Mantiene la categoría de LPA (Lesión Pulmonar Aguda) para PaO₂/FiO₂ entre 200 y 300 mmHg.", "Exige aparición dentro de los primeros 7 días del insulto, opacidades bilaterales y PaO₂/FiO₂ ≤300 mmHg medido con PEEP o CPAP ≥5 cmH₂O.", "Excluye a cualquier paciente que tenga algún grado de sobrecarga hídrica concomitante."], "correct": 2, "exp": "Berlín 2012 fijó el inicio en ≤7 días, eliminó el término LPA y el requisito de Swan-Ganz, exigió PEEP/CPAP ≥5 cmH₂O y clasificó en leve (200–300), moderado (100–200) y severo (≤100 mmHg)."}, {"q": "En la ventilación mecánica protectora de un paciente con SDRA, ¿qué parámetro está directamente ligado a la supervivencia y debe mantenerse ≤15 cmH₂O?", "options": ["Presión pico inspiratoria (PIP).", "Presión de distensión (DP = Pplat − PEEPtotal).", "Presión positiva al final de la espiración (PEEP) total.", "Presión media de la vía aérea (PMva)."], "correct": 1, "exp": "La presión de distensión (DP = Pplat − PEEPtotal) >15 cmH₂O se asocia a mayor mortalidad en SDRA; debe mantenerse ≤15 cmH₂O junto a VT 4–6 mL/kg predicho y Pplat <28–30 cmH₂O."}, {"q": "¿Qué combinación constituye la regla práctica 20/30/40 para identificar riesgo inminente de falla ventilatoria en un paciente con síndrome de Guillain-Barré?", "options": ["CV <40 mL/kg, PIM < −20 cmH₂O, PEM <30 cmH₂O.", "CV <20 mL/kg, PIM < −30 cmH₂O (en valor absoluto <30 cmH₂O), PEM <40 cmH₂O.", "VEF₁ <20%, FR >30 rpm, PaO₂ <40 mmHg.", "VT <20 mL/kg, PEEP >30 cmH₂O, PaCO₂ >40 mmHg."], "correct": 1, "exp": "La regla 20/30/40 (CV <20 mL/kg, PIM <30 cmH₂O en valor absoluto, PEM <40 cmH₂O) identifica falla de bomba inminente antes de que aparezca hipercapnia."}, {"q": "Durante una prueba de ventilación espontánea (SBT) en VM, ¿qué hallazgo predice FRACASO del destete y obliga a suspender la prueba?", "options": ["f/VT de 65 resp/min/L y P0.1 de −2 cmH₂O.", "f/VT >105 resp/min/L, FR >35 rpm, diaforesis, movimiento paradójico abdominal y caída de SpO₂ <90%.", "PaO₂/FiO₂ de 240 mmHg con PEEP 5 cmH₂O.", "Índice CROP >13 mL/resp/min."], "correct": 1, "exp": "Un índice f/VT >105, FR >35 rpm, diaforesis, paradoja abdominal o SpO₂ <90% indican intolerancia y fracaso de la SBT."}, {"q": "¿En cuál escenario clínico cuenta la VNI (Ventilación No Invasiva) con el MAYOR nivel de evidencia (Evidencia A / Estándar de cuidado) para reducir intubación y mortalidad?", "options": ["SDRA severo con PaO₂/FiO₂ <100 mmHg.", "Exacerbación de EPOC con acidosis respiratoria (pH ≤7,35, PaCO₂ >45 mmHg) y edema pulmonar agudo cardiogénico.", "Neumonía grave en paciente sin EPOC con inestabilidad hemodinámica.", "Paciente en coma profundo con secreciones copiosas incapaz de proteger la vía aérea."], "correct": 1, "exp": "La VNI es estándar de cuidado (Evidencia A) en exacerbación de EPOC con acidosis respiratoria (NNT 5) y en edema pulmonar agudo cardiogénico."}, {"q": "En un paciente con SDRA severo (PaO₂/FiO₂ <100–150 mmHg), ¿cuál es el mecanismo principal por el cual el decúbito prono prolongado (≥16 h/día) mejora la oxigenación y la sobrevida?", "options": ["Aumenta la presión abdominal sobre el diafragma para reducir la CRF.", "Retira el peso del corazón y vísceras sobre las regiones pulmonares dorsales colapsadas, reclutándolas y homogeneizando la relación V/Q al mantener mejor perfusión en áreas ahora ventiladas.", "Incrementa el espacio muerto anatómico para estimular la hiperventilación.", "Disminuye la producción endógena de surfactante en los alvéolos ventrales."], "correct": 1, "exp": "El prono descomprime y recluta los segmentos dorsales colapsados en supino, homogeneizando el acoplamiento V/Q y reduciendo el shunt (~80% mejora oxigenación)."}, {"q": "En un postoperatorio inmediato de cirugía abdominal alta con microatelectasias basales, ¿por qué se prefiere la EI volumétrica con pausa de 3–4 s frente a la IPPB de rutina?", "options": ["Porque la EI aumenta el atrapamiento aéreo en pacientes sanos.", "Porque simula el suspiro fisiológico aumentando la presión transpulmonar, reclutando alvéolos y redistribuyendo el aire con menor costo y sin riesgo de aerofagia/distensión abdominal.", "Porque la EI es una técnica de espiración forzada rápida.", "Porque la EI no requiere colaboración del paciente."], "correct": 1, "exp": "La EI volumétrica es una inspiración lenta sostenida (pausa 3–4 s) que emula el suspiro fisiológico y restaura la CRF sin el riesgo de aerofagia ni el costo de la IPPB."}, {"q": "Según el Manual Operativo MINSAL y datos nacionales pediátricos de Chile, ¿qué porcentaje aproximado de menores de 20 años ingresados al programa nacional de asistencia ventilatoria domiciliaria (2006) reciben AVNI vs. AVI?", "options": ["20% AVNI y 80% AVI.", "69% AVNI y 31% AVI (a través de traqueostomía).", "50% AVNI y 50% AVI.", "100% AVI por normativa ministerial."], "correct": 1, "exp": "El programa nacional chileno de asistencia ventilatoria domiciliaria registró 69% de usuarios <20 años con AVNI y 31% con AVI por traqueostomía, con visitas domiciliarias semestrales."}, {"q": "Un paciente conectado a VM invasiva presenta súbitamente taquicardia, SpO₂ 78% y alarma de presión pico alta. ¿Cuál es la PRIMERA acción inmediata?", "options": ["Solicitar una radiografía portátil y esperar el resultado antes de tocar el circuito.", "Desconectar al paciente del ventilador, iniciar ventilación manual con O₂ al 100% y aplicar la regla DOPE (Desplazamiento, Obstrucción, Pulmón, Equipo).", "Aumentar la sedación profunda para eliminar la asincronía.", "Reducir la FiO₂ a 0,21 para verificar si es hiperoxia."], "correct": 1, "exp": "Desconectar y ventilar manualmente con O₂ 100% permite diferenciar de inmediato falla del equipo vs. falla del paciente y descartar rápidamente DOPE (Desplazamiento, Obstrucción, Pulmón/neumotórax, Equipo)."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'clasif';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (ESCALAMIENTO EN IRA + ROX + BERLÍN)
+function setIraPreset(dx, pao2, co2, ph, fr, fio2, coma) {
+  document.getElementById('iraDx').value = dx;
+  document.getElementById('iPao2').value = pao2;
+  document.getElementById('iCo2').value = co2;
+  document.getElementById('iPh').value = Math.round(ph * 100);
+  document.getElementById('iFr').value = fr;
+  document.getElementById('iFio2').value = fio2;
+  document.getElementById('iComa').checked = coma;
+  updateIraSim();
+}
+function updateIraSim() {
+  const dx = document.getElementById('iraDx').value;
+  const pao2 = Number(document.getElementById('iPao2').value);
+  const fio2Pct = Number(document.getElementById('iFio2').value);
+  const fio2 = fio2Pct / 100;
+  const co2 = Number(document.getElementById('iCo2').value);
+  const ph = Number(document.getElementById('iPh').value) / 100;
+  const fr = Number(document.getElementById('iFr').value);
+  const coma = document.getElementById('iComa').checked;
+
+  document.getElementById('iPao2Txt').textContent = pao2;
+  document.getElementById('iFio2Txt').textContent = fio2Pct + '%';
+  document.getElementById('iCo2Txt').textContent = co2;
+  document.getElementById('iPhTxt').textContent = ph.toFixed(2).replace('.', ',');
+  document.getElementById('iFrTxt').textContent = fr + ' rpm';
+
+  const pafi = Math.round(pao2 / fio2);
+  const spo2Est = Math.min(99, Math.max(72, Math.round(100 - Math.max(0, (92 - pao2) * 0.31))));
+  const rox = ((spo2Est / fio2) / fr);
+  const tipo = co2 > 45 ? 'Tipo II (Hipercápnica)' : (pao2 < 60 || pafi < 300 ? 'Tipo I (Hipoxémica)' : 'Sin IRA gasométrica');
+  const berlin = dx === 'sdra' ? (pafi <= 100 ? 'SDRA Severo' : (pafi <= 200 ? 'SDRA Moderado' : (pafi <= 300 ? 'SDRA Leve' : 'No SDRA'))) : (pao2 < 60 && fio2 >= 0.50 ? 'Regla 50/50 (+)' : 'No refractaria');
+
+  document.getElementById('iraStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaO₂ / FiO₂</div><div class="text-base font-black font-mono ${pafi <= 200 ? 'text-rose-600' : 'text-sky-600'}">${pafi}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Clasificación</div><div class="text-xs font-extrabold mt-0.5">${tipo}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Índice ROX</div><div class="text-base font-black font-mono ${rox < 2.85 ? 'text-rose-600' : (rox >= 4.88 ? 'text-emerald-600' : 'text-amber-600')}">${rox.toFixed(2).replace('.', ',')}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Berlín / 50-50</div><div class="text-xs font-extrabold mt-0.5">${berlin}</div></div>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (coma || ph < 7.20 || (dx === 'sdra' && pafi <= 150)) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 INDICACIÓN DE INTUBACIÓN Y VM INVASIVA:</strong> ${coma ? 'Contraindicación absoluta de VNI (coma / vía aérea desprotegida / shock).' : (dx === 'sdra' ? 'SDRA ' + berlin + ' (PaFi ' + pafi + '): ventilación protectora VT 4–6 mL/kg predicho, Pplat <30, DP ≤15 y prono ≥16 h/d.' : 'Acidemia grave (pH ' + ph.toFixed(2).replace('.', ',') + ' <7,20) con riesgo de arritmias y agotamiento.')}`);
+  } else if (dx === 'epoc' && co2 > 45 && ph <= 7.35) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>✓ VNI DE PRIMERA LÍNEA (Evidencia A — NNT 5):</strong> iniciar IPAP 10 → 20 cmH₂O, EPAP 4–5 cmH₂O, mascarilla oronasal, meta <strong>SpO₂ 88–92%</strong> y reevaluar GSA en 1–2 h (máx. 4 h).');
+  } else if (dx === 'cnaf') {
+    if (rox < 2.85) { cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; msgs.push(`<strong>🚨 Fracaso CNAF (ROX ${rox.toFixed(2).replace('.', ',')} &lt;2,85 a las 2 h):</strong> alto riesgo de fracaso → no retrasar intubación.`); }
+    else if (rox >= 4.88) { msgs.push(`<strong>✓ Éxito probable en CNAF (ROX ${rox.toFixed(2).replace('.', ',')} ≥4,88):</strong> mantener 30–60 L/min y vigilancia clínica.`); }
+    else { cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'; msgs.push(`<strong>⚠ Zona intermedia CNAF (ROX ${rox.toFixed(2).replace('.', ',')}):</strong> vigilancia estrecha (cortes de fracaso: &lt;2,85 a 2 h, &lt;3,47 a 6 h, &lt;3,85 a 12 h).`); }
+  } else if (dx === 'enm') {
+    cls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+    msgs.push('<strong>✓ Soporte ventilatorio (AVNI) + Tos Asistida (MIE ±40):</strong> aplicar regla 20/30/40 (CV &lt;20, PIM &lt;30, PEM &lt;40) sin esperar hipercapnia tardía.');
+  } else if (dx === 'postop') {
+    cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+    msgs.push('<strong>✓ Manejo Perioperatorio (Tipo III):</strong> analgesia eficaz + cabecera 30–45° + movilización precoz + EI volumétrica (pausa 3–4 s) y CPAP/VNI si persiste hipoxemia.');
+  } else {
+    msgs.push('<strong>Monitorización y oxigenoterapia titulada</strong> según causa subyacente.');
+  }
+
+  if ((dx === 'epoc' || dx === 'enm') && fio2Pct >= 50) {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    msgs.push(`<strong>🚫 ALERTA HIPEROXIA EN ${dx === 'epoc' ? 'EPOC' : 'ENM'} (FiO₂ ${fio2Pct}%):</strong> el oxígeno excesivo aislado empeora la hipercapnia y aumenta la morbimortalidad. Titular para SpO₂ 88–92% y priorizar soporte ventilatorio (VNI/AVNI).`);
+  }
+  const box = document.getElementById('iraOutBox');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5 ${cls}`;
+  box.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (VENTILACIÓN PROTECTORA Y PRONO EN SDRA)
+function setSdraPreset(vt, peep, fr, prono) {
+  document.getElementById('sVt').value = vt;
+  document.getElementById('sPeep').value = peep;
+  document.getElementById('sFr').value = fr;
+  document.getElementById('sProno').checked = prono;
+  updateSdraSim();
+}
+function updateSdraSim() {
+  const vt = Number(document.getElementById('sVt').value);
+  const peep = Number(document.getElementById('sPeep').value);
+  const fr = Number(document.getElementById('sFr').value);
+  const prono = document.getElementById('sProno').checked;
+
+  document.getElementById('sVtTxt').textContent = vt + ' mL/kg';
+  document.getElementById('sPeepTxt').textContent = peep + ' cmH₂O';
+  document.getElementById('sFrTxt').textContent = fr + ' rpm';
+
+  // Modelo simplificado pulmón de bebé (distensibilidad ~28 mL/cmH2O en supino, ~34 en prono con PEEP sobre LIP=10)
+  const lip = 10;
+  const crs = (peep >= lip ? 30 : 22) + (prono ? 5 : 0);
+  const vtMl = vt * 60; // peso predicho 60 kg
+  const dp = Math.round(vtMl / crs);
+  const pplat = peep + dp;
+  const pafiEst = Math.min(260, Math.round(70 + (peep >= lip ? 40 : 10) + (prono ? 55 : 0) - (pplat > 32 ? 25 : 0)));
+
+  const atelRisk = peep < lip;
+  const voluRisk = vt > 8 || pplat > 30 || dp > 15;
+
+  document.getElementById('sdraStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Pplat (&lt;30)</div><div class="text-base font-black font-mono ${pplat > 30 ? 'text-rose-600' : 'text-emerald-600'}">${pplat}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">DP (≤15)</div><div class="text-base font-black font-mono ${dp > 15 ? 'text-rose-600' : 'text-emerald-600'}">${dp}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaFi est.</div><div class="text-base font-black font-mono ${pafiEst < 150 ? 'text-amber-600' : 'text-sky-600'}">${pafiEst}</div></div>
+  `;
+
+  // Curva P-V sigmoidea con marcadores LIP (P=10) y UIP (P=35) + segmento ventilado [peep..pplat]
+  const pToX = p => Math.min(410, Math.max(45, 45 + (p / 48) * 365));
+  const xPeep = pToX(peep);
+  const xPplat = pToX(Math.min(46, pplat));
+  const xLip = pToX(10);
+  const xUip = pToX(35);
+  const segCol = voluRisk ? '#e11d48' : (atelRisk ? '#d97706' : '#059669');
+
+  document.getElementById('sdraSvg').innerHTML = `
+    <text x="225" y="16" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">Curva Presión-Volumen en SDRA (${prono ? 'Decúbito PRONO: recluta zonas dorsales' : 'Decúbito SUPINO: colapso dorsal'})</text>
+    <line x1="45" y1="150" x2="415" y2="150" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="45" y1="24" x2="45" y2="150" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Zona segura entre LIP y UIP -->
+    <rect x="${xLip}" y="26" width="${xUip - xLip}" height="124" fill="#10b981" fill-opacity="0.10"/>
+    <!-- Curva sigmoidea -->
+    <path d="M45 148 Q115 144 135 126 L295 44 Q345 32 410 30" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+    <!-- Rango ventilado PEEP a Pplat -->
+    <rect x="${xPeep}" y="30" width="${Math.max(8, xPplat - xPeep)}" height="120" fill="${segCol}" fill-opacity="0.22" stroke="${segCol}" stroke-width="2"/>
+    <line x1="${xLip}" y1="24" x2="${xLip}" y2="156" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <line x1="${xUip}" y1="24" x2="${xUip}" y2="156" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="${xLip}" y="170" text-anchor="middle" font-size="9" font-weight="900" fill="#7c3aed">LIP (~10)</text>
+    <text x="${xUip}" y="170" text-anchor="middle" font-size="9" font-weight="900" fill="#e11d48">UIP (~35)</text>
+    <text x="${(xPeep + xPplat) / 2}" y="88" text-anchor="middle" font-size="9.5" font-weight="900" fill="${segCol}">PEEP ${peep} → Pplat ${pplat}</text>
+    <text x="${(xPeep + xPplat) / 2}" y="102" text-anchor="middle" font-size="9" font-weight="800" fill="${segCol}">(DP = ${dp} cmH₂O)</text>
+    <text x="16" y="90" text-anchor="middle" transform="rotate(-90 16 90)" font-size="9.5" font-weight="800" fill="#64748b">Volumen</text>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (voluRisk) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 RIESGO DE VILI (Volutrauma/Barotrauma):</strong> VT ${vt} mL/kg, Pplat ${pplat} cmH₂O y DP ${dp} cmH₂O superan la zona protectora. Bajar VT a 4–6 mL/kg predicho para lograr Pplat &lt;30 y DP ≤15 cmH₂O.`);
+  } else if (atelRisk) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ RIESGO DE ATELECTRAUMA:</strong> PEEP (${peep} cmH₂O) está por debajo del LIP (~10 cmH₂O), causando apertura y cierre cíclico alveolar. Titular PEEP sobre el LIP.`);
+  } else {
+    msgs.push(`<strong>✓ Ventilación Protectora Óptima:</strong> VT ${vt} mL/kg predicho, Pplat ${pplat} (&lt;30), DP ${dp} (≤15) y PEEP sobre LIP. ${prono ? 'El <strong>decúbito prono</strong> descomprime zonas dorsales, homogeneiza V/Q y aumenta la sobrevida en SDRA severo.' : 'En PaFi &lt;100–150 considerar decúbito prono precoz ≥16 h/día.'}`);
+  }
+  const fb = document.getElementById('sdraFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed ${cls}`;
+  fb.innerHTML = msgs.join(' ');
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.3 Insuficiencia Respiratoria</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateIraSim();
+updateSdraSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.4 Mecánica Ventilatoria en Condiciones de Enfermedad — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.4</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky • West • Hough • Cruz Mena • Postiaux • Cristancho • O. Díaz • SOCHINEP)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Mecánica ventilatoria en condiciones de enfermedad</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Interacción patológica entre cargas elásticas (distensibilidad pulmonar CL y de pared torácica CCW) y cargas resistivas (Raw, Poiseuille y turbulencia) bajo la ecuación del movimiento. Explica la génesis del atrapamiento aéreo, el desplazamiento del Punto de Igual Presión (PIP), las constantes de tiempo (τ), la hiperinsuflación dinámica con auto-PEEP y el monitoreo mecánico en ventilación mecánica y laboratorio pulmonar.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Distensibilidad (CL • CCW • CRS)</div>
+          <div class="text-lg font-black mt-0.5">200 • 200 → 100 mL/cmH₂O</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">En serie • VM normal: 60–100 • SDRA: &lt;25–30 mL/cmH₂O</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Resistencia de la Vía Aérea (Raw)</div>
+          <div class="text-lg font-black mt-0.5">0,5–2,5 • Intub. 5–10</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">RN: 40–70 cmH₂O/L/s • ~80% vía grande, ≤20% &lt;2 mm</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Constante de Tiempo (τ = R × C)</div>
+          <div class="text-lg font-black mt-0.5">0,50 s N • 1,20 EPOC • 0,3 SDRA</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">1τ = 63% • 3τ = 95% (exigido en TE) • 5τ = 99%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">WOB y Carga por Auto-PEEP</div>
+          <div class="text-lg font-black mt-0.5">0,35 J/L • PEEPi 13–20 (Exac.)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PEEPi estable 6–9 • explica ~60% del ↑ trabajo inspiratorio</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Volumen de Cierre (Vc / CC)</div>
+          <div class="text-lg font-black mt-0.5">10% CV (joven) • 40% (65 a)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Niño ~60% CPT • Cierre en VC cuando CC &gt; CRF</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Monitoreo VM y Pletismografía</div>
+          <div class="text-lg font-black mt-0.5">Pplat &lt;30 • DP &lt;15 • VR &gt;130%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">SI = 1 óptimo • PTI &gt;0,15 fatiga • CPT &lt;80% = restricción</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚙️ Biofísica, Flujo y Ecuaciones</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Monitor VM: Ppico/Pplat/Auto-PEEP • Espirometría/Pletismo/PIP)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Comparativas</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Evaluación, Intervención, MINSAL/SOCHINEP, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: BIOFÍSICA, FLUJO Y ECUACIONES ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta de Análisis Mecánico en Enfermedad (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la pausa inspiratoria hasta la terapia dirigida por carga</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Biofísicos y Clínicos</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Movimiento/WOB • ↓CL vs. ↓CCW • Raw/Heliox • PIP/Vc • τ/Auto-PEEP)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE ECUACIONES -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones Fundamentales de Mecánica Ventilatoria</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Movimiento y Distensibilidad</div>
+            <div class="font-mono">ΔP = (ΔV / C) + (R × V̇)</div>
+            <div class="font-mono">Cstat = VT / (Pplat − PEEPtot)</div>
+            <div class="font-mono">1/CRS = 1/CL + 1/CCW • Cpar = Cder + Cizq</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Poiseuille y Raw en VM</div>
+            <div class="font-mono">R = (8 · L · μ) / (π · r⁴)</div>
+            <div class="font-mono">Raw = (Ppico − Pplat) / V̇ (L/s)</div>
+            <div>• Transicional: ΔP = k₁·V̇ + k₂·V̇² (densidad).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Constante τ, Auto-PEEP y PTI</div>
+            <div class="font-mono">τ (s) = R (cmH₂O/L/s) × C (L/cmH₂O)</div>
+            <div class="font-mono">auto-PEEP = PEEPtotal − PEEPset</div>
+            <div class="font-mono">PTI = (Pmedia / PIM) × (TI / Ttot) (&gt;0,15 fatiga)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: MONITOR DE MECÁNICA EN VM (PPICO, PPLAT, AUTO-PEEP, DP, τ) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Monitor de Ventilación Mecánica en Volumen Control (Flujo Constante)</span>
+            <h2 class="text-lg font-extrabold">Pausa Inspiratoria (Raw vs. Cstat/DP) y Pausa Espiratoria (τ y Auto-PEEP)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setVmPreset(6,70,480,14,60,5,true,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal</button>
+            <button onclick="setVmPreset(19,65,520,22,60,5,true,true)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 1 (EPOC + Auto-PEEP)</button>
+            <button onclick="setVmPreset(5,23,420,22,60,14,true,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 2 (SDRA DP 18)</button>
+            <button onclick="setVmPreset(22,70,480,14,60,5,true,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Raw Pura (22)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>Raw (cmH₂O/L/s)</span><span id="vmRawTxt" class="font-mono text-amber-600">19</span></div>
+                  <input id="vmRaw" type="range" min="2" max="30" value="19" oninput="updateVmSim()" class="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>CRS (mL/cmH₂O)</span><span id="vmCrsTxt" class="font-mono text-sky-600">65</span></div>
+                  <input id="vmCrs" type="range" min="20" max="90" value="65" oninput="updateVmSim()" class="w-full accent-sky-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>VT (mL)</span><span id="vmVtTxt" class="font-mono">520</span></div>
+                  <input id="vmVt" type="range" min="300" max="700" step="20" value="520" oninput="updateVmSim()" class="w-full accent-slate-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>FR (rpm)</span><span id="vmFrTxt" class="font-mono text-rose-600">22</span></div>
+                  <input id="vmFr" type="range" min="10" max="32" value="22" oninput="updateVmSim()" class="w-full accent-rose-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>Flujo (L/min)</span><span id="vmFlTxt" class="font-mono">60</span></div>
+                  <input id="vmFl" type="range" min="30" max="80" step="5" value="60" oninput="updateVmSim()" class="w-full accent-emerald-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>PEEP set (cmH₂O)</span><span id="vmPeepTxt" class="font-mono text-violet-600">5</span></div>
+                  <input id="vmPeep" type="range" min="0" max="18" value="5" oninput="updateVmSim()" class="w-full accent-violet-600" />
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1.5">
+                <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold cursor-pointer"><input id="vmPausaInsp" type="checkbox" checked onchange="updateVmSim()" class="accent-sky-600" /> Pausa Inspiratoria (0,5 s)</label>
+                <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold cursor-pointer"><input id="vmPausaEsp" type="checkbox" checked onchange="updateVmSim()" class="accent-amber-600" /> Pausa Espiratoria (3 s)</label>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center" id="vmStats"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-3">
+              <svg viewBox="0 0 440 190" class="w-full h-auto" id="vmWaveSvg"></svg>
+            </div>
+            <div id="vmFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: ESPIROMETRÍA, PLETISMOGRAFÍA (CRF VS CC) Y PIP -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Volúmenes Estáticos (CRF vs. CC), Curva Flujo-Volumen y PIP</span>
+            <h2 class="text-lg font-extrabold">Comparador Mecánico por Perfil + Efecto de Labios Fruncidos (RLF)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="profBtns"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="chkRlf" type="checkbox" onchange="updateProfSim()" class="accent-emerald-600 w-4 h-4" /> Aplicar Respiración con Labios Fruncidos (RLF)</label>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="chkBd" type="checkbox" onchange="updateProfSim()" class="accent-sky-600 w-4 h-4" /> Aplicar Broncodilatador (400 µg salbutamol)</label>
+            </div>
+            <div id="profFb" class="p-4 rounded-2xl border-2 text-xs leading-relaxed space-y-1.5"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 460 190" class="w-full h-auto" id="profSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y COMPARATIVAS ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Mecánica Obstructiva vs. Restrictiva Parenquimatosa vs. Extraparenquimatosa</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Variable</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Obstructiva (EPOC / Asma)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Restrictiva Parenquimatosa (SDRA / Fibrosis)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Extraparenquimatosa (↓CCW / ENM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Alteración primaria</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↑ Raw y/o ↓ Pel (enfisema)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ CL, ↑ Elastancia parenquimatosa</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ CCW (obesidad/cifoescoliosis) o ↓ Pmus (ENM)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Volúmenes estáticos</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CPT N o ↑ (&gt;130%), CRF ↑, VR ↑↑ (&gt;130%)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CPT ↓ (&lt;80%), CRF ↓, CV ↓, VR ↓ o N</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CPT ↓, CRF ↓, CV ↓; VR N o ↑ si debilidad espiratoria</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Espirometría y F-V</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">VEF₁/CVF &lt;0,70, curva cóncava, FEM ↓</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">VEF₁/CVF N/↑, curva estrecha y alta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">VEF₁/CVF N/↑; caída &gt;25% CVF en supino si diafragma</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">τ y Presiones en VM</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">τ larga (1,2–2,1 s), Ppico − Pplat ↑↑, auto-PEEP</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">τ corta (0,25–0,45 s), Pplat ↑↑, brecha N</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Pplat ↑↑ por Ppl ↑, pero PTP amortiguada</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">WOB y Patrón Óptimo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Friccional + PEEPi → <strong>lento y profundo (RLF)</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Elástico ↑ → <strong>rápido y superficial</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Elástico o fatiga precoz → rápido y superficial</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (Egan's / Hough / West / Cristancho / Díaz / Patiño)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EVALUACIÓN, INTERVENCIÓN, MINSAL/SOCHINEP, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Laboratorio Pulmonar, Fuerza Muscular e Intervención</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Espirometría y flujometría:</strong> ≥3 aceptables (≥6 s en ≥10 a; ≥3 s en &lt;10 a), repetibilidad ≤150 mL (&lt;5%), BD+ ≥12% y ≥200 mL (400 µg adulto / 200 µg niño). FEM de pie (Δ &lt;20 L/min): estable ≥90%, variabilidad &gt;20% inestable, BIE &gt;15%, grave &lt;150 L/min.</li>
+            <li>• <strong>Fuerza y resistencia muscular:</strong> PIM desde VR y PEM desde CPT (1,5–2 s; PEM &gt;100 H / &gt;80 M excluye disfunción); SNIP desde CRF &gt;70 cmH₂O; PIMS/PIM &gt;65%; PTI &gt;0,15–0,18 predice fatiga. EMR con válvula umbral ≥30% PIM si PIM/PEM &lt;60 o PIMS/PIM &lt;65%.</li>
+            <li>• <strong>Intervención dirigida:</strong> Obstructivo → RLF, ELTGOL/ELPr/DA, PEP/OPEP (10–20 cmH₂O); en VM bajar FR/VT y subir flujo (onda cuadrada) para I:E 1:3–1:6 + PEEP &lt; PEEPi. Restrictivo → protectora (VT 4–7, Pplat &lt;30, DP &lt;15, PEEP &gt; LIP), EDIC supralateral, EI volumétrica y air stacking en ENM (CVF &lt;1.500 mL).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Estándar Chileno (MINSAL / SER / SOCHINEP)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Manual Operativo MINSAL (2015):</strong> Salas IRA/ERA con espirometría anual/bianual (verificación diaria con <strong>jeringa de 3 L</strong>), flujometría pre/post BD, pimómetro, válvulas umbral y Programas AVNI/AVI (69% AVNI en &lt;20 años).</li>
+            <li>• <strong>Graduación espirométrica SER (Chile):</strong> Leve &gt;65%, Moderada 50–65% y Avanzada &lt;50% (para VEF₁ y CVF), más uso clínico del flujómetro mini-Wright.</li>
+            <li>• <strong>SOCHINEP (2016/2018):</strong> estandariza evaluación muscular pediátrica (PIM, PEM, SNIP, PIMS) y técnicas de flujo lento (ELPr/ELTGOL/DA) evitando compresiones bruscas en lactantes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones Mecánicas</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Barotrauma / Neumotórax</strong>Pplat &gt;30–35, DP &gt;15 o Ppico &gt;40–50. Alza súbita Ppico + Pplat + timpanismo + hipotensión = neumotórax a tensión (FiO₂ 100%, sin PEEP, drenaje urgente).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Auto-PEEP &gt;15 y Suspensión</strong>Compromete retorno venoso y gasto cardíaco. Detener maniobras si SpO₂ &lt;88% (&lt;85% reclut.), PAM &lt;60 (↓PAS &gt;10–20%), FC &gt;140/&lt;60, arritmia o PTI &gt;0,15.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">CI Absolutas Presión Positiva</strong><strong>Neumotórax no drenado</strong> contraindica PEEP alta, CPAP, VNI, reclutamiento, MH, EDIC, EI y PEP/OPEP. PIC &gt;15–20 contraindica PEP/OPEP, prono, Trendelenburg e hipercapnia permisiva.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Manuales y Prematuros</strong>ELPr prohibida en RGE sin tto., cirugía anterior y fracturas costales; EI ineficaz si CV &lt;10 mL/kg; percusiones/Trendelenburg prohibidos en prematuros (hemorragia intraventricular).</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Estructuras respiratorias (<strong>s430</strong>, diafragma <strong>s43031</strong>) y funciones (<strong>b440–b449</strong>, <strong>b4451</strong>): ↑Raw, hiperinsuflación/auto-PEEP, ↓CL/CCW, ↑WOB y DFVM → patrones C, E y F de la APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación en marcha (TM6M, ISWT), sit-to-stand y AVD por el círculo disnea–hiperinsuflación dinámica–inactividad que reduce la CI y dispara el costo de ventilar.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción laboral, escolar y recreativa (transitoria en UCI o progresiva en crónicos), modulada por rehabilitación respiratoria, AVNI domiciliaria y educación familiar.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.4 Mecánica en Enfermedad (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.4", "topicTitle": "Mecánica ventilatoria en condiciones de enfermedad", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Carga / Pausa Insp.", "sub": "ΔP = ΔV/C + R·V̇", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Ecuación del Movimiento y Separación de Cargas (Pausa Inspiratoria)", "bullets": ["Ecuación del movimiento: ΔP = (Elastancia × ΔV) + (Resistencia × Flujo) = (ΔV / C) + (R × V̇). En reposo sano, ~2/3 del WOB vencen carga elástica y ~1/3 carga resistiva.", "En VM controlada por volumen con flujo constante y paciente pasivo (Pmus = 0), una pausa inspiratoria de 0,3–2,0 s anula el flujo (R × V̇ = 0) revelando la Pplat (carga elástica).", "Si Ppico sube con Pplat normal (Ppico − Pplat >10 cmH₂O) → aumento de Raw (broncoespasmo, secreciones, acodamiento TET). Si ambas suben juntas → caída de distensibilidad (SDRA, edema, neumotórax, hiperinsuflación)."]}, {"id": "B", "short": "B. τ y Auto-PEEP", "sub": "3τ = 95% • Pausa Esp.", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Constante de Tiempo (τ), Compresión Dinámica y Auto-PEEP", "bullets": ["Constante de tiempo τ = Raw × C (1 τ = 63%, 3 τ = 95%, 5 τ = 99% del vaciamiento): adulto normal 0,50 s, EPOC 1,20–2,10 s, SDRA 0,25–0,35 s. Si el tiempo espiratorio es <3 τ ocurre atrapamiento aéreo y dependencia de frecuencia.", "Pausa espiratoria (≥3 s) cuantifica la auto-PEEP (PEEPtotal − PEEP extrínseca), sospechada previamente cuando la curva flujo-tiempo espiratoria no vuelve a cero o existen disparos fallidos.", "En EPOC/enfisema, la pérdida de retroceso elástico (Pel) desplaza el PIP (Punto de Igual Presión) hacia vías periféricas sin cartílago → colapso precoz y PEEPi (6–9 estable; 13–20 cmH₂O en exacerbación, explicando ~60% del trabajo inspiratorio)."]}, {"id": "C", "short": "C. Volúmenes / Curvas", "sub": "CPT • VR/CPT • F-V", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Impacto en Volúmenes Estáticos, Pletismografía y Curvas", "bullets": ["Pletismografía (estándar de oro; mide VGT incluyendo gas atrapado frente a dilución de He que solo mide volumen comunicado → ΔCRF cuantifica atrapamiento): atrapamiento si VR >130% o VR/CPT ≥30%; hiperinsuflación si además CPT >130%; restricción verdadera solo si CPT <80%.", "Espirometría (ATS/ERS: ≥3 aceptables, repetibilidad ≤150 mL, verificación diaria con jeringa 3 L): obstructivo (VEF₁/CVF <0,70 pos-BD, curva cóncava); obstrucción central extratorácica variable aplana rama inspiratoria (FIF₅₀ ↓), intratorácica variable aplana espiratoria, fija aplana ambas.", "Cierre dependiente: cuando CC (Vc + VR) supera CRF (edad 65 a = 40% CV, supino, obesidad, niño ~60% CPT), las vías <1 mm cierran en volumen corriente generando V/Q bajo y microatelectasias."]}, {"id": "D", "short": "D. Alarmas Mecánicas", "sub": "Pplat >30 • DP >15", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo D: Banderas Rojas Mecánicas, Hemodinámicas y Fatiga", "bullets": ["Sobredistensión y barotrauma: Pplat >30–35 cmH₂O, DP (Pplat − PEEPtotal) >15 cmH₂O, SI (Índice de Estrés) >1 (curva P-t cóncava hacia arriba) o Ppico >40–50 cmH₂O. Alza súbita de Ppico + Pplat con timpanismo/hipotensión = neumotórax a tensión.", "Impacto hemodinámico de auto-PEEP >15 cmH₂O (o PEEP total >10–15 en obstructivos): comprime capilares, cae el retorno venoso, sube RVP y postcarga del VD (desvía septum a izquierda) causando hipotensión.", "Fatiga diafragmática: PTI (Índice Presión-Tiempo) >0,15–0,18, P0.1 >5–8 cmH₂O (normal 0,5–1,5), PIMS/PIM <65%, respiración paradójica, signo de Hoover y silencio auscultatorio."]}, {"id": "E", "short": "E. Terapia Dirigida", "sub": "RLF • I:E • Protectora", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo E: Estrategias Kinésicas y Ventilatorias según Carga Mecánica", "bullets": ["Obstrucción / auto-PEEP: RLF (desplaza PIP hacia vía proximal cartilaginosa), flujos espiratorios lentos (ELTGOL ≥8 a, ELPr <8–12 a, DA ≥5–6 a), PEP/OPEP (10–20 cmH₂O). En VNI/VM: EPAP/PEEP < PEEPi (≤80–85%), bajar FR y VT (5–8 mL/kg) y aumentar flujo inspiratorio (onda cuadrada) para alargar TE (I:E 1:3 a 1:6).", "Rigidez parenquimatosa (↓CL / SDRA): ventilación protectora (VT 4–7 mL/kg predicho, Pplat <30, DP <15, PEEP sobre LIP +2 cmH₂O, SI = 1), EDIC supralateral (apnea 3–5 s), EI volumétrica (pausa 3–4 s) y CPAP para elevar CRF sobre CC.", "Restricción crónica / ENM: air stacking diario (si CVF <1.500 mL o <75%) para preservar CIM y distensibilidad toracopulmonar + EMR con válvula umbral (≥30% PIM) si PIM/PEM <60 o PIMS/PIM <65% (respetando contraindicaciones)."]}], "pillars": [{"id": "mov", "label": "1. Ecuación del Movimiento, WOB y Patrones Óptimos", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Cargas Elásticas frente a Resistivas y Eficiencia Energética", "items": ["Ecuación del movimiento: ΔP = (Elastancia × ΔV) + (Resistencia × Flujo) = (ΔV / C) + (R × V̇). WOB basal normal: 0,35 J/L (2,4 J/min; aceptable <1,5 J/L), repartido en ~2/3 trabajo elástico y ~1/3 trabajo friccional.", "Acoplamiento en serie (pulmón + caja torácica): 1/CRS = 1/CL + 1/CCW → CL ~200 mL/cmH₂O y CCW ~200 mL/cmH₂O dan CRS ~100 mL/cmH₂O (en adulto ventilado normal Cstat 60–100 mL/cmH₂O y Cdyn 35–50 mL/cmH₂O). En paralelo (ambos pulmones): Ctotal = Cder + Cizq.", "Enfermedad restrictiva (↓C, ↑Elastancia): ensancha el componente triangular elástico del bucle P-V → el paciente adopta un patrón rápido y superficial (↓VT, ↑FR) para minimizar trabajo elástico.", "Enfermedad obstructiva (↑Raw): ensancha el bucle friccional y genera abombamiento espiratorio por Ppl positiva activa → el paciente adopta un patrón lento y profundo (con labios fruncidos) para reducir turbulencia."]}, {"id": "dist", "label": "2. Rigidez Pulmonar (↓CL) vs. Pared Torácica (↓CCW)", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "SDRA, Fibrosis, Cifoescoliosis, Obesidad Mórbida y Balón Esofágico", "items": ["↓CL parenquimatosa: pérdida de surfactante (Ley de Laplace, SDRA <25–30 mL/cmH₂O con LIP 5–15 y UIP ~35 cmH₂O), fibrosis/edema intersticial y atelectasia → el equilibrio elástico cae a menor volumen (↓CRF, ↓CPT, ↓CV).", "↓CCW de pared torácica: cifoescoliosis (ángulos de Cobb >100°), obesidad mórbida (IMC >40 kg/m²: +100% peso corporal eleva +70% el trabajo de expansión pulmonar), hipertensión intraabdominal, ascitis, espondilitis, quemaduras y contracción espiratoria activa.", "Amortiguación transpulmonar en ↓CCW: en pared torácica rígida, una mayor fracción de Paw se transmite a Ppl, reduciendo la presión transpulmonar (PTP = Pplat − Ppl) para una misma Pplat (menor riesgo de barotrauma alveolar pero mayor compromiso hemodinámico). La manometría esofágica (Pes) separa CL de CCW (preferida sobre el índice R/I en IMC >35).", "ENM (Enfermedades Neuromusculares): aunque inicialmente CL y CCW son normales, la pérdida de suspiros y de CIM provoca microatelectasias crónicas y rigidez toracopulmonar secundaria."]}, {"id": "raw", "label": "3. Resistencia (Raw), Poiseuille, Turbulencia y Heliox", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Física de Flujos, Distribución Anatómica y Relación con el Volumen", "items": ["Raw representa ~80% de la Rpt (20% corresponde a resistencia viscosa tisular Rtis). Valores normales: adulto sano 0,5–2,5 cmH₂O/L/s, intubado 5–10 cmH₂O/L/s, recién nacido 40–70 cmH₂O/L/s.", "Distribución anatómica (Egan's): ~50% en vía aérea superior, ~30% en tráquea y bronquios grandes y solo ≤20% en vías periféricas <2 mm en adultos (en <5 años la vía distal aporta hasta 50%). Por eso la obstrucción periférica precoz se oculta en la Raw y se detecta antes con FEF₂₅₋₇₅, dependencia de frecuencia o IAP (<7,8 normal).", "Flujo laminar (vías <2 mm): Poiseuille (R = 8·L·μ / π·r⁴) → reducir el radio a la mitad multiplica R ×16; depende de la viscosidad (μ) y ΔP varía linealmente con el flujo.", "Flujo turbulento/transicional (vía superior y central): ΔP = k₁·V̇ + k₂·V̇² (duplicar flujo cuadruplica presión) y depende de la densidad del gas → fundamento del heliox en obstrucción de vía aérea superior/central (ineficaz en bronquiolos terminales laminares). Raw aumenta al bajar el volumen hacia VR (pérdida de tracción radial)."]}, {"id": "pip", "label": "4. Compresión Dinámica, PIP y Volumen de Cierre (Vc/CC)", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Mecanismo del Punto de Igual Presión y Cierre en Zonas Dependientes", "items": ["PIP (Punto de Igual Presión / EPP): durante la espiración forzada (Ppl fuertemente positiva), la presión intrabronquial cae por fricción y efecto Bernoulli hasta igualar la Ppl externa; corriente abajo (hacia boca) la presión transmural negativa comprime dinámicamente el bronquio haciendo al flujo independiente del esfuerzo.", "Desplazamiento patológico del PIP: en enfisema/EPOC la caída del retroceso elástico (Pel) y de tracción radial desplaza el PIP hacia vías periféricas sin cartílago a volúmenes altos → colapso incluso en respiración tranquila y atrapamiento aéreo (↑VR).", "Volumen de Cierre (Vc) y Capacidad de Cierre (CC = Vc + VR): volumen al que cierran vías <1 mm en zonas declives (Fase IV del lavado de N₂). Joven sano: 10% CV (~30% CPT); 65 años: 40% CV (iguala CRF); niño pequeño: ~60% CPT.", "Cuando CC > CRF (envejecimiento, decúbito supino, obesidad, embarazo, anestesia, dolor abdominal, EPOC), las vías dependientes cierran en volumen corriente produciendo V/Q bajo, hipoxemia y microatelectasias."]}, {"id": "tau", "label": "5. Constante de Tiempo (τ), Auto-PEEP y Monitoreo en VM", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Hiperinsuflación Dinámica, Desacoplamiento Neuromecánico, SI y R/I", "items": ["Constante de tiempo (τ = R × C): 1 τ = 63%, 3 τ = 95%, 5 τ = 99%. Adulto normal 0,50 s; EPOC 1,20–2,10 s; SDRA 0,25–0,35 s. Las diferencias regionales de τ generan aire pendular y dependencia de frecuencia de la distensibilidad.", "Hiperinsuflación estática (pérdida de Pel en enfisema) vs. dinámica (TE < 3 τ → EELV ↑ y auto-PEEP). En EPOC la PEEPi alcanza 6–9 cmH₂O estable y 13–20 cmH₂O en exacerbación (~60% del trabajo inspiratorio).", "Impacto de auto-PEEP: carga umbral inspiratoria (disparos fallidos), desplazamiento a zona plana alta de curva P-V (↓ distensibilidad funcional y ↓CI → desacoplamiento neuromecánico), acortamiento diafragmático (al 75% de longitud genera solo 20% de fuerza; signo de Hoover) y caída del retorno venoso/GC.", "Monitoreo avanzado en VM: SI (Índice de Estrés: =1 óptimo, <1 reclutamiento, >1 sobredistensión), R/I (bajar PEEP 15→5 a FR 8 rpm: ≥5 reclutador; evitar en IMC >35) y P0.1 (normal 0,5–1,5; fatiga >5–8 cmH₂O)."]}], "traps": [{"myth": "«Si la CVF está baja (<80%) en la espirometría, se confirma un patrón restrictivo»", "truth": "Falso. En obstrucción severa el atrapamiento aéreo eleva el VR reduciendo secundariamente la CVF («pseudorrestricción»); para confirmar restricción verdadera es obligatoria la pletismografía (CPT <80%)."}, {"myth": "«Una relación VR/CPT aumentada siempre indica atrapamiento aéreo obstructivo»", "truth": "Falso en ENM. La debilidad espiratoria baja VRE y la debilidad inspiratoria baja CPT, elevando proporcionalmente VR/CPT sin existir obstrucción bronquial ni atrapamiento aéreo."}, {"myth": "«Una Ppico de 42 cmH₂O en volumen control indica siempre riesgo inmediato de barotrauma alveolar»", "truth": "Depende de la Pplat. Si la Pplat es normal (ej. 20 cmH₂O), la sobrepresión es puramente resistiva en la vía de conducción (Ppico − Pplat = 22) y NO llega al alvéolo; el riesgo real es Pplat >30–35 cmH₂O."}, {"myth": "«Una Raw total normal descarta obstrucción de vías aéreas pequeñas (<2 mm)»", "truth": "Falso. Las vías <2 mm aportan ≤20% de la Raw total adulta (duplicar su resistencia sube la Raw total apenas 16%); se detecta antes con FEF₂₅₋₇₅, dependencia de frecuencia o IAP (<7,8)."}, {"myth": "«Para bajar la auto-PEEP en VM obstructiva hay que disminuir la velocidad de flujo inspiratorio»", "truth": "Falso. Bajar el flujo inspiratorio alarga TI y acorta TE, EMPEORANDO la auto-PEEP; para ganar tiempo espiratorio hay que AUMENTAR el flujo inspiratorio (onda cuadrada), bajar FR y bajar VT."}, {"myth": "«El heliox mejora el flujo en asma grave porque reduce la resistencia laminar en bronquiolos terminales»", "truth": "Falso. En bronquiolos terminales el flujo es laminar (depende de viscosidad, no densidad); el heliox solo reduce resistencia en zonas de flujo turbulento (vía aérea superior y central estrechada)."}], "discrepancies": [{"title": "1. Rango normal y distribución anatómica de Raw en adultos", "detail": "Egan's Cap. 11: 0,5–2,5 cmH₂O/L/s (50% vía superior / 30% tráquea-bronquios / 20% <2 mm) vs. Hough: 0,5–3,0 (50% nariz / 25% laringe / 20% tráquea / 5% periférica) vs. Bertrand: ~2 cmH₂O/L/s.", "rule": "Jerarquía fisiológica: 0,5–2,5 cmH₂O/L/s y distribución 50% / 30% / 20% (Egan's), recordando que en <5 años la vía distal aporta hasta 50%."}, {"title": "2. Distensibilidad pulmonar en enfisema: «hipercomplaciente» vs. reducción dinámica", "detail": "Egan's, Levitzky y Cruz Mena describen ↑ distensibilidad estática basal por pérdida elástica vs. Hough (citando a Macklem) y Díaz que destacan ↓ distensibilidad dinámica efectiva cuando la hiperinsuflación sitúa al pulmón en la zona plana cercana a CPT.", "rule": "Síntesis clínica: el enfisema tiene ↑CL estática basal, pero ↓ distensibilidad funcional durante la hiperinsuflación dinámica en exacerbación o ejercicio."}, {"title": "3. Intercambiabilidad entre Volumen de Cierre (Vc) y Capacidad de Cierre (CC)", "detail": "West y Levitzky distinguen estrictamente Vc (Fase IV sobre VR) de CC = Vc + VR, mientras que en clínica a veces se usan indistintamente.", "rule": "Jerarquía fisiológica estricta: CC = Vc + VR, evaluando el colapso dependiente cuando CC > CRF."}, {"title": "4. Uso de PEEP extrínseca frente a auto-PEEP (PEEPi)", "detail": "Cristancho menciona controversia en algunos autores vs. Egan's Cap. 52, Hough, O. Díaz y Bertrand que respaldan titular PEEP extrínseca (≤80–85% de PEEPi; PEEPtot ≤10–15 en pediatría) en limitación al flujo para reducir trabajo de disparo.", "rule": "Jerarquía práctica: titular PEEP extrínseca < PEEPi solo en limitación al flujo con asincronía de disparo, suspendiendo si Pplat sube en igual magnitud."}, {"title": "5. Distensibilidad en respiración espontánea frente a ventilación mecánica", "detail": "Patiño: CL espontánea ~200 y CRS estática ~100 mL/cmH₂O, pero efectiva en VM cae a 50–80 vs. Egan's Tabla 52.1: Cstat efectiva aceptable 60–100 y Cdyn 35–50 mL/cmH₂O.", "rule": "Referencia operativa en UCI: Cstat 60–100 mL/cmH₂O y Cdyn 35–50 mL/cmH₂O (SDRA <25–30)."}], "cases": [{"q": "Varón de 68 años con EPOC grave en VM volumen control con flujo constante de 60 L/min (1 L/s), VT 520 mL, FR 22 rpm y PEEP 5 cmH₂O. Ppico 41 cmH₂O y el flujo espiratorio no llega a cero. Pausa inspiratoria: Pplat 22 cmH₂O. Pausa espiratoria (3 s): PEEPtotal 14 cmH₂O. Calcula Raw, auto-PEEP, distensibilidad estática (Cstat) y los 3 ajustes inmediatos.", "hint": "Usa Raw = (Ppico − Pplat) / Flujo, auto-PEEP = PEEPtotal − PEEPset y Cstat = VT / (Pplat − PEEPtotal).", "a": "Raw = (41 − 22) / 1 = 19 cmH₂O/L/s (muy elevada); auto-PEEP = 14 − 5 = 9 cmH₂O; Cstat real = 520 / (22 − 14) = 65 mL/cmH₂O (normal, descarta rigidez parenquimatosa). Ajustes: (1) bajar FR (12–14 rpm) para alargar TE (I:E 1:3–1:4); (2) bajar VT (6–7 mL/kg); (3) broncodilatadores/aspiración (y en modo asistido titular PEEP extrínseca ≤80% de 9 cmH₂O)."}, {"q": "Mujer de 58 años en UCI por SDRA (pancreatitis) en volumen control, flujo constante, VT 420 mL (6,5 mL/kg predicho) y PEEP 14 cmH₂O. Ppico 35, Pplat 32, PEEPtotal 14 y curva presión-tiempo inspiratoria cóncava hacia arriba (SI >1). ¿Predomina resistencia o distensibilidad, cuánto vale su DP y qué indica el SI >1?", "hint": "Observa la brecha Ppico − Pplat, calcula Pplat − PEEPtotal e interpreta el Stress Index.", "a": "Brecha Ppico − Pplat = 3 cmH₂O → problema elástico/parenquimatoso puro (Cstat = 420 / 18 = 23,3 mL/cmH₂O). DP = 32 − 14 = 18 cmH₂O (>15 cmH₂O, riesgo de mortalidad) y SI >1 (concavidad superior) indica sobredistensión alveolar cerca o sobre el UIP. Reducir VT hacia 4–5 mL/kg y/o titular a la baja PEEP buscando Pplat <30, DP ≤15 y SI = 1."}, {"q": "Varón de 62 años (45 paq-año) con espirometría pos-BD: CVF 68%, VEF₁ 42% y VEF₁/CVF 0,54. En APS se diagnostica «trastorno mixto (obstructivo + restrictivo)» por CVF <80%. ¿Es correcto confirmar restricción así, qué estudio lo resuelve y qué valores mostraría el enfisema con atrapamiento?", "hint": "Distingue «pseudorrestricción» por atrapamiento aéreo de restricción verdadera por pletismografía.", "a": "NO es correcto confirmar restricción solo por CVF <80% en obstrucción severa, pues el atrapamiento eleva VR a expensas de CVF. El estándar de oro es la pletismografía corporal total: en enfisema/obstrucción pura con atrapamiento e hiperinsuflación mostrará VR >130%, VR/CPT ≥30% y CPT normal (80–130%) o aumentada (>130%); solo CPT <80% confirma restricción asociada."}, {"q": "Adolescente de 15 años con DMD presenta CVF 1.150 mL (38%), PIM −28 cmH₂O, PEM 32 cmH₂O, PCF 145 L/min, función bulbar indemne y 2 atelectasias basales en el último año. ¿Por qué pierde distensibilidad toracopulmonar con pulmón sano y qué técnica diaria específica debe indicarse?", "hint": "Conecta ausencia de suspiros con CIM, microatelectasias, umbral CVF <1.500 mL y función bulbar.", "a": "La debilidad inspiratoria suprime los suspiros periódicos, reduciendo la CIM y generando microatelectasias crónicas y rigidez secundaria parenquimatosa y costovertebral (↓CL y ↓CCW). Con CVF <1.500 mL (<75%) e indemnidad bulbar, se indica air stacking (apilamiento de aire) diario (2–3 hiperinsuflaciones × 3/día hasta CIM con bolsa o ventilador volumétrico) asociado a tos asistida manual para superar PCF 160 L/min."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "En un paciente en volumen control con flujo constante de 60 L/min (1 L/s), Ppico sube bruscamente de 24 a 40 cmH₂O. Con una pausa inspiratoria de 0,5 s, Pplat marca 18 cmH₂O (previa 17). ¿Cuál es el diagnóstico mecánico más probable?", "options": ["Disminución aguda de la distensibilidad pulmonar por SDRA.", "Aumento agudo de la resistencia de la vía aérea (Raw = 22 cmH₂O/L/s) por secreciones, broncoespasmo o acodamiento del tubo endotraqueal.", "Neumotórax a tensión masivo.", "Sobredistensión alveolar por exceso de PEEP."], "correct": 1, "exp": "El alza aislada de Ppico con Pplat estable (Ppico − Pplat = 22 cmH₂O >10) localiza el problema en la carga resistiva de la vía aérea: Raw = (40 − 18) / 1 = 22 cmH₂O/L/s."}, {"q": "¿Cuál es la maniobra estándar al lado de la cama del ventilador para cuantificar la auto-PEEP en un paciente pasivo?", "options": ["Pausa inspiratoria de 0,5 s al final de la inspiración.", "Pausa espiratoria sostenida de al menos 3 s al final de la espiración, restando la PEEP extrínseca de la PEEPtotal medida.", "Medición directa de la Ppico en modo presión control.", "Reducción brusca de la FiO₂ a 0,21."], "correct": 1, "exp": "La pausa espiratoria (≥3 s) equilibra la presión alveolar con la boca permitiendo leer PEEPtotal y calcular auto-PEEP = PEEPtotal − PEEP extrínseca."}, {"q": "Según los volúmenes pulmonares estáticos por pletismografía, ¿qué hallazgos confirman simultáneamente atrapamiento aéreo e hiperinsuflación pulmonar?", "options": ["CPT <80%, VR ≤130% y VR/CPT ≤30%.", "CPT >130%, VR >130% y VR/CPT ≥30%.", "VEF₁/CVF >0,80 y CVF <50%.", "CRF igual por dilución de helio y por pletismografía."], "correct": 1, "exp": "VR >130% y VR/CPT ≥30% definen atrapamiento aéreo; cuando además CPT supera 130% se confirma hiperinsuflación pulmonar."}, {"q": "¿Por qué la RLF (Respiración con Labios Fruncidos) reduce el atrapamiento aéreo y mejora la disnea en pacientes con enfisema?", "options": ["Porque aumenta la frecuencia respiratoria y el flujo turbulento espiratorio.", "Porque genera presión positiva retrolabial que aumenta la presión intraluminal bronquial, desplazando el PIP (Punto de Igual Presión) hacia vías proximales con cartílago y evitando el colapso dinámico precoz.", "Porque paraliza temporalmente el diafragma disminuyendo el retorno venoso.", "Porque reduce la PaO₂ alveolar estimulando la hiperventilación."], "correct": 1, "exp": "La contrapresión bucal aumenta la presión intrabronquial, desplaza el PIP hacia conductos proximales cartilaginosos y disminuye el volumen de cierre."}, {"q": "En la curva flujo-volumen de una espirometría forzada, ¿qué morfología corresponde a una obstrucción VARIABLE EXTRATORÁCICA de la vía aérea central (ej. parálisis de cuerdas vocales)?", "options": ["Aplanamiento en meseta exclusivamente de la rama espiratoria con rama inspiratoria normal.", "Aplanamiento en meseta de la rama inspiratoria (FIF₅₀ disminuido) con conservación de la rama espiratoria.", "Aplanamiento simétrico de ambas ramas (inspiratoria y espiratoria).", "Curva estrecha y alta con ascenso rápido y pendiente recta hasta VR."], "correct": 1, "exp": "En inspiración forzada la presión intraluminal extratorácica cae por debajo de la atmosférica, colapsando la lesión variable y aplanando únicamente la rama inspiratoria (FIF₅₀ ↓)."}, {"q": "En un paciente con SDRA en VM con flujo constante, ¿qué indican un SI (Índice de Estrés) >1 (curva P-t cóncava hacia arriba) y una DP de 19 cmH₂O?", "options": ["Reclutamiento alveolar progresivo benéfico que requiere subir el VT.", "Disminución progresiva de la distensibilidad durante la insuflación (sobredistensión alveolar cerca o sobre el UIP), exigiendo reducir VT y/o PEEP.", "Obstrucción exclusiva del tubo endotraqueal por secreciones.", "Presencia de fugas en el circuito espiratorio."], "correct": 1, "exp": "SI >1 traduce elastancia creciente por sobredistensión alveolar, y DP >15 cmH₂O incrementa el riesgo de VILI y mortalidad."}, {"q": "¿Cuál es la diferencia fundamental entre medir la CRF por pletismografía corporal total frente a dilución con helio en un EPOC grave?", "options": ["La dilución con helio mide mayor volumen porque el helio atraviesa alvéolos cerrados.", "La pletismografía mide el VGT total incluyendo el gas atrapado en unidades no comunicadas, mientras que la dilución con helio solo mide el volumen comunicado (ΔCRF cuantifica atrapamiento).", "No existe diferencia alguna en enfermedad obstructiva.", "La pletismografía mide exclusivamente el volumen corriente."], "correct": 1, "exp": "El helio no ingresa a unidades detrás de vías colapsadas; la brecha FRCplet − FRCHe (ΔCRF) cuantifica directamente el atrapamiento aéreo."}, {"q": "Según el Consenso Chileno (SOCHINEP 2018) y Postiaux, ¿por qué se prefieren técnicas espiratorias lentas (ELPr/ELTGOL) frente a compresiones forzadas bruscas (TEF) en lactantes con bronquiolitis?", "options": ["Porque la TEF no genera ningún flujo espiratorio inicial.", "Porque las maniobras bruscas sobre un tórax y vía aérea muy distensibles producen colapso traqueobronquial precoz, secuestro de aire intratorácico y riesgo de RGE o desaturación.", "Porque la ELPr aumenta la auto-PEEP y el volumen residual.", "Porque la TEF requiere obligatoriamente intubación endotraqueal."], "correct": 1, "exp": "En lactantes, las compresiones rápidas generan colapso dinámico y bloqueo espiratorio (73% de casos), mientras la ELPr desinsufla de forma continua sin secuestro aéreo."}, {"q": "En un paciente con obesidad mórbida (IMC 44 kg/m²) y SDRA, ¿por qué puede tolerarse una Pplat levemente >30 cmH₂O sin sobredistensión alveolar obligada y qué herramienta confirma la verdadera distensión pulmonar?", "options": ["Porque la obesidad aumenta la distensibilidad de la caja torácica (CCW).", "Porque la baja CCW eleva la presión pleural basal, amortiguando la presión transpulmonar (PTP); la manometría con balón esofágico permite medir Pes y titular PEEP (evitando el índice R/I en IMC >35).", "Porque los obesos tienen constantes de tiempo superiores a 3 s.", "Porque la presión alveolar en obesos siempre es negativa al final de la inspiración."], "correct": 1, "exp": "La pared toracoabdominal rígida eleva Ppl, reduciendo PTP = Pplat − Ppl; en obesidad (IMC >35) se prefiere balón esofágico sobre R/I."}, {"q": "En el control de calidad de la espirometría en salas IRA/ERA (ATS/ERS y MINSAL), ¿cómo debe verificarse diariamente la calibración y cuál es el criterio de repetibilidad en adultos?", "options": ["Control biológico en persona sana y repetibilidad ≤500 mL.", "Verificación diaria con jeringa de calibración de 3 L (no reemplazable por control biológico), exigiendo ≥3 maniobras aceptables con diferencia ≤150 mL entre los dos mejores VEF₁ y CVF.", "Calibración anual sin jeringa y una maniobra de 2 s.", "Verificación con flujómetro mini-Wright cada 6 meses."], "correct": 1, "exp": "La verificación diaria con jeringa de 3 L es obligatoria (no sustituible por control biológico) y la repetibilidad en adultos exige ≤150 mL entre los dos mejores VEF₁ y CVF."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'mov';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (MONITOR DE MECÁNICA EN VM)
+function setVmPreset(raw, crs, vt, fr, fl, peep, pInsp, pEsp) {
+  document.getElementById('vmRaw').value = raw;
+  document.getElementById('vmCrs').value = crs;
+  document.getElementById('vmVt').value = vt;
+  document.getElementById('vmFr').value = fr;
+  document.getElementById('vmFl').value = fl;
+  document.getElementById('vmPeep').value = peep;
+  document.getElementById('vmPausaInsp').checked = pInsp;
+  document.getElementById('vmPausaEsp').checked = pEsp;
+  updateVmSim();
+}
+function updateVmSim() {
+  const raw = Number(document.getElementById('vmRaw').value);
+  const crs = Number(document.getElementById('vmCrs').value);
+  const vt = Number(document.getElementById('vmVt').value);
+  const fr = Number(document.getElementById('vmFr').value);
+  const flLpm = Number(document.getElementById('vmFl').value);
+  const peepSet = Number(document.getElementById('vmPeep').value);
+  const pInsp = document.getElementById('vmPausaInsp').checked;
+  const pEsp = document.getElementById('vmPausaEsp').checked;
+
+  document.getElementById('vmRawTxt').textContent = raw;
+  document.getElementById('vmCrsTxt').textContent = crs;
+  document.getElementById('vmVtTxt').textContent = vt;
+  document.getElementById('vmFrTxt').textContent = fr;
+  document.getElementById('vmFlTxt').textContent = flLpm;
+  document.getElementById('vmPeepTxt').textContent = peepSet;
+
+  const flLs = flLpm / 60;
+  const tau = raw * (crs / 1000); // s
+  const ttot = 60 / fr;
+  const ti = (vt / 1000) / flLs + (pInsp ? 0.3 : 0);
+  const te = Math.max(0.4, ttot - ti);
+
+  // Cálculo aproximado de auto-PEEP por vaciamiento exponencial si TE < 3*tau
+  const fracRem = Math.exp(-te / Math.max(0.12, tau));
+  const dpElastic = vt / crs;
+  const autoPeep = te < 3 * tau ? Math.min(20, Math.max(0, (dpElastic * fracRem) / Math.max(0.25, 1 - fracRem))) : 0;
+  const peepTot = peepSet + autoPeep;
+  const pplat = peepTot + dpElastic;
+  const pRes = raw * flLs;
+  const ppico = pplat + pRes;
+  const dp = pplat - peepTot;
+  const gap = ppico - pplat;
+
+  document.getElementById('vmStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Ppico / Pplat</div><div class="text-sm font-black font-mono ${pplat > 30 ? 'text-rose-600' : 'text-sky-600'}">${ppico.toFixed(0)} / ${pplat.toFixed(0)}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">DP / Δ(P−P)</div><div class="text-sm font-black font-mono ${dp > 15 ? 'text-rose-600' : (gap > 10 ? 'text-amber-600' : 'text-emerald-600')}">${dp.toFixed(0)} / ${gap.toFixed(0)}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">τ / Auto-PEEP</div><div class="text-sm font-black font-mono ${autoPeep >= 3 ? 'text-amber-600' : 'text-emerald-600'}">${tau.toFixed(2).replace('.', ',')}s / ${autoPeep.toFixed(1).replace('.', ',')}</div></div>
+  `;
+
+  // SVG Monitor: Arriba Presión-Tiempo (y: 15..95), Abajo Flujo-Tiempo (y: 115..178)
+  const pToY = p => Math.max(18, Math.min(92, 92 - (p / 52) * 74));
+  const yPeepSet = pToY(peepSet);
+  const yPeepTot = pToY(peepTot);
+  const yPpico = pToY(ppico);
+  const yPplat = pToY(pplat);
+
+  const pCurve = pInsp
+    ? `M35 ${yPeepSet} L115 ${yPpico} L115 ${yPplat} L165 ${yPplat} L190 ${yPeepSet} L320 ${yPeepSet} ${pEsp ? `L325 ${yPeepTot} L415 ${yPeepTot}` : `L415 ${yPeepSet}`}`
+    : `M35 ${yPeepSet} L125 ${yPpico} L165 ${yPeepSet} L320 ${yPeepSet} ${pEsp ? `L325 ${yPeepTot} L415 ${yPeepTot}` : `L415 ${yPeepSet}`}`;
+
+  const endFlowY = autoPeep >= 1 ? Math.min(168, 148 + autoPeep * 1.6) : 148;
+  const fCurve = `M35 148 L35 122 L115 122 L115 148 ${pInsp ? 'L165 148' : ''} L172 174 Q245 156 320 ${endFlowY} L320 148 L415 148`;
+
+  document.getElementById('vmWaveSvg').innerHTML = `
+    <!-- Panel Presión-Tiempo -->
+    <text x="38" y="14" font-size="9.5" font-weight="800" fill="#38bdf8">Presión-Tiempo (cmH₂O) — Ppico ${ppico.toFixed(0)} ${pInsp ? '• Pplat ' + pplat.toFixed(0) : ''} ${pEsp ? '• PEEPtot ' + peepTot.toFixed(1).replace('.', ',') : ''}</text>
+    <line x1="35" y1="92" x2="420" y2="92" stroke="#334155" stroke-width="1"/>
+    <line x1="35" y1="${pToY(30)}" x2="420" y2="${pToY(30)}" stroke="#e11d48" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="418" y="${pToY(30) - 3}" text-anchor="end" font-size="8" font-weight="700" fill="#fb7185">30 cmH₂O</text>
+    <path d="${pCurve}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round"/>
+    ${pInsp ? `<text x="140" y="${Math.max(24, yPplat - 5)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fbbf24">Pplat ${pplat.toFixed(0)}</text>` : ''}
+    ${pEsp && autoPeep >= 1 ? `<text x="370" y="${Math.max(26, yPeepTot - 5)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fb923c">PEEPtot ${peepTot.toFixed(1).replace('.', ',')}</text>` : ''}
+
+    <!-- Panel Flujo-Tiempo -->
+    <text x="38" y="112" font-size="9.5" font-weight="800" fill="#34d399">Flujo-Tiempo (L/min) — TE ${te.toFixed(2).replace('.', ',')} s vs. 3τ (${(3 * tau).toFixed(2).replace('.', ',')} s)</text>
+    <line x1="35" y1="148" x2="420" y2="148" stroke="#475569" stroke-width="1.2"/>
+    <path d="${fCurve}" fill="none" stroke="${autoPeep >= 1 ? '#fb923c' : '#34d399'}" stroke-width="2.4" stroke-linejoin="round"/>
+    ${autoPeep >= 1 ? `<text x="315" y="182" text-anchor="end" font-size="8.5" font-weight="800" fill="#fb923c">⚠ Flujo espiratorio truncado (NO llega a cero → Auto-PEEP)</text>` : `<text x="315" y="182" text-anchor="end" font-size="8.5" font-weight="800" fill="#34d399">✓ Vaciamiento completo (TE ≥ 3τ)</text>`}
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (pplat > 30 || dp > 15) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 CARGA ELÁSTICA / SOBREDISTENSIÓN:</strong> Pplat ${pplat.toFixed(0)} cmH₂O (&gt;30) y/o DP ${dp.toFixed(0)} cmH₂O (&gt;15) → riesgo de barotrauma/VILI. Bajar VT hacia 4–6 mL/kg predicho y/o titular PEEP.`);
+  }
+  if (gap > 10) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ CARGA RESISTIVA ELEVADA (Ppico − Pplat = ${gap.toFixed(0)} &gt;10 cmH₂O; Raw ${raw}):</strong> revisar broncoespasmo, tapón mucoso, secreciones o acodamiento del TET.`);
+  }
+  if (autoPeep >= 3) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ AUTO-PEEP DETECTADA (${autoPeep.toFixed(1).replace('.', ',')} cmH₂O; TE ${te.toFixed(2).replace('.', ',')} s &lt; 3τ ${(3*tau).toFixed(2).replace('.', ',')} s):</strong> bajar FR, bajar VT y AUMENTAR el flujo inspiratorio para ganar TE.${autoPeep > 12 ? ' <strong>Riesgo de caída de retorno venoso e hipotensión.</strong>' : ''}`);
+  }
+  if (!msgs.length) msgs.push('<strong>✓ Mecánica ventilatoria en rango protector:</strong> Pplat &lt;30, DP ≤15, brecha resistiva normal y vaciamiento completo sin auto-PEEP.');
+  const fb = document.getElementById('vmFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (VOLÚMENES ESTÁTICOS CRF VS CC, CURVA F-V Y PIP)
+let activeProf = 'obstr';
+const PROFILES = {
+  norm: { label: 'Normal', vr: 20, vre: 20, vc: 12, vri: 48, cc: 30, fv: 'M240 132 L262 32 Q330 76 410 132 Q325 170 240 132', pipX: 90, title: 'Mecánica Normal', desc: 'CRF (40% CPT) > CC (30% CPT). El PIP se mantiene en bronquios proximales con soporte cartilaginoso. VEF₁/CVF ~80%.' },
+  obstr: { label: 'Obstructivo / Enfisema', vr: 46, vre: 16, vc: 10, vri: 28, cc: 68, fv: 'M230 132 L248 68 Q285 124 415 132 Q320 164 230 132', pipX: 155, title: 'Obstructivo + Hiperinsuflación', desc: 'VR >130%, VR/CPT ≥30%, CPT >130% y CC > CRF. La pérdida de Pel desplaza el PIP hacia vías distales sin cartílago → curva F-V cóncava y atrapamiento aéreo.' },
+  restr: { label: 'Restrictivo (Fibrosis/SDRA)', vr: 18, vre: 12, vc: 9, vri: 26, cc: 34, fv: 'M280 132 L296 42 Q342 84 405 132 Q342 164 280 132', pipX: 75, title: 'Restrictivo Parenquimatoso (CPT <80%)', desc: 'Todos los volúmenes caen (CPT <80%, CRF < CC). Alta tracción elástica mantiene el PIP proximal → curva F-V estrecha y alta con VEF₁/CVF normal/elevada.' },
+  enm: { label: 'ENM (Debilidad Esp.)', vr: 32, vre: 8, vc: 9, vri: 20, cc: 42, fv: 'M275 132 Q305 68 355 96 L405 132 Q340 158 275 132', pipX: 95, title: 'ENM (VR/CPT Alto SIN Obstrucción)', desc: 'Caída de CPT e incapacidad de vaciar VRE elevan proporcionalmente VR/CPT SIN atrapamiento aéreo obstructivo. Curva sin peak afilado y final abrupto.' },
+  extra: { label: 'Obstr. Extratorácica Var.', vr: 20, vre: 20, vc: 12, vri: 48, cc: 30, fv: 'M240 132 L262 32 Q330 76 410 132 L385 152 L265 152 L240 132', pipX: 90, title: 'Obstrucción Central Extratorácica Variable', desc: 'Presión subatmosférica inspiratoria colapsa la lesión extratorácica → aplanamiento en meseta de la rama INSPIRATORIA (FIF₅₀ ↓) con rama espiratoria conservada.' }
+};
+function setProf(k) { activeProf = k; updateProfSim(); }
+function updateProfSim() {
+  document.getElementById('profBtns').innerHTML = Object.keys(PROFILES).map(k => `<button onclick="setProf('${k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${k===activeProf ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${PROFILES[k].label}</button>`).join('');
+  const pr = PROFILES[activeProf];
+  const rlf = document.getElementById('chkRlf').checked;
+  const bd = document.getElementById('chkBd').checked;
+
+  // Ajuste visual en obstructivo si activa RLF o BD
+  let vr = pr.vr, cc = pr.cc, pipX = pr.pipX, fvPath = pr.fv;
+  if (activeProf === 'obstr') {
+    if (rlf) { pipX -= 48; vr -= 8; cc -= 10; }
+    if (bd) { fvPath = 'M232 132 L252 50 Q305 104 415 132 Q320 166 232 132'; }
+  }
+  const crf = vr + pr.vre;
+  const tot = vr + pr.vre + pr.vc + pr.vri;
+  const hScale = 1.25;
+  const baseY = 165;
+  const hVr = vr * hScale, hVre = pr.vre * hScale, hVc = pr.vc * hScale, hVri = pr.vri * hScale;
+  const yCc = baseY - cc * hScale;
+
+  document.getElementById('profSvg').innerHTML = `
+    <!-- Izquierda: Bloques de Volúmenes + CC -->
+    <text x="102" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#475569">Volúmenes Estáticos (CRF ${crf}% vs. CC ${cc}%)</text>
+    <rect x="42" y="${baseY - hVr}" width="72" height="${hVr}" fill="#fda4af" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="78" y="${baseY - hVr / 2 + 3}" text-anchor="middle" font-size="9" font-weight="900" fill="#881337">VR</text>
+    <rect x="42" y="${baseY - hVr - hVre}" width="72" height="${hVre}" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+    <text x="78" y="${baseY - hVr - hVre / 2 + 3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#78350f">VRE</text>
+    <rect x="42" y="${baseY - hVr - hVre - hVc}" width="72" height="${hVc}" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="42" y="${baseY - hVr - hVre - hVc - hVri}" width="72" height="${hVri}" fill="#bbf7d0" stroke="#059669" stroke-width="1.5"/>
+    <text x="78" y="${baseY - hVr - hVre - hVc - hVri / 2 + 3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">VRI</text>
+    <!-- Línea Capacidad de Cierre -->
+    <line x1="30" y1="${yCc}" x2="178" y2="${yCc}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="122" y="${yCc - 4}" font-size="8.5" font-weight="900" fill="#7c3aed">CC ${cc > crf ? '> CRF ⚠' : '< CRF ✓'}</text>
+    <!-- Mini indicador PIP -->
+    <text x="102" y="182" text-anchor="middle" font-size="8.5" font-weight="800" fill="${pipX > 120 ? '#e11d48' : '#059669'}">PIP: ${pipX > 120 ? 'Distal (sin cartílago ⚠)' : 'Proximal (cartilaginoso ✓)'}</text>
+
+    <!-- Derecha: Curva Flujo-Volumen -->
+    <line x1="205" y1="18" x2="205" y2="178" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="330" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Curva Flujo-Volumen (${pr.label})</text>
+    <line x1="222" y1="132" x2="435" y2="132" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="222" y1="26" x2="222" y2="174" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Normal punteada -->
+    <path d="M240 132 L262 32 Q330 76 410 132 Q325 170 240 132" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <!-- Curva activa -->
+    <path d="${fvPath}" fill="none" stroke="${activeProf === 'norm' ? '#059669' : '#7c3aed'}" stroke-width="3"/>
+    <text x="330" y="184" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">CPT (izquierda) → VR (derecha)</text>
+  `;
+
+  let extra = '';
+  if (rlf && activeProf === 'obstr') extra += '<div><strong class="text-emerald-700 dark:text-emerald-400">✓ Efecto RLF:</strong> la presión positiva retrolabial desplaza el PIP hacia vías proximales con cartílago, reduce el colapso espiratorio y disminuye la CC.</div>';
+  if (bd && activeProf === 'obstr') extra += '<div><strong class="text-sky-700 dark:text-sky-400">✓ Broncodilatador:</strong> respuesta positiva si ↑VEF₁ o ↑CVF ≥12% y ≥200 mL.</div>';
+  const box = document.getElementById('profFb');
+  box.className = `p-4 rounded-2xl border-2 text-xs leading-relaxed space-y-1.5 ${activeProf === 'norm' ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800'}`;
+  box.innerHTML = `<div class="font-extrabold text-sm">${pr.title}</div><div>${pr.desc}</div>${extra}`;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.4 Mecánica en Enfermedad</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateVmSim();
+updateProfSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

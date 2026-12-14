@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.5 Alteraciones de la Ventilación-Perfusión (V/Q) — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.5</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (West 10ª • Levitzky 8ª • Egan's 13ª • Hough • Cruz Mena • Cristancho • Bertrand • Patiño)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Alteraciones de la ventilación-perfusión (V/Q)</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        El acoplamiento regional entre ventilación alveolar (VA) y perfusión capilar (Q) —normalmente 0,8 global— determina la eficacia del intercambio gaseoso. Sus desviaciones abarcan desde unidades con V/Q bajo y cortocircuito intrapulmonar (V/Q = 0, hipoxemia refractaria) hasta el espacio muerto alveolar (V/Q → ∞, TEP y PEEP excesiva), moduladas por la vasoconstricción pulmonar hipóxica (HPV) y la gravedad.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Relación V/Q Global y Regional</div>
+          <div class="text-lg font-black mt-0.5">0,8 (Ápice ~3,3 • Base ~0,6)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Bases reciben ~18× más Q y ~3,5–4× más VA que ápices</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">P(A-a)O₂ Normal (FiO₂ 0,21)</div>
+          <div class="text-lg font-black mt-0.5">5–15 mmHg (Stgo: 5–23)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Estimación edad: (Edad/4) + 4 • Anciano ~23–25 mmHg</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Cortocircuito (Shunt) y Regla 50/50</div>
+          <div class="text-lg font-black mt-0.5">2–5% N • &gt;30–50% Refract.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">↑100 mmHg en P(A-a)O₂ ≈ 5% shunt • PaFi &lt;200 ≈ &gt;20%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Espacio Muerto y Capnografía</div>
+          <div class="text-lg font-black mt-0.5">VD/VT 0,2–0,4 • Falla &gt;0,6</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PaCO₂ − PETCO₂ normal 1–5 mmHg (&gt;5 en TEP/PEEP alta)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Vasoconstricción Hipóxica (HPV)</div>
+          <div class="text-lg font-black mt-0.5">PAO₂ &lt;70 mmHg (Máx 20–30)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Abolida en SDRA y por hiperoxia en EPOC (meta 88–92%)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Postura y Oximetría Venosa</div>
+          <div class="text-lg font-black mt-0.5">Good Down • SvO₂ &gt;70%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Prono ≥12–16 h (PaFi &lt;150) • &lt;8 a: mecánica inversa</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚖️ Fisiología V/Q, Flujo y Ecuaciones</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Modelo Tricompartimental/O₂ 100% • Posicionamiento Gravitacional)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadro V/Q</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Diagnóstico, Postura, O₂ Seguro, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOLOGÍA V/Q, FLUJO Y ECUACIONES ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Diagnóstica y Terapéutica V/Q (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la P(A-a)O₂ hasta el posicionamiento y monitoreo de SvO₂</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos del Acoplamiento Ventilación-Perfusión</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (West/Fractal • Baja V/Q • Shunt/SvO₂ • Espacio Muerto/TEP • HPV/Postura)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE ECUACIONES -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Ecuaciones Clave del Intercambio Gaseoso V/Q</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Gas Alveolar y P(A-a)O₂</div>
+            <div class="font-mono">PAO₂ = FiO₂×(PB−47) − PaCO₂/0,8</div>
+            <div class="font-mono">P(A-a)O₂ = PAO₂ − PaO₂</div>
+            <div>• ↑100 mmHg en P(A-a)O₂ ≈ <strong>5% de shunt</strong>.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Cortocircuito y Espacio Muerto</div>
+            <div class="font-mono">QS/QT = (Cc'O₂ − CaO₂)/(Cc'O₂ − Cv̄O₂)</div>
+            <div class="font-mono">VD/VT = (PaCO₂ − PĒCO₂) / PaCO₂</div>
+            <div class="font-mono">VA = VE × (1 − VD/VT)</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Relación VA/Q y Capnografía</div>
+            <div class="font-mono">VA/Q = [8,63 × R × (CaO₂−Cv̄O₂)] / PaCO₂</div>
+            <div>• PaCO₂ − PETCO₂ normal: <strong>1–5 mmHg</strong>.</div>
+            <div>• Dímero D ≥50 años: <strong>Edad × 10 ng/mL</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: MODELO TRICOMPARTIMENTAL V/Q Y PRUEBA DE O2 AL 100% -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Modelo Tricompartimental de Riley-Cournand y Prueba de O₂ 100%</span>
+            <h2 class="text-lg font-extrabold">Efecto de Shunt, Baja V/Q, Espacio Muerto, FiO₂, PEEP y HPV sobre Gases y Capnografía</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setVqPreset(3,5,5,21,0,true)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal</button>
+            <button onclick="setVqPreset(42,10,8,80,5,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 1 (Shunt 42%)</button>
+            <button onclick="setVqPreset(4,45,15,28,0,true)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 2 (EPOC V/Q ↓)</button>
+            <button onclick="setVqPreset(10,18,45,40,5,true)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 3 (TEP Esp. Muerto)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>Shunt intrapulmonar (V/Q = 0):</span><span id="vqShuntTxt" class="font-mono text-rose-600">42%</span></div>
+                <input id="vqShunt" type="range" min="0" max="60" value="42" oninput="updateVqSim()" class="w-full accent-rose-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Unidades V/Q bajo (0 &lt; V/Q &lt; 0,8):</span><span id="vqLowTxt" class="font-mono text-amber-600">10%</span></div>
+                <input id="vqLow" type="range" min="0" max="60" value="10" oninput="updateVqSim()" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Espacio muerto alveolar (V/Q → ∞):</span><span id="vqDeadTxt" class="font-mono text-violet-600">8%</span></div>
+                <input id="vqDead" type="range" min="0" max="60" value="8" oninput="updateVqSim()" class="w-full accent-violet-600" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>FiO₂ (%)</span><span id="vqFio2Txt" class="font-mono text-sky-600">80%</span></div>
+                  <input id="vqFio2" type="range" min="21" max="100" value="80" oninput="updateVqSim()" class="w-full accent-sky-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>PEEP (cmH₂O)</span><span id="vqPeepTxt" class="font-mono text-emerald-600">5</span></div>
+                  <input id="vqPeep" type="range" min="0" max="20" value="5" oninput="updateVqSim()" class="w-full accent-emerald-600" />
+                </div>
+              </div>
+              <label class="flex items-center gap-2 pt-1 font-bold cursor-pointer"><input id="vqHpv" type="checkbox" onchange="updateVqSim()" class="accent-emerald-600 w-4 h-4" /> HPV (Vasoconstricción Pulmonar Hipóxica) Activa</label>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center" id="vqStats"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 440 175" class="w-full h-auto" id="vqSvg"></svg>
+            </div>
+            <div id="vqFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: POSICIONAMIENTO GRAVITACIONAL (GOOD LUNG DOWN, PRONO Y PEDIÁTRICO) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Posicionamiento Gravitacional por Patología y Edad</span>
+            <h2 class="text-lg font-extrabold">Efecto del Decúbito sobre V, Q, Relación V/Q Regional y SpO₂</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="gravPostBtns"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <label class="font-bold block">Escenario clínico:</label>
+              <select id="gravScen" onchange="updateGravSim()" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                <option value="ad_neumo" selected>Neumonía unilateral DERECHA — Adulto</option>
+                <option value="ped_neumo">Neumonía unilateral DERECHA — Niño &lt;8 años</option>
+                <option value="sdra_bi">SDRA bilateral dorsal severo (PaFi 88)</option>
+                <option value="derr_mas">Derrame pleural MASIVO derecho</option>
+                <option value="hemo_izq">Hemoptisis masiva IZQUIERDA activa</option>
+              </select>
+            </div>
+            <div id="gravFb" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 440 175" class="w-full h-auto" id="gravSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADRO V/Q ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Espectro V/Q y Mecanismos de Hipoxemia</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Entidad / V/Q</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Estado Alveolocapilar</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">P(A-a)O₂ y Gases</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Respuesta a O₂ (FiO₂ ↑)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Unidad Ideal (0,8–1,0)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">V y Q acopladas (PAO₂ 100, PACO₂ 40)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal (5–15 mmHg)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaO₂ hasta ~670 mmHg</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Baja V/Q (0 &lt; V/Q &lt; 0,8)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hipoventilado con Q mantenida (EPOC, asma)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">P(A-a)O₂ ↑ • PaO₂ ↓ • PaCO₂ N/↓</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Buena respuesta</strong> (corrige hipoxemia)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cortocircuito (V/Q = 0)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Perfusión sin ventilación (SDRA, atelectasia)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">P(A-a)O₂ ↑↑ (&gt;350) • PaO₂ ↓↓</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Refractaria</strong> (&gt;30–50% → requiere PEEP/Prono)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Espacio Muerto (V/Q → ∞)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ventilado sin perfusión (TEP, Zona 1)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">P(A-a)O₂ ↑ (TEP) • <strong>PaCO₂−PETCO₂ &gt;5</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Corrige hipoxemia secundaria por V/Q bajo</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Hipoventilación Pura</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Caída global de VA con pulmón sano</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>P(A-a)O₂ normal</strong> • PaO₂ ↓ • PaCO₂ ↑</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Sube PaO₂ pero NO corrige PaCO₂</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (West / Levitzky / Egan's / Cruz Mena / Cristancho / Bertrand)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DIAGNÓSTICO, POSTURA, O2 SEGURO, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Signos Posicionales, TEP y Titulación Segura de O₂</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Signos posicionales:</strong> <em>Ortopnea</em> (ICC izquierda o parálisis diafragmática bilateral); <em>Trepopnea</em> (peor sobre hemitórax enfermo → neumonía/derrame unilateral); <em>Platipnea + Ortodeoxia</em> (desatura de pie, mejora en supino → shunt anatómico / síndrome hepatopulmonar).</li>
+            <li>• <strong>Algoritmo TEP:</strong> Wells/Ginebra → Dímero D (edad × 10 ng/mL en ≥50 a) → Angio-TC (S 83%, E 96%; VPN 96% prob. baja, 60% alta; VD/VI ≥1) o Gammagrafía V/Q (mismatch) si alergia/falla renal + Eco-Doppler EEII + Ecocardio (McConnell).</li>
+            <li>• <strong>Oxigenoterapia segura:</strong> sin riesgo hipercápnico → iniciar si SpO₂ &lt;92% (meta 92–96% / 94–98%); evitar FiO₂ &gt;0,50–0,60 por &gt;24 h (agregar PEEP/CPAP si PaO₂ &lt;60 con FiO₂ 0,50). En EPOC/retenedores CO₂ → <strong>SpO₂ 88–92%</strong> (PaO₂ 55–60) preservando HPV.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena (MINSAL / SOCHINEP / ECMO)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Programa Oxigenoterapia Ambulatoria MINSAL:</strong> ≥15–18 h/día si PaO₂ ≤55 mmHg en reposo estable (o 55–59 mmHg con cor pulmonale o poliglobulia), buscando SaO₂ &gt;90%, articulado con GES (EPOC, asma, NAC ≥65 a, IRA baja &lt;5 a).</li>
+            <li>• <strong>Consenso Chileno Pediatría (SOCHINEP 2018):</strong> ELTGOL desde 8 años en infralateral (precaución en anomalía vascular unilateral por redistribución perfusional) y monitoreo estricto con pulsioximetría en decúbito lateral infantil.</li>
+            <li>• <strong>ECMO Pediátrica en Chile (desde 2003):</strong> indicada ante cortocircuito refractario severo e HTP persistente con <strong>IO &gt;40</strong> y/o PaO₂ ≤40 mmHg (≥34 semanas y ≥2 kg; traslado &lt;4–6 h).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">SvO₂ y Pediatría</strong>Detener KTR si SvO₂ &lt;65–70% o cae <strong>&gt;10% por &gt;3 min</strong>. En pediatría ambulatoria: SpO₂ <strong>&lt;85%</strong> derivar ANTES de KTR; &lt;90% al término → evaluación médica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">TEP Agudo</strong>PAS &lt;90 (o ↓≥40 &gt;15 min), PAPm &gt;40, dilatación VD o síncope. PROHIBIDAS KTR manual, DP y movilización activa hasta anticoagulación terapéutica.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Decúbito Prono</strong>CI absoluta: <strong>heridas abiertas en cara, cuello, tórax o abdomen</strong>. Relativas: inestabilidad grave, PIC elevada/TEC, columna inestable, hemoptisis masiva, TVP &lt;48 h, embarazo.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Lateralidad y Presión Positiva</strong>ELTGOL prohibida en anomalía vascular unilateral, hemoptisis o abscesos. En hemoptisis/fístula/absceso acostar sobre lado afectado. Neumotórax no drenado prohíbe toda presión positiva.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia cardiovascular y respiratoria con ↑P(A-a)O₂, cortocircuito o ↑espacio muerto, sobrecarga del VD y ↓DO₂ tisular → patrones E y F de la guía APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación grave en TM6M, ISWT y AVD: el shunt provoca desaturación severa en esfuerzo (SpO₂ &lt;90% o ↓&gt;4%) y el espacio muerto (VD/VT ≥0,28–0,30 en ejercicio) dispara VE/VCO₂ y disnea.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción laboral, escolar y familiar en UCI; en hipoxemia crónica, la oxigenoterapia portátil (O₂ líquido/economizadores) y rehabilitación restauran autonomía.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.5 Alteraciones V/Q (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.5", "topicTitle": "Alteraciones de la ventilación-perfusión (V/Q)", "areaId": "a3", "nodes": [{"id": "A", "short": "A. GSA y P(A-a)O₂", "sub": "5–15 • (Edad/4)+4", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Gasometría Arterial (GSA) y Gradiente Alveoloarterial P(A-a)O₂", "bullets": ["Ante PaO₂ <60 mmHg en aire ambiente, calcular P(A-a)O₂ = PAO₂ − PaO₂ (normal joven 5–15 mmHg; estimación por edad [Edad/4] + 4; Santiago PB 715 mmHg: 5 mmHg a los 20 años hasta 23 mmHg a los 80 años).", "P(A-a)O₂ normal + PaCO₂ elevada = hipoventilación alveolar pura (pulmón sano, V/Q conservado).", "P(A-a)O₂ elevada confirma alteración intrínseca del intercambio: desequilibrio V/Q bajo, cortocircuito intrapulmonar (shunt) o trastorno difusional."]}, {"id": "B", "short": "B. Prueba O₂ 100%", "sub": "V/Q Bajo vs. Shunt", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Prueba de O₂ al 100% y Regla 50/50 (V/Q Bajo vs. Shunt)", "bullets": ["Prueba de O₂ al 100% (FiO₂ 0,95–1,00 por 15–30 min): en desequilibrio V/Q bajo (0 < V/Q < 0,8), el lavado de N₂ eleva la PaO₂ marcadamente (>400 mmHg, P(A-a)O₂ <350 mmHg).", "En cortocircuito verdadero (V/Q = 0; QS/QT >30–50%), la PaO₂ apenas cambia y P(A-a)O₂ supera 350–450 mmHg (cada ↑100 mmHg en P(A-a)O₂ ≈ 5% de shunt). Regla 50/50: PaO₂ <50 mmHg con FiO₂ >0,50 indica shunt significativo.", "Precaución: mantener FiO₂ >0,50–0,60 prolongada (>24 h) induce toxicidad y atelectasia por reabsorción de nitrógeno, transformando unidades de V/Q bajo en shunt absoluto."]}, {"id": "C", "short": "C. Espacio Muerto", "sub": "PaCO₂−PETCO₂ • TEP", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Rastreo de Espacio Muerto Alveolar (V/Q → ∞) y TEP", "bullets": ["Capnografía: la PETCO₂ normal es 1–5 mmHg menor que la PaCO₂ (35–43 mmHg). En aumento de espacio muerto (TEP, EPOC, SDRA, PEEP excesiva/Zona 1, bajo gasto), el aire de alvéolos no perfundidos diluye el CO₂ y ensancha PaCO₂ − PETCO₂ (>5 mmHg).", "En sospecha de TEP (disnea súbita, dolor pleurítico, taquicardia, TVP): probabilidad clínica (Wells/Ginebra) → Dímero D (ajustado en ≥50 a: edad × 10 ng/mL) → Angio-TC de elección (S 83%, E 96%; razón VD/VI ≥1) o gammagrafía V/Q (mismatch) si hay contraindicación a contraste.", "Regla de oro en TEP agudo: PROHIBIDA toda fisioterapia torácica manual, drenaje postural y movilización activa hasta establecer anticoagulación terapéutica."]}, {"id": "D", "short": "D. Terapia V/Q", "sub": "Good Down • Prono • O₂", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Posicionamiento Gravitacional y Oxigenoterapia Titulada", "bullets": ["V/Q bajo en EPOC / retenedores CO₂: titular O₂ para meta SpO₂ 88–92% (PaO₂ 55–60 mmHg) evitando suprimir la HPV compensatoria y el efecto Haldane + RLF + VNI.", "Shunt unilateral en adultos: decúbito lateral con el pulmón sano abajo (good lung down / bad lung up) para acoplar mayor perfusión gravitacional con ventilación sana. En niños <8–10 años la mecánica es inversa (guiar por SpO₂).", "Shunt bilateral en SDRA (PaFi <100–150): decúbito prono precoz ≥12–16 h/día (respuesta positiva: ↑PaO₂ ≥10 mmHg o ↑PaFi en 30–60 min) + ventilación protectora (VT 4–8, Pplat <30, DP ≤15) y PEEP titulada."]}, {"id": "E", "short": "E. Monitoreo / Red", "sub": "SvO₂ >70% • ECMO", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Monitoreo de Seguridad (SvO₂, VD/VT) y Red Chilena MINSAL", "bullets": ["Oximetría venosa mixta (SvO₂ normal >70–75%, aceptable >65%): detecta caídas de gasto cardíaco que desploman la PaO₂ en shunts fijos. Detener fisioterapia si SvO₂ cae >10% del basal por >3 min.", "Banderas rojas: VD/VT >0,60 (ineficiencia ventilatoria grave), hipotensión sistólica <90 mmHg o dilatación del VD en TEP, SpO₂ <85% previo a KTR ambulatoria pediátrica (derivar antes de intervenir).", "Red chilena: Programa Oxigenoterapia Ambulatoria MINSAL (≥15–18 h/d si PaO₂ ≤55 mmHg o 55–59 con cor pulmonale/poliglobulia), Consenso SOCHINEP 2018 y ECMO pediátrica (desde 2003 en Chile; IO >40 o PaO₂ ≤40 mmHg)."]}], "pillars": [{"id": "west", "label": "1. Zonas de West, Teoría Fractal y Riley-Cournand", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Gradientes Gravitacionales, Heterogeneidad Fractal y Espectro V/Q", "items": ["Gradiente regional en bipedestación: relación V/Q global = 0,8 (~4 L/min VA sobre ~5 L/min Q). Las bases reciben ~18× más perfusión y ~3,5–4× más ventilación que los ápices → ápices operan a V/Q alto (~3,0–3,3; PO₂ 132, PCO₂ 32) y bases a V/Q bajo (~0,6).", "Zonas de West: Zona 1 (PA > Pa > Pv → sin flujo, espacio muerto alveolar; ausente en sano en reposo, inducida por hipovolemia o PEEP alta); Zona 2 (Pa > PA > Pv → efecto cascada); Zona 3 (Pa > Pv > PA → flujo dependiente de Pa − Pv).", "Teoría fractal: estudios con microesferas demuestran heterogeneidad V/Q dentro de un mismo plano isogravitacional explicada por la arborización dicotómica asimétrica broncovascular.", "Modelo tricompartimental de Riley y Cournand (diagrama O₂-CO₂): V/Q = 0 (shunt, sangre venosa mixta PO₂ ~40 / PCO₂ ~45–46), V/Q = 1 (unidad ideal PAO₂ 100 / PACO₂ 40) y V/Q = ∞ (espacio muerto alveolar, PO₂ ~150 / PCO₂ ~0)."]}, {"id": "bajovq", "label": "2. Baja V/Q y Disociación entre PaO₂ y PaCO₂", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Geometría de las Curvas de Disociación (O₂ Sigmoidea vs. CO₂ Lineal)", "items": ["Baja V/Q (0 < V/Q < 0,8): es la causa más frecuente de hipoxemia clínica (EPOC, asma, bronquiolitis, neumonía parcial, edema). Unidades mal ventiladas pero perfundidas vierten sangre hipoxémica (ej. 16 mL/dL con V/Q 0,1) produciendo mezcla venosa.", "Por qué la PaO₂ cae y la PaCO₂ suele mantenerse normal/baja: la curva de disociación del O₂ es SIGMOIDEA con meseta plana superior (al hiperventilar unidades sanas, la Hb ya está saturada ~97,4% y apenas sube de 19,5 a 20,0 mL/dL, sin poder compensar a las unidades de V/Q bajo).", "Por el contrario, la curva de disociación del CO₂ es casi LINEAL en rango fisiológico: la hiperventilación refleja de unidades sanas elimina CO₂ extra de forma proporcional, compensando el CO₂ retenido por las unidades hipoventiladas (PaCO₂ solo sube si el desequilibrio es masivo o hay fatiga muscular).", "Respuesta al O₂: el desequilibrio V/Q bajo responde favorablemente a aumentos de FiO₂ porque el O₂ suplementario sí logra entrar a las unidades hipoventiladas y elevar su PAO₂."]}, {"id": "shunt", "label": "3. Shunt Intrapulmonar, Prueba O₂ 100% y SvO₂", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Cortocircuito Anatómico vs. Intrapulmonar e Hipoxemia Refractaria", "items": ["Cortocircuito fisiológico normal (2–5% del gasto cardíaco): venas bronquiales y de Tebesio (cortocircuito anatómico). Patológico: intrapulmonar absoluto (V/Q = 0 en SDRA, atelectasia, consolidación neumónica, edema) o anatómico (malformaciones AV, foramen oval permeable, síndrome hepatopulmonar con platipnea-ortodeoxia).", "Refractariedad al O₂ (Prueba de O₂ al 100%, 15–30 min): en shunt absoluto, la sangre derivada evita los alvéolos; el pulmón sano solo añade O₂ disuelto (0,003 mL/dL/mmHg), insuficiente si QS/QT >30–50%. Cada ↑100 mmHg en P(A-a)O₂ equivale a ~5% de shunt; PaFi <200 se correlaciona con shunt >20%.", "Efecto del gasto cardíaco y SvO₂: si cae el gasto cardíaco o sube la extracción periférica (shock, ejercicio), baja la PvO₂/SvO₂ (<65–70%) → la sangre venosa que cruza un shunt fijo llega aún más desaturada, agravando severamente la hipoxemia arterial.", "Riesgo de hiperoxia: FiO₂ 0,8–1,0 en unidades de V/Q muy bajo lava el nitrógeno causando atelectasia por reabsorción y convirtiendo V/Q bajo en cortocircuito absoluto."]}, {"id": "tep", "label": "4. Espacio Muerto (Bohr/Enghoff), Capnografía y TEP", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Desperdicio Ventilatorio y Fisiopatología Integrada del Tromboembolismo", "items": ["Espacio muerto fisiológico (VD = anatómico ~2 mL/kg + alveolar): VD/VT normal 0,20–0,40 (~30%); aceptable en VM 0,40–0,60; falla ventilatoria >0,60. Al caer VT (patrón superficial) o subir VD, cae VA = VE × (1 − VD/VT) disparando el WOB.", "Capnografía volumétrica: calcula espacio muerto de Bohr (desperdicio ventilatorio puro) y de Enghoff (incluye además el componente de shunt). En aumento de espacio muerto cae PETCO₂ y se ensancha PaCO₂ − PETCO₂ (>5 mmHg). PETCO₂ súbita en 0 mmHg = desconexión/extubación O paro/shock profundo.", "Fisiopatología del TEP: (1) espacio muerto alveolar agudo (V/Q → ∞) con broncoconstricción compensatoria; (2) sobreperfusión de zonas sanas generando áreas V/Q <1 (hipoxemia); (3) atelectasias por pérdida de surfactante e infarto a las 24 h (shunt); (4) falla aguda del VD si oclusión >30–50% (shock obstructivo y apertura de foramen oval); (5) hiperventilación refleja (hipocapnia y P(A-a)O₂ elevada en ~90%).", "Diagnóstico TEP: Wells/Ginebra → Dímero D (edad × 10 ng/mL en ≥50 a) → Angio-TC (S 83%, E 96%; VPN 96% prob. baja, 89% intermedia, solo 60% alta; VD/VI ≥1) o Gammagrafía V/Q (mismatch) si contraindicación a contraste; Eco-Doppler EEII y Ecocardio (signo de McConnell)."]}, {"id": "hpv", "label": "5. HPV, Hiperoxia en EPOC y Posicionamiento por Edad", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Autorregulación Vascular Hipóxica, Good Lung Down y Diferencia Pediátrica", "items": ["HPV (Vasoconstricción Pulmonar Hipóxica): respuesta local independiente de inervación extrínseca (conservada en trasplantados) activada por PAO₂ <70 mmHg (máxima a 20–30 mmHg). La hipoxia inhibe canales de K⁺ sensibles a voltaje → despolarización → apertura de canales de Ca²⁺ → vasoconstricción arteriolar (modulada por ↓NO y endotelina-1).", "Deterioro de HPV: en SDRA el daño endotelial y mediadores inflamatorios anulan la HPV permitiendo perfusión en áreas colapsadas. En EPOC hipercápnica, FiO₂ alta suprime la HPV en áreas hipoventiladas (empeora V/Q y aumenta espacio muerto en zonas sanas), siendo —junto al efecto Haldane— el mecanismo PRINCIPAL de hipercapnia por hiperoxia.", "Regla posicional en adultos: lesión unilateral (neumonía, atelectasia, derrame moderado) → Good Lung Down / Bad Lung Up (alivia trepopnea, maximiza V/Q en pulmón sano). Excepciones: derrame masivo (derrame abajo para no comprimir pulmón sano), hemoptisis/absceso (lado afectado abajo para proteger pulmón sano), EDIC (afectado arriba) y ELTGOL (afectado abajo).", "Regla pediátrica (<8–10 años): por caja muy complaciente y cierre precoz dependiente, la ventilación se dirige preferentemente al pulmón SUPERIOR → acostar sobre el lado sano puede bajar la SpO₂ (guiar siempre por pulsioximetría)."]}], "traps": [{"myth": "«Una SpO₂ de 94% y radiografía de tórax normal descartan un TEP agudo»", "truth": "Falso (Egan's Cap. 28). Hasta 40% de los TEP tienen saturación normal y Rx normal o inespecífica; sin embargo, la P(A-a)O₂ está elevada (~90%) y la PaCO₂ baja por hiperventilación compensatoria."}, {"myth": "«Ante un TEP agudo con disnea e hipoxemia debe iniciarse de inmediato percusión, drenaje postural y caminata»", "truth": "Falso y peligroso (Hough / Egan's). Toda fisioterapia torácica manual, drenaje postural y movilización activa están contraindicadas hasta establecer anticoagulación terapéutica por riesgo de desprendimiento embólico (e IPPB no corrige un defecto de perfusión)."}, {"myth": "«La causa única de hipercapnia al dar mucho O₂ en EPOC es la supresión del estímulo hipóxico»", "truth": "Impreciso (Cruz Mena / Egan's). El mecanismo predominante es la abolición de la HPV (redistribuye sangre a unidades mal ventiladas y crea espacio muerto en sanas) junto al efecto Haldane, con un rol menor de la caída ventilatoria."}, {"myth": "«Para mejorar la oxigenación en un adulto con neumonía derecha, hay que acostarlo sobre el lado derecho»", "truth": "Falso. Colocar el pulmón neumónico abajo dirige la mayor perfusión gravitacional hacia zonas sin ventilación, agravando el shunt y causando trepopnea. Regla adulta: good lung down / bad lung up (inversa en <8 años)."}, {"myth": "«En SDRA con PaO₂ 50 mmHg a FiO₂ 0,80, lo más efectivo es subir FiO₂ a 1,00»", "truth": "Falso. Con shunt >30–50% la FiO₂ 1,00 apenas modifica la PaO₂ y puede inducir atelectasia por reabsorción empeorando el shunt; corresponde reclutar con PEEP y decúbito prono."}, {"myth": "«Una PETCO₂ súbitamente en 0 mmHg en un paciente intubado significa solo extubación o intubación esofágica»", "truth": "Falso (Egan's). Aunque descarta desconexión/extubación, también ocurre en paro cardiorrespiratorio o shock profundo al cesar la perfusión pulmonar."}], "discrepancies": [{"title": "1. Valores normales de P(A-a)O₂ y variación por altitud", "detail": "Egan's/Cristancho: 5–10 mmHg (hasta ~25 anciano); Levitzky: 5–15; Hough: 5–20; Cruz Mena (Santiago, PB 715 mmHg): 5 mmHg (20 a) a 23 mmHg (80 a); Patiño (Bogotá, 2.640 m): 3–4 mmHg.", "rule": "Jerarquía aplicada: 5–15 mmHg en jóvenes con progresión (Edad/4) + 4 a nivel del mar; usar Tabla 3-3 de Cruz Mena para Santiago de Chile."}, {"title": "2. Fracción normal de shunt y umbral de hipoxemia refractaria", "detail": "Patiño: 2–4%; Hough: 5%; Cristancho: 4–10%; Bertrand: <10%. Refractariedad al O₂: >30% (Bertrand) vs. >50% (Cristancho, PaO₂ independiente de FiO₂).", "rule": "Síntesis clínica: 2–5% normal; el shunt se vuelve clínicamente refractario sobre 30% y absoluto sobre 50%."}, {"title": "3. Efecto del decúbito prono en SDRA sobre el acoplamiento V/Q", "detail": "Egan's Cap. 12 (Mini Clini) acota que el efecto V/Q puede ser «pequeño y transitorio» vs. Cristancho (Cap. 40), Hough (Cap. 1) y guías SDRA que demuestran reclutamiento dorsal, mejoría significativa de oxigenación y mayor sobrevida.", "rule": "Jerarquía clínica vigente: decúbito prono precoz (≥12–16 h/día) indicado en SDRA moderado-severo (PaFi <100–150 mmHg)."}, {"title": "4. Mecanismo dominante de hipercapnia inducida por hiperoxia en EPOC", "detail": "Visión clásica centrada en depresión del impulso hipóxico vs. Cruz Mena (Cap. 36) y Egan's (Cap. 15) que demuestran predominio de abolición de HPV (empeora V/Q y aumenta espacio muerto) + efecto Haldane.", "rule": "Concepto clave de examen: priorizar abolición de HPV + efecto Haldane, manteniendo meta SpO₂ 88–92%."}, {"title": "5. Distribución regional V/Q: modelo gravitacional vs. teoría fractal", "detail": "West, Levitzky y Egan's explican el gradiente vertical por gravedad (Zonas 1–3) vs. XI. Fisioterapia que añade heterogeneidad isogravitacional explicada por la teoría fractal.", "rule": "Integración: ambos mecanismos coexisten (la gravedad domina el eje vertical y la geometría fractal explica la variación en un mismo plano horizontal)."}], "cases": [{"q": "Varón de 52 años con fiebre, esputo herrumbroso y disnea de 48 h. GSA aire ambiente (FiO₂ 0,21): pH 7,48, PaCO₂ 32 mmHg, PaO₂ 51 mmHg. Con FiO₂ 0,80: pH 7,47, PaCO₂ 33 mmHg, PaO₂ 55 mmHg. ¿Cuál es el mecanismo predominante y por qué subir FiO₂ a 1,00 es insuficiente?", "hint": "Evalúa el cambio mínimo de PaO₂ (51 → 55 mmHg) al cuadruplicar la FiO₂ y aplica la regla 50/50.", "a": "Cortocircuito intrapulmonar (shunt verdadero, V/Q = 0) por consolidación alveolar (PaFi = 68,8 mmHg; apenas +4 mmHg al subir a FiO₂ 0,80). La sangre que perfunde alvéolos ocupados no contacta el gas alveolar, por lo que subir FiO₂ a 1,00 no corrige la hipoxemia y arriesga toxicidad y atelectasia de reabsorción; se requiere presión positiva (CPAP/PEEP) para reclutar unidades."}, {"q": "Mujer de 67 años con EPOC avanzada ingresa con infección respiratoria. GSA aire ambiente: pH 7,34, PaCO₂ 56 mmHg, PaO₂ 40 mmHg, P(A-a)O₂ 30 mmHg. Con naricera a 1 L/min logra PaO₂ 58 mmHg (SpO₂ ~90%), PaCO₂ 60 mmHg y pH 7,31. ¿Qué mecanismos explican su hipoxemia y por qué NO subir el O₂ hasta PaO₂ 95 mmHg?", "hint": "Cruza P(A-a)O₂ 30, PaCO₂ 56, excelente respuesta a 1 L/min y abolición de HPV en EPOC.", "a": "Mecanismo mixto: hipoventilación (PaCO₂ 56) + desequilibrio V/Q bajo (P(A-a)O₂ 30 mmHg). El alza de 40 → 58 mmHg con 1 L/min confirma predominio de V/Q bajo sin shunt importante y ya alcanzó la meta segura (SpO₂ 88–92%). Subir más el O₂ suprimiría la HPV compensatoria (empeorando V/Q y aumentando espacio muerto), sumado al efecto Haldane y menor estímulo hipóxico, precipitando acidosis respiratoria severa."}, {"q": "Paciente de 60 años en día 4 post-reemplazo total de cadera presenta disnea súbita, dolor pleurítico derecho y FC 118 lpm. En UCI ventilado: PaCO₂ 38 mmHg y PETCO₂ cayó a 24 mmHg (brecha 14 mmHg). Sospechan TEP y piden KTR de urgencia para «movilizar secreciones y levantar al paciente». ¿Cómo se explica la brecha y la hipoxemia, y qué conducta kinésica corresponde?", "hint": "Relaciona espacio muerto alveolar con dilución de PETCO₂ y las contraindicaciones en TEP agudo sin anticoagulación.", "a": "El trombo crea espacio muerto alveolar (V/Q → ∞) cuyo gas sin CO₂ diluye la PETCO₂ ampliando PaCO₂ − PETCO₂ a 14 mmHg (normal 1–5); simultáneamente, la sobreperfusión del lecho sano crea áreas V/Q <1 y atelectasias por pérdida de surfactante causando hipoxemia. Conducta kinésica: DIFERIR toda fisioterapia torácica manual, drenaje postural y movilización activa hasta confirmar por Angio-TC y lograr anticoagulación terapéutica."}, {"q": "Adulto con neumonía lobar inferior derecha extensa satura 87% en supino con FiO₂ 0,40. Al girarlo a decúbito lateral derecho (pulmón derecho abajo), la SpO₂ cae a 82% con disnea intensa. ¿Cómo se llama este síntoma, por qué cayó la SpO₂ y qué decúbito corresponde?", "hint": "Recuerda los signos posicionales y la regla gravitacional en patología unilateral del adulto.", "a": "Presentó trepopnea. Al ubicar el pulmón neumónico derecho en posición dependiente, la gravedad derivó mayor flujo sanguíneo hacia alvéolos consolidados sin ventilación, disparando el shunt. Debe girarse a decúbito lateral IZQUIERDO (good lung down / bad lung up) para emparejar la mayor perfusión gravitacional con el pulmón izquierdo sano."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con hipoxemia aguda (PaO₂ 51 mmHg con FiO₂ 0,21) recibe O₂ al 100% por 25 minutos, obteniéndose PaO₂ 58 mmHg (P(A-a)O₂ 565 mmHg). ¿Cuál es el mecanismo fisiopatológico predominante?", "options": ["Hipoventilación alveolar pura por depresión del centro respiratorio.", "Desequilibrio V/Q bajo leve por broncoespasmo.", "Cortocircuito intrapulmonar (shunt verdadero, V/Q = 0).", "Alteración aislada de la difusión alveolocapilar."], "correct": 2, "exp": "El cortocircuito absoluto impide que el O₂ inhalado contacte la sangre derivada, generando respuesta mínima a FiO₂ 1,0 y P(A-a)O₂ >350–450 mmHg."}, {"q": "Según la regla práctica de Egan's para estimar la magnitud del cortocircuito a partir de la P(A-a)O₂, cada incremento de 100 mmHg en la P(A-a)O₂ corresponde aproximadamente a:", "options": ["1% de aumento de la fracción de cortocircuito.", "5% de aumento de la fracción de cortocircuito.", "15% de aumento de la fracción de cortocircuito.", "25% de aumento de la fracción de cortocircuito."], "correct": 1, "exp": "En la práctica clínica, cada 100 mmHg de aumento en P(A-a)O₂ equivale aproximadamente a un 5% de fracción de cortocircuito (QS/QT)."}, {"q": "En un paciente en VM con capnografía, ¿qué hallazgo caracteriza a un aumento agudo del espacio muerto alveolar (TEP o PEEP excesiva)?", "options": ["Disminución del gradiente PaCO₂ − PETCO₂ a valores negativos.", "Caída de la PETCO₂ con ensanchamiento del gradiente PaCO₂ − PETCO₂ (>5 mmHg).", "Elevación de la PETCO₂ por encima de la PaCO₂.", "Normalización inmediata de la P(A-a)O₂."], "correct": 1, "exp": "El aire de alvéolos ventilados sin perfusión carece de CO₂, diluyendo la PETCO₂ y ampliando su diferencia respecto a la PaCO₂ arterial (normal 1–5 mmHg)."}, {"q": "Un adulto con neumonía unilateral derecha severa y pulmón izquierdo sano requiere posicionamiento para optimizar su oxigenación. ¿Cuál es la posición recomendada y su fundamento?", "options": ["Decúbito lateral derecho (enfermo abajo) para aumentar su perfusión.", "Decúbito lateral izquierdo (good lung down / bad lung up) para emparejar la mayor perfusión gravitacional con el pulmón izquierdo sano y bien ventilado.", "Decúbito supino estricto en Trendelenburg de 30°.", "Decúbito lateral izquierdo solo si tiene menos de 5 años."], "correct": 1, "exp": "En adultos, tanto perfusión como ventilación predominan en el pulmón dependiente; ubicar el pulmón sano abajo (good lung down) optimiza el emparejamiento V/Q."}, {"q": "¿Cuál afirmación es CORRECTA respecto al decúbito lateral en lactantes y niños menores de 8 años con patología pulmonar unilateral?", "options": ["Se comportan idénticamente al adulto, mejorando siempre con el pulmón sano abajo.", "La ventilación se distribuye preferentemente hacia el pulmón superior (no dependiente) por su caja torácica complaciente y cierre precoz dependiente, por lo que acostarlos sobre el lado sano puede reducir la SpO₂.", "En menores de 8 años está indicado el decúbito prono rutinario durante el sueño.", "La pulsioximetría no es útil para guiar su posicionamiento."], "correct": 1, "exp": "En menores de 8–10 años la distribución ventilatoria es inversa a la del adulto, pudiendo desaturar con el pulmón sano abajo; debe guiarse siempre por pulsioximetría."}, {"q": "En un SDRA severo (PaO₂/FiO₂ = 88 mmHg), ¿cuándo se considera adecuada la respuesta fisiológica al decúbito prono y cuáles son sus contraindicaciones absolutas?", "options": ["Respuesta adecuada si sube PaCO₂ >15 mmHg; contraindicado absolutamente en obesidad.", "Respuesta adecuada si PaO₂ sube ≥10 mmHg o aumenta PaO₂/FiO₂ en 30–60 min; contraindicado absolutamente en heridas abiertas de cara, cuello, tórax o abdomen.", "Respuesta adecuada solo tras 72 horas; contraindicado absolutamente en neumonía bacteriana.", "No requiere vigilancia de tubo endotraqueal ni accesos vasculares."], "correct": 1, "exp": "Un alza de PaO₂ ≥10 mmHg o de PaFi en 30–60 min define buena respuesta al prono; las heridas abiertas en cara, cuello, tórax o abdomen son contraindicaciones absolutas."}, {"q": "¿Cuál es el mecanismo principal por el cual altas concentraciones de O₂ (FiO₂ >0,40–0,60) en EPOC hipercápnica crónica agravan la retención de CO₂?", "options": ["Aumenta la difusión de CO₂ desde el aire ambiente hacia la sangre.", "Suprime la HPV (Vasoconstricción Pulmonar Hipóxica) en zonas mal ventiladas, aumentando la perfusión en áreas de V/Q bajo y generando espacio muerto alveolar en zonas sanas, sumado al efecto Haldane.", "Paraliza directamente el diafragma por toxicidad aguda en 5 minutos.", "Cierra los poros de Kohn impidiendo la ventilación colateral."], "correct": 1, "exp": "La hiperoxia elimina la HPV compensatoria empeorando el desequilibrio V/Q y el espacio muerto alveolar, lo que junto al efecto Haldane y menor estímulo hipóxico eleva la PaCO₂."}, {"q": "Un paciente con TEP agudo confirmado por Angio-TC acaba de ingresar a sala. ¿Cuál debe ser la conducta kinesiológica respecto a técnicas manuales y movilización activa?", "options": ["Iniciar inmediatamente percusiones torácicas y caminata asistida para disolver el émbolo.", "Aplicar drenaje postural en Trendelenburg para mejorar el retorno venoso.", "Evitar fisioterapia torácica activa, drenaje postural y movilización hasta que se haya establecido la anticoagulación terapéutica, por riesgo de desprendimiento embólico.", "Aplicar IPPB para corregir el defecto de perfusión."], "correct": 2, "exp": "En TEP agudo sin anticoagulación terapéutica establecida, las técnicas manuales y la movilización arriesgan desprender coágulos; el drenaje postural está contraindicado."}, {"q": "En la evaluación del TEP, ¿cuándo se reserva la gammagrafía pulmonar V/Q y qué patrón confirma sospecha alta?", "options": ["Es el primer examen en todo paciente; defecto emparejado (V y Q alteradas juntas).", "Se reserva cuando la Angio-TC está contraindicada (alergia al yodo o falla renal) o es inconclusa; muestra áreas ventiladas pero no perfundidas (mismatch).", "Se utiliza solo para medir la distensibilidad estática pulmonar.", "Solo detecta trombos en la aurícula izquierda."], "correct": 1, "exp": "La Angio-TC es la modalidad de elección; la gammagrafía V/Q se reserva ante contraindicación a contraste o duda, evidenciando discordancia (mismatch: perfusión ausente con ventilación normal)."}, {"q": "Un paciente con SDRA en VM realiza kinesiología motora en cama y su SvO₂ cae de 74% a 60% durante 4 minutos. ¿Qué indica y qué conducta exige?", "options": ["Indica mejoría del intercambio gaseoso; continuar aumentando carga.", "Indica aumento crítico de extracción periférica de O₂ o caída del gasto cardíaco (DO₂ insuficiente); exige detener la sesión inmediatamente y estabilizar al paciente.", "Es un artefacto normal mientras la PaCO₂ sea normal.", "Exige retirar la PEEP a 0 cmH₂O."], "correct": 1, "exp": "Una caída de SvO₂ >10% respecto al basal durante >3 minutos revela desbalance oferta/demanda de O₂ y obliga a detener la fisioterapia de inmediato."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'west';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (TRICOMPARTIMENTAL V/Q Y PRUEBA O2 100%)
+function setVqPreset(sh, lo, de, fio2, peep, hpv) {
+  document.getElementById('vqShunt').value = sh;
+  document.getElementById('vqLow').value = lo;
+  document.getElementById('vqDead').value = de;
+  document.getElementById('vqFio2').value = fio2;
+  document.getElementById('vqPeep').value = peep;
+  document.getElementById('vqHpv').checked = hpv;
+  updateVqSim();
+}
+function updateVqSim() {
+  const shBase = Number(document.getElementById('vqShunt').value);
+  const loBase = Number(document.getElementById('vqLow').value);
+  const deBase = Number(document.getElementById('vqDead').value);
+  const fio2Pct = Number(document.getElementById('vqFio2').value);
+  const peep = Number(document.getElementById('vqPeep').value);
+  const hpv = document.getElementById('vqHpv').checked;
+
+  document.getElementById('vqShuntTxt').textContent = shBase + '%';
+  document.getElementById('vqLowTxt').textContent = loBase + '%';
+  document.getElementById('vqDeadTxt').textContent = deBase + '%';
+  document.getElementById('vqFio2Txt').textContent = fio2Pct + '%';
+  document.getElementById('vqPeepTxt').textContent = peep;
+
+  const fio2 = fio2Pct / 100;
+  // Efecto fisiológico de PEEP (recluta shunt, pero PEEP >14 sube espacio muerto Zona 1) y HPV
+  const shEff = Math.max(2, Math.round(shBase - Math.min(shBase * 0.45, peep * 1.1) + (!hpv ? 5 : 0) + (fio2Pct >= 80 && loBase >= 25 ? 6 : 0)));
+  const loEff = Math.max(0, Math.round(loBase * (hpv && fio2Pct < 50 ? 0.8 : 1.05)));
+  const deEff = Math.min(68, Math.round(deBase + (peep > 14 ? (peep - 14) * 2.5 : 0) + (!hpv && fio2Pct > 50 && loBase > 25 ? 8 : 0)));
+
+  const paco2 = Math.round(38 + (deEff > 35 ? (deEff - 35) * 0.45 : 0) + (!hpv && fio2Pct > 50 && loBase > 25 ? 10 : 0));
+  const petco2 = Math.max(12, Math.round(paco2 - (3 + deEff * 0.25)));
+  const co2Gap = paco2 - petco2;
+
+  const pao2Alv = Math.max(50, Math.round(fio2 * 713 - paco2 / 0.8));
+  // Baja V/Q corrige con FiO2 alta; Shunt NO corrige
+  const lowVqPenalty = loEff * (1.25 - Math.min(0.92, (fio2 - 0.21) * 1.15));
+  let pao2 = 0;
+  if (shEff >= 48) pao2 = Math.round(44 + (fio2 - 0.21) * 14);
+  else if (shEff >= 30) pao2 = Math.round(Math.max(46, pao2Alv * (1 - shEff / 78) - lowVqPenalty));
+  else pao2 = Math.round(Math.max(42, pao2Alv - shEff * 11.5 - lowVqPenalty));
+  pao2 = Math.min(pao2Alv - 5, Math.max(38, pao2));
+
+  const grad = Math.max(4, pao2Alv - pao2);
+  const pafi = Math.round(pao2 / fio2);
+
+  document.getElementById('vqStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaO₂ / PaFi</div><div class="text-sm font-black font-mono ${pao2 < 60 ? 'text-rose-600' : 'text-emerald-600'}">${pao2} / ${pafi}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">P(A-a)O₂</div><div class="text-sm font-black font-mono ${grad > 350 ? 'text-rose-600' : (grad > 20 ? 'text-amber-600' : 'text-emerald-600')}">${grad} mmHg</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Pa−PET CO₂</div><div class="text-sm font-black font-mono ${co2Gap > 5 ? 'text-violet-600' : 'text-emerald-600'}">${co2Gap} mmHg</div></div>
+  `;
+
+  // SVG: Izquierda 3 compartimentos + Derecha respuesta isoshunt PaO2 vs FiO2
+  const idealPct = Math.max(5, 100 - shEff - loEff - deEff);
+  const yCurve = (s) => {
+    const p21 = Math.max(40, 100 - s * 1.15);
+    const p100 = s >= 50 ? 52 : (s >= 30 ? 85 : Math.max(120, 620 - s * 16));
+    const y21 = 148 - (Math.min(500, p21) / 500) * 115;
+    const y100 = 148 - (Math.min(500, p100) / 500) * 115;
+    return `M240 ${y21.toFixed(0)} Q325 ${((y21 + y100) / 2 + 10).toFixed(0)} 415 ${y100.toFixed(0)}`;
+  };
+  const dotX = 240 + ((fio2Pct - 21) / 79) * 175;
+  const dotY = Math.max(30, Math.min(146, 148 - (Math.min(500, pao2) / 500) * 115));
+
+  document.getElementById('vqSvg').innerHTML = `
+    <text x="105" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#475569">Distribución Efectiva V/Q</text>
+    <!-- Barras de compartimentos -->
+    <text x="15" y="42" font-size="9" font-weight="800" fill="#e11d48">Shunt (${shEff}%)</text>
+    <rect x="92" y="32" width="${Math.min(108, shEff * 1.7)}" height="14" rx="4" fill="#e11d48"/>
+    <text x="15" y="70" font-size="9" font-weight="800" fill="#d97706">V/Q Bajo (${loEff}%)</text>
+    <rect x="92" y="60" width="${Math.min(108, loEff * 1.7)}" height="14" rx="4" fill="#d97706"/>
+    <text x="15" y="98" font-size="9" font-weight="800" fill="#7c3aed">Esp.Muerto (${deEff}%)</text>
+    <rect x="92" y="88" width="${Math.min(108, deEff * 1.7)}" height="14" rx="4" fill="#7c3aed"/>
+    <text x="15" y="126" font-size="9" font-weight="800" fill="#059669">Ideal (${idealPct}%)</text>
+    <rect x="92" y="116" width="${Math.min(108, idealPct * 1.1)}" height="14" rx="4" fill="#059669"/>
+    <text x="105" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">PaCO₂ ${paco2} • PETCO₂ ${petco2} mmHg</text>
+
+    <line x1="215" y1="18" x2="215" y2="162" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="328" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Respuesta PaO₂ ante FiO₂ (Iso-Shunt)</text>
+    <line x1="238" y1="148" x2="422" y2="148" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="238" y1="26" x2="238" y2="148" stroke="#64748b" stroke-width="1.5"/>
+    <path d="${yCurve(5)}" fill="none" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3,3"/>
+    <path d="${yCurve(30)}" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,3"/>
+    <path d="${yCurve(50)}" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="3,3"/>
+    <circle cx="${dotX.toFixed(0)}" cy="${dotY.toFixed(0)}" r="6.5" fill="${shEff >= 30 ? '#e11d48' : '#0284c7'}" stroke="#ffffff" stroke-width="2"/>
+    <text x="420" y="38" text-anchor="end" font-size="8" font-weight="800" fill="#10b981">Shunt 5%</text>
+    <text x="420" y="128" text-anchor="end" font-size="8" font-weight="800" fill="#e11d48">Shunt 50% (Plana)</text>
+    <text x="330" y="165" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">FiO₂ 21% → 100% (Actual: ${fio2Pct}%)</text>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (shEff >= 30) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 HIPOXEMIA REFRACTARIA POR SHUNT (${shEff}%):</strong> PaO₂ ${pao2} mmHg con FiO₂ ${fio2Pct}% (P(A-a)O₂ ${grad} mmHg). Aumentar FiO₂ apenas eleva PaO₂; requiere <strong>reclutamiento con PEEP/CPAP o decúbito prono</strong>.`);
+  } else if (loEff >= 25) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>Desequilibrio V/Q bajo predominante (${loEff}%):</strong> responde favorablemente al O₂.${!hpv && fio2Pct > 50 ? ' <strong>⚠ Hiperoxia + HPV abolida:</strong> redistribuye perfusión, sube espacio muerto y eleva PaCO₂ a ' + paco2 + ' mmHg.' : ''}`);
+  }
+  if (deEff >= 25) {
+    if (cls.includes('emerald')) cls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+    msgs.push(`<strong>Espacio Muerto Alveolar elevado (${deEff}%):</strong> diluye el CO₂ exhalado ensanchando la brecha <strong>PaCO₂ − PETCO₂ a ${co2Gap} mmHg</strong> (&gt;5 mmHg). Sospechar TEP o PEEP excesiva (Zona 1).`);
+  }
+  if (!msgs.length) msgs.push('<strong>✓ Acoplamiento V/Q fisiológico:</strong> P(A-a)O₂ normal y gradiente capnográfico estrecho (1–5 mmHg).');
+  const fb = document.getElementById('vqFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (POSICIONAMIENTO GRAVITACIONAL)
+let gravPost = 'dli';
+const GRAV_POSTS = { sup: 'Supino', dld: 'Lateral Derecho', dli: 'Lateral Izquierdo', prono: 'Decúbito Prono' };
+function setGravPost(p) { gravPost = p; updateGravSim(); }
+function updateGravSim() {
+  document.getElementById('gravPostBtns').innerHTML = Object.keys(GRAV_POSTS).map(k => `<button onclick="setGravPost('${k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${k===gravPost ? 'bg-violet-600 text-white border-violet-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${GRAV_POSTS[k]}</button>`).join('');
+  const sc = document.getElementById('gravScen').value;
+
+  let verdict = 'ok', spo2 = 94, title = '', desc = '', topTxt = '', botTxt = '', topCol = '#059669', botCol = '#059669';
+
+  if (sc === 'ad_neumo') {
+    if (gravPost === 'dli') { verdict = 'opt'; spo2 = 95; title = '✓ ÓPTIMA (Good Lung Down / Bad Lung Up)'; desc = 'Pulmón sano izquierdo dependiente recibe mayor perfusión y ventilación → V/Q óptimo y ↑SpO₂.'; topTxt = '▲ Derecho (Neumonía) — Menor Q'; botTxt = '▼ Izquierdo (Sano) — Máxima V y Q'; topCol = '#d97706'; botCol = '#059669'; }
+    else if (gravPost === 'dld') { verdict = 'bad'; spo2 = 82; title = '🚨 TREPOPNEA (Pulmón enfermo abajo)'; desc = 'La gravedad dirige máxima perfusión hacia alvéolos consolidados sin ventilación → ↑shunt y caída brusca de SpO₂.'; topTxt = '▲ Izquierdo (Sano) — Menor Q'; botTxt = '▼ Derecho (Neumonía) — Shunt ↑↑'; topCol = '#059669'; botCol = '#e11d48'; }
+    else { verdict = 'mid'; spo2 = 88; title = 'Postura neutra / intermedia'; desc = 'En neumonía unilateral derecha del adulto, el decúbito lateral izquierdo maximiza la relación V/Q.'; topTxt = 'Ventral / Anterior'; botTxt = 'Dorsal / Posterior (colapso gravitacional)'; topCol = '#0284c7'; botCol = '#d97706'; }
+  } else if (sc === 'ped_neumo') {
+    if (gravPost === 'dli') { verdict = 'bad'; spo2 = 86; title = '⚠ ALERTA PEDIÁTRICA (<8 años — Mecánica Inversa)'; desc = 'En <8–10 años la ventilación se dirige preferentemente al pulmón SUPERIOR (afectado) por caja complaciente y cierre dependiente → acostar sobre lado sano puede BAJAR la SpO₂. Guiar por pulsioximetría.'; topTxt = '▲ Derecho (Neumonía) — Mayor V'; botTxt = '▼ Izquierdo (Sano) — Cierre dependiente'; topCol = '#e11d48'; botCol = '#d97706'; }
+    else if (gravPost === 'dld') { verdict = 'opt'; spo2 = 94; title = '✓ Frecuentemente mejor tolerada en <8 años'; desc = 'Pulmón sano arriba recibe mayor ventilación relativa en el lactante; confirmar siempre con pulsioximetría continua.'; topTxt = '▲ Izquierdo (Sano) — Ventilación preferente'; botTxt = '▼ Derecho (Neumonía)'; topCol = '#059669'; botCol = '#d97706'; }
+    else { verdict = 'mid'; spo2 = 90; title = 'Monitorizar SpO₂ en cambio postural'; desc = 'En <8 años el comportamiento lateral es opuesto al adulto; guiar siempre por SpO₂.'; topTxt = 'Región superior'; botTxt = 'Región dependiente'; topCol = '#0284c7'; botCol = '#64748b'; }
+  } else if (sc === 'sdra_bi') {
+    if (gravPost === 'prono') { verdict = 'opt'; spo2 = 93; title = '✓ DECÚBITO PRONO ÓPTIMO (≥12–16 h/día)'; desc = 'Libera zonas dorsales del peso cardíaco y visceral, homogeneiza Ppl, recluta alvéolos perfundidos y mejora PaO₂ ≥10 mmHg en 30–60 min (~80% respondedores).'; topTxt = '▲ Dorsal reclutada (V/Q → 1)'; botTxt = '▼ Ventral estable'; topCol = '#059669'; botCol = '#0284c7'; }
+    else if (gravPost === 'sup') { verdict = 'bad'; spo2 = 84; title = '⚠ SUPINO EN SDRA SEVERO (PaFi 88)'; desc = 'El peso cardíaco y el edema colapsan las regiones dorsales muy perfundidas → shunt masivo refractario. Indicar prono precoz si no hay heridas abiertas anteriores.'; topTxt = '▲ Ventral sobredistendida'; botTxt = '▼ Dorsal colapsada (Shunt masivo)'; topCol = '#d97706'; botCol = '#e11d48'; }
+    else { verdict = 'mid'; spo2 = 86; title = 'Lateral insuficiente en SDRA bilateral severo'; desc = 'Para SDRA bilateral con PaFi <100–150 la intervención posicional con evidencia de sobrevida es el decúbito prono.'; topTxt = 'Supralateral'; botTxt = 'Infralateral colapsado'; topCol = '#d97706'; botCol = '#e11d48'; }
+  } else if (sc === 'derr_mas') {
+    if (gravPost === 'dld') { verdict = 'opt'; spo2 = 92; title = '✓ EXCEPCIÓN CLÍNICA (Derrame Masivo Abajo)'; desc = 'En derrame pleural masivo, ubicar el derrame abajo evita que el peso del líquido desplace el mediastino y comprima el pulmón sano contralateral.'; topTxt = '▲ Izquierdo (Sano libre de compresión)'; botTxt = '▼ Derecho (Derrame masivo abajo)'; topCol = '#059669'; botCol = '#0284c7'; }
+    else if (gravPost === 'dli') { verdict = 'bad'; spo2 = 85; title = '⚠ Compresión del pulmón sano'; desc = 'El peso del derrame masivo derecho comprime el mediastino sobre el pulmón izquierdo sano; preferir decúbito lateral derecho o drenaje pleural.'; topTxt = '▲ Derecho (Peso del derrame)'; botTxt = '▼ Izquierdo comprimido'; topCol = '#d97706'; botCol = '#e11d48'; }
+    else { verdict = 'mid'; spo2 = 89; title = 'Evaluar toracocentesis / drenaje'; desc = 'Cabecera elevada o decúbito lateral derecho mientras se resuelve la colección pleural.'; topTxt = 'Región superior'; botTxt = 'Región inferior'; topCol = '#0284c7'; botCol = '#64748b'; }
+  } else {
+    if (gravPost === 'dli') { verdict = 'opt'; spo2 = 91; title = '✓ POSTURA PROTECTORA (Sitio Sangrante Abajo)'; desc = 'Acostar sobre el lado izquierdo (sangrante abajo) evita la inundación hemática y asfixia del pulmón derecho sano; suspender toda KTR y derivar a FBC/embolización.'; topTxt = '▲ Derecho (Sano protegido ✓)'; botTxt = '▼ Izquierdo (Sangrante abajo)'; topCol = '#059669'; botCol = '#e11d48'; }
+    else { verdict = 'bad'; spo2 = 79; title = '🚨 PELIGRO DE ASFIXIA CONTRALATERAL'; desc = 'En hemoptisis masiva izquierda, cualquier postura que deje el pulmón izquierdo arriba inunda el pulmón derecho sano. Colocar INMEDIATAMENTE en decúbito lateral IZQUIERDO.'; topTxt = '▲ Sangrado fluye hacia pulmón sano 🚨'; botTxt = '▼ Pulmón sano inundado'; topCol = '#e11d48'; botCol = '#e11d48'; }
+  }
+
+  document.getElementById('gravSvg').innerHTML = `
+    <text x="220" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">${GRAV_POSTS[gravPost]} • SpO₂ estimada: ${spo2}%</text>
+    <rect x="65" y="34" width="310" height="48" rx="14" fill="${topCol}" fill-opacity="0.18" stroke="${topCol}" stroke-width="2.5"/>
+    <text x="220" y="63" text-anchor="middle" font-size="11" font-weight="900" fill="${topCol}">${topTxt}</text>
+    <rect x="65" y="92" width="310" height="48" rx="14" fill="${botCol}" fill-opacity="0.18" stroke="${botCol}" stroke-width="2.5"/>
+    <text x="220" y="121" text-anchor="middle" font-size="11" font-weight="900" fill="${botCol}">${botTxt}</text>
+    <rect x="45" y="148" width="350" height="10" rx="5" fill="#94a3b8"/>
+    <text x="220" y="170" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Vector de gravedad ↓ (Mayor presión hidrostática y perfusión en zona inferior)</text>
+  `;
+
+  const cls = verdict === 'opt' ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : (verdict === 'bad' ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' : 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800');
+  const box = document.getElementById('gravFb');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1 ${cls}`;
+  box.innerHTML = `<div class="font-extrabold">${title}</div><div>${desc}</div>`;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.5 Alteraciones V/Q</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateVqSim();
+updateGravSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

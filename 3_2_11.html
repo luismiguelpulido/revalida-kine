@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.11 Radiología Torácica Básica — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.11</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Puppo • Cruz Mena • Bertrand • Cristancho • Egan's 13ª • Hough • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Radiología torácica básica</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Lectura sistemática de la radiografía de tórax partiendo por calidad técnica (PA vs. AP supino, centraje, inspiración y penetración), verificación de dispositivos invasivos en UCI (TET, CVC, SNG, tubo pleural), signos cardinales (silueta, broncograma aéreo, líneas B de Kerley), grandes patrones pleuropulmonares y particularidades neonatales y pediátricas.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Distancia PA y Magnificación AP</div>
+          <div class="text-lg font-black mt-0.5">6 pies (1,8 m) • +20% AP</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ICT normal PA ≤0,50 (RN AP &lt;60%) • Desnivel diaf. 1,5–2,5 cm</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Inspiración y Penetración</div>
+          <div class="text-lg font-black mt-0.5">6–8 Ant. / 9–10 Post.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">RN: 8–9 costillas • Vértebras tenues + vasos a 2 cm borde</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Posición Óptima TET en UCI</div>
+          <div class="text-lg font-black mt-0.5">3–5 (3–7) cm sobre carina</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">T4–T5 • Flexión/extensión cervical mueve ±4 cm</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Líneas de Kerley y Derrame</div>
+          <div class="text-lg font-black mt-0.5">B: 1–2 mm × &lt;2 cm • 175 mL</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Kerley B con PCP &gt;25 mmHg • Seno PA borra con 175–200 mL</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Ceguera Supina y Trauma</div>
+          <div class="text-lg font-black mt-0.5">30% Neum. Oculto • 65% TAC</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Surco profundo en supino • Ecografía S hasta 95% en UCI</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Pediatría y Desfase NAC</div>
+          <div class="text-lg font-black mt-0.5">12–24 h NAC • 30% CE Norm.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Timo &lt;2 a (hilio tapado) • Normaliz. empiema 100% a 18 m</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩻 Técnica, Patrones y Flujo</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Calibrador Técnico PA/AP • Inspector TET y Signo Silueta)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadro Síndromes</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 UCI, Ecografía/TAC, MINSAL Pediátrico, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: TÉCNICA, PATRONES Y FLUJO ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Algoritmo Sistemático de Lectura Radiológica (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde el control técnico hasta la conducta clínica y seguimiento</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos de Radiología Torácica Básica</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Técnica PA/AP • Signos/Patrones • Síndromes • Pediatría/Neonato • UCI/US-TAC)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE MÉTRICAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Métricas Radiográficas y Anatomía Normal de Referencia</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Índice Cardiotorácico y Senos</div>
+            <div class="font-mono">ICT = Ø Corazón / Ø Tórax interno</div>
+            <div>• Adulto PA: <strong>≤0,50</strong> • RN AP: <strong>&lt;0,60</strong>.</div>
+            <div>• Seno costofrénico: <strong>30°–45°</strong> agudo.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Diafragma, Cisura y Vasos</div>
+            <div>• Cúpula derecha: <strong>1,5–2,5 cm</strong> sobre izq. (90%).</div>
+            <div>• Cisura horizontal: inclinación <strong>≤10°</strong> (6ª costilla).</div>
+            <div>• Vasos periféricos: visibles hasta <strong>2 cm</strong> del borde.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Dimensiones Patológicas Clave</div>
+            <div>• Sombra acinar: <strong>4–10 mm</strong> • NPS: <strong>&lt;3 cm</strong>.</div>
+            <div>• Panal de abejas: quistes <strong>3–10 mm</strong> (pared 1–3).</div>
+            <div>• Bula: pared <strong>&lt;1 mm</strong> • Quiste: pared <strong>&gt;1 mm</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: CALIBRADOR TÉCNICO DE RADIOGRAFÍA TORÁCICA (PA VS AP) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Calibrador Técnico de Placa (Penetración, Inspiración, Rotación y PA vs. AP)</span>
+            <h2 class="text-lg font-extrabold">Cómo los Artefactos Técnicos Simulan Patologías y Cómo Cambia el Supino UCI</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setCalPreset('pa','opt',9,0,'none')" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">PA Óptima</button>
+            <button onclick="setCalPreset('ap','sub',6,12,'derr')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">AP Supino + Mal Técnica</button>
+            <button onclick="setCalPreset('ap','opt',9,0,'neum')" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Neumotórax Supino</button>
+            <button onclick="setCalPreset('pa','sobre',10,0,'none')" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Sobrepenetrada</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-0.5">Proyección:</label>
+                  <select id="cProj" onchange="updateCalSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="pa" selected>PA Bipedestación (1,8 m)</option>
+                    <option value="ap">AP Decúbito Supino (UCI)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-0.5">Penetración (kVp):</label>
+                  <select id="cPen" onchange="updateCalSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="sub">Subpenetrada (blanca)</option>
+                    <option value="opt" selected>Óptima (vértebras tenues)</option>
+                    <option value="sobre">Sobrepenetrada (negra)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>Espacios post. (9–10)</span><span id="cInspTxt" class="font-mono text-sky-600">9</span></div>
+                  <input id="cInsp" type="range" min="5" max="11" value="9" oninput="updateCalSim()" class="w-full accent-sky-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>Rotación (°)</span><span id="cRotTxt" class="font-mono text-amber-600">0°</span></div>
+                  <input id="cRot" type="range" min="-15" max="15" value="0" oninput="updateCalSim()" class="w-full accent-amber-600" />
+                </div>
+              </div>
+              <div>
+                <label class="font-bold block mb-0.5">Ocupación pleural asociada:</label>
+                <select id="cPleu" onchange="updateCalSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="none" selected>Ninguna (Pleura libre)</option>
+                  <option value="derr">Derrame pleural derecho</option>
+                  <option value="neum">Neumotórax izquierdo</option>
+                </select>
+              </div>
+            </div>
+            <div id="calFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-3">
+            <svg viewBox="0 0 440 200" class="w-full h-auto" id="calSvg"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: INSPECTOR DE TET (FLEXO-EXTENSIÓN) Y LOCALIZADOR POR SIGNO DE LA SILUETA -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Inspector de TET en UCI (±4 cm Cervical) y Signo de la Silueta</span>
+            <h2 class="text-lg font-extrabold">Desplazamiento del TET, Bloqueo de KTR y Localización Lobar / Timo Pediátrico</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setTetPreset(4,'neut','none')" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">TET Óptimo (4 cm)</button>
+            <button onclick="setTetPreset(1,'flex','none')" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 1 (Flexión → Der.)</button>
+            <button onclick="setTetPreset(4,'neut','lmd')" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Silueta LMD</button>
+            <button onclick="setTetPreset(4,'neut','timo')" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Timo &lt;2 años</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>TET basal sobre carina (cm):</span><span id="tDistTxt" class="font-mono text-sky-600">+4 cm</span></div>
+                <input id="tDist" type="range" min="-2" max="8" value="4" oninput="updateTetSim()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <label class="font-bold block mb-0.5">Posición cervical del paciente:</label>
+                <select id="tNeck" onchange="updateTetSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="neut" selected>Neutra (0 cm)</option>
+                  <option value="flex">Flexión cervical (−4 cm hacia carina)</option>
+                  <option value="ext">Extensión cervical (+4 cm hacia laringe)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold block mb-0.5">Opacidad / Variante a localizar:</label>
+                <select id="tLobe" onchange="updateTetSim()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="none" selected>Sin opacidad focal</option>
+                  <option value="lmd">Lóbulo Medio Derecho (anterior)</option>
+                  <option value="lid">Lóbulo Inferior Derecho (posterior)</option>
+                  <option value="ling">Língula (anterior izquierda)</option>
+                  <option value="timo">Timo normal (&lt;2 años — hilio tapado)</option>
+                </select>
+              </div>
+            </div>
+            <div id="tetFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1.5"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-3">
+            <svg viewBox="0 0 440 200" class="w-full h-auto" id="tetSvg"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADRO SÍNDROMES ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Diagnóstico Radiológico de los 5 Grandes Síndromes Torácicos</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Síndrome / Patrón</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Densidad</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Volumen y Mediastino</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Signos Clave y Complemento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Consolidación Alveolar</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Opacidad homogénea / algodonosa</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Conservado • Tráquea central</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Broncograma aéreo + Signo de la silueta</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Atelectasia Obstructiva</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Opacidad triangular o lobar</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Disminuido • <strong>Ipsilateral</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Sin broncograma • Desplaza cisuras + hiperinsufl. compensatoria</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Derrame Pleural Libre</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Opacidad basal (velamiento supino)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Borra seno • <strong>Contralateral</strong> (masivo)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Curva de Damoiseau</strong> • Ecografía / decúbito lateral (&gt;10 mm)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Neumotórax</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hiperclaridad avascular periférica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Colapso • <strong>Contralateral</strong> si a tensión</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Línea pleural visceral • Supino: <strong>Signo del surco profundo</strong></td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Hiperinsuflación</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hipertransparencia difusa</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">&gt;7 costillas ant. • Corazón «en gota»</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Diafragma aplanado • Lateral: ↑ espacio aéreo retroesternal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Egan's / Cruz Mena / Puppo / Bertrand)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: UCI, ECOGRAFÍA/TAC, MINSAL PEDIÁTRICO, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Dispositivos UCI, Ecografía y Conducta Kinésica</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Tubos y catéteres:</strong> TET 3–5 (3–7) cm sobre carina (±4 cm con cuello); TQT 2/3 del Ø traqueal; CVC en VCS (Rx obligatoria post-inserción); SNG bajo diafragma; tubo pleural intrapleural. Abandonar Rx diarias rutinarias sin indicación clínica en UCI.</li>
+            <li>• <strong>Ecografía pulmonar vs. TAC:</strong> US sin radiación (líneas A aireado, líneas B edema intersticial, S hasta 95% neumotórax UCI, elección para tabiques/empiema). TAC reservada a trauma (65% complicaciones ocultas, cambia conducta en 41%), AngioTAC TEP, absceso, FBP o bronquiectasias.</li>
+            <li>• <strong>Conducta KTR:</strong> atelectasia obstructiva/adhesiva → EDIC supralateral (≥3–4 a), EI, PEEP/reclutamiento; post-drenaje pleural → ventilación dirigida y elevación EESS ipsilateral; NAC infantil no complicada → sin KTR rutinaria.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Estándar Chileno Pediátrico y Adulto (MINSAL / SOCHINEP)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>NAC pediátrica ambulatoria:</strong> no requiere Rx rutinaria ni debe retrasar el antibiótico (aconsejada en &lt;2 a con fiebre y taquipnea). Hospitalizar si derrame &gt;1 cm, ≥2 lóbulos o cavitación.</li>
+            <li>• <strong>Controles radiográficos:</strong> precoz solo si mala respuesta a 48–72 h, atelectasia lobar, neumonía redonda o complicada; tardío a las 4 sem (recurrente/atelectasia) y 4–6 sem post-empiema (normalización 60–80% a 3 m, 90% a 6 m, 100% a 18 m).</li>
+            <li>• <strong>Bronquiolitis y TBC infantil:</strong> bronquiolitis = Rx solo en cuadros graves; TBC infantil = PA + lateral (adenopatías hiliares/mediastínicas unilaterales) + baciloscopia/PPD.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas Radiológicas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Neumotórax a Tensión</strong>Diagnóstico clínico (&gt;50%; paro en ~20 min): NUNCA esperar Rx → punción inmediata bránula 14G–18G en 2°–3° EIC LMC.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Barotrauma / PIE</strong>Neumotórax no drenado, fracturas con sospecha oculta o PIE (quistes/estrías hiliares) prohíben CPAP, VNI, OPEP, EDIC y MH.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Dispositivos Malposicionados</strong>TET en bronquio derecho → prohibida KTR hasta reposicionar. SNG en vía aérea o ensanchamiento mediastínico súbito (perforación esofágica).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Costillas y Radiación</strong>Prohibidos vendajes/fajas circulares en fracturas costales. Evitar TAC rutinaria en NAC infantil o seriada en bronquiectasias.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Objetiva pérdida de volumen/shunt (Patrón C APTA), restricción pleural/parietal (Patrón E + parietal/pleural) y falla de intercambio en SDRA/ICC (Patrón F).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Lesiones extensas (derrame masivo, neumotórax, contusión, fibrosis) limitan movilidad torácica regional, transferencias, tos efectiva y tolerancia en AVD.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Condiciona hospitalización, veda temporal de vuelos (4–6 sem adulto post-neumotórax hasta Rx normal) y prohibición de buceo salvo pleurectomía.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.11 Radiología Torácica Básica (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.11", "topicTitle": "Radiología torácica básica", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Calidad Técnica", "sub": "PA/AP • Insp. • Rot.", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Identidad del Paciente y Control Técnico Obligatorio", "bullets": ["Proyección: estándar PA + lateral izquierda en bipedestación a 6 pies (~1,8 m). En AP supino (UCI/lactantes) la silueta cardíaca y mediastino superior se magnifican hasta +20%, sube el diafragma y desaparece el nivel hidroaéreo gástrico.", "Centraje y angulación: extremos mediales claviculares equidistantes de las apófisis espinosas (rotación desplaza el corazón y ensancha falsamente el mediastino); clavículas en S sobre 3ª–4ª costilla.", "Inspiración y penetración: 6–8 arcos costales anteriores o 9–10 espacios intercostales posteriores (8–9 costillas en neonato; >7 anteriores = hiperinsuflación). Penetración óptima: vértebras retrocardíacas tenues y vasos visibles hasta 2 cm del borde (subpenetrada simula edema; sobrepenetrada simula enfisema/neumotórax)."]}, {"id": "B", "short": "B. Barrido y Tubos", "sub": "ABCDE • TET • CVC", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Lectura Sistemática de Afuera hacia Adentro y Dispositivos UCI", "bullets": ["Barrido sistemático (dejando el parénquima al final): partes blandas/huesos (fracturas, enfisema subcutáneo) → abdomen (burbuja gástrica, neumoperitoneo) → diafragmas/senos → tráquea/mediastino/corazón (ICT ≤0,50 adulto PA; <0,60 RN AP) → hilios → pleura → campos y «puntos ciegos» (vértices, retrocardíaco, paramediastínico, senos posteriores).", "TET y TQT: punta del TET en tráquea media, 3–5 cm (3–7 cm) sobre la carina (T4–T5) en posición neutra. Flexión cervical baja el tubo hasta 4 cm (intubación selectiva derecha); extensión lo sube (riesgo de extubación). TQT = 2/3 del diámetro traqueal.", "CVC, Swan-Ganz, SNG y tubo pleural: CVC siempre exige Rx post-inserción (punta en VCS + descartar neumotórax/hemotórax); Swan-Ganz sin enclavamiento prolongado (infarto); SNG bajo diafragma; tubo pleural con banda radiopaca intrapleural."]}, {"id": "C", "short": "C. Banderas Rojas", "sub": "Tensión • PIE • Monob.", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo C: Emergencias Radiológicas y Precursores de Barotrauma", "bullets": ["Neumotórax a tensión (desviación traqueomediastínica contralateral + depresión diafragmática + colapso): diagnóstico clínico en >50% («una Rx que nunca deberíamos ver»; paro en ~20 min) → descompresión inmediata bránula 14G–18G en 2°–3° EIC LMC sin esperar Rx.", "Precursores de barotrauma / ocultos: PIE (estrías/quistes lineales hacia el hilio sin ramificarse), neumomediastino (signo del diafragma continuo), neumopericardio (halo cardíaco) y signo del surco profundo en supino (30% de neumotórax supinos pasan inadvertidos).", "Malposición crítica: TET en bronquio fuente derecho (hiperinsuflación derecha + colapso izquierdo → PROHIBIDA la KTR hasta reposicionar), SNG en vía aérea o ensanchamiento mediastínico/hidroneumotórax súbito (perforación esofágica)."]}, {"id": "D", "short": "D. Patrones / Signos", "sub": "Silueta • Kerley • Timo", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo D: Caracterización del Patrón, Localización y Pediatría", "bullets": ["Signos cardinales: Signo de la Silueta (lóbulo medio borra borde cardíaco derecho; língula borra izquierdo; lóbulo inferior respeta corazón y borra diafragma), Broncograma aéreo (confirma lesión parenquimatosa) y Líneas B de Kerley (1–2 mm × <2 cm basales; PCP >25 mmHg).", "Alveolar (sombras acinares 4–10 mm confluentes, volumen conservado) vs. Intersticial (reticular, micronodular, vidrio esmerilado, panal de abejas 3–10 mm con pared 1–3 mm, volumen reducido) vs. Atelectasia (sin broncograma + desviación ipsilateral) vs. Derrame (175–200 mL PA, Damoiseau en pie / velamiento difuso en supino).", "Pediatría: timo normal (<2 a, signo del hilio tapado); EMH (bajo volumen + vidrio esmerilado + broncograma) vs. TTN (buen volumen + cisuras) vs. SAM (parches + atrapamiento + escape aéreo); croup (steeple sign) vs. epiglotitis (thumb sign)."]}, {"id": "E", "short": "E. Conducta / US-TAC", "sub": "Eco • EDIC • Control", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo E: Decisiones Clínicas, Ecografía/TAC y Normativa Chilena", "bullets": ["Complemento imagenológico: Ecografía torácica (sin radiación; líneas A aireado, líneas B edema; S hasta 95% neumotórax UCI; elección para tabiques en empiema y «pulmón blanco»). TAC reservada a cambio de conducta (trauma detecta 65% complicaciones ocultas cambiando conducta en 41%, AngioTAC TEP, absceso, FBP, bronquiectasias).", "Kinesiología guiada por Rx: atelectasia obstructiva/adhesiva → EDIC supralateral (≥3–4 a), EI, PEEP/reclutamiento; NAC pediátrica no complicada → SIN KTR rutinaria; neumotórax no drenado o PIE → prohibida presión positiva/MH; fracturas costales → prohibido vendaje circular.", "Normativa chilena NAC/Bronquiolitis: evitar Rx diarias de rutina en UCI y Rx de control en NAC infantil con buena evolución (control solo si mala respuesta 48–72 h, atelectasia, neumonía redonda, complicada o recurrente a las 4 sem; empiema 4–6 sem). En bronquiolitis, Rx solo en cuadros graves."]}], "pillars": [{"id": "tec", "label": "1. Física, Proyecciones y Calidad Técnica (PA vs. AP)", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Densidades, Contraste de Interfases y Lista de Chequeo Técnico", "items": ["4 densidades y contraste de interfases: aire (negro radiolúcido), grasa, tejidos blandos/líquido (gama de grises indistinguibles entre sí) y hueso/calcio (blanco radiopaco). Una estructura solo se perfila si limita con otra de distinta densidad.", "Proyecciones: PA + lateral izquierda a 6 pies (~1,8 m) en bipedestación e inspiración sostenida (3–5 s); la lateral despeja zonas ciegas (retroesternal, retrocardíaca, senos posteriores). AP supino (UCI/lactantes) magnifica silueta cardíaca/mediastino hasta +20%, eleva diafragmas, borra burbuja gástrica e ingurgita vasos apicales.", "Proyecciones dirigidas: decúbito lateral con rayo horizontal (derrames pequeños >10 mm y cuerpo extraño), lordótica (vértices y lóbulo medio), oblicua (costillas/nódulos) y espiración (cuerpo extraño con atrapamiento aéreo; desaconsejada para neumotórax en pediatría).", "Chequeo técnico (Puppo / Egan's): Cobertura (vértices a senos, escápulas fuera) • Centraje (clavículas equidistantes de espinosas) • Angulación (clavículas en S sobre 3ª–4ª costilla) • Inspiración (6–8 arcos anteriores / 9–10 espacios posteriores; 8–9 en RN) • Penetración (vértebras tenues tras corazón y vasos hasta 2 cm del borde)."]}, {"id": "signos", "label": "2. Signos Cardinales y Patrones (Alveolar, Intersticial, Bronquial)", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Silueta, Broncograma, Kerley, Panal de Abejas y Vía Aérea", "items": ["Signo de la silueta y broncograma aéreo: contacto en el mismo plano entre dos densidades de agua borra el borde (lóbulo medio borra borde derecho cardíaco; língula el izquierdo; lóbulo inferior respeta corazón y borra diafragma). Broncograma aéreo = bronquios llenos de aire sobre parénquima ocupado (confirma enfermedad parenquimatosa).", "Edema pulmonar cardiogénico (ICC) vs. SDRA: ICC presenta cardiomegalia (ICT >0,50), cefalización vascular, manguitos peribronquiales, líneas B de Kerley (1–2 mm × <2 cm basales, PCP >25 mmHg), líneas A (2–6 cm), patrón en «alas de mariposa» y derrames bilaterales. SDRA muestra corazón normal, infiltrados periféricos asimétricos con broncograma y senos costofrénicos respetados.", "Patrón alveolar vs. intersticial: alveolar = sombras acinares 4–10 mm confluentes por poros de Köhn, bordes algodonosos (nítidos en cisura), broncograma y volumen conservado. Intersticial = volumen reducido con patrón reticular, micronodular (1–3 mm), vidrio esmerilado o panal de abejas (quistes 3–10 mm de pared 1–3 mm).", "Nódulos, cavidades y bronquios: NPS (<3 cm; calcificación difusa sugiere benignidad); cavidad (pared gruesa/nivel hidroaéreo en absceso/TBC) vs. bula (<1 mm) vs. quiste (>1 mm). Vía aérea: signo del anillo de sello (TAC), «vías de tren» (bronquiectasias) y «árbol en brote» (bronquiolitis)."]}, {"id": "sindr", "label": "3. Grandes Síndromes Radiológicos y Diferencia en Supino", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Hiperinsuflación, Atelectasia, Derrame Pleural y Neumotórax", "items": ["Hiperinsuflación (asma/EPOC): >7 arcos costales anteriores, diafragmas bajos y aplanados, horizontalización costal, ensanchamiento intercostal, aumento del espacio aéreo retroesternal en lateral, corazón «en gota» y atenuación vascular periférica.", "Atelectasia (pérdida de volumen): signos directos (desplazamiento cisural y apiñamiento vascular) e indirectos (desviación IPSILATERAL de tráquea/mediastino, ascenso hemidiafragma, estrechamiento intercostal e hiperinsuflación compensatoria); sin broncograma si es obstructiva.", "Derrame pleural: 175–200 mL borran el seno costofrénico lateral en PA (ángulo normal 30–45°), dibujando curva de Damoiseau en bipedestación; en decúbito supino produce un velamiento difuso homogéneo sin menisco. Derrame infrapulmonar izquierdo separa >2 cm la burbuja gástrica del presunto diafragma.", "Neumotórax: línea pleural visceral + cámara periférica avascular (BTS grande >2 cm; ACCP >3 cm apical; no extrapolar cm absolutos a niños). En supino hasta 30% pasan inadvertidos o dan el signo del surco profundo. A tensión: depresión diafragmática + desplazamiento mediastínico contralateral (descomprimir sin esperar Rx)."]}, {"id": "ped", "label": "4. Radiología Pediátrica, Neonatal y Cuerpo Extraño", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Timo Normal, EMH vs. TTN vs. SAM, PIE y Vía Aérea Superior", "items": ["Variantes normales neonatales: 8–9 costillas expandidas, ligera desviación traqueal derecha fisiológica, broncograma central e ICT <60% en AP. Timo (<2 años): densidad mediastínica anterosuperior hasta 4° cartílago costal que deja ver los vasos pulmonares a su través (signo del hilio tapado) sin pérdida de volumen.", "Patrones neonatales: EMH/RDS (bajo volumen + vidrio esmerilado reticulogranular + broncograma periférico) vs. TTN («pulmón húmedo»: buen volumen/hiperinsuflación + congestión perihiliar + líquido en cisuras) vs. SAM (parches densos de atelectasia alternados con atrapamiento aéreo + neumotórax/neumomediastino).", "Escape aéreo neonatal y VAS: PIE (estrías/quistes radiolúcidos hacia el hilio SIN ramificarse ni afinarse; precursor de neumotórax que contraindica MH). Croup = signo del campanario (steeple sign subglótico); epiglotitis = signo del pulgar (thumb sign).", "Cuerpo extraño y TBC infantil: en cuerpo extraño radiolúcido hasta 30% tienen Rx inspiratoria normal → placa en espiración muestra atrapamiento aéreo unilateral por válvula unidireccional (broncoscopia urgente si asfixia/radiopaco/atelectasia/neumotórax). TBC infantil: adenopatías hiliares/mediastínicas unilaterales + neumopatía focal (PA + lateral)."]}, {"id": "uci", "label": "5. Dispositivos en UCI, Ecografía/TAC y Normativa Chilena", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Confirmación de TET/CVC, Desfase Clínico y Uso Racional de Radiación", "items": ["Dispositivos en UCI: TET 3–5 cm (3–7 cm) sobre carina (T4–T5); flexión baja hasta 4 cm (monobronquial derecho → contraindicada KTR hasta reposicionar), extensión sube hacia laringe. CVC exige Rx para verificar punta en VCS y descartar neumotórax/hemotórax; SNG bajo diafragma; tubo pleural con banda radiopaca intrapleural.", "Desfase y uso racional: en NAC, la sombra alveolar tarda 12–24 h en aparecer (o falta en neutropenia) y demora semanas/meses en resolver; abandonar Rx portátiles diarias sin indicación clínica en UCI.", "Ecografía vs. TAC: ecografía pulmonar (líneas A = aireado normal, líneas B = edema intersticial) es de elección para derrames pequeños, empiema tabicado, «pulmón blanco» y neumotórax en críticos (S hasta 95%). TAC detecta 65% de complicaciones ocultas en trauma (cambia conducta en 41%), evitando su uso rutinario en NAC infantil o seguimiento seriado de bronquiectasias.", "Normativa pediátrica chilena: en NAC ambulatoria no se exige Rx rutinaria ni control si hay buena evolución (control precoz solo si mala respuesta 48–72 h, atelectasia, neumonía redonda o complicada; tardío 4 sem en recurrente/atelectasia y 4–6 sem post-empiema: 60–80% normal a 3 m, 90% a 6 m, 100% a 18 m). Hospitalizar si derrame >1 cm, ≥2 lóbulos o cavitación."]}], "traps": [{"myth": "«Una radiografía de tórax normal descarta neumonía bacteriana, TEP o aspiración de cuerpo extraño»", "truth": "Falso (Egan's / Bertrand). En NAC precoz (<12–24 h) o neutropenia la Rx puede ser normal; en TEP suele ser normal; y hasta 30% de los cuerpos extraños bronquiales presentan Rx inspiratoria normal."}, {"myth": "«Una placa AP portátil en decúbito supino permite diagnosticar cardiomegalia con índice cardiotorácico >0,50»", "truth": "Falso (Puppo / Egan's). La proyección AP en supino magnifica la silueta cardíaca y el mediastino superior hasta un 20% e ingurgita los vasos apicales por gravedad."}, {"myth": "«Una placa subpenetrada (blanca) o poco inspirada indica edema/cardiomegalia y una sobrepenetrada (negra) confirma enfisema»", "truth": "Falso. La espiración apiña vasos basales y ensancha el corazón; la subpenetración exagera la trama y la sobrepenetración borra vasos periféricos simulando enfisema o neumotórax."}, {"myth": "«En un lactante <2 años, una gran opacidad en el mediastino superior derecho corresponde a neumonía del LSD o tumor»", "truth": "Trampa pediátrica (Puppo / Hough). El timo normal proyecta una densidad anterosuperior hasta el 4° cartílago costal, dejando ver los vasos hiliares a su través (signo del hilio tapado) sin pérdida de volumen."}, {"myth": "«En una placa supina en UCI, la ausencia de línea apical o curva de Damoiseau descarta neumotórax y derrame»", "truth": "Falso. En supino el derrame produce velamiento difuso homogéneo sin menisco y el neumotórax asciende anterior/basal formando el signo del surco profundo (30% pasan inadvertidos)."}, {"myth": "«La radiografía en espiración forzada es el método de rutina recomendado para neumotórax pequeños en niños»", "truth": "Falso en pediatría (Bertrand Cap. 56). Ha mostrado escaso aporte en neumotórax pediátrico y no se recomienda de rutina; la placa espirada se reserva para buscar atrapamiento aéreo por cuerpo extraño."}], "discrepancies": [{"title": "1. Volumen mínimo de derrame pleural detectable en Rx frontal PA", "detail": "Egan's Cap. 21 establece 175–200 mL para borrar el seno costofrénico lateral en PA vs. Cruz Mena Cap. 49 que sitúa el umbral frontal habitual desde 300 mL.", "rule": "Jerarquía práctica: 175–200 mL en PA (Egan's), recordando que la lateral detecta menos en el seno posterior y la ecografía detecta desde 5 mL."}, {"title": "2. Diámetro límite de Nódulo Pulmonar Solitario (NPS) y panal de abejas", "detail": "Cruz Mena Cap. 66 cita <6 cm reconociendo el criterio moderno <3 cm; en panal de abejas Cruz Mena indica quistes de 3–10 mm y Bertrand precisa paredes de 1–3 mm.", "rule": "Estándar actual: NPS <3 cm; panal de abejas = quistes de 3–10 mm con paredes bien definidas de 1–3 mm."}, {"title": "3. Utilidad de la radiografía en espiración en neumotórax pequeño", "detail": "Puppo, Egan's, Hough y Cristancho la mencionan como recurso en adultos vs. Bertrand & Sánchez (Cap. 56) que la desaconsejan en neumotórax pediátrico, reservándola para cuerpo extraño.", "rule": "Jerarquía por edad: NO usar placa espirada rutinaria en neumotórax infantil (solo cuerpo extraño); opcional en adultos ante duda."}, {"title": "4. Criterios lineales de tamaño para «neumotórax grande» (BTS/ACCP) y distancia del TET", "detail": "BTS (>2 cm lateral) y ACCP (>3 cm apical) aplican a adultos (Bertrand advierte error si se extrapolan a niños pequeños). Para el TET sobre carina, Egan's indica 3–5 cm (cap. vía aérea) vs. 3–7 cm (cap. imagenología).", "rule": "Criterio de seguridad: en pediatría guiarse por estabilidad/mediastino (no cm adultos); en UCI ubicar el TET en tráquea media (3–5 cm sobre carina, T4–T5)."}], "cases": [{"q": "Adulto intubado en UCI tras trauma torácico requiere flexión cervical para instalar un CVC yugular derecho. Minutos después suena alarma de Ppico (36 cmH₂O), SpO₂ cae a 88% y hay silencio en hemitórax izquierdo. Rx portátil: punta del TET en bronquio fuente derecho, opacidad total izquierda e hiperinsuflación derecha. ¿Por qué se desplazó y cuál es la conducta kinésica inmediata?", "hint": "Recuerda cuántos centímetros mueve la flexión cervical al TET y la contraindicación de KTR ante intubación monobronquial.", "a": "La flexión cervical desplaza la punta del TET hasta 4 cm hacia caudal (hacia la carina), provocando intubación selectiva del bronquio fuente derecho con hiperinsuflación derecha y atelectasia absortiva del pulmón izquierdo. Conducta kinésica: la fisioterapia respiratoria está CONTRAINDICADA hasta que el médico reposicione el TET a 3–5 (3–7) cm sobre la carina y se confirme ventilación bilateral."}, {"q": "Varón de 68 años hipertenso no tratado presenta disnea aguda (PA 230/110, FR 32, PaFi 185). Rx: cardiomegalia (ICT 0,62), líneas horizontales de 1–2 mm perpendiculares a la pleura basal, infiltrados perihiliares bilaterales y borramiento de ambos senos costofrénicos. Al auscultar sibilancias proponen nebulizar salbutamol. ¿Qué signos descartan SDRA y por qué NO dar β-adrenérgicos?", "hint": "Identifica las líneas B de Kerley y el diferencial ICC vs. SDRA, junto a «asma cardíaca».", "a": "Cardiomegalia (ICT 0,62), líneas B de Kerley (PCP >25 mmHg), patrón perihiliar en alas de mariposa y derrames pleurales bilaterales confirman EDEMA PULMONAR CARDIOGÉNICO (ICC), descartando SDRA (corazón normal, infiltrados periféricos asimétricos y senos respetados). Las sibilancias corresponden a congestión bronquiolar intersticial («asma cardíaca»): administrar β-adrenérgicos es un error y evento adverso."}, {"q": "Lactante de 14 meses con episodio de tos asfíctica comiendo maní hace 48 h, ahora casi asintomático pero con sibilancias derechas localizadas. Rx frontal en inspiración casi normal; en espiración forzada aparece marcada hiperclaridad derecha (respetando LSD) con desplazamiento mediastínico izquierdo. ¿Cuál es el mecanismo, por qué engaña la Rx inicial y qué procedimiento corresponde?", "hint": "Aplica el mecanismo de válvula unidireccional de cuerpos extraños radiolúcidos y el 30% de Rx normales.", "a": "El maní (radiolúcido) en el bronquio intermedio derecho actúa como válvula unidireccional: deja entrar aire al inspirar pero impide su salida al espirar, generando atrapamiento aéreo unilateral evidente en la placa espirada. Hasta el 30% de los cuerpos extraños tienen Rx inspiratoria normal y un período asintomático engañoso tras el síndrome de penetración → indicada broncoscopia terapéutica (rígida o flexible)."}, {"q": "Escolar de 7 años con NAC neumocócica tratado con ampicilina EV persiste febril a las 72 h con matidez basal derecha y curva de Damoiseau en Rx. Una ecografía torácica muestra líquido pleural con múltiples ecos y tabiques de fibrina. ¿Por qué se prefirió ecografía sobre TAC inicial, qué indican los tabiques y cuándo retirar el tubo pleural?", "hint": "Contrasta ecografía frente a TAC en empiema pediátrico y el umbral de débito diario para retiro del tubo.", "a": "La ecografía torácica es portátil, sin radiación ionizante y muy superior a la Rx/TAC para cuantificar derrames y detectar tabiques/loculaciones (la TAC no etapifica empiema y se reserva para FBP o abscesos refractarios). Los ecos y tabiques confirman EMPIEMA PLEURAL TABICADO → tubo de drenaje pleural + fibrinolíticos intrapleurales o VATS + antibióticos EV. Retiro del tubo al mejorar clínica/Rx y lograr débito <25–50 mL/día (<1–1,5 mL/kg/día en lactantes)."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "En la evaluación de la calidad técnica de una radiografía de tórax PA en un adulto, ¿qué combinación confirma que la placa está bien inspirada, centrada y con penetración adecuada?", "options": ["4 arcos costales anteriores, clavícula derecha pegada a la espinosa y columna vertebral totalmente invisible tras el corazón.", "9–10 espacios intercostales posteriores (6–8 arcos anteriores), extremos mediales claviculares equidistantes de las apófisis espinosas y visualización tenue de los cuerpos vertebrales tras la silueta cardíaca.", "12 arcos costales anteriores, clavículas rectas sobre la 1ª costilla y ausencia de trama vascular a 5 cm del borde pleural.", "Burbuja gástrica desplazada hacia anterior y magnificación cardíaca del 20%."], "correct": 1, "exp": "La calidad técnica adecuada exige 9–10 espacios posteriores (6–8 arcos anteriores), clavículas equidistantes de las apófisis espinosas y visualización tenue vertebral retrocardíaca."}, {"q": "Un paciente en UCI presenta la punta del TET ubicada a 1 cm sobre la carina en posición neutra. Si se flexiona el cuello del paciente para un procedimiento, ¿qué complicación es más probable?", "options": ["Extubación accidental hacia la hipofaringe.", "Desplazamiento del TET hasta 4 cm hacia caudal, ingresando al bronquio fuente derecho con hiperinsuflación derecha y atelectasia del pulmón izquierdo.", "Perforación gástrica por el tubo.", "Desaparición inmediata del broncograma aéreo en una neumonía basal izquierda."], "correct": 1, "exp": "La posición óptima del TET es 3–5 (3–7) cm sobre la carina; la flexión cervical avanza la punta hasta 4 cm favoreciendo intubación monobronquial derecha."}, {"q": "¿Cuál es la diferencia radiográfica fundamental entre el edema pulmonar cardiogénico (ICC) y el SDRA?", "options": ["El SDRA siempre presenta cardiomegalia y grandes derrames pleurales bilaterales.", "La ICC se asocia típicamente a cardiomegalia, infiltrados perihiliares/basales y derrames que borran los senos costofrénicos; el SDRA suele mostrar corazón normal, infiltrados alveolares periféricos, broncograma aéreo y respeto de senos costofrénicos.", "Solo el SDRA produce opacidades bilaterales.", "La ICC produce exclusivamente hiperinsuflación con corazón en gota."], "correct": 1, "exp": "En ICC predominan cardiomegalia, cefalización, líneas B de Kerley, patrón perihiliar y derrames; en SDRA el corazón es normal, los infiltrados son periféricos con broncograma y los senos suelen estar libres."}, {"q": "En un niño de 5 años con NAC ambulatoria no complicada que evoluciona afebril y con buena respuesta a las 48 h de amoxicilina oral, ¿cuál es la conducta correcta respecto a la Rx de control?", "options": ["Repetir Rx cada 48 horas hasta que desaparezca totalmente la sombra alveolar.", "No realizar Rx de control rutinario; se reserva para mala respuesta a las 48–72 h, atelectasia lobar, neumonía redonda, neumonía complicada o recurrencia (4 semanas).", "Solicitar TACAR a los 5 días en todos los casos.", "Indicar Rx en decúbito supino diario aunque no tenga derrame."], "correct": 1, "exp": "La resolución radiográfica tarda semanas/meses tras la mejoría clínica; en NAC pediátrica con buena respuesta NO se indica Rx de control rutinario."}, {"q": "La Rx de un recién nacido con dificultad respiratoria progresiva muestra campos hipoventilados, opacidad reticulogranular difusa en «vidrio esmerilado» y broncograma aéreo periférico. ¿Cuál es el diagnóstico y su diferencia clave con la TTN?", "options": ["Síndrome de aspiración meconial; la TTN siempre cursa con neumotórax a tensión.", "EMH (Enfermedad de Membrana Hialina); se diferencia de la TTN en que esta última cursa con buen volumen o hiperinsuflación pulmonar, congestión vascular perihiliar y líquido en las cisuras.", "Hernia diafragmática congénita; la TTN presenta microquistes.", "Bronquiolitis obliterante; la TTN muestra bronquiectasias quísticas."], "correct": 1, "exp": "La EMH cursa con bajo volumen, vidrio esmerilado y broncograma periférico; la TTN («pulmón húmedo») presenta buen volumen pulmonar, congestión vascular y cisuras marcadas."}, {"q": "En un paciente politraumatizado en UCI con fracturas costales derechas aparecen hipotensión súbita, alza de presión pico, abolición del murmullo derecho y desviación traqueal izquierda. ¿Qué conducta corresponde respecto a la radiografía?", "options": ["Esperar a tomar Rx PA y lateral en radiología central antes de actuar.", "No esperar la radiografía: el diagnóstico de neumotórax a tensión es clínico y exige descompresión pleural inmediata (14G o 18G en 2°–3° espacio intercostal línea medioclavicular).", "Aplicar hiperinsuflación manual con PEEP de 20 cmH₂O para reexpandir el pulmón.", "Colocar vendaje circular compresivo en el hemitórax derecho."], "correct": 1, "exp": "El neumotórax a tensión causa paro en ~20 min y se diagnostica clínicamente en >50% de los casos; descomprimir inmediatamente sin retraso radiográfico."}, {"q": "¿Cuál hallazgo en la Rx o TAC constituye una contraindicación para aplicar hiperinsuflación manual (MH) o técnicas de presión positiva?", "options": ["Atelectasia obstructiva del lóbulo inferior izquierdo con TET bien posicionado.", "Signos precursores de barotrauma (PIE, quistes aéreos subpleurales o estrías hiliares) o presencia de neumotórax no drenado.", "Consolidación neumónica basal derecha con derrame <1 cm sin neumotórax.", "Edema pulmonar cardiogénico tratado con CPAP."], "correct": 1, "exp": "La presencia de neumotórax no drenado o precursores de barotrauma (enfisema intersticial pulmonar / quistes subpleurales) contraindica absolutamente la MH y presión positiva."}, {"q": "Al revisar una Rx portátil de tórax en UCI tomada en decúbito supino, ¿cómo se manifiestan habitualmente un derrame pleural y un neumotórax respectivamente?", "options": ["El derrame forma nivel hidroaéreo en el ápice y el neumotórax borra el seno costofrénico con opacidad densa.", "El derrame pierde su borde nítido produciendo un velamiento difuso del hemitórax, mientras el neumotórax acumula aire anterior/basal pudiendo dar el signo del surco profundo (aunque ~1/3 pasan inadvertidos).", "Ambos desplazan el mediastino ipsilateralmente y elevan el diafragma.", "Ninguno es detectable en supino; requieren siempre RNM."], "correct": 1, "exp": "En supino el derrame se extiende posteriormente dando velamiento difuso sin menisco, y el neumotórax asciende hacia anterior/caudal formando el signo del surco profundo."}, {"q": "Un lactante de 18 meses presenta en la Rx frontal una opacidad homogénea en el mediastino superior derecho sin desviación traqueal, permitiendo ver los vasos pulmonares a su través. ¿Cuál es la interpretación más probable?", "options": ["Empiema pleural tabicado derecho.", "Timo normal (variante fisiológica habitual en <2 años, confirmada por visualización de vasos hiliares a su través — signo del hilio tapado).", "Atelectasia masiva de todo el pulmón derecho.", "Cuerpo extraño metálico en tráquea distal."], "correct": 1, "exp": "En <2 años el timo normal produce una densidad anterosuperior sin pérdida de volumen que permite visualizar la vasculatura pulmonar a su través."}, {"q": "En el seguimiento de pacientes en UCI con trauma torácico (tórax inestable y fracturas costales múltiples), ¿qué afirmación sobre imagenología y manejo kinésico es CORRECTA?", "options": ["La Rx simple detecta el 100% de las lesiones intratorácicas, por lo que la TAC nunca modifica la conducta.", "La TAC identifica hasta 65% de complicaciones mayores no vistas en la Rx simple (cambiando la conducta en 41%), y en el manejo kinésico están contraindicadas las fajas o vendajes circulares compresivos.", "Ante cualquier fractura costal están indicadas las percusiones vigorosas y Trendelenburg.", "El tórax inestable cursa siempre con hiperinsuflación bilateral y signo de la columna desnuda."], "correct": 1, "exp": "En trauma torácico la TAC detecta hasta 65% de complicaciones ocultas modificando conducta en 41%, y las fajas/vendajes circulares están contraindicados por riesgo de atelectasia y neumonía."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'tec';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (CALIBRADOR TÉCNICO PA VS AP SUPINO)
+function setCalPreset(proj, pen, insp, rot, pleu) {
+  document.getElementById('cProj').value = proj;
+  document.getElementById('cPen').value = pen;
+  document.getElementById('cInsp').value = insp;
+  document.getElementById('cRot').value = rot;
+  document.getElementById('cPleu').value = pleu;
+  updateCalSim();
+}
+function updateCalSim() {
+  const proj = document.getElementById('cProj').value;
+  const pen = document.getElementById('cPen').value;
+  const insp = Number(document.getElementById('cInsp').value);
+  const rot = Number(document.getElementById('cRot').value);
+  const pleu = document.getElementById('cPleu').value;
+  document.getElementById('cInspTxt').textContent = insp;
+  document.getElementById('cRotTxt').textContent = rot + '°';
+
+  const lungFill = pen === 'sub' ? '#475569' : (pen === 'sobre' ? '#020617' : '#1e293b');
+  const vertOp = pen === 'sub' ? 0.08 : (pen === 'sobre' ? 0.95 : 0.35);
+  const vascOp = pen === 'sub' ? 0.95 : (pen === 'sobre' ? 0.10 : 0.55);
+  const diafY = 122 + (insp - 5) * 7; // más inspirado = diafragma más bajo
+  const heartRx = Math.round((proj === 'ap' ? 30 : 25) + (insp < 8 ? 5 : 0));
+  const ict = (heartRx * 2 / 120);
+  const clavShift = Math.round(rot * 0.65);
+
+  let pleuSvg = '';
+  if (pleu === 'derr') {
+    pleuSvg = proj === 'ap'
+      ? `<path d="M126 56 C92 56 64 90 64 ${diafY} C82 ${diafY+4} 112 ${diafY+2} 126 ${diafY-4} Z" fill="#cbd5e1" fill-opacity="0.38"/><text x="95" y="106" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fbbf24">Velamiento difuso</text><text x="95" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="#fbbf24">(sin menisco en AP)</text>`
+      : `<path d="M64 ${diafY - 34} Q94 ${diafY - 12} 126 ${diafY - 16} L126 ${diafY - 4} C112 ${diafY+2} 82 ${diafY+4} 64 ${diafY} Z" fill="#38bdf8" fill-opacity="0.75"/><text x="95" y="${diafY - 6}" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">Damoiseau</text>`;
+  } else if (pleu === 'neum') {
+    pleuSvg = proj === 'ap'
+      ? `<path d="M192 ${diafY - 26} L222 ${diafY + 18} L176 ${diafY} Z" fill="#fef08a" fill-opacity="0.88" stroke="#eab308" stroke-width="2"/><text x="194" y="${diafY + 26}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#fef08a">SURCO PROFUNDO</text>`
+      : `<path d="M190 54 Q212 96 202 ${diafY - 6}" fill="none" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4,2"/><text x="206" y="88" text-anchor="middle" font-size="8" font-weight="900" fill="#fef08a">Línea pleural</text>`;
+  }
+
+  document.getElementById('calSvg').innerHTML = `
+    <text x="140" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#38bdf8">${proj === 'pa' ? 'PA Bipedestación (1,8 m)' : 'AP Supino Portátil (UCI)'} • ICT ${ict.toFixed(2).replace('.', ',')}</text>
+    <rect x="44" y="24" width="192" height="168" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <!-- Columna + apófisis espinosas + clavículas -->
+    <rect x="133" y="32" width="14" height="140" rx="4" fill="#e2e8f0" fill-opacity="${vertOp}"/>
+    <line x1="78" y1="42" x2="${126 + clavShift}" y2="48" stroke="#cbd5e1" stroke-width="3"/>
+    <line x1="202" y1="42" x2="${154 + clavShift}" y2="48" stroke="#cbd5e1" stroke-width="3"/>
+    <!-- Pulmones -->
+    <path d="M126 56 C92 56 64 90 64 ${diafY} C82 ${diafY+4} 112 ${diafY+2} 126 ${diafY-4} Z" fill="${lungFill}" stroke="#64748b" stroke-width="1.5"/>
+    <path d="M154 56 C188 56 216 90 216 ${diafY} C198 ${diafY+4} 168 ${diafY+2} 154 ${diafY-4} Z" fill="${lungFill}" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Trama vascular -->
+    <path d="M118 88 L84 78 M118 100 L78 106 M118 112 L88 124 M162 88 L196 78 M162 100 L202 106 M162 112 L192 124" stroke="#94a3b8" stroke-opacity="${vascOp}" stroke-width="1.8"/>
+    <!-- Corazón -->
+    <ellipse cx="${146 + Math.round(clavShift / 2)}" cy="${diafY - 26}" rx="${heartRx}" ry="28" fill="#cbd5e1" fill-opacity="0.72"/>
+    <!-- Burbuja gástrica solo en PA bipedestación -->
+    ${proj === 'pa' ? `<ellipse cx="182" cy="${Math.min(184, diafY + 12)}" rx="14" ry="7" fill="#020617" stroke="#64748b" stroke-width="1"/><text x="182" y="${Math.min(186, diafY + 14)}" text-anchor="middle" font-size="6.5" fill="#94a3b8">Gástr.</text>` : ''}
+    ${pleuSvg}
+
+    <!-- Panel técnico derecho -->
+    <rect x="252" y="28" width="174" height="156" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="339" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#e2e8f0">Chequeo Técnico</text>
+    <text x="266" y="72" font-size="9" font-weight="800" fill="${proj==='pa' ? '#34d399' : '#fbbf24'}">• Proyección: ${proj==='pa' ? 'PA ✓' : 'AP (+20% corazón)'}</text>
+    <text x="266" y="96" font-size="9" font-weight="800" fill="${Math.abs(rot)<=3 ? '#34d399' : '#fb7185'}">• Rotación: ${Math.abs(rot)<=3 ? 'Centrada ✓' : 'Rotada (' + rot + '°) ⚠'}</text>
+    <text x="266" y="120" font-size="9" font-weight="800" fill="${insp>=9 && insp<=10 ? '#34d399' : (insp>10 ? '#38bdf8' : '#fb7185')}">• Inspiración: ${insp} esp. ${insp<9 ? '(Escasa ⚠)' : (insp>10 ? '(Hiperinsuf.)' : '✓')}</text>
+    <text x="266" y="144" font-size="9" font-weight="800" fill="${pen==='opt' ? '#34d399' : '#fb7185'}">• Penetración: ${pen==='opt' ? 'Óptima ✓' : (pen==='sub' ? 'Subpen. (Blanca) ⚠' : 'Sobrepen. (Negra) ⚠')}</text>
+    <text x="266" y="168" font-size="8.5" font-weight="700" fill="#94a3b8">Burbuja gástrica: ${proj==='pa' ? 'Presente' : 'Ausente (supino)'}</text>
+  `;
+
+  let errs = [];
+  if (proj === 'ap') errs.push('<strong>AP Supino:</strong> magnifica silueta cardíaca (+20%, NO diagnosticar cardiomegalia con ICT &gt;0,50) y enmascara menisco/neumotórax apical.');
+  if (Math.abs(rot) > 3) errs.push('<strong>Placa rotada:</strong> clavículas asimétricas respecto a espinosas → ensanchamiento mediastínico falso.');
+  if (insp < 9) errs.push(`<strong>Inspiración insuficiente (${insp} espacios post.):</strong> apiña vasos basales y simula infiltrados o cardiomegalia.`);
+  if (insp > 10) errs.push('<strong>Hiperinsuflación (&gt;10 espacios post.):</strong> diafragma bajo y aplanado.');
+  if (pen === 'sub') errs.push('<strong>Subpenetrada (blanca):</strong> vértebras ocultas, trama exagerada → simula edema intersticial.');
+  if (pen === 'sobre') errs.push('<strong>Sobrepenetrada (negra):</strong> borra vasos periféricos → simula enfisema o neumotórax.');
+  if (pleu === 'neum' && proj === 'ap') errs.push('<strong>🚨 Neumotórax en Supino:</strong> buscar <em>signo del surco profundo</em> (30% pasan inadvertidos en AP supino).');
+
+  const cls = errs.length === 0 ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : (pleu === 'neum' && proj === 'ap' ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' : 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800');
+  const fb = document.getElementById('calFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = errs.length ? errs.map(e => `<div>${e}</div>`).join('') : '<div><strong>✓ Calidad técnica óptima:</strong> PA bien inspirada (9–10 esp. post.), centrada y con penetración adecuada para interpretación fiable.</div>';
+}
+
+// TAB 2: SIMULADOR 2 (INSPECTOR DE TET + SIGNO DE LA SILUETA / TIMO)
+function setTetPreset(dist, neck, lobe) {
+  document.getElementById('tDist').value = dist;
+  document.getElementById('tNeck').value = neck;
+  document.getElementById('tLobe').value = lobe;
+  updateTetSim();
+}
+function updateTetSim() {
+  const baseD = Number(document.getElementById('tDist').value);
+  const neck = document.getElementById('tNeck').value;
+  const lobe = document.getElementById('tLobe').value;
+  document.getElementById('tDistTxt').textContent = (baseD >= 0 ? '+' : '') + baseD + ' cm';
+
+  const shift = neck === 'flex' ? -4 : (neck === 'ext' ? 4 : 0);
+  const effD = baseD + shift; // cm sobre carina; negativo = bronquio fuente derecho
+  const monob = effD <= 0;
+  const highTet = effD > 7;
+
+  // Coordenada Y de carina = 92; 1 cm ≈ 6 px
+  const tipY = Math.min(116, Math.max(28, 92 - effD * 6));
+  const tipX = effD < 0 ? 140 - Math.min(24, Math.abs(effD) * 7) : 140;
+
+  let lobeSvg = '', lobeTxt = '';
+  if (lobe === 'lmd') {
+    lobeSvg = `<ellipse cx="116" cy="128" rx="28" ry="20" fill="#e2e8f0" fill-opacity="0.82"/><text x="112" y="162" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fbbf24">Silueta (+) Borde Der.</text>`;
+    lobeTxt = '<strong>Lóbulo Medio Derecho (anterior):</strong> borra el borde cardíaco derecho (Signo de la Silueta +). Posición EDIC: decúbito lateral izquierdo (LMD supralateral).';
+  } else if (lobe === 'lid') {
+    lobeSvg = `<ellipse cx="94" cy="148" rx="26" ry="18" fill="#e2e8f0" fill-opacity="0.72"/><text x="94" y="180" text-anchor="middle" font-size="8.5" font-weight="900" fill="#34d399">Respeta Corazón • Borra Diaf.</text>`;
+    lobeTxt = '<strong>Lóbulo Inferior Derecho (posterior):</strong> respeta nítidamente el borde cardíaco derecho y borra el hemidiafragma ipsilateral.';
+  } else if (lobe === 'ling') {
+    lobeSvg = `<ellipse cx="174" cy="128" rx="26" ry="20" fill="#e2e8f0" fill-opacity="0.82"/><text x="178" y="162" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fbbf24">Silueta (+) Borde Izq.</text>`;
+    lobeTxt = '<strong>Língula (anterior izquierda):</strong> borra el borde cardíaco izquierdo (Signo de la Silueta +). Posición EDIC: decúbito lateral derecho (língula supralateral).';
+  } else if (lobe === 'timo') {
+    lobeSvg = `<path d="M134 52 L92 58 L98 96 L134 94 Z" fill="#a78bfa" fill-opacity="0.48" stroke="#c4b5fd" stroke-width="1.5"/><path d="M130 74 L104 68 M130 84 L102 86" stroke="#38bdf8" stroke-width="1.8"/><text x="108" y="48" text-anchor="middle" font-size="8.2" font-weight="900" fill="#c4b5fd">Timo &lt;2 a (vasos visibles)</text>`;
+    lobeTxt = '<strong>Timo Normal (&lt;2 años):</strong> densidad anterosuperior hasta 4° cartílago costal sin pérdida de volumen y permitiendo ver vasos pulmonares a su través (<em>signo del hilio tapado</em>). NO es neumonía ni tumor.';
+  }
+
+  document.getElementById('tetSvg').innerHTML = `
+    <text x="140" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#38bdf8">TET efectivo: ${effD > 0 ? '+' + effD + ' cm sobre carina' : '🚨 En Bronquio Derecho (' + effD + ' cm)'}</text>
+    <rect x="44" y="24" width="192" height="168" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <!-- Pulmones -->
+    <path d="M126 60 C92 60 64 94 64 158 C82 162 112 160 126 154 Z" fill="${monob ? '#020617' : '#1e293b'}" stroke="#475569" stroke-width="1.5"/>
+    <path d="M154 60 C188 60 216 94 216 158 C198 162 168 160 154 154 Z" fill="${monob ? '#cbd5e1' : '#1e293b'}" fill-opacity="${monob ? '0.82' : '1'}" stroke="#475569" stroke-width="1.5"/>
+    ${monob ? `<text x="184" y="114" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">Colapso Izq.</text><text x="94" y="114" text-anchor="middle" font-size="8" font-weight="900" fill="#fbbf24">Hiperinsuf.</text>` : ''}
+    <!-- Corazón -->
+    <ellipse cx="146" cy="128" rx="24" ry="28" fill="#94a3b8" fill-opacity="0.65"/>
+    <!-- Tráquea y carina -->
+    <path d="M140 28 L140 92 L114 114 M140 92 L166 114" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+    <!-- Zona segura 3-5 cm sobre carina -->
+    <rect x="132" y="62" width="16" height="14" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="1"/>
+    <!-- Línea radiopaca del TET -->
+    <path d="M140 26 L140 ${Math.min(92, tipY)} ${effD < 0 ? 'L' + tipX + ' ' + tipY : ''}" fill="none" stroke="${monob || highTet ? '#fb7185' : '#38bdf8'}" stroke-width="3.5" stroke-dasharray="4,2"/>
+    <circle cx="${tipX}" cy="${tipY}" r="4.5" fill="${monob || highTet ? '#e11d48' : '#10b981'}"/>
+    ${lobeSvg}
+
+    <!-- Estado KTR a la derecha -->
+    <rect x="252" y="34" width="174" height="146" rx="14" fill="#1e293b" stroke="${monob ? '#e11d48' : (highTet ? '#d97706' : '#10b981')}" stroke-width="2.5"/>
+    <text x="339" y="60" text-anchor="middle" font-size="10.5" font-weight="900" fill="${monob ? '#fb7185' : (highTet ? '#fbbf24' : '#34d399')}">${monob ? '🚨 INTUB. SELECTIVA' : (highTet ? '⚠ RIESGO EXTUBACIÓN' : '✓ TET EN ZONA SEGURA')}</text>
+    <text x="339" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#e2e8f0">Objetivo: 3–5 (3–7) cm</text>
+    <text x="339" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#94a3b8">Efectivo: ${effD} cm (T4–T5)</text>
+    <text x="339" y="136" text-anchor="middle" font-size="9.5" font-weight="900" fill="${monob ? '#fb7185' : '#34d399'}">${monob ? '🚫 KTR CONTRAINDICADA' : '✓ KTR Permitida'}</text>
+    <text x="339" y="156" text-anchor="middle" font-size="8.2" font-weight="700" fill="#94a3b8">${monob ? 'Reposicionar TET primero' : 'Vigilar posición cervical'}</text>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (monob) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 INTUBACIÓN MONOBRONQUIAL DERECHA (${effD} cm):</strong> provoca hiperinsuflación derecha y atelectasia absortiva izquierda. <strong>Kinesiología respiratoria CONTRAINDICADA</strong> hasta reposicionar el TET a 3–5 cm sobre la carina.`);
+  } else if (highTet) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ TET MUY ALTO (+${effD} cm sobre carina):</strong> la extensión cervical traccionó la punta hacia la laringe → alto riesgo de extubación accidental o lesión de cuerdas vocales.`);
+  } else {
+    msgs.push(`<strong>✓ TET bien ubicado (+${effD} cm sobre carina, T4–T5):</strong> ventilación simétrica asegurada.`);
+  }
+  if (lobeTxt) msgs.push(lobeTxt);
+  const fb = document.getElementById('tetFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1.5 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.11 Radiología Torácica Básica</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateCalSim();
+updateTetSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

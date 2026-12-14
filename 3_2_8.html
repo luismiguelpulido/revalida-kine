@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.8 Examen Físico General e Impacto Sistémico — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.8</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Cruz Mena • Bertrand • Cristancho • Vargas • Egan's 13ª • Hough • Levitzky • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Examen físico general en relación al impacto de las enfermedades respiratorias</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Manifestaciones sistémicas y extrapulmonares evaluables al lado de la cama: cianosis central/periférica y poliglobulia, hipocratismo digital y osteoartropatía hipertrófica, cor pulmonale con falla ventricular derecha, encefalopatía hipercápnica (asterixis), caquexia y disfunción muscular esquelética (DME), y síndromes paraneoplásicos o compresivos mediastínicos.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Umbral Capilar de Cianosis</div>
+          <div class="text-lg font-black mt-0.5">&gt;5 g/dL (RN &gt;3 g/dL)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">SaO₂ ≤80% con Hb normal • Oculta en anemia, ↑ en Hto ≥55%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Cor Pulmonale y Poliglobulia</div>
+          <div class="text-lg font-black mt-0.5">JVD &gt;3–4 cm • Hto ≥55%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">A 45° • Edema en EPOC = PaO₂ &lt;55 y &lt;50% sobrevida a 5 a</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Osteoartropatía y Acropaquia</div>
+          <div class="text-lg font-black mt-0.5">90% Neoplasia Torácica</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Schamroth (+) • Ángulo &gt;195° • EPOC aislada SIN acropaquia</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">DME y Caquexia en EPOC</div>
+          <div class="text-lg font-black mt-0.5">53% Fatiga EEII • IMC &lt;25</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Desnutrición ↓PIM 35% y ↓PEM 59% • Fuerza 50–85% 1RM</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Encefalopatía y Paraneoplasia</div>
+          <div class="text-lg font-black mt-0.5">Asterixis 20–30 s • Ca &gt;14</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Manos tibias/carbonarcosis vs. Hipercalcemia PTHrP (GSA N)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">LTOT / POA y MINSAL</div>
+          <div class="text-lg font-black mt-0.5">≤55 o 56–59 + Cor Pulm.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Visita ≤7 d hábiles + ≥2/año (Form. 4) • TM6M anual</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🧬 Manifestaciones Sistémicas y Flujo</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Monitor Sistémico/Cianosis • Prescriptor LTOT/Rehab/Nutrición)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadro Extrapulmonar</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Evaluación, LTOT/Rehab, MINSAL, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: MANIFESTACIONES SISTÉMICAS Y FLUJO ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Clínica de Impacto Sistémico (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde el hallazgo extrapulmonar hasta el seguimiento MINSAL</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Extrapulmonares y Sistémicos</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Cianosis • Acropaquia • Cor Pulmonale • Encefalopatía/Paraneoplasia • Caquexia/DME)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO: FÓRMULAS Y RANGOS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Fórmulas Antropométricas, Biofísicas y Rangos Hemodinámicos</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Cianosis y Antropometría</div>
+            <div class="font-mono">Hb red. cap = (Art + Ven) / 2 (&gt;5)</div>
+            <div class="font-mono">CMB = CB − (PCT × 0,314)</div>
+            <div class="font-mono">IPT (%) = (Peso act / Ideal) × 100</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Hemodinamia Derecha y Hto</div>
+            <div>• PAP normal: <strong>25/10</strong> (media 12–16) • HTP &gt;35 / &gt;20.</div>
+            <div>• PVC normal: <strong>2–6 mmHg</strong> (5–12 cmH₂O).</div>
+            <div>• Hto normal: 40–50% (H), 36–46% (M) • Riesgo <strong>≥55%</strong>.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Proteínas Viscerales y HAP</div>
+            <div>• Albúmina 3,5–4,5 (14–20 d) • Prealbúmina 18–28 (2–3 d).</div>
+            <div>• Eco: VRT ≥2,5 m/s • NT-proBNP &gt;1.100 ng/L alto riesgo.</div>
+            <div>• TM6M CMCI: <strong>30 m</strong> • &lt;165 m alto riesgo en HAP.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: MONITOR SISTÉMICO DE EXAMEN FÍSICO GENERAL Y CIANOSIS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Hemoglobina Reducida Capilar, Cianosis, JVD y Encefalopatía</span>
+            <h2 class="text-lg font-extrabold">Monitor Sistémico del Examen Físico General en EPOC / ENM / Anemia / Poliglobulia</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setSysPreset('blue',50,false,19.5)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Blue Bloater + Hiperoxia</button>
+            <button onclick="setSysPreset('pink',24,false,8.0)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Hipoxia + Anemia (Sin cianosis)</button>
+            <button onclick="setSysPreset('enm',45,false,14.5)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">ENM + O₂ Aislado</button>
+            <button onclick="setSysPreset('blue',28,true,16.0)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Controlado con VNI</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Fenotipo clínico:</label>
+                <select id="sysPhen" onchange="updateSysSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="blue" selected>EPOC Blue Bloater (cor pulmonale / retenedor CO₂)</option>
+                  <option value="pink">EPOC Pink Puffer (caquexia / enfisema)</option>
+                  <option value="enm">ENM no caminante (falla de bomba)</option>
+                  <option value="ohs">OHS (obesidad mórbida + hipercapnia)</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Hemoglobina sérica (g/dL):</span><span id="sHbTxt" class="font-mono text-rose-600">19,5 g/dL</span></div>
+                <input id="sHb" type="range" min="70" max="205" step="5" value="195" oninput="updateSysSim()" class="w-full accent-rose-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>FiO₂ administrada (%):</span><span id="sFio2Txt" class="font-mono text-sky-600">50%</span></div>
+                <input id="sFio2" type="range" min="21" max="60" value="50" oninput="updateSysSim()" class="w-full accent-sky-600" />
+              </div>
+              <label class="flex items-center gap-2 pt-1 font-bold cursor-pointer"><input id="sVni" type="checkbox" onchange="updateSysSim()" class="accent-emerald-600 w-4 h-4" /> Soporte ventilatorio VNI / BiPAP activo</label>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center" id="sysMetrics"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 440 165" class="w-full h-auto" id="sysSvg"></svg>
+            </div>
+            <div id="sysFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: PRESCRIPTOR INTERACTIVO DE LTOT/POA, REHABILITACIÓN Y NUTRICIÓN -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Prescriptor de LTOT/POA, Fuerza, EMI y Seguridad Costal</span>
+            <h2 class="text-lg font-extrabold">Decisión Integrada según PaO₂, Hematocrito, Cor Pulmonale, IMC, mMRC y PIM</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setRxPreset(58,58,true,20,3,48,true,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 2 (LTOT + AAE + Osteop.)</button>
+            <button onclick="setRxPreset(64,45,false,26,1,75,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Estable (LOTT Sin LTOT)</button>
+            <button onclick="setRxPreset(54,48,false,19,3,26,false,true)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">ENM Hipercápnico (Sin EMI)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>PaO₂ reposo</span><span id="rxPao2Txt" class="font-mono text-sky-600">58</span></div>
+                  <input id="rxPao2" type="range" min="45" max="75" value="58" oninput="updateRxSim()" class="w-full accent-sky-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>Hto (%)</span><span id="rxHtoTxt" class="font-mono text-rose-600">58%</span></div>
+                  <input id="rxHto" type="range" min="35" max="62" value="58" oninput="updateRxSim()" class="w-full accent-rose-600" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>IMC</span><span id="rxImcTxt" class="font-mono">20</span></div>
+                  <input id="rxImc" type="range" min="16" max="34" value="20" oninput="updateRxSim()" class="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>mMRC</span><span id="rxMrcTxt" class="font-mono">3</span></div>
+                  <input id="rxMrc" type="range" min="0" max="4" value="3" oninput="updateRxSim()" class="w-full accent-violet-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>PIM</span><span id="rxPimTxt" class="font-mono">48</span></div>
+                  <input id="rxPim" type="range" min="15" max="90" value="48" oninput="updateRxSim()" class="w-full accent-emerald-600" />
+                </div>
+              </div>
+              <div class="space-y-1.5 pt-1 font-bold">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="rxCor" type="checkbox" checked onchange="updateRxSim()" class="accent-rose-600" /> Edema dependiente / P pulmonar (&gt;3 mm)</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="rxOsteo" type="checkbox" checked onchange="updateRxSim()" class="accent-amber-600" /> Osteoporosis corticoidea / Metástasis óseas</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="rxEnmHiper" type="checkbox" onchange="updateRxSim()" class="accent-rose-600" /> ENM con hipercapnia / CVF &lt;25% / rápida progresión</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-2.5" id="rxOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADRO EXTRAPULMONAR ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Signos Extrapulmonares en el Examen Físico General</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Signo / Síndrome</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Hallazgo Físico Clave</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Patologías Asociadas</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Trampa Clínica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cianosis Central vs. Periférica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Central: labios/lengua tibios • Perif.: dedos fríos, lengua rosada</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">EPOC, shunt, fibrosis vs. bajo gasto/frío</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ausente en anemia severa; exagerada en poliglobulia</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Hipocratismo y Osteoartropatía</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Ángulo &gt;195°, DPD &gt; IPD, Schamroth (+); dolor tobillos/muñecas</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Cáncer bronquial (90% osteoartr.), FQ, bronquiect., FPI</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Ausente en EPOC aislada</strong> (buscar cáncer/bronquiect.)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cor Pulmonale / Falla VD</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">JVD &gt;3–4 cm a 45°, edema fóvea, P₂ ↑, hepatomegalia</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">EPOC avanzada, FPI, DBP, HAP, TEP crónico</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Enfisema oculta JVD y empuja hígado (falsa hepatomegalia)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Encefalopatía Hipercápnica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Somnolencia, cefalea matinal, manos tibias, quemosis, asterixis</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">EPOC exacerbada, ENM, OHS, asma agotada</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Asterixis también en hígado/uremia; confusión en PTHrP</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Caquexia y DME</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">IMC &lt;25 (≤21 BODE), atrofia cuadricipital, fatiga EEII (53%)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">EPOC (pink puffer), cáncer, FQ, DBP, BOPI</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">IMC normal puede ocultar pérdida de masa magra con edema</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Cruz Mena / Bertrand / Egan's / Hough / Levitzky)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EVALUACIÓN, LTOT/REHAB, MINSAL, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 LTOT, Rehabilitación Sistémica y Nutrición</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>LTOT / POA (&gt;15–24 h/d):</strong> PaO₂ ≤55 mmHg (SpO₂ &lt;88%) o 56–59 mmHg (SaO₂ ≤89%) con edema dependiente, P pulmonar (&gt;3 mm) o Hto &gt;56% (en fase estable ≥1 mes post-exacerbación o 2 muestras separadas ≥3 sem). El ensayo LOTT descartó beneficio en SpO₂ 89–93% aislada.</li>
+            <li>• <strong>Rehabilitación pulmonar (≥8 sem / 20 sesiones):</strong> Evidencia 1A en EPOC mMRC ≥2, 1B en FQ/bronquiectasias/FPI/HTP, 1C en ENM. Aeróbico EEII + <strong>fuerza 50–85% 1RM</strong> (1–3 × 8–12 rep, 2–3×/sem; Evidencia A) + EESS + EMI si PIM &lt;60 cmH₂O (20% si ≤30; 30% si &gt;30).</li>
+            <li>• <strong>Nutrición y UCI:</strong> suplemento calórico-proteico con <strong>AAE ≥12 semanas</strong> en EPOC desnutrida (sin creatina); 150–200% calorías + enzimas en FQ; vigilar <strong>hipofosfatemia</strong> (↓2,3-DPG y ATP diafragmático); movilización precoz y EME en UCI.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena (Manual Operativo MINSAL 2015)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Salas IRA y ERA en APS:</strong> evaluación anual con <strong>TM6M</strong>, cuestionarios CAT y mMRC en EPOC, y ejecución del Programa de Rehabilitación Pulmonar en APS bajo plazos GES.</li>
+            <li>• <strong>POA y Programas AVNI-AVI / AVNIA-AVIA:</strong> primera visita domiciliaria dentro de los <strong>7 días hábiles</strong> desde el ingreso (Formulario 2) y un mínimo de <strong>2 visitas domiciliarias anuales</strong> de seguimiento.</li>
+            <li>• <strong>Formulario 4 (seguimiento domiciliario EPOC):</strong> pesquisa sistemática de insuficiencia cardíaca derecha, desnutrición, autovalencia, disnea y adherencia a oxigenoterapia/VNI.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Carbonarcosis y O₂ Aislado</strong>Somnolencia, asterixis y pH &lt;7,25–7,35 → VNI/intubación. O₂ aislado contraindicado en ENM/OHS sin soporte ventilatorio.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">SVCS e Hipercalcemia</strong>Edema en esclavina/síncope al agacharse (cabecera alta + oncología urgente); calcio &gt;14 mg/dL con letargia/deshidratación (emergencia médica).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Suspensión de Ejercicio / EMI</strong>Detener si SpO₂ &lt;88%, ↓PAS &gt;10, PA &gt;220/130, angina o arritmia. Evitar EMI en ENM si hipercapnia, CVF &lt;25%, rápida progresión o fatiga.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Costillas y Falla Derecha</strong>Percusión/vibración costal prohibidas en osteoporosis corticoidea, metástasis óseas y radioterapia previa. Cautela con PEEP alta en falla del VD.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia cardiovascular (HTP/cor pulmonale/SVCS), hematológica (poliglobulia), neurológica (encefalopatía/Horner/Lambert-Eaton), musculoesquelética (DME/osteopenia) y metabólica → patrones B, E, F, G y cutáneos A/B APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación en marcha (TM6M), autocuidado y AVD con EESS (bañarse, peinarse) por el ciclo disnea–inactividad–fatiga muscular periférica.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción laboral, escolar y social con ansiedad/depresión y reingresos, facilitada por POA, AVNI y rehabilitación pulmonar comunitaria.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.8 Examen Físico General (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.8", "topicTitle": "Examen físico general en relación al impacto de las enfermedades respiratorias", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Hallazgo General", "sub": "Cian. • JVD • Acrop.", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Pesquisa Dirigida en el Examen Físico General", "bullets": ["Oxigenación y circulación: cianosis central (mucosas y lengua tibias azuladas) vs. periférica (dedos/orejas fríos, lengua rosada); JVD >3–4 cm a 45°, signo de Kussmaul, reflujo hepatoyugular, hepatomegalia y edema con fóvea (1+ a 4+).", "Neurológico y nutricional: somnolencia, cefalea matinal, manos tibias con pulsos saltones, quemosis y asterixis (latencia 20–30 s); caquexia (IMC <25 en EPOC; ≤21 en BODE), atrofia de cuádriceps y retardo pondoestatural infantil.", "Paraneoplásico y compresivo: hipocratismo digital (Schamroth +, ángulo >195°, DPD > IPD), osteoartropatía hipertrófica dolorosa, edema en esclavina (SVCS) y síndrome de Claude Bernard-Horner / Pancoast."]}, {"id": "B", "short": "B. Mecanismo Sist.", "sub": "HPV • CO₂ • TNF-α", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Ejes Fisiopatológicos de las Manifestaciones Extrapulmonares", "bullets": ["Hipoxemia y hematología: Hb reducida capilar >5 g/dL (>3 g/dL en RN) genera cianosis; la hipoxemia crónica estimula eritropoyetina (2–3 d) generando poliglobulia secundaria (Hto ≥55% → hiperviscosidad).", "Hemodinamia pulmonar y CO₂: HPV crónica + remodelación vascular elevan PAP (sistólica >35, media >20 mmHg) causando cor pulmonale (sumado a hipoperfusión renal por hipoxemia/hipercapnia); el CO₂ cruza la BHE provocando acidosis en LCR y vasodilatación cerebral.", "Inflamación y neoplasia: TNF-α + alto WOB + desuso + corticoides inducen proteólisis, atrofia con fibras tipo IIx fatigables (53% fatiga de EEII en EPOC) y osteoporosis; las neoplasias liberan sustancias vasoactivas, PTHrP (hipercalcemia), ACTH o invaden estructuras mediastínicas."]}, {"id": "C", "short": "C. Confirmación", "sub": "GSA • Eco • MRC/CMB", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Exámenes Complementarios y Evaluación Funcional Dirigida", "bullets": ["Cardiopulmonar y gases: GSA (la pulsioximetría falla en COHb, MetHb e ictericia y no mide PaCO₂) + hemograma (poliglobulia/anemia) + ECG (P pulmonar >3 mm en II/III/aVF, eje derecho, BRD) + ecocardiograma Doppler (VRT ≥2,5 m/s; cateterismo derecho confirmatorio con PAPm ≥25 mmHg) + NT-proBNP (>1.100 ng/L alto riesgo en HAP).", "Nutrición y bioquímica: IMC, PCT, CMB = CB − (PCT × 0,314), albúmina (3,5–4,5), prealbúmina (18–28, vida media 2–3 d), fósforo, magnesio (1,4–2,0 mEq/L), calcio iónico (hipercalcemia >14 mg/dL), 25OHvitD y calorimetría (CR >1,0 = sobrealimentación).", "Fuerza y capacidad funcional: escala MRC (0–5/grupo), 1RM, dinamometría, PIM/PEM/SNIP (regla 20/30/40), PCF, mMRC, Borg / EPInfant, TM6M (CMCI 30 m; <165 m alto riesgo en HAP), ISWT, sit-to-stand 1 min, SPPB y CAT."]}, {"id": "D", "short": "D. Intervención", "sub": "LTOT • Fuerza • VNI", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Terapia Sistémica (LTOT/POA, Rehabilitación, Nutrición y VNI)", "bullets": ["LTOT / POA (>15 h/d, ideal 18–24 h/d; única terapia junto al cese tabáquico que prolonga sobrevida en EPOC): indicada si PaO₂ ≤55 mmHg (SpO₂ <88%) o PaO₂ 56–59 mmHg (SaO₂ ≤89%) con edema dependiente, P pulmonar o Hto >56% (LOTT descartó beneficio en hipoxemia leve-moderada aislada).", "Rehabilitación pulmonar (≥8 semanas / 20 sesiones; Evidencia 1A en EPOC mMRC ≥2): aeróbico de EEII (30 min o intervalos) + fuerza al 50–85% 1RM (1–3 × 8–12 rep, 2–3×/sem; Evidencia A) + EESS + EMI con válvula umbral si PIM <60 cmH₂O (20% si ≤30; 30% si >30). Suplementación con AAE ≥12 sem en desnutridos (sin creatina).", "Falla ventilatoria y urgencias: VNI binivel en carbonarcosis/ENM/OHS (jamás O₂ aislado); diuréticos cautelosos en cor pulmonale (evitar toxicidad digitálica); cabecera elevada/oncología urgente en SVCS e hidratación intensiva en hipercalcemia >14 mg/dL."]}, {"id": "E", "short": "E. MINSAL / Alertas", "sub": "Form. 4 • ≤7 d • CI", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Seguimiento Chileno MINSAL y Límites de Seguridad", "bullets": ["Manual Operativo MINSAL (2015): Salas IRA/ERA con TM6M anual, CAT/mMRC y Rehabilitación Pulmonar en APS; POA y AVNIA/AVIA exigen primera visita domiciliaria dentro de 7 días hábiles y mínimo 2 visitas anuales (Formulario 4 pesquisa falla derecha, desnutrición, autovalencia y adherencia).", "Suspensión de ejercicio: SpO₂ <88% pese a O₂, caída de PAS >10 mmHg o crisis hipertensiva (>220/130 o >250/115 mmHg), angina, arritmias nuevas, mareos o disnea intolerable.", "Contraindicaciones específicas: percusión/vibración costal prohibidas en osteoporosis corticoidea, metástasis óseas y radioterapia previa; evitar EMI en ENM con hipercapnia, CVF <25% o progresión rápida; cautela con PEEP alta en falla ventricular derecha."]}], "pillars": [{"id": "cian", "label": "1. Cianosis Central vs. Periférica y Poliglobulia", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Biofísica de la Hemoglobina Reducida, Anemia y Hiperviscosidad", "items": ["Umbral capilar absoluto: la cianosis aparece cuando la Hb reducida media capilar supera >5 g/dL en adultos/niños (>3 g/dL para cianosis central neonatal). Con Hb normal (15,5 g/dL) se alcanza con SaO₂ ≤80%.", "Efecto de la concentración de Hb: en anemia severa (ej. 10 g/dL), una SaO₂ de 80% solo genera ~3,9 g/dL de Hb reducida capilar → hipoxemia grave SIN cianosis. En poliglobulia secundaria (eritropoyetina a los 2–3 días de hipoxemia + ↑2,3-DPG), desaturaciones leves ya superan 5 g/dL produciendo cianosis intensa (blue bloater).", "Central vs. Periférica vs. Mixta: la central compromete piel y mucosas tibias (lengua, cara interna de labios) por hipoxemia/shunt; la periférica muestra dedos/orejas fríos con lengua rosada por vasoconstricción o bajo gasto; la mixta combina ambas (ej. ICC con edema pulmonar y estasis).", "Riesgo de hiperviscosidad: un hematocrito ≥55% empeora la entrega tisular de O₂ y sobrecarga el ventrículo derecho (manejo con LTOT >15–24 h/d; sangría/flebotomía si es sintomática)."]}, {"id": "acrop", "label": "2. Hipocratismo Digital y Osteoartropatía Hipertrófica", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Patogenia Humoral, Signo de Schamroth y Alerta Oncológica", "items": ["Hipocratismo digital (acropaquia): proliferación indolora de tejido conectivo vascularizado en falanges distales por apertura de anastomosis arteriovenosas y paso de sustancias vasoactivas/factores de crecimiento no depurados por el lecho alveolar.", "Criterios semiológicos: base ungueal esponjosa, pérdida del ángulo hiponiquial normal (<180° pasa a >195°), inversión de profundidad falángica (DPD > IPD) y signo de Schamroth positivo (desaparece el espacio romboidal al enfrentar las uñas).", "Regla clínica de oro: NO guarda paralelismo con la hipoxemia. La EPOC aislada NUNCA causa hipocratismo incluso con hipoxemia grave; si aparece en un EPOC, buscar cáncer bronquial, bronquiectasias, fibrosis pulmonar idiopática, FQ o hepatopatía.", "Osteoartropatía hipertrófica pulmonar: cuadro doloroso con periostitis y artralgias en tobillos, muñecas y articulaciones condrocostales (simula artritis reumatoidea). En el 90% de los casos se asocia a neoplasias endotorácicas (adenocarcinoma bronquial, mesotelioma)."]}, {"id": "cor", "label": "3. Cor Pulmonale, Falla Ventricular Derecha y LTOT", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Sobrecarga del Ventrículo Derecho, Trampas en Enfisema y Criterios POA", "items": ["Fisiopatología: HPV crónica + destrucción/remodelación vascular → HTP (PAP sistólica >35, media >20 mmHg; cateterismo derecho confirmatorio PAPm ≥25 mmHg) → hipertrofia y dilatación del VD + hipoperfusión renal hipoxémica con retención hidrosalina.", "Semiología y estudios: JVD >3–4 cm sobre ángulo esternal a 45° (signo de Kussmaul si sube al inspirar), latido paraesternal bajo, P₂ reforzado, soplo tricuspídeo, reflujo hepatoyugular, hepatomegalia y edema blando con fóvea (1+ a 4+; si falta en cor pulmonale descartar deshidratación). ECG: P pulmonar (>3 mm), eje derecho, BRD. Eco: VRT ≥2,5 m/s; NT-proBNP >1.100 ng/L alto riesgo en HAP.", "Trampa del enfisema avanzado: el pulmón hiperinsuflado amortigua los ruidos cardíacos, las grandes oscilaciones pleurales enmascaran la JVD y el diafragma aplanado empuja el hígado simulando una falsa hepatomegalia.", "Pronóstico y LTOT: el edema periférico en EPOC (blue bloater) se asocia a PaO₂ <55 mmHg y sobrevida a 5 años <50%. LTOT (>15–24 h/d) indicada si PaO₂ ≤55 mmHg o 56–59 mmHg (SaO₂ ≤89%) con edema dependiente, P pulmonar o Hto >56%."]}, {"id": "neuro", "label": "4. Encefalopatía Hipercápnica y Síndromes Paraneoplásicos", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Carbonarcosis, Asterixis, Vena Cava Superior, Horner e Hipercalcemia", "items": ["Encefalopatía hipóxica vs. hipercápnica: hipoxia aguda genera inquietud, confusión, delirio, taquicardia y taquipnea; la hipercapnia cruza la BHE provocando acidosis del LCR, vasodilatación cerebral (↑PIC), cefalea matinal, quemosis conjuntival, manos tibias con pulsos saltones, diaforesis, somnolencia/carbonarcosis y asterixis (flapping tras 20–30 s de dorsiflexión; compartida con encefalopatía hepática y uremia).", "Síndrome de Vena Cava Superior (SVCS): compresión tumoral mediastínica → ingurgitación yugular SIN pulso, circulación venosa colateral torácica anterior, cianosis facial y edema en esclavina (cara, cuello, tórax alto y brazos, respetando EEII) + síncope al agacharse → cabecera elevada y urgencia oncológica.", "Síndrome de Pancoast y Claude Bernard-Horner: tumor del vértice pulmonar que invade plexo braquial (dolor en hombro y borde cubital del brazo + paresia) y cadena simpática cervical (ptosis, miosis, anhidrosis y enoftalmo ipsilateral).", "Síndromes paraneoplásicos: hipercalcemia maligna aguda (>14 mg/dL por PTHrP en carcinoma escamoso → confusión, letargia y deshidratación con GSA normal), SIADH (hiponatremia), Cushing (ACTH) y Lambert-Eaton (debilidad proximal que mejora con estímulos repetitivos; 80% carcinoma células pequeñas)."]}, {"id": "dme", "label": "5. Caquexia, DME, Nutrición y Rehabilitación Sistémica", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Atrofia Muscular, Hipofosfatemia y Prescripción de Fuerza (Evidencia A)", "items": ["DME y caquexia en EPOC: alto WOB (>2× normal), TNF-α, hipoxia mitocondrial, desuso y corticoides provocan pérdida de masa magra (IMC <25 ↑ mortalidad; ≤21 en BODE), atrofia cuadricipital con fibras IIx fatigables (53% detiene ejercicio por fatiga de piernas) y osteoporosis. La desnutrición reduce PIM en 35% y PEM en 59%.", "Pediatría y laboratorio nutricional: retardo pondoestatural en 30–67% de DBP al alta e insuficiencia pancreática en 85–90% de FQ (meta P/T ≥p50 con 150–200% calorías + enzimas). Vigilar prealbúmina (vida media 2–3 d), albúmina, magnesio y especialmente HIPOFOSFATEMIA (reduce 2,3-DPG y ATP diafragmático, frustrando el destete).", "Rehabilitación sistémica (≥8 sem / 20 sesiones; Evidencia 1A en EPOC mMRC ≥2): combinar aeróbico de EEII (30 min o intervalos) + entrenamiento de FUERZA al 50–85% de 1RM (1–3 × 8–12 rep, 2–3×/sem; menor carga ventilatoria y muy bien tolerado en atrofia severa) + EESS + AAE (≥12 sem en desnutridos; sin creatina).", "EMI y UCI: EMI con válvula umbral si PIM <60 cmH₂O (20% si ≤30; 30% si >30; evitar en ENM si hipercapnia, CVF <25% o progresión rápida). En UCI (50–70% con debilidad adquirida en SRIS): movilización precoz + EME en postrados."]}], "traps": [{"myth": "«Un paciente con EPOC avanzada e hipoxemia severa presenta hipocratismo digital marcado; es esperable por su EPOC»", "truth": "Falso (Egan's / Cruz Mena). La EPOC aislada NUNCA causa acropaquia incluso con hipoxemia severa; su hallazgo obliga a descartar cáncer bronquial, bronquiectasias, fibrosis intersticial o hepatopatía."}, {"myth": "«La ausencia de cianosis en un paciente con disnea aguda garantiza una oxigenación arterial adecuada»", "truth": "Falso. En anemia severa (<5 g/dL de Hb reducida capilar) o intoxicación por monóxido de carbono/cianuro (donde el oxímetro puede marcar 100% falsamente), existe hipoxia grave sin cianosis."}, {"myth": "«Un paciente con cor pulmonale sin edema en los tobillos está hemodinámicamente compensado y bien hidratado»", "truth": "Falso (Hough Cap. 2). La ausencia de edema maleolar en un paciente con cor pulmonale obliga a evaluar deshidratación (turgencia sobre esternón), pues la hipovolemia enmascara el edema y baja la JVP."}, {"myth": "«En el enfisema avanzado, un hígado palpable bajo el reborde costal siempre significa hepatomegalia congestiva»", "truth": "Falso (Cruz Mena Cap. 36). El diafragma aplanado por hiperinsuflación empuja el hígado hacia abajo simulando hepatomegalia, y las grandes oscilaciones pleurales enmascaran la ingurgitación yugular."}, {"myth": "«La asterixis y la somnolencia en un paciente respiratorio confirman por sí solas una carbonarcosis»", "truth": "Parcialmente falso. La asterixis ocurre también en encefalopatía hepática, uremia y postanestesia; además, en un fumador con masa pulmonar y GSA normal, la confusión puede deberse a hipercalcemia paraneoplásica (>14 mg/dL) o SIADH."}, {"myth": "«El entrenamiento de fuerza muscular en EPOC con atrofia severa debe evitarse porque dispara la disnea»", "truth": "Falso (Vargas et al. / SEPAR). Entrenar pequeños grupos musculares contra resistencia (50–85% 1RM) impone menor carga ventilatoria que el aeróbico global, siendo bien tolerado y de Evidencia A en atrofia severa."}], "discrepancies": [{"title": "1. Umbral de hemoglobina reducida capilar para cianosis en neonatos vs. adultos", "detail": "Cruz Mena, Egan's y Bertrand (Cap. 4) fijan >5 g/dL (5–6 g/dL) para adultos/niños mayores vs. Bertrand & Sánchez (Cap. 36 neonatología) que precisan >3 g/dL para cianosis central neonatal.", "rule": "Jerarquía por edad: aplicar >3 g/dL en recién nacidos y >5 g/dL en lactantes mayores, niños y adultos."}, {"title": "2. Mecanismo predominante del edema periférico en la EPOC avanzada", "detail": "Egan's y Cruz Mena lo atribuyen directamente a falla ventricular derecha y congestión venosa retrograda vs. Hough (Cap. 3) que enfatiza la hipoperfusión renal por hipoxemia (PaO₂ <55) e hipercapnia con retención de Na⁺/agua.", "rule": "Síntesis integradora: ambos mecanismos operan simultáneamente (sobrecarga del VD + activación neurohumoral renal hipoxémica)."}, {"title": "3. Rol de la hipoxemia frente a factores humorales en el hipocratismo digital", "detail": "Levitzky vincula la acropaquia con hipoxemia crónica y factores de crecimiento vs. Cruz Mena y Egan's que demuestran falta de paralelismo con la hipoxemia (cáncer normoxémico sí la tiene; EPOC hipoxémica no).", "rule": "Jerarquía fisiopatológica: la hipoxemia aislada NO es causa necesaria ni suficiente; responde a anastomosis AV y factores humorales no depurados por el pulmón."}, {"title": "4. Punto de corte de JVP / JVD patológica a 45°", "detail": "Egan's (Cap. 16) establece >4 cm sobre el ángulo esternal vs. Hough (Cap. 2) que establece >3–4 cm sobre el ángulo esternal.", "rule": "Referencia clínica: >3–4 cm sobre el ángulo esternal al final de la espiración a 45° traduce hipertensión auricular derecha."}], "cases": [{"q": "Varón de 63 años (40 paq-año) con EPOC GOLD III (VEF₁ 38%) consulta por dolor simétrico en tobillos y muñecas de 3 meses tratado sin éxito como artritis. Examen físico general: dedos en palillo de tambor con signo de Schamroth positivo y SpO₂ 93% ambiental. ¿Son atribuibles a su EPOC? ¿Qué síndrome presenta y qué obliga a descartar?", "hint": "Recuerda la regla de oro entre EPOC aislada y acropaquia + asociación neoplásica de la osteoartropatía.", "a": "NO son atribuibles a la EPOC (la EPOC aislada nunca causa hipocratismo digital incluso con hipoxemia grave). Presenta osteoartropatía hipertrófica pulmonar con acropaquia reciente, síndrome paraneoplásico asociado en el 90% de los casos a neoplasias endotorácicas (cáncer bronquial o mesotelioma), obligando a estudio imagenológico (Rx y TAC de tórax) inmediato."}, {"q": "Mujer de 67 años con EPOC estable (6 sem post-exacerbación), PaO₂ reposo 58 mmHg (SaO₂ 89%), Hto 58%, JVD 5 cm a 45°, edema maleolar 2+, P pulmonar 3,5 mm en derivación II, IMC 20 kg/m² y mMRC 3. ¿Cumple criterio de LTOT/POA pese a tener PaO₂ >55 mmHg? ¿Qué otras 2 intervenciones integrales requiere?", "hint": "Revisa los 3 criterios adicionales para PaO₂ 56–59 mmHg, el corte de mMRC para rehabilitación y el soporte en IMC ≤21.", "a": "SÍ cumple criterios formales de LTOT/POA (>15–24 h/d): con PaO₂ 56–59 mmHg (SaO₂ ≤89%) reúne los 3 criterios adicionales (cor pulmonale/edema, P pulmonar >3 mm y policitemia Hto >56%). Además requiere: (1) Rehabilitación pulmonar (mMRC ≥2, ≥8 sem: aeróbico + fuerza de EEII al 50–85% 1RM con O₂ manteniendo SpO₂ >90%); y (2) Soporte nutricional calórico-proteico con AAE por ≥12 semanas (IMC ≤21 kg/m²)."}, {"q": "Hombre de 58 años, exfumador, consulta por cefalea intensa, disnea progresiva y sensación de desmayo al agacharse. Examen físico: edema marcado en cara, cuello y tercio superior del tórax (en esclavina), cianosis facial y circulación venosa colateral torácica anterior, sin edema en EEII. ¿Qué síndrome presenta, causa más frecuente y precaución postural?", "hint": "Diferencia el edema superior en esclavina sin pulso yugular del cor pulmonale.", "a": "Síndrome de obstrucción de vena cava superior (SVCS), causado casi siempre por compresión o infiltración de neoplasia mediastínica o cáncer pulmonar. Precaución postural: mantener cabecera elevada evitando decúbito supino o inclinación cefálica hacia abajo (agravan edema cerebral, estridor y síncope) y derivar de urgencia para manejo oncológico/radioterapia."}, {"q": "Varón de 56 años, gran fumador, ingresa por 4 días de confusión progresiva, debilidad y deshidratación severa. Sin asterixis ni cianosis; GSA ambiental normal (pH 7,42, PaCO₂ 37, PaO₂ 84). Rx: masa cavitada en LSD; calcio sérico 17 mg/dL. ¿Es encefalopatía hipercápnica? ¿Cuál es el mecanismo y qué medidas inmediatas requiere?", "hint": "Cruza GSA normal + masa pulmonar + calcemia crítica (>14 mg/dL).", "a": "NO es encefalopatía hipercápnica (PaCO₂ 37 mmHg normal). Es una hipercalcemia maligna aguda (>14 mg/dL) como síndrome paraneoplásico de cáncer pulmonar (más frecuente en carcinoma escamoso) mediado por secreción tumoral de PTHrP o metástasis óseas. Es emergencia médica: hidratación IV intensiva, diuresis, hipocalcemiantes y manejo oncológico."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con EPOC grave tiene Hb 19,5 g/dL (Hto 58%) y otro paciente con neumonía grave tiene Hb 8,0 g/dL. Respecto a la cianosis clínica al examen físico general, señale lo CORRECTO:", "options": ["Aparece exclusivamente cuando SpO₂ <90%, sin importar la hemoglobina.", "El paciente poliglobúlico manifestará cianosis intensa con desaturaciones leves, mientras que el paciente anémico puede estar gravemente hipoxémico sin alcanzar el umbral capilar de >5 g/dL de Hb reducida.", "La cianosis periférica compromete siempre la lengua y la mucosa yugal.", "La intoxicación por monóxido de carbono produce cianosis central precoz."], "correct": 1, "exp": "La cianosis exige >5 g/dL absolutos de Hb reducida capilar (>3 g/dL en RN): la poliglobulia la exagera, la anemia severa la enmascara y el CO no la produce."}, {"q": "En la evaluación de un varón de 61 años con EPOC GOLD III detectas hipocratismo digital bilateral de 4 meses y dolor en tobillos y muñecas. ¿Cuál es la conducta clínica más apropiada?", "options": ["Tranquilizar al paciente explicando que es parte normal de la EPOC con hipoxemia.", "Sospechar osteoartropatía hipertrófica paraneoplásica y solicitar estudio dirigido para descartar cáncer bronquial (o bronquiectasias/fibrosis intersticial).", "Iniciar entrenamiento de fuerza de muñecas y tobillos al 85% de 1RM.", "Indicar vendaje compresivo en extremidades superiores."], "correct": 1, "exp": "La EPOC aislada nunca causa acropaquia; además, el 90% de las osteoartropatías hipertróficas se asocian a neoplasias endotorácicas."}, {"q": "Al evaluar la JVP en un paciente con sospecha de cor pulmonale a 45°, ¿qué hallazgo confirma hipertensión auricular derecha y qué situación puede enmascarar el edema maleolar esperado?", "options": ["Columna venosa >1 cm sobre el ángulo esternal; la hiperhidratación oculta el edema.", "Columna venosa >3–4 cm sobre el ángulo esternal al final de la espiración; la deshidratación puede hacer desaparecer el edema periférico en un paciente con cor pulmonale.", "Pulso carotídeo visible; la anemia oculta el edema.", "Columna venosa colapsada en decúbito supino; la HTA oculta el edema."], "correct": 1, "exp": "JVD >3–4 cm sobre el ángulo esternal a 45° indica hipertensión auricular derecha; si un paciente con cor pulmonale no tiene edema, debe descartarse deshidratación."}, {"q": "Un paciente con EPOC exacerbada recibe O₂ a FiO₂ 0,50 y a las 2 h evoluciona con somnolencia, cefalea, manos tibias y caída brusca e irregular de las muñecas tras 25 s en dorsiflexión activa. ¿Cuál es el signo y su mecanismo?", "options": ["Signo de Trousseau por hipocalcemia aguda.", "Asterixis (flapping) por encefalopatía hipercápnica secundaria a depresión extensora, acidosis del LCR y vasodilatación cerebral por retención de CO₂.", "Signo de Kussmaul por taponamiento pericárdico.", "Síndrome de Lambert-Eaton por carcinoma de células pequeñas."], "correct": 1, "exp": "La asterixis (latencia 20–30 s en dorsiflexión), junto a manos tibias y somnolencia, es el signo motor característico de la encefalopatía hipercápnica."}, {"q": "Según los criterios clásicos de LTOT (Oxigenoterapia a Largo Plazo), ¿qué paciente con EPOC estable tiene indicación formal de oxigenoterapia continua domiciliaria (>15–24 h/día)?", "options": ["PaO₂ de reposo 64 mmHg y SpO₂ 92% con desaturación leve al caminar.", "PaO₂ de reposo 57 mmHg (SaO₂ 89%) acompañado de edema maleolar por cor pulmonale, onda P pulmonar en ECG o hematocrito >56%.", "PaO₂ de 68 mmHg con disnea subjetiva ocasional en reposo.", "ENM con hipercapnia severa sin soporte ventilatorio."], "correct": 1, "exp": "LTOT está indicada con PaO₂ ≤55 mmHg o 56–59 mmHg (SaO₂ ≤89%) asociado a cor pulmonale/edema, P pulmonar o policitemia (Hto >56%); LOTT descartó beneficio en hipoxemia moderada aislada."}, {"q": "Para revertir parcialmente la DME (Disfunción Muscular Esquelética) y fatiga de EEII en EPOC, ¿qué intervención cuenta con Evidencia A (recomendación fuerte)?", "options": ["Reposo absoluto en cama y creatina oral sin ejercicio.", "Entrenamiento muscular aeróbico combinado con entrenamiento de fuerza de EEII al 50–85% de 1RM durante al menos 8 semanas (≥20 sesiones).", "Únicamente ejercicios respiratorios diafragmáticos en decúbito supino.", "Corticoides sistémicos crónicos para ganar peso."], "correct": 1, "exp": "La combinación de entrenamiento aeróbico y fuerza de EEII (50–85% 1RM) mejora fuerza, masa muscular, densidad ósea y disnea con Evidencia A; la creatina no está recomendada."}, {"q": "¿Qué manifestación caracteriza al síndrome de Pancoast por tumor del vértice pulmonar?", "options": ["Edema en esclavina, ingurgitación yugular sin pulso y circulación colateral anterior.", "Dolor en el hombro irradiado al borde cubital del brazo, debilidad muscular de la mano y síndrome de Claude Bernard-Horner ipsilateral (ptosis, miosis y anhidrosis).", "Hiponatremia asintomática por SIADH.", "Debilidad proximal que mejora con estímulos repetitivos."], "correct": 1, "exp": "El tumor apical de Pancoast invade el plexo braquial (dolor cubital/paresia) y el simpático cervical (Claude Bernard-Horner ipsilateral)."}, {"q": "Según el Manual Operativo MINSAL (2015), ¿cuál es el plazo máximo para la primera visita domiciliaria en APS tras el ingreso al POA y cuántas visitas anuales de seguimiento contempla?", "options": ["Dentro de 30 días; 1 visita cada 2 años.", "Dentro de los primeros 7 días hábiles desde la recepción; al menos 2 visitas domiciliarias anuales (evaluando en Formulario 4 adherencia, falla derecha, desnutrición, mMRC y CAT).", "Dentro de 24 horas; visitas semanales indefinidas.", "Solo se visita si el paciente consulta en urgencias."], "correct": 1, "exp": "La norma MINSAL fija primera visita en ≤7 días hábiles y un mínimo de 2 visitas domiciliarias anuales con aplicación del Formulario 4."}, {"q": "En un paciente hospitalizado con EPOC y desnutrición severa, ¿qué alteración bioquímica causa directamente debilidad de músculos respiratorios y fracaso del destete de VM?", "options": ["Hipercalcemia leve asintomática.", "Hipofosfatemia (agravada por realimentación, cargas de glucosa, alcalosis respiratoria y β₂-agonistas), que reduce el 2,3-DPG y los depósitos de ATP.", "Elevación aislada de proteína transportadora de retinol.", "Cociente respiratorio de 0,70."], "correct": 1, "exp": "La hipofosfatemia desploma el 2,3-DPG eritrocitario y el ATP en diafragma y cuádriceps, comprometiendo la fuerza contráctil y el destete."}, {"q": "Un paciente con EPOC y uso prolongado de corticoides orales presenta osteoporosis severa documentada. Según Hough, ¿qué técnicas kinésicas están contraindicadas sobre la parrilla costal?", "options": ["Bicicleta estática y respiración con labios fruncidos.", "Percusión y vibraciones torácicas manuales o mecánicas sobre las costillas (igual que en metástasis óseas y radioterapia torácica previa).", "Entrenamiento muscular inspiratorio suave con válvula umbral.", "Educación en conservación de energía en AVD."], "correct": 1, "exp": "La osteoporosis por corticoides crónicos, las metástasis óseas y la radioterapia previa contraindican percusión y vibraciones sobre las costillas por riesgo de fractura."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'cian';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (MONITOR SISTÉMICO DE CIANOSIS, JVD Y CARBONARCOSIS)
+function setSysPreset(phen, fio2, vni, hb) {
+  document.getElementById('sysPhen').value = phen;
+  document.getElementById('sFio2').value = fio2;
+  document.getElementById('sVni').checked = vni;
+  document.getElementById('sHb').value = Math.round(hb * 10);
+  updateSysSim();
+}
+function updateSysSim() {
+  const phen = document.getElementById('sysPhen').value;
+  const hb = Number(document.getElementById('sHb').value) / 10;
+  const fio2 = Number(document.getElementById('sFio2').value);
+  const vni = document.getElementById('sVni').checked;
+  document.getElementById('sHbTxt').textContent = hb.toFixed(1).replace('.', ',') + ' g/dL';
+  document.getElementById('sFio2Txt').textContent = fio2 + '%';
+
+  const hto = Math.round(hb * 3);
+  let sao2 = phen === 'blue' ? Math.min(97, 76 + (fio2 - 21) * 0.52) : (phen === 'pink' ? Math.min(98, 79 + (fio2 - 21) * 0.65) : Math.min(98, 82 + (fio2 - 21) * 0.55));
+  if (vni) sao2 = Math.min(95, sao2 + 5);
+  sao2 = Math.round(sao2);
+
+  // Cálculo de Hb reducida capilar media (con diferencia arteriovenosa fisiológica ~25% de saturación)
+  const hbArtRed = hb * (1 - sao2 / 100);
+  const svo2 = Math.max(40, sao2 - 25);
+  const hbVenRed = hb * (1 - svo2 / 100);
+  const hbCapRed = (hbArtRed + hbVenRed) / 2;
+  const cyanosis = hbCapRed > 5.0;
+
+  let paco2 = phen === 'pink' ? 42 : (phen === 'blue' ? 58 : 54);
+  if (!vni && fio2 > 32 && phen !== 'pink') paco2 += Math.round((fio2 - 32) * 0.72);
+  if (vni) paco2 = Math.max(42, paco2 - 12);
+
+  const asterixis = paco2 >= 68;
+  const jvd = phen === 'blue' || phen === 'ohs' ? (vni ? '3,5 cm' : '5,5 cm ⚠') : '2,0 cm';
+  const papm = phen === 'blue' || phen === 'ohs' ? (sao2 < 88 ? 36 : 26) : 18;
+
+  document.getElementById('sysMetrics').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Hb Red. Capilar (&gt;5)</div><div class="text-sm font-black font-mono ${cyanosis ? 'text-indigo-600' : 'text-emerald-600'}">${hbCapRed.toFixed(1).replace('.', ',')} g/dL</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">SaO₂ / PaCO₂</div><div class="text-sm font-black font-mono ${paco2 >= 65 ? 'text-rose-600' : 'text-sky-600'}">${sao2}% / ${paco2}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Hto / PAPm</div><div class="text-sm font-black font-mono ${hto >= 55 ? 'text-rose-600' : 'text-slate-700 dark:text-slate-300'}">${hto}% / ${papm}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">JVD (45°) / Neuro</div><div class="text-xs font-extrabold mt-0.5">${jvd} • ${asterixis ? '🚨 Asterixis' : 'Vigil'}</div></div>
+  `;
+
+  const lipCol = cyanosis ? '#4f46e5' : '#fb7185';
+  const jvdH = (phen === 'blue' || phen === 'ohs') && !vni ? 46 : 18;
+  document.getElementById('sysSvg').innerHTML = `
+    <text x="220" y="16" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">Panel Visual del Examen Físico General</text>
+    <!-- Mucosa / Lengua (Cianosis Central) -->
+    <rect x="20" y="30" width="122" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <ellipse cx="81" cy="78" rx="34" ry="22" fill="${lipCol}" fill-opacity="0.75" stroke="${lipCol}" stroke-width="2.5"/>
+    <text x="81" y="82" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">${cyanosis ? 'CIANOSIS' : 'Rosada'}</text>
+    <text x="81" y="120" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">Lengua / Mucosa</text>
+    <text x="81" y="135" text-anchor="middle" font-size="8.5" font-weight="700" fill="${cyanosis ? '#4f46e5' : '#64748b'}">${hbCapRed.toFixed(1).replace('.', ',')} g/dL Hb red.</text>
+
+    <!-- Yugular a 45° + Edema -->
+    <rect x="158" y="30" width="122" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="206" y="46" width="26" height="58" rx="6" fill="#e2e8f0"/>
+    <rect x="206" y="${104 - jvdH}" width="26" height="${jvdH}" rx="4" fill="${jvdH > 30 ? '#e11d48' : '#0284c7'}"/>
+    <text x="219" y="120" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">JVD (45°): ${jvd}</text>
+    <text x="219" y="135" text-anchor="middle" font-size="8.5" font-weight="700" fill="${jvdH > 30 ? '#e11d48' : '#059669'}">${phen === 'blue' || phen === 'ohs' ? 'Edema fóvea / VD' : 'Sin congestión VD'}</text>
+
+    <!-- Encefalopatía / Manos -->
+    <rect x="296" y="30" width="124" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="358" cy="75" r="24" fill="${asterixis ? '#fecdd3' : '#dcfce7'}" stroke="${asterixis ? '#e11d48' : '#059669'}" stroke-width="2.5"/>
+    <text x="358" y="79" text-anchor="middle" font-size="9.5" font-weight="900" fill="${asterixis ? '#9f1239' : '#065f46'}">${asterixis ? 'FLAPPING' : 'Vigil'}</text>
+    <text x="358" y="120" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">Neuro / Manos</text>
+    <text x="358" y="135" text-anchor="middle" font-size="8.5" font-weight="700" fill="${asterixis ? '#e11d48' : '#64748b'}">${asterixis ? 'Carbonarcosis + Tibias' : 'Sin asterixis'}</text>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (sao2 < 85 && !cyanosis) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ HIPOXEMIA ENMASCARADA POR ANEMIA (Hb ${hb.toFixed(1).replace('.', ',')} g/dL, SaO₂ ${sao2}%):</strong> la Hb reducida capilar (${hbCapRed.toFixed(1).replace('.', ',')} g/dL) NO supera 5 g/dL, por lo que el paciente está gravemente hipóxico <strong>sin cianosis clínica</strong>.`);
+  }
+  if (hto >= 55) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push(`<strong>⚠ POLIGLOBULIA / HIPERVISCOSIDAD (Hto ${hto}% ≥55%):</strong> genera cianosis intensa incluso con desaturación leve, sobrecarga el VD y agrava la HTP.`);
+  }
+  if (!vni && fio2 > 32 && (phen === 'blue' || phen === 'enm' || phen === 'ohs')) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚨 ALERTA CARBONARCOSIS (PaCO₂ ${paco2} mmHg):</strong> FiO₂ ${fio2}% sin VNI en ${phen.toUpperCase()} suprime HPV/impulso hipóxico precipitando somnolencia, manos tibias y <strong>asterixis</strong> → iniciar VNI binivel.`);
+  }
+  if (!msgs.length) msgs.push('<strong>✓ Estado sistémico controlado:</strong> oxigenación y ventilación equilibradas sin carbonarcosis ni hiperviscosidad crítica.');
+  const fb = document.getElementById('sysFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (PRESCRIPTOR LTOT, REHABILITACIÓN, EMI Y SEGURIDAD)
+function setRxPreset(pao2, hto, cor, imc, mrc, pim, osteo, enmHiper) {
+  document.getElementById('rxPao2').value = pao2;
+  document.getElementById('rxHto').value = hto;
+  document.getElementById('rxCor').checked = cor;
+  document.getElementById('rxImc').value = imc;
+  document.getElementById('rxMrc').value = mrc;
+  document.getElementById('rxPim').value = pim;
+  document.getElementById('rxOsteo').checked = osteo;
+  document.getElementById('rxEnmHiper').checked = enmHiper;
+  updateRxSim();
+}
+function updateRxSim() {
+  const pao2 = Number(document.getElementById('rxPao2').value);
+  const hto = Number(document.getElementById('rxHto').value);
+  const cor = document.getElementById('rxCor').checked;
+  const imc = Number(document.getElementById('rxImc').value);
+  const mrc = Number(document.getElementById('rxMrc').value);
+  const pim = Number(document.getElementById('rxPim').value);
+  const osteo = document.getElementById('rxOsteo').checked;
+  const enmHiper = document.getElementById('rxEnmHiper').checked;
+
+  document.getElementById('rxPao2Txt').textContent = pao2;
+  document.getElementById('rxHtoTxt').textContent = hto + '%';
+  document.getElementById('rxImcTxt').textContent = imc;
+  document.getElementById('rxMrcTxt').textContent = mrc;
+  document.getElementById('rxPimTxt').textContent = pim;
+
+  const ltot = pao2 <= 55 || (pao2 <= 59 && (cor || hto > 56));
+  const ltotTxt = ltot
+    ? `✓ <strong>LTOT / POA INDICADA (&gt;15–24 h/día):</strong> ${pao2 <= 55 ? 'PaO₂ ≤55 mmHg' : 'PaO₂ 56–59 mmHg + cor pulmonale/P pulmonar o Hto >56%'}. Visita domiciliaria APS ≤7 días hábiles + ≥2 visitas/año (Form. 4).`
+    : '○ Sin indicación formal de LTOT (ensayo LOTT descartó beneficio en hipoxemia leve-moderada aislada).';
+
+  const rehabTxt = mrc >= 2
+    ? '✓ <strong>Rehabilitación Pulmonar Indicada (Evidencia 1A, ≥8 sem / 20 sesiones):</strong> aeróbico EEII (30 min o intervalos) + <strong>fuerza 50–85% 1RM</strong> (1–3 × 8–12 rep, 2–3×/sem) + EESS.'
+    : '○ Mantener actividad física regular y control anual (TM6M/CAT/mMRC) en Sala ERA.';
+
+  let emiTxt = '';
+  if (enmHiper) emiTxt = '🚫 <strong>EMI BLOQUEADO:</strong> evitar entrenamiento muscular inspiratorio en ENM con hipercapnia, CVF &lt;25% o rápida progresión.';
+  else if (pim < 60) emiTxt = `✓ <strong>EMI con válvula umbral indicado (PIM ${pim} &lt;60 cmH₂O):</strong> carga inicial ${pim <= 30 ? '20%' : '30%'} de PIM.`;
+  else emiTxt = '○ Sin debilidad inspiratoria crítica (PIM ≥60 cmH₂O).';
+
+  const nutTxt = imc < 25
+    ? `✓ <strong>Soporte Nutricional (${imc <= 21 ? 'IMC ≤21 = +1 pt BODE' : 'IMC <25 ↑ mortalidad en EPOC'}):</strong> suplemento calórico-proteico con <strong>AAE ≥12 sem</strong> (sin creatina) y vigilar fósforo/prealbúmina.`
+    : '○ Estado ponderal conservado (recordar que el edema puede enmascarar pérdida de masa magra → medir CMB).';
+
+  document.getElementById('rxOut').innerHTML = `
+    <div class="p-3.5 rounded-2xl border-2 text-xs sm:text-sm ${ltot ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${ltotTxt}</div>
+    <div class="p-3.5 rounded-2xl border-2 text-xs sm:text-sm bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 space-y-1.5">
+      <div>${rehabTxt}</div>
+      <div>${emiTxt}</div>
+      <div>${nutTxt}</div>
+    </div>
+    ${osteo ? '<div class="p-3.5 rounded-2xl border-2 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-800 dark:text-rose-200">🚫 BLOQUEO COSTAL (Osteoporosis corticoidea / Metástasis óseas): CONTRAINDICADAS percusión y vibraciones sobre la parrilla costal por riesgo de fractura (Hough).</div>' : ''}
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.8 Examen Físico General</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateSysSim();
+updateRxSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

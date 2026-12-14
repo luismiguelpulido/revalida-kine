@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.10 Exámenes de Laboratorio en Enfermedades Respiratorias — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.10</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Cruz Mena • Patiño • Bertrand • Cristancho • West • Egan's 13ª • Hough • MINSAL TBC)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Exámenes de laboratorio utilizados en enfermedades respiratorias</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Integración clínica y preanalítica de la gasometría arterial (GSA), hemograma y biomarcadores (PCR, procalcitonina, Dímero D, BNP, IgE), microbiología de esputo y tuberculosis (Gram, cultivo de Koch, Xpert MTB/RIF), análisis del líquido pleural (criterios de Light, empiema, ADA, quilotórax) y test del sudor (FQ).
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">GSA (Nivel del Mar vs. Stgo.)</div>
+          <div class="text-lg font-black mt-0.5">7,35–7,45 • 35–45 • 22–26</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">PaO₂ mar: 85–100 • Santiago (PB 715): 88 (10 a) → 64 (90 a)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Calidad Esputo (Gram 100×)</div>
+          <div class="text-lg font-black mt-0.5">&lt;10 Epitel. y &gt;25 PMN</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Procesar &lt;2 h • TBC: 2 baciloscopias (&gt;2 sem) + Xpert 98%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Dímero D (ELISA) y BNP</div>
+          <div class="text-lg font-black mt-0.5">&lt;500 ng/mL • ≥50 a: Edad×10</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Descarta TEP en riesgo bajo/interm. • BNP &lt;100 = SDRA</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Criterios de Light (Exudado)</div>
+          <div class="text-lg font-black mt-0.5">Prot &gt;0,5 • LDH &gt;0,6 / 2/3</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Basta 1 criterio • Colesterol &gt;45 mg/dL • ADA &gt;40–80 = TBC</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Empiema y Seguridad Plaquetas</div>
+          <div class="text-lg font-black mt-0.5">pH &lt;7,20 • Glu &lt;40 • LDH &gt;1k</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Lactato &gt;5 → Tubo urgente • Plaq &lt;50k CI KTR / &lt;20k mov.</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Test del Sudor (FQ) e IgE</div>
+          <div class="text-lg font-black mt-0.5">Sudor ≥60 mmol/L (×2)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Gibson-Cooke ≥75 mg • ABPA: IgE &gt;500 (FQ) / &gt;1.000 (asma)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🧪 Laboratorio, Flujo y Fórmulas</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Intérprete GSA/Preanalítico • Clasificador Pleural/Plaquetas)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadro Pleural</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Toma de Muestra, Conductas, MINSAL/TBC, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: LABORATORIO, FLUJO Y FÓRMULAS ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Diagnóstica y de Seguridad en Laboratorio Respiratorio (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la selección del examen hasta los límites de seguridad kinésica</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos del Laboratorio Clínico Respiratorio</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (GSA • Hemograma/Dímero D/IgE • Microbiología/TBC • Líquido Pleural • Sudor/Seguridad)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE FÓRMULAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Fórmulas y Rangos de Referencia del Laboratorio Respiratorio</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">GSA, Henderson y CaO₂</div>
+            <div class="font-mono">[H⁺] nEq/L = (24 × PaCO₂) / HCO₃⁻</div>
+            <div class="font-mono">PAO₂ = (PB − 47) × FiO₂ − PaCO₂ / 0,8</div>
+            <div class="font-mono">CaO₂ = (Hb×1,34×SaO₂) + (0,003×PaO₂)</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Compensación, AG y Winter</div>
+            <div class="font-mono">AG = Na⁺ − (Cl⁻ + HCO₃⁻) (10–12)</div>
+            <div class="font-mono">Winter: PaCO₂ = (1,5 × HCO₃⁻) + 8 ± 2</div>
+            <div>• Ac. resp.: +1 (ag) / +3,5–4 (cr) por +10 PaCO₂.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Hemograma y Bioquímica Crítica</div>
+            <div>• Lactato: &lt;2 normal • &gt;3,9 crítico • PCR &lt;3 mg/L.</div>
+            <div>• TP 11–13 s • TTPA 25–35 s • Troponina I &lt;0,04.</div>
+            <div>• Leucocitos 4–11k • Plaquetas 150–450k/mm³.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: INTÉRPRETE CLÍNICO-GASOMÉTRICO Y PREANALÍTICO -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Intérprete de GSA (Altitud Santiago vs. Mar) y Errores Preanalíticos</span>
+            <h2 class="text-lg font-extrabold">Efecto Real de Burbujas, Demora sin Hielo, Heparina y Mezcla Venosa sobre PAO₂, DA-aO₂ y CaO₂</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setLabGsaPreset(7.40,40,24,84,21,15,30,'stgo','none')" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal Stgo.</button>
+            <button onclick="setLabGsaPreset(7.28,64,29,56,28,16,66,'stgo','none')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 1 (EPOC VNI)</button>
+            <button onclick="setLabGsaPreset(7.40,40,24,85,21,15,40,'mar','bubble')" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Error Burbuja</button>
+            <button onclick="setLabGsaPreset(7.40,40,24,85,21,15,40,'mar','delay')" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Demora 45m sin Hielo</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-0.5">Altitud (PB):</label>
+                  <select id="lgAlt" onchange="updateLabGsa()" class="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="mar">Nivel del mar (760)</option>
+                    <option value="stgo" selected>Santiago (715 mmHg)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-0.5">Error preanalítico:</label>
+                  <select id="lgErr" onchange="updateLabGsa()" class="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="none" selected>Ninguno (Muestra óptima)</option>
+                    <option value="bubble">Burbuja de aire en jeringa</option>
+                    <option value="delay">Sin hielo &gt;30–45 min</option>
+                    <option value="hep">Exceso heparina líquida</option>
+                    <option value="ven">Contaminación venosa</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between font-bold"><span>pH</span><span id="lgPhTxt" class="font-mono text-sky-600">7,28</span></div><input id="lgPh" type="range" min="700" max="765" value="728" oninput="updateLabGsa()" class="w-full accent-sky-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>PaCO₂</span><span id="lgCo2Txt" class="font-mono text-amber-600">64</span></div><input id="lgCo2" type="range" min="20" max="90" value="64" oninput="updateLabGsa()" class="w-full accent-amber-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>HCO₃⁻</span><span id="lgHcTxt" class="font-mono text-emerald-600">29</span></div><input id="lgHc" type="range" min="10" max="45" value="29" oninput="updateLabGsa()" class="w-full accent-emerald-600" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between font-bold"><span>PaO₂</span><span id="lgO2Txt" class="font-mono">56</span></div><input id="lgO2" type="range" min="35" max="120" value="56" oninput="updateLabGsa()" class="w-full accent-violet-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>FiO₂%</span><span id="lgFiTxt" class="font-mono">28</span></div><input id="lgFi" type="range" min="21" max="100" value="28" oninput="updateLabGsa()" class="w-full accent-rose-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>Hb</span><span id="lgHbTxt" class="font-mono">16</span></div><input id="lgHb" type="range" min="6" max="20" value="16" oninput="updateLabGsa()" class="w-full accent-slate-600" /></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Edad paciente (ajusta PaO₂ en Santiago):</span><span id="lgAgeTxt" class="font-mono">66 años</span></div>
+                <input id="lgAge" type="range" min="10" max="90" value="66" oninput="updateLabGsa()" class="w-full accent-slate-600" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs" id="lgStats"></div>
+            <div id="lgFb" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: CLASIFICADOR DE LÍQUIDO PLEURAL Y SEGURIDAD PROCEDIMENTAL -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Criterios de Light, Bioquímica Pleural y Umbrales de Plaquetas</span>
+            <h2 class="text-lg font-extrabold">Clasificador Interactivo de Líquido Pleural y Seguridad para Toracocentesis / KTR</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPlPreset('cetr','claro',0.35,0.40,7.45,95,1.8,15,40,0.05,220)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Trasudado (ICC)</button>
+            <button onclick="setPlPreset('turb','claro',0.68,1.35,7.08,28,7.2,65,45,0.08,190)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 2 (Empiema)</button>
+            <button onclick="setPlPreset('cetr','claro',0.62,0.85,7.32,68,2.8,88,45,0.05,210)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Pleuresía TBC</button>
+            <button onclick="setPlPreset('lech','nocl',0.58,0.65,7.38,82,2.0,22,190,0.05,18)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Quilotórax + Plaq 18k</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-0.5">Aspecto macroscópico:</label>
+                  <select id="plAsp" onchange="updatePlSim()" class="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="cetr">Cetrino transparente</option>
+                    <option value="turb" selected>Turbio / Purulento</option>
+                    <option value="lech">Lechoso</option>
+                    <option value="hem">Hemático</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-0.5">Tras centrifugar:</label>
+                  <select id="plCent" onchange="updatePlSim()" class="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="claro" selected>Aclara el sobrenadante</option>
+                    <option value="nocl">NO aclara (sigue lechoso)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><div class="flex justify-between font-bold"><span>Prot. P/S</span><span id="plPrTxt" class="font-mono">0,68</span></div><input id="plPr" type="range" min="20" max="90" value="68" oninput="updatePlSim()" class="w-full accent-sky-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>LDH P/S</span><span id="plLdhTxt" class="font-mono">1,35</span></div><input id="plLdh" type="range" min="30" max="150" value="135" oninput="updatePlSim()" class="w-full accent-sky-600" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between font-bold"><span>pH</span><span id="plPhTxt" class="font-mono text-rose-600">7,08</span></div><input id="plPh" type="range" min="680" max="755" value="708" oninput="updatePlSim()" class="w-full accent-rose-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>Glu</span><span id="plGluTxt" class="font-mono">28</span></div><input id="plGlu" type="range" min="10" max="120" value="28" oninput="updatePlSim()" class="w-full accent-amber-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>Lac</span><span id="plLacTxt" class="font-mono">7,2</span></div><input id="plLac" type="range" min="10" max="100" value="72" oninput="updatePlSim()" class="w-full accent-amber-600" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between font-bold"><span>ADA</span><span id="plAdaTxt" class="font-mono">65</span></div><input id="plAda" type="range" min="10" max="120" value="65" oninput="updatePlSim()" class="w-full accent-violet-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>TG</span><span id="plTgTxt" class="font-mono">45</span></div><input id="plTg" type="range" min="20" max="250" value="45" oninput="updatePlSim()" class="w-full accent-emerald-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>Pleur/Hto</span><span id="plHtoTxt" class="font-mono">0,08</span></div><input id="plHto" type="range" min="5" max="80" value="8" oninput="updatePlSim()" class="w-full accent-rose-600" /></div>
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>Plaquetas en sangre (×1.000/mm³):</span><span id="plPltTxt" class="font-mono text-rose-600">190.000</span></div>
+                <input id="plPlt" type="range" min="10" max="250" value="190" oninput="updatePlSim()" class="w-full accent-rose-600" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3" id="plOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADRO PLEURAL ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Perfiles Diagnósticos en el Análisis del Líquido Pleural</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Tipo de Derrame</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Aspecto y Celularidad</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Bioquímica Clave</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Marcador y Conducta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Trasudado</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Cetrino transparente; linfocítico, mesoteliales</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Prot P/S &lt;0,5 • LDH P/S &lt;0,6 • pH &gt;7,40</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">ICC, cirrosis, nefrótico → tratar causa base</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Paraneumónico Simple</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Turbio/citrino; predominio PMN</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Exudado Light • pH &gt;7,20 • Glu &gt;40 • LDH &lt;1.000</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Gram/cultivo (−) → ATB + evacuación si grande</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Empiema / Complicado</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Pus o turbio que <strong>aclara al centrifugar</strong>; PMN</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>pH &lt;7,20</strong> • Glu &lt;40 • LDH &gt;1.000 • Lac &gt;5</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Gram/cultivo (+) → <strong>tubo pleural urgente</strong> + fibrinol./VATS</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Pleuresía TBC</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Cetrino/xantocrómico; linfocítico (&gt;50%), mesot. &lt;5%</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Exudado • pH &gt;7,20 habitual • Glu N/↓</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>ADA &gt;40–50 (&gt;80 Chile)</strong> • Biopsia 90–95% → anti-TBC</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Quilotórax vs. Hemotórax</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Quilo: lechoso <strong>NO aclara</strong> • Hemo: hemático</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Quilo: <strong>TG &gt;110 mg/dL</strong> • Hemo: <strong>pleurocrito &gt;50%</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Quilomicrones (100%); pseudoquilotórax = colesterol alto</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">6 Discrepancias entre Autores (Cruz Mena / Patiño / Bertrand / Egan's / Hough)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TOMA DE MUESTRA, CONDUCTAS, MINSAL/TBC, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Decisiones Guiadas por Laboratorio</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Oxigenoterapia y VNI/VM:</strong> agudo si PaO₂ &lt;60 / SpO₂ &lt;92–93% (EPOC 88–92%); LTOT si PaO₂ ≤55 o ≤59 + cor pulmonale/poliglobulia. VNI en EPOC con pH ≤7,35 (reevaluar 1–2 h, máx. 4 h); destete con PaFi &gt;150–200, pH &gt;7,25, FR/VT &lt;105 y electrolitos normales.</li>
+            <li>• <strong>Escalas de NAC con laboratorio:</strong> CURB-65, PSI (pH &lt;7,35 +30; BUN &gt;30 / Na⁺ &lt;130 +20; PaO₂ &lt;60 / Hto &lt;30% +10), IDSA/ATS (leucopenia &lt;4k, plaquetas &lt;100k, BUN ≥20, PaFi ≤250) y CPIS ≥6 (NAVM).</li>
+            <li>• <strong>ABPA y FQ:</strong> prednisona en ABPA (0,5 mg/kg/d × 2 sem, luego días alternos 6–8 sem; control IgE c/6–8 sem). En FQ: cultivo mensual/trimestral, erradicación inmediata de P. aeruginosa y enzimas si elastasa-1 &lt;200 µg/g.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Normativa Chilena (Programa TBC MINSAL y SOCHINEP)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Programa Nacional TBC (MINSAL):</strong> 2 baciloscopias en todo sintomático respiratorio (&gt;2 sem o hemoptisis) + cultivo de Koch (obligatorio en BK − con Rx patológica, niños, VIH+ y extrapulmonar). Confirmada: <strong>2HRZE/4H2R2</strong> (6 m); control baciloscopia mensual y cultivo al 2° mes; fracaso al 4° mes + o 2 + tras negativizar (confirmar por cultivo).</li>
+            <li>• <strong>Pleuresía TBC en Chile:</strong> exudado linfocitario + ADA &gt;40–50 (&gt;80 U/L) en &lt;35 años respalda terapia anti-TBC; PPD sin valor general por BCG universal.</li>
+            <li>• <strong>SOCHINEP (2018) y Manual Operativo:</strong> monitoreo SpO₂ en esputo inducido/barrido, prohibición de conductividad como confirmación de FQ y seguimiento POA/AVNI con Formulario 4.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas de Laboratorio y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">GSA y Gases Tóxicos</strong>pH &lt;7,20–7,25 + PaCO₂ &gt;50–60; PaFi &lt;150–200 tras 1–2 h VNI; PaFi &lt;80 (ECMO). Lactato alto + SvO₂ 85% en incendio = cianuro/CO.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Hematología Crítica</strong>Plaquetas <strong>&lt;50.000</strong> prohíben aspiración nasotraqueal, percusión, vibraciones y toracocentesis; <strong>&lt;20.000</strong> restringen movilización. INR &gt;5, TTPA &gt;100 s, fibrinógeno &lt;50.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Pleura y Procedimientos</strong>pH &lt;7,20, pus u olor fecaloídeo → tubo urgente. Evacuar máx. 1.000 mL (o Ppl &gt;−20) por edema ex-vacuo. Evitar punción arterial ante IAM con fibrinólisis.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">TBC, FQ y ENM</strong>TBC bacilífera: sala presión negativa + HEPA ≥2 sem. FQ: prohibidas cefalosporinas profilácticas en lactantes; B. cenocepacia contraindica trasplante. ENM: prohibido O₂ aislado.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Objetiva deficiencias de intercambio (GSA/DA-aO₂), cardiovasculares (BNP/Dímero D), hematoinmunológicas (CBC/IgE/PCR), ácido-base y epiteliales (CFTR/elastasa) → patrones C, D, E y F APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Determina seguridad y tolerancia para movilización precoz en UCI, deambulación, tos efectiva y AVD según PaFi, hipercapnia, hipofosfatemia/hipokalemia y recuento plaquetario (&lt;20.000/mm³).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Condiciona ingreso a POA/AVNI, reincorporación laboral/escolar y medidas de aislamiento (TBC bacilífera ≥2 sem; mascarilla y contacto en FQ por P. aeruginosa / Burkholderia).</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.10 Exámenes de Laboratorio (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.10", "topicTitle": "Exámenes de laboratorio utilizados en enfermedades respiratorias", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Selección Examen", "sub": "GSA • TEP • Pleura • TBC", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Sospecha Clínica y Selección Dirigida de Laboratorio", "bullets": ["Intercambio gaseoso / ácido-base: GSA (Gasometría Arterial; en ENM lentas tomar al despertar) + cooximetría si sospecha COHb/MetHb (SpO₂ difiere hasta ±4% y falla en COHb/MetHb/anemia).", "Sospecha TEP: primero probabilidad clínica (Ginebra revisado: bajo 0–1, intermedio 2–4, alto ≥5) → Dímero D ELISA en riesgo bajo/intermedio; en riesgo alto pasar directo a AngioTAC.", "Infección / Pleura / Genética: tos >2 sem o hemoptisis → 2 baciloscopias + cultivo de Koch (norma MINSAL); derrame >10 mm en decúbito lateral → toracocentesis; sibilancias/malabsorción/infección crónica → test del sudor (FQ) o IgE (ABPA)."]}, {"id": "B", "short": "B. Control Preanalít.", "sub": "Allen • <10 Ep. • Hielo", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Control de Calidad Preanalítico Obligatorio", "bullets": ["GSA: prueba de Allen modificada antes de punción radial, heparina liofilizada seca (>2 mL adulto, >0,6 mL lactante), sin burbujas, hielo y análisis <15 min; esperar 20–30 min tras cambio ventilatorio (15–20 min reposo FiO₂ 0,21 para basal).", "Esputo para Gram/cultivo: enjuague bucal previo, recolección matinal pre-antibiótico, procesamiento <2 h (válido: <10 células epiteliales y >25 PMN por campo 100× en adultos; <25 epiteliales en niños). Si no expectora: esputo inducido NaCl 3–10% (~80% éxito) o barrido laríngeo.", "Pleura y sudor: toracocentesis rasando borde SUPERIOR costal, pH anaeróbico en hielo + sangre simultánea (≤30 min) para Light. Test del sudor: Gibson y Cooke/Macroduct (≥75 mg, >1 g/m²/min) en ≥2 sem y >2 kg SIN edema/hipoproteinemia (evitar conductividad como confirmación)."]}, {"id": "C", "short": "C. Cortes Críticos", "sub": "Light • pH<7,2 • ≥60", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Clasificación por Puntos de Corte Críticos", "bullets": ["GSA: pH 7,35–7,45, PaCO₂ 35–45, HCO₃⁻ 22–26, PaO₂ 85–100 (Santiago PB 715: 88 mmHg a los 10 a → 64 mmHg a los 90 a), DA-aO₂ normal 5–20 mmHg, PaFi ≤300/≤200/≤100.", "Pleura y coagulación: Light exudado (≥1: Prot P/S >0,5, LDH P/S >0,6 o LDH >2/3 LSNS; alternativa colesterol >45 mg/dL); empiema/complicado si pH <7,20, glucosa <40 mg/dL, LDH >1.000 U/L o lactato >5 mmol/L; ADA >40–50 (>80 concluyente TBC en Chile). Dímero D normal <500 ng/mL (<edad × 10 en ≥50 a).", "Microbiología, FQ e Inmunología: LBA significativo >10⁴ ufc/mL; cepillo >10³; test del sudor ≥60 mmol/L (×2) confirma FQ; IgE total >500 (FQ) o >1.000 UI/mL (asma) en ABPA; BNP <100 pg/mL orienta a SDRA."]}, {"id": "D", "short": "D. Acción Clínica", "sub": "VNI • Tubo • 2HRZE", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Decisiones Terapéuticas Guiadas por Laboratorio", "bullets": ["GSA: EPOC exacerbada con pH ≤7,35 / PaCO₂ >45 → VNI (IPAP 10, EPAP 4–5, reevaluar 1–2 h a 4 h); pH <7,20 sin mejoría rápida, PaCO₂ >60, PaFi <150–200 o fracaso VNI → intubar; PaFi <80 / pH <7,25 refractario → ECMO. LTOT si PaO₂ ≤55 o ≤59 con cor pulmonale/poliglobulia.", "Pleura y TEP: empiema/pH <7,20/pus → tubo pleural urgente (un derrame locula en 6 h; retiro <25–50 mL/d) + antibióticos EV + fibrinolíticos/VATS; exudado linfocitario + ADA >40–80 (<35 a en Chile) → anti-TBC. Dímero D positivo o riesgo alto → AngioTAC (S 83%, E 96%).", "TBC, FQ y ABPA: TBC confirmada → 2HRZE/4H2R2 (sin confirmación: 2HRZ/4H2R2); FQ → erradicación precoz P. aeruginosa + enzimas si elastasa-1 <200 µg/g; ABPA → prednisona 0,5 mg/kg/d × 2 sem y luego días alternos 6–8 sem (control IgE c/6–8 sem)."]}, {"id": "E", "short": "E. Seguridad / Red", "sub": "Plaq. <50k • TBC • MINSAL", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Seguridad Kinésica, Seguimiento y Norma MINSAL", "bullets": ["Límites hematológicos para KTR: plaquetas <50.000/mm³ o neutropenia contraindican aspiración nasotraqueal, percusión, vibraciones y toracocentesis; <20.000/mm³ restringen severamente la movilización por sangrado espontáneo (INR >5 o TTPA >100 s críticos).", "Aislamiento y evacuación segura: en TBC bacilífera, prohibida percusión/drenaje sin aislamiento (esputo inducido/ejercicio solo en sala presión negativa con mascarilla HEPA por ≥2 semanas hasta negativizar). Toracocentesis: evacuar máx. 1.000 mL (o Ppl >−20 cmH₂O) para evitar edema ex-vacuo.", "Vigilancia y Chile: caída ≥50% de PCR a las 48–72 h predice menor estadía; procalcitonina acorta antibióticos; en TBC baciloscopia mensual y cultivo al 2° mes (fracaso si positiva al 4° mes o 2 consecutivas tras negativizar, confirmar con cultivo)."]}], "pillars": [{"id": "gsa", "label": "1. GSA, Electrodos, Preanalítica y Altitud (Santiago)", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Medición Electroquímica, Errores Preanalíticos y Puntos de Corte VNI/VM", "items": ["Electrodos del gasómetro: vidrio (pH), Severinghaus (PaCO₂) y polarográfico de Clark (PaO₂), calculando HCO₃⁻ por Henderson-Hasselbalch y BE. Consistencia interna: [H⁺] nEq/L = (24 × PaCO₂) / HCO₃⁻ (pH 7,40 = 40 nEq/L).", "Preanalítica estricta: prueba de Allen modificada en radial, heparina liofilizada seca (>2 mL adulto, >0,6 mL lactante), sin burbujas, hielo y análisis <15 min; esperar 20–30 min tras cambio ventilatorio. Burbujas → ↓PaCO₂, ↑pH, altera PaO₂; demora sin hielo → ↓PaO₂, ↑PaCO₂, ↓pH; exceso heparina → ↓PaCO₂, ↓pH; mezcla venosa → ↓↓PaO₂.", "Oxigenación por altitud: a nivel del mar PaO₂ normal 85–100 mmHg; en Santiago de Chile (PB 715 mmHg), cae con la edad de 88 mmHg (10 a) a 64 mmHg (90 a). DA-aO₂ normal 5–20 mmHg (normal en hipoventilación pura; >20 en V/Q, difusión o shunt).", "Decisiones por GSA: VNI en EPOC con pH ≤7,35 (7,10–7,35) y/o PaCO₂ >45 (reevaluar 1–2 h, máx. 4 h); intubar si pH <7,20, PaCO₂ >60, PaO₂ <60 con FiO₂ ≥0,50–0,60, CV <15 mL/kg, PIM <20, FR >35 o fracaso VNI; AVNI nocturna en ENM si PaCO₂ ≥50, EB >4, CVF <50%, PIM <40 o PCF <150 (NUNCA O₂ aislado)."]}, {"id": "hemo", "label": "2. Hemograma, PCR, Procalcitonina, Dímero D e IgE", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Series Hematológicas, Biomarcadores Inflamatorios, Coagulación e Inmunología", "items": ["Hemograma (CBC): anemia (<12–18 g/dL) baja CaO₂ con PaO₂ normal y oculta cianosis; poliglobulia (Hto ≥55%) causa hiperviscosidad. Leucocitosis (>10–12k) + bandas (>5–10%) = bacteriana; leucopenia (<4.000) y plaquetas <100.000 = criterios menores IDSA/ATS de NAC grave (UCI). Eosinofilia: >3%, ≥4% (IPA), >300/mm³ (asma), ≥1.000/mL (ABPA).", "PCR y procalcitonina: PCR sube a las 6–8 h (pico 36–50 h; normal <3 mg/L, >10 infección, ≥100 grave/sepsis). Ninguna discrimina por sí sola neumonía viral de bacteriana al ingreso, pero caída ≥50% de PCR a las 48–72 h predice menor estadía y la procalcitonina guía la reducción de días de antibióticos.", "Dímero D y BNP: Dímero D ELISA <500 ng/mL (<edad × 10 en ≥50 años) descarta TEP/TVP en probabilidad baja/intermedia (Ginebra 0–4), pero tiene baja especificidad (sube en cáncer, cirugía, embarazo, trauma). En riesgo alto (≥5) pasar directo a AngioTAC. BNP <100 pg/mL apoya SDRA frente a edema cardiogénico.", "IgE y ANCA: ABPA → IgE total >500 UI/mL en FQ (>1.000 en asma), IgE/IgG específica A. fumigatus, eosinofilia y prick >3 mm (control IgE c/6–8 sem tras prednisona). Hiper-IgE >2.000 UI/mL (STAT3). Vasculitis: c-ANCA (~85% granulomatosis con poliangeítis) y p-ANCA."]}, {"id": "micro", "label": "3. Microbiología, Esputo y Programa Nacional de TBC", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Calidad de Gram, LBA, Xpert MTB/RIF y Normativa Chilena de Tuberculosis", "items": ["Esputo y Gram: enjuague bucal, pre-antibiótico, proceso <2 h (demora mata neumococo/Haemophilus y hace proliferar Gram negativos/S. aureus). Válido: <10 epiteliales y >25 PMN por campo 100× en adultos (<25 epiteliales en niños). Esputo inducido (NaCl 3–10%, ~80% éxito) o barrido laríngeo si no expectora.", "Muestras invasivas y rápidas: MALDI-TOF (<2 min desde colonia), LBA (>10⁴ ufc/mL), cepillo protegido (>10³ ufc/mL), antigenurias (S. pneumoniae y L. pneumophila serogrupo 1), galactomanano/β-D-glucano y PCR multiplex. CPIS ≥6 sugiere NAVM.", "Diagnóstico TBC (MINSAL Chile): 2 baciloscopias (Ziehl-Neelsen detecta 5.000–10.000 BK/mL; 1ª detecta 76%, 2ª +7%) en todo sintomático respiratorio (>2 sem de tos/esputo o hemoptisis) + cultivo de Koch (estándar de oro: 10–1.000 BK/mL; sólido 30–60 d, líquido 1–3 sem). Xpert MTB/RIF detecta ADN y resistencia a rifampicina en 100 min–2 h (S 98% bacilíferos).", "Esquema y control TBC en Chile: PPD no sirve por BCG universal (salvo viraje o <4 a sin BCG); IGRAs evitan falso + de BCG pero no distinguen latente de activa. Confirmada: 2HRZE/4H2R2 (6 m); baciloscopia mensual y cultivo al 2° mes (fracaso si + al 4° mes o 2 consecutivas tras negativizar → confirmar por cultivo)."]}, {"id": "pleura", "label": "4. Líquido Pleural: Criterios de Light, Empiema, ADA y Quilotórax", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Clasificación Bioquímica, Centrifugado y Manejo del Espacio Pleural", "items": ["Fisiología y punción: volumen normal 7–15 mL (1,5 g/dL proteínas). Toracocentesis indicada si >10 mm en decúbito lateral o >1/4 del hemitórax (omitir en ICC simétrica típica); rasar borde SUPERIOR de la costilla, sangre simultánea ≤30 min y pH anaeróbico en hielo. Evacuar máx. 1.000 mL (o Ppl >−20 cmH₂O) para evitar edema ex-vacuo.", "Criterios de Light (≥1 = exudado): proteínas P/S >0,5, LDH P/S >0,6 o LDH pleural >2/3 LSNS (alternativa Cruz Mena: colesterol pleural >45 mg/dL o LDH >88% LSNS: S 99%, E 98%). Ojo: diuréticos en ICC pueden dar falsos exudados por Light.", "Empiema / Paraneumónico complicado: líquido turbio que ACLARA al centrifugar + pH <7,20, glucosa <40 mg/dL, LDH >1.000 U/L, lactato >5 mmol/L, pus o Gram/cultivo + → tubo pleural urgente (locula en 6 h) + ATB EV + fibrinolíticos/VATS (retirar <25–50 mL/d).", "Perfiles especiales: Pleuresía TBC = exudado linfocitario (>50%, mesoteliales <5%) + ADA >40–50 U/L (>80 U/L concluyente en Chile tras descartar empiema, AR y linfoma). Quilotórax = lechoso que NO aclara al centrifugar, triglicéridos >110 mg/dL y quilomicrones. Pseudoquilotórax = colesterol alto sin TG altos. Hemotórax = pleurocrito >50% del hematocrito sérico."]}, {"id": "fq", "label": "5. Test del Sudor (FQ), Escalas de Gravedad y Seguridad Kinésica", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Iontoforesis de Pilocarpina, Falsos Negativos y Banderas Rojas de Laboratorio", "items": ["Tamizaje y Test del Sudor (FQ): pesquisa neonatal TIR >60 ng/mL (48–72 h; 7 d en prematuros). Confirmación cuantitativa por iontoforesis con pilocarpina (Gibson y Cooke / Macroduct; ≥75 mg y >1 g/m²/min) en ≥2 sem y >2 kg: ≥60 mmol/L en 2 muestras confirma FQ. Normal: ≤29 (<6 m) o ≤39 mmol/L (>6 m). Conductividad es solo tamizaje (prohibida como confirmación, SOCHINEP).", "Falsos negativos y seguimiento en FQ: lactantes <6 meses con síndrome ascítico-edematoso (edema, anemia, hipoproteinemia) y mutaciones R117H o 3849+10kb C-to-T pueden dar sudor falsamente normal → recuperar nutrición y repetir + genética CFTR. Elastasa-1 fecal <200 µg/g indica enzimas pancreáticas; prohibida profilaxis con cefalosporinas en lactantes (induce P. aeruginosa); B. cenocepacia contraindica trasplante pulmonar.", "Escalas con laboratorio: CURB-65 (Urea >44), PSI (pH <7,35 +30 pts; BUN >30 / Na⁺ <130 +20 pts; PaO₂ <60 / Hto <30% +10 pts), IDSA/ATS (leucopenia <4k, plaquetas <100k, BUN ≥20, PaFi ≤250) y CPIS ≥6.", "Banderas rojas de laboratorio crítico: plaquetas <50.000/mm³ (CI aspiración nasotraqueal, percusión, vibraciones y toracocentesis), <20.000/mm³ (límite severo movilización/ejercicio), INR >5, TTPA >100 s, fibrinógeno <50 mg/dL, lactato >3,9 mmol/L (o lactato alto + SvO₂ 85% en incendio = cianuro/CO)."]}], "traps": [{"myth": "«Si la SpO₂ marca 98–100%, se descartan falla ventilatoria e intoxicación por gases»", "truth": "Falso (Egan's / West). El oxímetro NO mide PaCO₂ ni pH (oculta hipercapnia grave bajo O₂ suplementario) y da lecturas falsamente normales en intoxicación por monóxido de carbono (COHb)."}, {"myth": "«Un Dímero D elevado (>500 ng/mL) confirma el diagnóstico de TEP»", "truth": "Falso. El Dímero D tiene alto VPN (descarta TEP en probabilidad baja/intermedia), pero baja especificidad (sube en cáncer, cirugía, embarazo, trauma e infección); en probabilidad alta pasar directo a AngioTAC."}, {"myth": "«Un esputo con >25 células epiteliales y <10 leucocitos/campo es válido si cultiva un bacilo Gram negativo»", "truth": "Falso. Indica contaminación salival y debe rechazarse; además, demorar >2 h hace proliferar Gram negativos y S. aureus in vitro mientras mueren S. pneumoniae y H. influenzae."}, {"myth": "«Un test del sudor normal (<30 mmol/L) o conductividad negativa descartan definitivamente la FQ»", "truth": "Falso (Bertrand Cap. 44). La conductividad nunca es confirmatoria, y lactantes <6 meses con edema, anemia e hipoproteinemia (o mutaciones como R117H) dan falsos negativos → corregir nutrición y repetir método cuantitativo."}, {"myth": "«En Chile, un PPD positivo confirma TBC activa y la PCR/procalcitonina distinguen NAC bacteriana de viral»", "truth": "Falso (Cruz Mena / Bertrand / 17. NAC). En Chile la BCG universal invalida el PPD general (e IGRAs no separan latente de activa), y ni PCR ni procalcitonina tienen precisión suficiente para diferenciar etiología bacteriana vs. viral al ingreso."}, {"myth": "«Si un derrame en ICC con diuréticos cumple Light o si un empiema tiene ADA >80 U/L, debe tratarse como TBC»", "truth": "Falso. Los diuréticos en ICC causan falsos exudados por Light, y la ADA >80 U/L también se eleva en empiemas, artritis reumatoidea y linfomas → exigir celularidad linfocitaria y clínica compatible."}], "discrepancies": [{"title": "1. Rangos de referencia de HCO₃⁻ y Exceso de Base (BE) en GSA", "detail": "Egan's/Hough: HCO₃⁻ 22–26 y BE ±2 mEq/L vs. Levitzky (23–28), Patiño (22–29; BE ±2,5), Cruz Mena (BE ±3) y Cristancho UCI (BE ±5).", "rule": "Jerarquía de examen: HCO₃⁻ 22–26 mEq/L y BE −2 a +2 mEq/L (tolerancia clínica ±3 según Cruz Mena)."}, {"title": "2. Cortes de GSA según altitud y edad (Nivel del mar vs. Santiago vs. Bogotá)", "detail": "Nivel del mar (Egan's/Hough): PaO₂ <60 y PaCO₂ >45–50 mmHg vs. Santiago de Chile (Cruz Mena, PB 715 mmHg): PaO₂ normal baja de 88 (10 a) a 64 mmHg (90 a) vs. Bogotá (Patiño, 2.642 m): PaO₂ <45.", "rule": "Aplicación: nivel del mar para fisiología estándar y Tabla 3-3 de Cruz Mena para lectura clínica en Santiago."}, {"title": "3. Criterios citológicos de validez del esputo en adultos vs. pediatría", "detail": "Egan's, Cruz Mena y 17. NAC exigen <10 células epiteliales y >25 PMN por campo 100× vs. Bertrand & Sánchez (Cap. 31) que aceptan <25 epiteliales y ≥25 leucocitos en niños mayores.", "rule": "Jerarquía por edad: estricto <10 epiteliales / >25 PMN en adultos y <25 epiteliales en pediatría."}, {"title": "4. Rol de ADA pleural y PPD en el diagnóstico de Tuberculosis", "detail": "Egan's usa ADA para «descartar» TBC y PPD ≥10 mm positivo vs. Cruz Mena y Bertrand (Chile): PPD sin valor general por BCG universal y ADA >40–50 (>80 concluyente) en exudado linfocitario respalda terapia anti-TBC en jóvenes.", "rule": "Jerarquía nacional (MINSAL / Cruz Mena): prevalece la conducta chilena con ADA pleural y baciloscopia/cultivo/Xpert."}, {"title": "5. Utilidad clínica de PCR y Procalcitonina en Neumonía", "detail": "Bertrand y 17. NAC: no discriminan viral de bacteriana (PCR útil solo para seguimiento 48–72 h) vs. Egan's Cap. 24 que añade utilidad de procalcitonina para acortar días de antibióticos.", "rule": "Síntesis práctica: NO basar el diagnóstico etiológico inicial en PCR/procalcitonina; usar PCR (↓50% 48–72 h) y procalcitonina para seguimiento y desescalamiento."}, {"title": "6. Puntos de corte del Test del Sudor según edad", "detail": "Egan's/12. FQ usan <30 improbable, 30–60 dudoso, >60 confirmatorio vs. Bertrand & Sánchez que detallan ≤29 normal en <6 m y ≤39 normal en >6 m (intermedio 30–59 vs. 40–59).", "rule": "Confirmación universal: cloruro sudoral ≥60 mmol/L en 2 muestras cuantitativas separadas (Gibson y Cooke / Macroduct)."}], "cases": [{"q": "Varón de 66 años con EPOC ingresa por exacerbación (FR 29 rpm, uso de accesorios). GSA FiO₂ 0,28: pH 7,28, PaCO₂ 64 mmHg, HCO₃⁻ 29 mEq/L, PaO₂ 56 mmHg. Inicia VNI (14/5, SpO₂ 90%). A los 90 min: FR 34 rpm, agitación creciente, pH 7,21, PaCO₂ 72 mmHg y lactato al alza. ¿Cuál es el diagnóstico gasométrico inicial y qué conducta inmediata corresponde a los 90 min?", "hint": "Distingue acidosis respiratoria crónica reagudizada y aplica la ventana de 1–2 h de fracaso temprano de VNI.", "a": "Diagnóstico inicial: acidosis respiratoria crónica reagudizada (insuficiencia respiratoria global con HCO₃⁻ basal elevado insuficiente ante el alza aguda de PaCO₂). A los 90 min cumple criterios francos de FRACASO DE VNI (caída de pH a 7,21, ascenso de PaCO₂ a 72, FR 34, agitación y lactato en ascenso) → suspender VNI y proceder de inmediato a intubación endotraqueal y VM invasiva."}, {"q": "Mujer de 52 años con neumonía basal izquierda y fiebre persistente tras 72 h de antibióticos EV presenta derrame de 25 mm en decúbito lateral. Toracocentesis: líquido turbio que aclara al centrifugar, proteínas P/S 0,68, LDH pleural 1.350 U/L, glucosa 28 mg/dL, pH 7,08 (anaeróbico en hielo) y lactato pleural 7,2 mmol/L. ¿Cómo se clasifica, qué indica que aclare al centrifugar y cuál es la conducta?", "hint": "Aplica criterios de Light + umbrales de empiema (pH <7,20, glucosa <40, LDH >1.000, lactato >5) y tiempo de loculación (6 h).", "a": "Exudado paraneumónico complicado / EMPIEMA (cumple Light + pH <7,20 + glucosa <40 + LDH >1.000 + lactato >5 mmol/L). Que la turbidez aclare al centrifugar confirma leucocitos/detritus celulares (empiema) y descarta quilotórax. Conducta: tubo de drenaje pleural URGENTE (un derrame infectado puede locularse en 6 h), ajuste antibiótico según Gram/cultivo aerobio-anaerobio y ecografía para fibrinolíticos o VATS."}, {"q": "Lactante de 4 meses con desnutrición calórico-proteica, edema generalizado, Hb 7,8 g/dL, hipoproteinemia e infecciones respiratorias recurrentes con S. aureus faríngeo. Se realiza test del sudor por conductividad (Wescor Sweat-Chek) resultando 28 mmol/L. ¿Descarta Fibrosis Quística? ¿Qué 2 errores explican un falso negativo?", "hint": "Evalúa la validez diagnóstica de la conductividad frente a Gibson-Cooke y el síndrome ascítico-edematoso en <6 meses.", "a": "NO descarta Fibrosis Quística. Dos errores críticos: (1) la conductividad es solo tamizaje y NUNCA reemplaza la medición cuantitativa de cloruro por iontoforesis de pilocarpina (Gibson y Cooke / Macroduct); y (2) los lactantes <6 meses con tríada de edema, anemia e hipoproteinemia dan falsos negativos en el test del sudor → recuperar primero el estado nutricional y repetir test cuantitativo (×2) más estudio genético CFTR."}, {"q": "Varón de 48 años sano, 6 días post-cirugía de menisco, consulta por disnea súbita y dolor pleurítico derecho (FR 24, FC 90, sin hemoptisis ni cáncer; Ginebra revisado = 2, probabilidad baja-intermedia). Dímero D por ELISA rápido = 290 ng/mL. ¿Cuál es el significado diagnóstico y requiere AngioTAC pulmonar?", "hint": "Cruza probabilidad clínica baja-intermedia con el umbral negativo de Dímero D (<500 ng/mL).", "a": "Un Dímero D por ELISA <500 ng/mL (290 ng/mL) en un paciente con probabilidad clínica baja o intermedia posee un altísimo valor predictivo negativo y DESCARTA de forma segura TEP y TVP, por lo que NO requiere AngioTAC pulmonar."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Una muestra de GSA radial queda con una burbuja de aire en la jeringa y además demora 45 minutos sin hielo antes de analizarse. ¿Qué errores preanalíticos específicos causan la burbuja y la demora sin hielo respectivamente?", "options": ["La burbuja eleva PaCO₂ y baja pH; la demora sin hielo baja PaCO₂ y eleva pH.", "La burbuja de aire reduce PaCO₂ y eleva pH (desplazando PaO₂ hacia ~150 mmHg); la demora sin hielo consume O₂ (baja PaO₂), produce CO₂ (sube PaCO₂) y reduce pH.", "Ambos fenómenos elevan falsamente la PaO₂ y el HCO₃⁻ por igual.", "Solo alteran el potasio sérico sin modificar los gases."], "correct": 1, "exp": "El aire ambiente tiene PCO₂ ≈ 0 (baja PaCO₂ y sube pH), mientras el metabolismo celular sin enfriamiento (>15 min) consume O₂ y libera CO₂ (baja PaO₂ y pH, sube PaCO₂)."}, {"q": "En una EPOC exacerbada tratada con VNI, ¿en qué ventana temporal deben reevaluarse clínica y GSA para decidir éxito o intubación endotraqueal?", "options": ["A las 24–48 horas de iniciada la VNI.", "Dentro de las primeras 1–2 horas (máximo 4 horas), buscando caída de FR, mejoría neurológica, descenso de PaCO₂ y normalización del pH.", "Solo si la SpO₂ cae bajo 75% sin importar el pH.", "A los 7 días junto con la radiografía de control."], "correct": 1, "exp": "La mejoría gasométrica y clínica dentro de 1–2 h (máximo 4 h) predice éxito de VNI; su ausencia o deterioro indica intubación oportuna."}, {"q": "Respecto al Dímero D en sospecha de TEP, señale la afirmación CORRECTA:", "options": ["Un Dímero D de 950 ng/mL en un postoperado confirma TEP con 98% de especificidad.", "Un Dímero D normal (<500 ng/mL, o <edad × 10 ng/mL en ≥50 años) descarta TEP en probabilidad clínica baja o intermedia, pero tiene bajo VPP si está elevado.", "Es el examen de primera línea para confirmar TEP cuando la probabilidad clínica es alta.", "Su nivel normal excluye completamente neumonía bacteriana."], "correct": 1, "exp": "El Dímero D (ELISA) tiene excelente VPN para descartar TEP/TVP en riesgo bajo/intermedio, pero baja especificidad (se eleva en cirugía, cáncer, trauma, embarazo e infección)."}, {"q": "Al analizar una muestra de esputo para Gram y cultivo en un adulto con NAC, ¿qué criterio valida la muestra como representativa de la vía aérea inferior?", "options": [">25 células epiteliales y <10 PMN por campo 100×, procesada a las 6 horas.", "<10 células epiteliales escamosas y >25 leucocitos PMN por campo 100×, procesada antes de 2 horas.", "Presencia exclusiva de flora anaerobia mixta sin leucocitos.", "Cualquier muestra recogida tras iniciar antibióticos sin enjuague bucal."], "correct": 1, "exp": "<10 epiteliales y >25 PMN por campo 100× confirman ausencia de contaminación salival, y procesar en <2 h evita muerte de S. pneumoniae/H. influenzae y sobrecrecimiento de Gram negativos."}, {"q": "En el estudio de líquido pleural obtenido por toracocentesis, ¿cuál perfil exige instalación URGENTE de un tubo de drenaje pleural?", "options": ["Proteína P/S 0,35, LDH P/S 0,40, pH 7,45, glucosa 95 mg/dL.", "Líquido turbio con proteína P/S 0,65, pH 7,12 (anaeróbico), glucosa 30 mg/dL, LDH 1.250 U/L o lactato >5 mmol/L.", "Líquido cetrino con pH 7,38, glucosa 80 mg/dL y ADA 15 U/L.", "Derrame bilateral simétrico en insuficiencia cardíaca descompensada sin fiebre."], "correct": 1, "exp": "Un exudado con pH <7,20, glucosa <40 mg/dL, LDH >1.000 U/L, lactato >5 mmol/L o pus/Gram+ confirma empiema/derrame complicado con indicación de drenaje urgente."}, {"q": "Un adulto joven de 24 años en Chile presenta exudado pleural linfocitario (>50%, mesoteliales <5%) con ADA pleural de 88 U/L, sin evidencia de empiema, artritis reumatoidea ni linfoma. ¿Cuál es el diagnóstico más probable?", "options": ["Quilotórax traumático.", "Pleuresía tuberculosa.", "Insuficiencia cardíaca congestiva.", "Derrame paraneumónico simple viral."], "correct": 1, "exp": "En Chile, un exudado linfocitario en adulto joven con ADA >80 U/L (descartando empiema, AR y linfoma) es altamente concluyente de tuberculosis pleural."}, {"q": "Durante una toracocentesis evacuadora por derrame pleural masivo, ¿cuál es el volumen máximo recomendado sin manometría pleural y qué complicación previene?", "options": ["3.000 mL en 10 minutos para evitar neumotórax hipertensivo.", "Máximo 1.000 mL (salvo manometría asegurando Ppl >−20 cmH₂O), para prevenir el edema pulmonar ex-vacuo por reexpansión.", "200 mL para evitar quilotórax iatrogénico.", "Sin límite mientras la aguja roce el borde inferior de la costilla."], "correct": 1, "exp": "Evacuar >1.000 mL o bajar Ppl por debajo de −15 a −20 cmH₂O arriesga edema pulmonar ex-vacuo; la punción siempre debe rasar el borde SUPERIOR de la costilla."}, {"q": "Según el Programa Nacional de Control de la Tuberculosis (MINSAL Chile), ¿a quién se solicitan 2 baciloscopias de pesquisa y cuál es el criterio de fracaso terapéutico?", "options": ["Solo con caverna en TAC; fracaso si la Rx no limpia al mes 1.", "A todo sintomático respiratorio (tos y expectoración >2 semanas o hemoptisis); fracaso si persisten baciloscopias positivas al 4° mes o reaparecen 2 consecutivas tras negativizar (confirmado con cultivo de Koch).", "A todo paciente con PPD >5 mm; fracaso si PPD sigue positivo al mes 6.", "Solo a <4 años; fracaso si hay tos seca al mes 2."], "correct": 1, "exp": "En Chile se piden 2 baciloscopias a todo sintomático respiratorio (>2 sem) y el fracaso se sospecha al 4° mes positivo o ante 2 positivas tras negativizar, siempre confirmado por cultivo."}, {"q": "En un paciente con asma o FQ que evoluciona con deterioro e infiltrados refractarios a antibióticos, ¿qué examen orienta a ABPA y permite monitorizar respuesta a corticoides?", "options": ["Test del sudor por conductividad.", "IgE sérica total (>500 UI/mL en FQ; >1.000 UI/mL en asma) junto a IgE/IgG específica contra Aspergillus fumigatus.", "Dímero D cuantitativo y BNP.", "ADA en esputo inducido."], "correct": 1, "exp": "La IgE total (>500 en FQ, >1.000 en asma) y específica para A. fumigatus confirman ABPA y monitorizan respuesta cada 6–8 semanas tras prednisona."}, {"q": "Un paciente en UCI por neumonía grave tiene plaquetas de 18.000/mm³ y TP prolongado. Desde la seguridad en kinesiología y procedimientos, ¿qué conducta es CORRECTA?", "options": ["Aspiración nasotraqueal profunda y percusión torácica cada 2 horas.", "Contraindicar aspiración nasotraqueal, percusión/vibración y toracocentesis electiva (<50.000/mm³), y restringir la movilización/ejercicio por superar el límite severo de <20.000/mm³.", "TEF máximas en Trendelenburg.", "Puncionar arteria femoral sin compresión posterior."], "correct": 1, "exp": "Plaquetas <50.000/mm³ contraindican aspiración nasotraqueal, percusión/vibración y punciones; <20.000/mm³ restringen severamente la movilización por riesgo de hemorragia espontánea."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'gsa';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (INTÉRPRETE GSA Y PREANALÍTICA)
+function setLabGsaPreset(ph, co2, hc, o2, fi, hb, age, alt, err) {
+  document.getElementById('lgPh').value = Math.round(ph * 100);
+  document.getElementById('lgCo2').value = co2;
+  document.getElementById('lgHc').value = hc;
+  document.getElementById('lgO2').value = o2;
+  document.getElementById('lgFi').value = fi;
+  document.getElementById('lgHb').value = hb;
+  document.getElementById('lgAge').value = age;
+  document.getElementById('lgAlt').value = alt;
+  document.getElementById('lgErr').value = err;
+  updateLabGsa();
+}
+function updateLabGsa() {
+  let ph = Number(document.getElementById('lgPh').value) / 100;
+  let co2 = Number(document.getElementById('lgCo2').value);
+  let hc = Number(document.getElementById('lgHc').value);
+  let o2 = Number(document.getElementById('lgO2').value);
+  const fiPct = Number(document.getElementById('lgFi').value);
+  const hb = Number(document.getElementById('lgHb').value);
+  const age = Number(document.getElementById('lgAge').value);
+  const alt = document.getElementById('lgAlt').value;
+  const err = document.getElementById('lgErr').value;
+
+  document.getElementById('lgPhTxt').textContent = ph.toFixed(2).replace('.', ',');
+  document.getElementById('lgCo2Txt').textContent = co2;
+  document.getElementById('lgHcTxt').textContent = hc;
+  document.getElementById('lgO2Txt').textContent = o2;
+  document.getElementById('lgFiTxt').textContent = fiPct;
+  document.getElementById('lgHbTxt').textContent = hb;
+  document.getElementById('lgAgeTxt').textContent = age + ' años';
+
+  // Simular distorsión preanalítica
+  let errMsg = '';
+  if (err === 'bubble') { co2 = Math.max(15, co2 - 9); ph = Math.min(7.65, ph + 0.08); o2 = o2 < 120 ? o2 + 28 : o2 - 20; errMsg = '<strong>⚠ ERROR PREANALÍTICO (Burbuja de aire):</strong> extrajo CO₂ (↓PaCO₂ y ↑pH falsos) y desplazó PaO₂ hacia ~150 mmHg.'; }
+  else if (err === 'delay') { co2 = Math.min(95, co2 + 7); ph = Math.max(6.95, ph - 0.06); o2 = Math.max(32, o2 - 18); errMsg = '<strong>⚠ ERROR PREANALÍTICO (Demora &gt;30 min sin hielo):</strong> el metabolismo celular consumió O₂ (↓PaO₂) y produjo CO₂ (↑PaCO₂ y ↓pH falsos).'; }
+  else if (err === 'hep') { co2 = Math.max(15, co2 - 6); ph = Math.max(6.95, ph - 0.05); errMsg = '<strong>⚠ ERROR PREANALÍTICO (Exceso heparina líquida):</strong> efecto dilucional ácido (↓PaCO₂ y ↓pH falsos).'; }
+  else if (err === 'ven') { co2 = Math.min(95, co2 + 6); ph = Math.max(6.95, ph - 0.04); o2 = Math.max(34, Math.round(o2 * 0.55)); errMsg = '<strong>⚠ ERROR PREANALÍTICO (Contaminación venosa):</strong> desplomó la PaO₂ (~40 mmHg), elevó PaCO₂ y bajó el pH.'; }
+
+  const pb = alt === 'stgo' ? 715 : 760;
+  const fi = fiPct / 100;
+  const pao2Alv = Math.max(40, Math.round((pb - 47) * fi - co2 / 0.8));
+  const daao2 = Math.max(0, pao2Alv - o2);
+  const pafi = Math.round(o2 / fi);
+  const sao2Est = Math.min(0.99, Math.max(0.65, 1 - Math.max(0, (94 - o2) * 0.0048)));
+  const cao2 = hb * 1.34 * sao2Est + 0.003 * o2;
+  const pao2RefStgo = Math.round(91 - 0.3 * age);
+  const hCalc = (24 * co2) / hc;
+  const phCheck = 6.1 + Math.log10(hc / (0.03 * co2));
+  const okHend = err !== 'none' || Math.abs(ph - phCheck) <= 0.07;
+
+  document.getElementById('lgStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PAO₂ / DA-aO₂</div><div class="text-sm font-black font-mono ${daao2 > 20 ? 'text-amber-600' : 'text-emerald-600'}">${pao2Alv} / ${daao2}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaO₂ / FiO₂</div><div class="text-sm font-black font-mono ${pafi <= 200 ? 'text-rose-600' : 'text-sky-600'}">${pafi}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">CaO₂ (mL/dL)</div><div class="text-sm font-black font-mono ${cao2 < 14 ? 'text-rose-600' : 'text-emerald-600'}">${cao2.toFixed(1).replace('.', ',')}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaO₂ ref. ${alt === 'stgo' ? 'Stgo' : 'Mar'}</div><div class="text-sm font-black font-mono">${alt === 'stgo' ? pao2RefStgo : '85–100'}</div></div>
+  `;
+
+  let cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800', msgs = [];
+  if (errMsg) { cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; msgs.push(errMsg + ` Valores distorsionados leídos: pH ${ph.toFixed(2).replace('.', ',')}, PaCO₂ ${co2}, PaO₂ ${o2}.`); }
+  else if (!okHend) { cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700'; msgs.push(`<strong>🚨 Inconsistencia de Henderson:</strong> [H⁺] = ${hCalc.toFixed(0)} nEq/L corresponde a pH ${phCheck.toFixed(2).replace('.', ',')} (no ${ph.toFixed(2).replace('.', ',')}).`); }
+  else {
+    let rec = 'Monitorización y manejo basal.';
+    if (ph < 7.20) { cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'; rec = '🚨 Acidemia severa (&lt;7,20): evaluar intubación y VM invasiva inmediata.'; }
+    else if (ph <= 7.35 && co2 > 45) { cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'; rec = '✓ Acidosis respiratoria: si es EPOC cooperador, VNI primera línea (10/4–5, reevaluar GSA en 1–2 h, máx. 4 h).'; }
+    else if (o2 <= 55 && fiPct === 21) { cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800'; rec = '✓ Hipoxemia (&lt;60 mmHg): oxigenoterapia titulada (y criterio LTOT si EPOC crónica estable ≤55 mmHg).'; }
+    else { cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'; }
+    msgs.push(`<strong>Interpretación (${alt === 'stgo' ? 'Santiago PB 715' : 'Nivel del mar PB 760'}):</strong> DA-aO₂ = ${daao2} mmHg (${daao2 <= 20 ? 'normal → si hay hipoxemia pensar en hipoventilación pura' : 'elevada → alteración V/Q, difusión o shunt'}). ${hb < 11 ? '<strong>⚠ Anemia (Hb ' + hb + ' g/dL):</strong> reduce CaO₂ a ' + cao2.toFixed(1).replace('.', ',') + ' mL/dL y oculta cianosis.' : ''}`);
+    msgs.push(`<strong>Conducta:</strong> ${rec}`);
+  }
+  const box = document.getElementById('lgFb');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5 ${cls}`;
+  box.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (LÍQUIDO PLEURAL + SEGURIDAD PLAQUETAS)
+function setPlPreset(asp, cent, pr, ldh, ph, glu, lac, ada, tg, hto, plt) {
+  document.getElementById('plAsp').value = asp;
+  document.getElementById('plCent').value = cent;
+  document.getElementById('plPr').value = Math.round(pr * 100);
+  document.getElementById('plLdh').value = Math.round(ldh * 100);
+  document.getElementById('plPh').value = Math.round(ph * 100);
+  document.getElementById('plGlu').value = glu;
+  document.getElementById('plLac').value = Math.round(lac * 10);
+  document.getElementById('plAda').value = ada;
+  document.getElementById('plTg').value = tg;
+  document.getElementById('plHto').value = Math.round(hto * 100);
+  document.getElementById('plPlt').value = plt;
+  updatePlSim();
+}
+function updatePlSim() {
+  const asp = document.getElementById('plAsp').value;
+  const cent = document.getElementById('plCent').value;
+  const pr = Number(document.getElementById('plPr').value) / 100;
+  const ldh = Number(document.getElementById('plLdh').value) / 100;
+  const ph = Number(document.getElementById('plPh').value) / 100;
+  const glu = Number(document.getElementById('plGlu').value);
+  const lac = Number(document.getElementById('plLac').value) / 10;
+  const ada = Number(document.getElementById('plAda').value);
+  const tg = Number(document.getElementById('plTg').value);
+  const hto = Number(document.getElementById('plHto').value) / 100;
+  const plt = Number(document.getElementById('plPlt').value);
+
+  document.getElementById('plPrTxt').textContent = pr.toFixed(2).replace('.', ',');
+  document.getElementById('plLdhTxt').textContent = ldh.toFixed(2).replace('.', ',');
+  document.getElementById('plPhTxt').textContent = ph.toFixed(2).replace('.', ',');
+  document.getElementById('plGluTxt').textContent = glu;
+  document.getElementById('plLacTxt').textContent = lac.toFixed(1).replace('.', ',');
+  document.getElementById('plAdaTxt').textContent = ada;
+  document.getElementById('plTgTxt').textContent = tg;
+  document.getElementById('plHtoTxt').textContent = hto.toFixed(2).replace('.', ',');
+  document.getElementById('plPltTxt').textContent = (plt * 1000).toLocaleString('es-CL');
+
+  const isExud = pr > 0.5 || ldh > 0.6;
+  let diag = '', cond = '', cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+
+  if (asp === 'hem' && hto > 0.50) {
+    diag = '🚨 HEMOTÓRAX (Pleurocrito / Hematocrito >50%)';
+    cond = 'Drenaje pleural urgente (tubo grueso), control hemodinámico y evaluación quirúrgica.';
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+  } else if (asp === 'lech' && cent === 'nocl' && tg > 110) {
+    diag = 'Quilotórax (Lechoso que NO aclara + Triglicéridos >110 mg/dL)';
+    cond = 'Lesión/obstrucción del conducto torácico; confirmar quilomicrones, manejo nutricional/drenaje.';
+    cls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+  } else if (isExud && (ph < 7.20 || glu < 40 || lac > 5.0 || (asp === 'turb' && cent === 'claro' && ldh > 1.0))) {
+    diag = '🚨 EXUDADO PARANEUMÓNICO COMPLICADO / EMPIEMA';
+    cond = '<strong>Tubo de drenaje pleural URGENTE</strong> (un derrame infectado locula en 6 h), antibióticos EV y evaluar ecografía para fibrinolíticos/VATS. Que aclare al centrifugar confirma detritus/PMN.';
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+  } else if (isExud && ada > 40) {
+    diag = `Exudado Sugerente de PLEURESÍA TUBERCULOSA (ADA ${ada} U/L${ada > 80 ? ' — concluyente en Chile' : ''})`;
+    cond = 'Verificar predominio linfocitario (&gt;50%, mesoteliales &lt;5%) y descartar empiema, AR y linfoma; en joven &lt;35 a en Chile respalda iniciar esquema anti-TBC.';
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+  } else if (isExud) {
+    diag = 'Exudado Paraneumónico Simple / Inespecífico (Light +)';
+    cond = 'Cumple Light sin criterios de empiema (pH ≥7,20, Glu ≥40, Lac ≤5); antibióticos y evacuación (máx. 1.000 mL salvo Ppl &gt;−20 cmH₂O).';
+    cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+  } else {
+    diag = 'TRASUDADO PLEURAL (No cumple ningún criterio de Light)';
+    cond = 'Pleura indemne (ICC, cirrosis, síndrome nefrótico) → tratar enfermedad sistémica de base (ojo: diuréticos pueden generar falsos exudados).';
+  }
+
+  let pltHtml = '';
+  if (plt < 20) pltHtml = `<div class="p-3.5 rounded-2xl border-2 bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700 text-xs font-bold text-rose-800 dark:text-rose-200">🚫 TROMBOCITOPENIA CRÍTICA (${plt}.000/mm³ &lt;20.000): contraindicada toracocentesis electiva, aspiración nasotraqueal, percusión/vibración Y restringida severamente la movilización activa por riesgo de hemorragia espontánea.</div>`;
+  else if (plt < 50) pltHtml = `<div class="p-3.5 rounded-2xl border-2 bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-xs font-bold text-amber-900 dark:text-amber-200">⚠ PLAQUETOPENIA (${plt}.000/mm³ &lt;50.000): contraindicadas aspiración nasotraqueal, percusión, vibraciones, drenaje postural agresivo y toracocentesis electiva (Bertrand).</div>`;
+  else pltHtml = `<div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs">✓ Recuento plaquetario seguro (${plt}.000/mm³ ≥50.000) para procedimientos y KTR (evacuar máx. 1.000 mL en toracocentesis).</div>`;
+
+  document.getElementById('plOut').innerHTML = `
+    <div class="p-4 rounded-2xl border-2 text-xs sm:text-sm space-y-2 ${cls}">
+      <div class="font-extrabold text-base">${diag}</div>
+      <div><strong>Criterios de Light:</strong> ${isExud ? 'EXUDADO' : 'TRASUDADO'} (Prot P/S ${pr.toFixed(2).replace('.', ',')} • LDH P/S ${ldh.toFixed(2).replace('.', ',')}).</div>
+      <div><strong>Conducta:</strong> ${cond}</div>
+    </div>
+    ${pltHtml}
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.10 Exámenes de Laboratorio</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateLabGsa();
+updatePlSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

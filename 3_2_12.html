@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.12 Espirometría y Flujometría — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.12</span>
+        <span>Área 3 • Cierre Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (ATS/ERS 2019 • GLI • GOLD 2026 • GINA • Egan's 13ª • Hough • Bertrand • MINSAL/SER)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Espirometría y flujometría</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Evaluación funcional ventilatoria bajo estándares ATS/ERS y ecuaciones multiétnicas GLI (LIN / Z-score): calibración con jeringa de 3 L, aceptabilidad y repetibilidad, algoritmos diferenciales con pletismografía y DLCO, respuesta broncodilatadora, provocación con metacolina, flujometría domiciliaria (semáforo GINA / Gregg y Nunn) y pruebas en lactantes, preescolares y ENM.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Calibración y Aceptabilidad</div>
+          <div class="text-lg font-black mt-0.5">Jeringa 3 L • Vext ≤5%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Repetibilidad ≤150 mL (&gt;6 a) / ≤100 mL (&lt;6 a) • Meseta &lt;0,025 L/s</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">GLI / LIN y Respuesta BD</div>
+          <div class="text-lg font-black mt-0.5">Z ≥ −1,64 • ≥12% + 200 mL</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">400 µg salbutamol (200 niño) • Reevaluar 15–20 min</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Semáforo PEF y SER Chile</div>
+          <div class="text-lg font-black mt-0.5">80% • 60% • APS ≥90%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Var. &gt;20% apoya asma • Gregg y Nunn • Alta crisis &gt;70%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Metacolina y ENM Supino</div>
+          <div class="text-lg font-black mt-0.5">↓VEF₁ ≥20% • Supino ≥25%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">CI metacolina: embarazo, VEF₁ &lt;80%, infec. &lt;3–4 sem</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Lactantes y Preescolares</div>
+          <div class="text-lg font-black mt-0.5">IAP &lt;7,8 • IOS Rrs5 ↓≥30%</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Hidrato cloral 50–75 mg/kg • RCTA-VC • VEF₀,₄ / VEF₀,₅</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Estándar MINSAL (IRA-ERA)</div>
+          <div class="text-lg font-black mt-0.5">45 min (1,3/h) • Anual/Bian.</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Suspender BD: 4 h corta / 12–24 h larga • GES asma &lt;15 a</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📊 Estándares, Patrones y Flujo</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Espirometría ATS/ERS + GLI • Semáforo PEF + Metacolina PC₂₀)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadro Diferencial</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Protocolos, Pediatría/ENM, MINSAL/GES, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: ESTÁNDARES, PATRONES Y FLUJO ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Algoritmo Clínico de Espirometría y Flujometría (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la calibración con jeringa de 3 L hasta el seguimiento en APS</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos Funcionales y Normativos</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (ATS/ERS • GLI/F-V/DLCO • PEF/Metacolina • Lactantes/ENM • EPOC/MINSAL)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE UMBRALES Y FÓRMULAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Criterios Cuantitativos Esenciales (ATS/ERS • GLI • GINA • ENM)</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Calidad y Broncodilatación</div>
+            <div>• Jeringa 3,0 L: error máx. <strong>±3% (±0,05 L)</strong>.</div>
+            <div>• Vext ≤5% o ≤0,15 L • Repetibilidad ≤150 mL.</div>
+            <div>• BD+: ΔVEF₁ o ΔCVF <strong>≥12% y ≥200 mL</strong> (adulto).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Flujometría y Metacolina</div>
+            <div class="font-mono">Var. PEF = [(Máx−Mín)/Mín] × 100 (&gt;20%)</div>
+            <div>• Metacolina: <strong>↓VEF₁ ≥20%</strong> (PC₂₀ &lt;4–8 mg/mL).</div>
+            <div>• Ejercicio: 3, 5, 10, 15 y 30 min (&lt;10 mg H₂O/L).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Pletismografía, ENM y Preop</div>
+            <div>• Atrapamiento: VR &gt;130%, VR/CPT ≥30% • Hiperins.: CPT &gt;130%.</div>
+            <div>• ENM supino: <strong>↓CVF ≥25%</strong> • Air stacking &lt;1.500 mL.</div>
+            <div>• Preop PPO VEF₁/DLCO: &gt;60% bajo / &lt;30% alto.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: LABORATORIO VIRTUAL DE ESPIROMETRÍA (ATS/ERS + GLI + F/V + CPT/DLCO) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Espirometría ATS/ERS, GLI (LIN vs. 0,70), Curva F/V y Pletismografía/DLCO</span>
+            <h2 class="text-lg font-extrabold">Clasificador Ventilatorio, Efecto de Edad y Detección de Errores Técnicos (Grado F)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setSpiroPreset(92,104,102,95,76,4,110,'none')" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Caso 2 (76 a — LIN)</button>
+            <button onclick="setSpiroPreset(36,58,118,42,61,5,90,'none')" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 4 (Enfisema)</button>
+            <button onclick="setSpiroPreset(66,62,68,52,55,3,60,'none')" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">Restricción EPID</button>
+            <button onclick="setSpiroPreset(78,96,100,95,35,16,320,'fija')" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Estenosis Fija</button>
+            <button onclick="setSpiroPreset(80,92,100,95,45,4,80,'vext')" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Error Vext &gt;5%</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div><div class="flex justify-between font-bold"><span>VEF₁ (% pred.)</span><span id="spFevTxt" class="font-mono text-sky-600">92%</span></div><input id="spFev" type="range" min="25" max="120" value="92" oninput="updateSpiro()" class="w-full accent-sky-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>CVF (% pred.)</span><span id="spFvcTxt" class="font-mono text-emerald-600">104%</span></div><input id="spFvc" type="range" min="30" max="120" value="104" oninput="updateSpiro()" class="w-full accent-emerald-600" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><div class="flex justify-between font-bold"><span>CPT (% pletis.)</span><span id="spCptTxt" class="font-mono text-violet-600">102%</span></div><input id="spCpt" type="range" min="50" max="150" value="102" oninput="updateSpiro()" class="w-full accent-violet-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>DLCO (% pred.)</span><span id="spDlcoTxt" class="font-mono text-amber-600">95%</span></div><input id="spDlco" type="range" min="25" max="120" value="95" oninput="updateSpiro()" class="w-full accent-amber-600" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between font-bold"><span>Edad</span><span id="spAgeTxt" class="font-mono">76</span></div><input id="spAge" type="range" min="15" max="85" value="76" oninput="updateSpiro()" class="w-full accent-slate-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>ΔBD %</span><span id="spBdPTxt" class="font-mono">4%</span></div><input id="spBdP" type="range" min="0" max="30" value="4" oninput="updateSpiro()" class="w-full accent-sky-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>ΔBD mL</span><span id="spBdMTxt" class="font-mono">110</span></div><input id="spBdM" type="range" min="0" max="500" step="10" value="110" oninput="updateSpiro()" class="w-full accent-sky-600" /></div>
+              </div>
+              <div>
+                <label class="font-bold block mb-0.5">Error técnico o patrón central:</label>
+                <select id="spMod" onchange="updateSpiro()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="none" selected>Curva aceptable (Grado A)</option>
+                  <option value="vext">Error: Vacilación inicial (Vext &gt;5%)</option>
+                  <option value="tos">Error: Tos en el 1er segundo</option>
+                  <option value="prem">Error: Terminación prematura (sin meseta)</option>
+                  <option value="fija">Obstrucción central FIJA («en caja»)</option>
+                  <option value="extra">Obstrucción variable EXTRATORÁCICA (cuerdas)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center" id="spStats"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 440 175" class="w-full h-auto" id="spSvg"></svg>
+            </div>
+            <div id="spFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: SEMÁFORO PEF (GINA / GREGG-NUNN) Y METACOLINA (PC20) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Semáforo de Flujometría (PEF) y Provocación con Metacolina (PC₂₀)</span>
+            <h2 class="text-lg font-extrabold">Variabilidad Diaria (&gt;20%), Zonas GINA y Seguridad de Provocación Bronquial</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPefPreset(500,470,455,95,8,false,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Asma Controlado (Verde)</button>
+            <button onclick="setPefPreset(500,340,425,88,2,false,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Amarillo + Var. 25%</button>
+            <button onclick="setPefPreset(500,260,310,72,1,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Rojo + CI Metacolina</button>
+            <button onclick="setPefPreset(500,480,470,98,2,false,true)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 1 (Infecc. 10 d)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="grid grid-cols-3 gap-2">
+                <div><div class="flex justify-between font-bold"><span>Mejor PEF</span><span id="pBestTxt" class="font-mono">500</span></div><input id="pBest" type="range" min="300" max="650" step="10" value="500" oninput="updatePefSim()" class="w-full accent-slate-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>PEF AM</span><span id="pAmTxt" class="font-mono text-sky-600">340</span></div><input id="pAm" type="range" min="150" max="650" step="5" value="340" oninput="updatePefSim()" class="w-full accent-sky-600" /></div>
+                <div><div class="flex justify-between font-bold"><span>PEF PM</span><span id="pPmTxt" class="font-mono text-violet-600">425</span></div><input id="pPm" type="range" min="150" max="650" step="5" value="425" oninput="updatePefSim()" class="w-full accent-violet-600" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div><div class="flex justify-between font-bold"><span>VEF₁ basal (%)</span><span id="mFevTxt" class="font-mono text-emerald-600">88%</span></div><input id="mFev" type="range" min="55" max="105" value="88" oninput="updatePefSim()" class="w-full accent-emerald-600" /></div>
+                <div>
+                  <label class="font-bold block mb-0.5">PC₂₀ Metacolina (mg/mL):</label>
+                  <select id="mPc20" onchange="updatePefSim()" class="w-full px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                    <option value="16">&gt;8 (Normal)</option>
+                    <option value="6">4–8 (Limítrofe)</option>
+                    <option value="2" selected>1–4 (Leve)</option>
+                    <option value="0.5">0,25–1 (Moderada)</option>
+                    <option value="0.1">&lt;0,25 (Severa)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="space-y-1 pt-1 font-bold">
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="mPreg" type="checkbox" onchange="updatePefSim()" class="accent-rose-600" /> Embarazo actual</label>
+                <label class="flex items-center gap-1.5 cursor-pointer"><input id="mInf" type="checkbox" onchange="updatePefSim()" class="accent-amber-600" /> Infección respiratoria aguda en últimas 3–4 semanas</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-2.5" id="pefOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADRO DIFERENCIAL ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Diagnóstico Diferencial en Laboratorio de Función Pulmonar</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Entidad / Patrón</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Espirometría (VEF₁/CVF y CVF)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Pletismografía (CPT y VR)</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">DLCO / Pruebas Clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Asma Bronquial</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal en intercrisis o &lt;LIN reversible</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Normal o VR ↑ en crisis</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>DLCO normal</strong> • BD+, var. PEF &gt;20%, metacolina +, FeNO ↑</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">EPOC / Enfisema</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>VEF₁/CVF &lt;0,70 post-BD</strong> persistente; curva cóncava</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CPT N o &gt;130%, <strong>VR &gt;130%</strong>, VR/CPT ≥30%</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>DLCO ↓</strong> en enfisema (normal en bronquitis pura)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Restricción Parenq. (EPID)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CVF &lt;LIN • VEF₁/CVF normal/alto</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>CPT &lt;LIN</strong> y VR ↓</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>DLCO ↓</strong> (engrosamiento/destrucción membrana)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Restricción Extraparenq. (ENM)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CVF &lt;LIN • <strong>↓CVF supino ≥25%</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>CPT &lt;LIN</strong> • VR N o ↑ (debilidad esp.)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>DLCO normal</strong> • PIM/PEM/SNIP y PCF ↓ precozmente</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Obstrucción Vía Central</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Meseta en «caja» (fija) o inspiratoria (extrator.)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Volúmenes estáticos normales</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">FEF₅₀/FIF₅₀ &gt;1 o VEF₁/VIF₁ &gt;1,2 (cuerdas vocales)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (ATS/ERS 2019 • GOLD 2026 • GINA • SER • Egan's)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PROTOCOLOS, PEDIATRÍA/ENM, MINSAL/GES, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Conducta Clínica en Asma, EPOC, ENM y Pediatría</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Asma y PEF:</strong> mejor valor personal en 2–3 sem asintomáticas; semáforo GINA (80% / 60%); alta de crisis con PEF &gt;70% estable ≥60 min (y SpO₂ ≥93% por 8–12 h en niños).</li>
+            <li>• <strong>EPOC y RR:</strong> Hough estratifica ejercicio según VEF₁ (&gt;60% aeróbico; 40–60% fortalecimiento/multigimnasio; &lt;40% grupos aislados y movilidad); BODE 7–10 pts = 80% mortalidad a 52 meses. Preop resección: PPO VEF₁/DLCO &gt;60% bajo riesgo, 30–60% test ejercicio, &lt;30% alto riesgo.</li>
+            <li>• <strong>ENM y Pediatría:</strong> air stacking si CVF &lt;1.500 mL o &lt;75%; AVNI si CVF &lt;50% (o &lt;40% con PCF &lt;160); VM en SGB si CV &lt;15–20 mL/kg. Lactantes (&lt;2 a): hidrato cloral 50–75 mg/kg + RCTA-VC/IAP (&lt;7,8). Preescolares (≥3 a): FOT/IOS (Rrs5 ↓ ≥30% BD+) y Rint.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Estándar Chileno (MINSAL IRA-ERA / SER / GES)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Manual Operativo MINSAL (Salas IRA-ERA):</strong> espirometría con duración estándar de <strong>45 minutos</strong> (rendimiento 1,3/h), citación en duplas, jeringa de 3 L + boquillas + Mini Wright obligatorios; seguimiento anual/bianual en ERA estables y flujometría pre/post β₂ al ingreso.</li>
+            <li>• <strong>SER Chile (APS):</strong> flujometría interpretada en el <strong>gráfico de Gregg y Nunn</strong> (sin extrapolar valores espirométricos), considerando control estable un FEM <strong>≥90%</strong> del teórico o mejor valor personal.</li>
+            <li>• <strong>Garantía GES:</strong> registro local para asegurar confirmación médica dentro de plazos GES; en &lt;15 años cubre asma moderada y severa exigiendo plan escrito con monitoreo de PEF al alta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Crisis Obstructiva Grave</strong>Suspender espirometría/PEF si disnea extrema → tratar con BD. PEF &lt;50–60% (&lt;200 L/min), VEF₁ &lt;20–30% con PaCO₂ N/↑ o tórax silencioso = falla inminente.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">CI Espirometría Forzada</strong>Hemoptisis activa, neumotórax, IAM/isquemia, TEP agudo, dolor torácico/abdominal agudo, cirugía reciente de cataratas, vómitos o incapacidad de cooperar.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">CI Provocación Bronquial</strong>VEF₁ basal &lt;80% (absoluta &lt;40%), embarazo (metacolina), células falciformes, infección &lt;3–4 sem. Ejercicio CI en cardiopatías, fiebre, IRC o epilepsia descontrolada.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">ENM, FQ y Lactantes</strong>ENM: CV &lt;15–20 mL/kg, PCF &lt;160 o PCF ≈ FEF (bulbar). FQ: VEF₁ &lt;30% (Kerem). PEF impreciso en &lt;4 años; precaución con hidrato de cloral si obstrucción VAS grave.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Estructuras (<strong>s430</strong>) y funciones respiratorias (<strong>b440–b449</strong>): limitación de flujo, atrapamiento, hiperreactividad y falla de bomba → patrones APTA Adicional (asma), C, E y F.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">VEF₁ reducido, hiperinsuflación dinámica y caída supina de CVF limitan marcha, escaleras, AVD (vestirse/bañarse) y eficacia tusígena (PCF &lt;270 L/min).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Define aptitud escolar/laboral, acceso a cirugía o rehabilitación (BODE / mMRC ≥2) y calificación médico-legal de incapacidad laboral (asma ocupacional, neumoconiosis).</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.12 Espirometría y Flujometría (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.12", "topicTitle": "Espirometría y flujometría", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Calibración / Prep.", "sub": "Jeringa 3 L • BD • CI", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Calibración Diaria, Tamizaje de Seguridad y Preparación", "bullets": ["Calibración obligatoria ATS/ERS: verificación diaria con jeringa certificada de 3,0 L (±3% o ±0,05 L) + conversión BTPS (el control biológico sano NUNCA reemplaza la jeringa).", "Preparación del paciente: sin fumar ≥2 h, sin ejercicio intenso, sin ropa restrictiva, alimentación ligera (sin ayuno). Suspender BD de acción corta ≥4 h (salbutamol/ipratropio) y acción prolongada/aminofilina 12–24 h. Para metacolina: 3–4 semanas libre de infecciones respiratorias.", "Cuestionario de contraindicaciones (Egan's Box 20.2): hemoptisis activa, neumotórax, IAM/isquemia aguda, TEP agudo, dolor torácico/abdominal agudo, cirugía reciente de cataratas, náuseas/vómitos o incapacidad de cooperar."]}, {"id": "B", "short": "B. Calidad ATS/ERS", "sub": "Vext ≤5% • ≤150 mL", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Control de Calidad de Aceptabilidad y Repetibilidad (ATS/ERS)", "bullets": ["Ejecución: preferentemente sentado erguido (más seguro ante síncope; mantener misma postura en controles), inhalación rápida a CPT, inicio explosivo y estímulo verbal hasta meseta (<0,025 L/s en el último segundo; desde ATS/ERS 2019 no se fuerza 6 s si logra meseta fisiológica; ≤3 s en <10 años).", "Aceptabilidad (máx. 8 intentos para ≥3 curvas aceptables): volumen extrapolado Vext ≤5% de la CVF o ≤0,15 L, sin tos en el 1er segundo, sin cierre glótico ni fugas.", "Repetibilidad: diferencia entre los 2 mejores VEF₁ y las 2 mejores CVF ≤150 mL en >6 años (≤100 mL en <6 años). Reportar el mayor VEF₁ y mayor CVF aunque provengan de curvas distintas (FEF₂₅₋₇₅ de la curva con mayor suma VEF₁ + CVF). Solo grados A–C son interpretables."]}, {"id": "C", "short": "C. Patrón GLI / LIN", "sub": "Z <−1,64 • CPT/DLCO", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Clasificación Ventilatoria (GLI / LIN / Z-score vs. GOLD)", "bullets": ["Paso 1 — Obstrucción: VEF₁/CVF < LIN (Z-score < −1,64, percentil 5 en ecuaciones GLI) o <0,70 post-BD en EPOC (GOLD 2026 advierte usar LIN/Z-score en adultos mayores o jóvenes limítrofes para evitar sobrediagnóstico/subdiagnóstico).", "Paso 2 — Posible Restricción: si VEF₁/CVF ≥ LIN pero CVF < LIN → la espirometría SOLO SUGIERE restricción; es OBLIGATORIO confirmar con pletismografía corporal (CPT < LIN confirma restricción; VR >130% y VR/CPT ≥30% confirman atrapamiento aéreo).", "Paso 3 — DLCO: diferencia EPID (CPT ↓, VR ↓, DLCO ↓) de ENM/pared torácica (CPT ↓, VR N/↑, DLCO normal), y enfisema (DLCO ↓) de asma/bronquitis (DLCO normal). Si espirometría es normal con sospecha de asma → metacolina o PEF seriado."]}, {"id": "D", "short": "D. BD / Curva / ENM", "sub": "≥12%+200 • F/V • Supino", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Prueba Broncodilatadora, Morfología F/V y Pruebas Especiales", "bullets": ["Reversibilidad BD: 400 µg salbutamol adultos (200 µg niños) con aerocámara, repetir a los 15–20 min → positiva si ΔVEF₁ o ΔCVF ≥12% y ≥200 mL en adultos (≥12% en niños). Su ausencia no descarta asma y su presencia parcial no descarta EPOC.", "Curva Flujo-Volumen: concavidad espiratoria = obstrucción periférica; meseta en «caja» ambas asas = obstrucción central fija; aplanamiento inspiratorio (FEF₅₀/FIF₅₀ >1 o VEF₁/VIF₁ >1,2) = variable extratorácica (cuerdas vocales); aplanamiento espiratorio = variable intratorácica.", "Pruebas especiales: ENM → CVF sentada vs. decúbito supino (>7% anormal; ≥25% debilidad diafragmática severa e hipoxemia nocturna). Metacolina → positiva si VEF₁ cae ≥20% (alta sensibilidad, baja especificidad; CI en embarazo y VEF₁ <80%). Pediatría: VEF₀,₄/VEF₀,₅, FOT/IOS (Rrs5 ↓ ≥30% BD+) y RCTA/IAP (<7,8)."]}, {"id": "E", "short": "E. PEF y MINSAL APS", "sub": "Semáforo • 45 min • GES", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Autocontrol por Semáforo PEF, Conducta Clínica y Norma MINSAL", "bullets": ["Flujometría (PEF/FEM): de pie, 3 intentos (máx. 8 si Δ >20 L/min o 5%), 2×/día frente al mejor personal (2–3 sem asintomáticas); variabilidad diaria >20% apoya asma. Semáforo GINA: Verde 80–100%, Amarillo 60–80% (ajustar plan escrito), Rojo <60% (<150–200 L/min → urgencia). Alta crisis: PEF >70% estable ≥60 min.", "Conducta en EPOC/ENM/FQ: EPOC (VEF₁ <40% pedir GSA; RR Hough >60% aeróbico, 40–60% multigimnasio, <40% grupos aislados; preop PPO >60% bajo / <30% alto). ENM: air stacking si CVF <1.500 mL o <75%, AVNI si <50%, VM en SGB si CV <15–20 mL/kg. FQ: VEF₁ <30% alta mortalidad 2 a (Kerem).", "Normativa MINSAL (Salas IRA-ERA): duración 45 min (rendimiento 1,3/h), citación en duplas, jeringa 3 L + Mini Wright, seguimiento anual/bianual ERA, gráfico Gregg y Nunn en APS (FEM ≥90% estable) y GES asma moderada/severa <15 años con plan escrito PEF."]}], "pillars": [{"id": "prep", "label": "1. Preparación, Calibración y Criterios ATS/ERS", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Calidad Técnica Antes que Números (Jeringa 3 L, Aceptabilidad y Repetibilidad)", "items": ["Calibración obligatoria: verificación diaria con jeringa certificada de 3,0 L (±3% o ±0,05 L) y corrección BTPS; un control biológico en persona sana JAMÁS reemplaza la jeringa.", "Restricciones previas: sin fumar ≥2 h, sin ejercicio intenso, sin ropa ajustada (no requiere ayuno). Suspender BD de acción corta ≥4 h (salbutamol/ipratropio) y prolongada/aminofilina 12–24 h. Libre de infecciones respiratorias 3–4 semanas antes de metacolina.", "Ejecución y aceptabilidad: preferir sentado erguido por seguridad (mantener postura en controles); pinza nasal recomendada (no obligatoria en circuito abierto según Egan's/Hough). Máximo 8 intentos para lograr ≥3 curvas aceptables: Vext ≤5% o ≤0,15 L, sin tos en el 1er segundo y meseta final <0,025 L/s (sin forzar 6 s fijos desde ATS/ERS 2019; ≤3 s en <10 años).", "Repetibilidad y selección de valores: diferencia entre los 2 mejores VEF₁ y 2 mejores CVF ≤150 mL (>6 años) o ≤100 mL (<6 años). Reportar mayor VEF₁ y mayor CVF aunque provengan de curvas distintas; FEF₂₅₋₇₅ se extrae de la curva con mayor suma (VEF₁ + CVF)."]}, {"id": "patr", "label": "2. Patrones Ventilatorios, GLI/Z-score, Curva F/V y DLCO", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Obstructivo vs. Restrictivo vs. Vía Aérea Central y Confirmación por Pletismografía", "items": ["Ecuaciones GLI y LIN: el rango normal corresponde a ±1,64 DE (Z-score ≥ −1,64 = percentil 5 = LIN). Usar el cociente fijo GOLD <0,70 sobrediagnostica EPOC en adultos mayores sanos y subdiagnostica en jóvenes (GOLD 2026 recomienda usar LIN/Z-score en casos limítrofes).", "Confirmación de restricción y atrapamiento: una CVF < LIN con VEF₁/CVF normal/alto SOLO SUGIERE restricción; requiere pletismografía corporal para demostrar CPT < LIN. Si CPT es normal/alta con VR >130% y VR/CPT ≥30%, la caída de CVF corresponde a atrapamiento aéreo obstructivo (no patrón mixto). CPT >130% = hiperinsuflación.", "Rol de la DLCO: separa restricción parenquimatosa/EPID (CPT ↓, VR ↓, DLCO ↓) de extraparenquimatosa/ENM (CPT ↓, VR N/↑, DLCO normal), y enfisema (DLCO ↓) de asma/bronquitis crónica (DLCO normal). FeNO apoya inflamación eosinofílica.", "Morfología de la curva Flujo-Volumen (F/V): concavidad espiratoria = obstrucción periférica; meseta en ambas ramas («en caja») = obstrucción central fija (estenosis traqueal); aplanamiento del asa inspiratoria (FEF₅₀/FIF₅₀ >1 o VEF₁/VIF₁ >1,2) = variable extratorácica (disfunción cuerdas vocales); aplanamiento del asa espiratoria = variable intratorácica."]}, {"id": "pef", "label": "3. Flujometría (PEF/FEM), Broncodilatación y Metacolina", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Semáforo de Asma, Respuesta BD y Pruebas de Provocación Bronquial", "items": ["Protocolo de flujometría (Mini-Wright): preferentemente de pie, puntero en cero sin tapar orificios, inhalar a CPT y soplo explosivo corto; registrar el mayor de 3 intentos (máx. 8 si Δ >20 L/min o 5%) 2 veces/día (3–4 en inestable) frente al mejor personal obtenido en 2–3 sem asintomáticas. Variabilidad diaria >20% apoya asma.", "Semáforo de autocontrol (GINA): Verde 80–100% (mantener terapia), Amarillo 60–80% (50–80% en Bertrand/Hough; activar plan escrito) y Rojo <60% (<50% en Hough o <150–200 L/min; urgencia si no responde a BD). En Chile (SER/APS): gráfico de Gregg y Nunn, estable si FEM ≥90%. Alta crisis: PEF >70% estable ≥60 min (SpO₂ ≥93% 8–12 h en niños).", "Prueba broncodilatadora: 400 µg salbutamol en adultos (200 µg niños) con aerocámara, repetir a los 15–20 min → positiva si ΔVEF₁ o ΔCVF ≥12% y ≥200 mL (≥12% en niños). Su ausencia no descarta asma y su presencia parcial no descarta EPOC.", "Provocación bronquial (Metacolina / Ejercicio): metacolina (positiva si VEF₁ cae ≥20%, NO la CVF; PC₂₀ >8 normal, 4–8 limítrofe, 1–4 leve, 0,25–1 moderada, <0,25 severa) tiene alta sensibilidad pero baja especificidad (falso + en atopía, FQ, DBP o infección <3–4 sem); contraindicada en embarazo y VEF₁ <80% (absoluta <40%). Ejercicio: controlar VEF₁ a los 3, 5, 10, 15 y 30 min en aire frío/seco (<10 mg agua/L)."]}, {"id": "ped", "label": "4. Lactantes, Preescolares y Enfermedades Neuromusculares", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "RCTA-VC, FOT/IOS, Índice de Aclaramiento Pulmonar y CVF Postural en ENM", "items": ["Lactantes (<2 años): ayuno 4 h, sin fiebre/secreciones, sedación con hidrato de cloral (50–75 mg/kg VO, sueño 90–120 min) en supino con hiperextensión cervical y monitoreo SpO₂/FC. RCTA-VC (+20 a +100 cmH₂O) mide V'máxFRC (3 curvas <10% variación); RCTA con preinsuflación (20 cmH₂O RN / 30 cmH₂O lactante) mide CVF, VEF₀,₅ y FEF₂₅₋₇₅.", "Pletismografía y MBW infantil: CRF normal RN de término 32–35 mL/kg; MBW calcula IAP (Índice de Aclaramiento Pulmonar, normal <7,8; ultrasensible a enfermedad precoz de vía pequeña en FQ).", "Preescolares (2–6 años): sesiones ≤15 min con incentivos visuales (posponer si llora), midiendo VEF₀,₄ y VEF₀,₅; PEF es impreciso en <4 años. Desde los 3 años con mínima colaboración: FOT/IOS (17 s a volumen corriente sujetando mejillas; BD+ si resistencia a 5 Hz cae ≥30%) y Rint.", "ENM (Debilidad diafragmática y umbrales): la CVF sentada cae tardíamente (tras perder 50–75% de fuerza PIM/PEM) → medir siempre sentado vs. decúbito supino (máscara oronasal si fuga bulbar): caída >7% anormal, ≥25% (30–50% Egan's) confirma debilidad diafragmática severa e hipoxemia nocturna. Conductas: air stacking si CVF <1.500 mL/<75%; AVNI si <50%; VM en SGB si CV <15–20 mL/kg (regla 20/30/40)."]}, {"id": "mins", "label": "5. EPOC, Preoperatorio, FQ y Normativa MINSAL (IRA-ERA)", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Estratificación Funcional, Rehabilitación, Trasplante y Estándares Chilenos", "items": ["EPOC, RR y BODE: GOLD 2026 confirma con VEF₁/CVF <0,70 post-BD; VEF₁ <40% indica GSA (<60% según Cruz Mena). Prescripción RR (Hough): VEF₁ >60% aeróbico; 40–60% fortalecimiento/multigimnasio; <40% grupos aislados y movilidad. VEF₁% integra BODE (7–10 pts = 80% mortalidad a 52 meses).", "Riesgo preoperatorio de resección pulmonar: PPO VEF₁ y PPO DLCO >60% = bajo riesgo; 30–60% = prueba de ejercicio; <30% = alto riesgo quirúrgico.", "Fibrosis Quística (FQ): caída de VEF₁ señala exacerbación; VEF₁ >12% post-BD o metacolina + justifican corticoides inhalados; VEF₁ <30% marca alta mortalidad a 2 años (criterios de Kerem) y <25% dificulta la expectoración con mucoactivos.", "Normativa chilena MINSAL (Salas IRA-ERA): espirometría asignada a 45 minutos (rendimiento 1,3/h), citación en duplas, jeringa de 3 L + boquillas + Mini Wright obligatorios; seguimiento anual/bianual en ERA estables y flujometría pre/post β₂ al ingreso; control estricto de oportunidad GES (incluyendo asma moderada/severa <15 años con plan escrito PEF al alta)."]}], "traps": [{"myth": "«Una CVF baja con VEF₁/CVF normal o alta en la espirometría confirma un trastorno restrictivo»", "truth": "Falso. La espirometría solo SUGIERE restricción (la CVF también cae por atrapamiento aéreo obstructivo o esfuerzo subóptimo); confirmar restricción exige CPT < LIN por pletismografía o dilución de gases."}, {"myth": "«Un control biológico diario con una persona sana reemplaza la calibración con jeringa de 3 L»", "truth": "Falso (ATS/ERS / MINSAL). La verificación diaria con jeringa certificada de 3,0 L (±3% o ±0,05 L) es obligatoria y JAMÁS puede ser sustituida por un control biológico."}, {"myth": "«La ausencia de respuesta broncodilatadora descarta asma, y su presencia descarta EPOC»", "truth": "Falso. Un asmático controlado o inflamado puede no responder al salbutamol puntual (requiere corticoides o metacolina), y pacientes con EPOC pueden tener reversibilidad parcial sin descartar EPOC."}, {"myth": "«VEF₁ y CVF deben tomarse de una misma curva y toda espiración adulta debe durar exactamente 6 segundos»", "truth": "Falso. Se eligen el mayor VEF₁ y la mayor CVF de cualquier curva aceptable (FEF₂₅₋₇₅ de la curva con mayor VEF₁ + CVF), y desde ATS/ERS 2019 no se fuerza 6 s si alcanzó meseta fisiológica (<0,025 L/s; ≤3 s en <10 años)."}, {"myth": "«Una prueba de metacolina positiva confirma asma con 100% de especificidad, y se define por caída de CVF ≥20%»", "truth": "Falso. El criterio es caída del VEF₁ ≥20% (NO CVF). Tiene alta sensibilidad (negativa aleja asma), pero baja especificidad (falso + en atopía, DBP, FQ o infección viral <3–4 semanas)."}, {"myth": "«En enfermedades neuromusculares, una espirometría sentada normal descarta compromiso respiratorio inicial»", "truth": "Falso. Deben perderse ~50–75% de fuerza muscular (PIM/PEM) antes de que caiga la CVF sentada; evaluar siempre sentado vs. supino (caída >7% anormal, ≥25% debilidad diafragmática severa)."}], "discrepancies": [{"title": "1. Definición de obstrucción: cociente fijo GOLD (<0,70) vs. LIN / Z-score GLI (−1,64)", "detail": "GOLD 2026 mantiene VEF₁/CVF <0,70 post-BD por simplicidad epidemiológica en EPOC vs. ATS/ERS y GLI que exigen VEF₁/CVF < LIN (Z-score < −1,64, percentil 5) para evitar sobrediagnóstico en ancianos sanos y subdiagnóstico en jóvenes.", "rule": "Jerarquía fisiológica (GOLD 2026 / ATS-ERS): usar LIN / Z-score en adultos mayores y jóvenes limítrofes."}, {"title": "2. Cortes del semáforo de flujometría (PEF / FEM) en asma", "detail": "GINA / Egan's fijan Zona Amarilla en 60–80% y Zona Roja en <60% del mejor personal vs. Bertrand & Sánchez y Hough que sitúan Amarilla en 50–80% y Roja en <50% (y SER Chile fija FEM ≥90% en gráfico Gregg y Nunn para control estable en APS).", "rule": "Aplicación clínica: usar semáforo GINA (80% / 60%) como estándar de examen y FEM ≥90% (Gregg-Nunn) en APS chilena."}, {"title": "3. Duración mínima de espiración forzada en espirometría", "detail": "Criterios históricos exigían 6 s obligatorios en adultos vs. actualización ATS/ERS 2019 que prioriza el fin fisiológico en meseta (<0,025 L/s en el último segundo) sin forzar 6 s (y ≤3 s en <10 años).", "rule": "Estándar vigente (ATS/ERS 2019): priorizar meseta espiratoria y repetibilidad (≤150 mL >6 a; ≤100 mL <6 a)."}, {"title": "4. Umbral de VEF₁ para solicitar GSA en EPOC y caída postural en ENM", "detail": "Guías estándar indican GSA con VEF₁ <40% vs. Cruz Mena que sugiere <60%. En ENM, la caída de CVF en supino marca debilidad diafragmática severa desde ≥25% (hasta 30–50% citado en Egan's; >7% anormal inicial).", "rule": "Referencia operativa: solicitar GSA en EPOC con VEF₁ <40% (o SpO₂ baja/signos de cor pulmonale) y alertar debilidad diafragmática severa en ENM con caída postural ≥25%."}, {"title": "5. Postura de ejecución y uso de pinza nasal", "detail": "La posición de pie logra una CVF levemente mayor (y se prefiere en flujometría), mientras la posición sentada erguida es más segura en espirometría ante riesgo de síncope. La pinza nasal se recomienda, aunque Egan's y Hough señalan que no es obligatoria en circuito abierto.", "rule": "Regla de consistencia: realizar espirometría sentado erguido con pinza nasal recomendada y mantener SIEMPRE la misma postura en controles seriados."}], "cases": [{"q": "Mujer de 29 años con tos seca nocturna y sibilancias al correr (asintomática en reposo). Espirometría basal matinal normal (VEF₁ 98%, CVF 101%, VEF₁/CVF 0,83, Z-score +0,2) sin respuesta BD (+4%, +110 mL). Hace 10 días cursó un resfrío común aún en resolución. ¿Qué examen confirmatorio corresponde solicitar y por qué NO debe hacerse hoy?", "hint": "Combina el algoritmo de asma con espirometría normal y el plazo sin infecciones respiratorias antes de metacolina.", "a": "Corresponde solicitar una prueba de provocación bronquial con METACOLINA (o ejercicio), pues una espirometría basal normal y BD negativa en fase asintomática no descartan asma. NO debe realizarse hoy porque cursó una infección respiratoria hace 10 días y el protocolo exige estar 3 a 4 semanas libre de infecciones para evitar un falso positivo por hiperreactividad transitoria."}, {"q": "Varón de 76 años, nunca fumador, asintomático. Espirometría Grado A: VEF₁ 92%, CVF 104%, VEF₁/CVF 0,67 (LIN = 0,64, Z-score = −1,25) sin cambio post-BD. ¿Cómo cambia la interpretación al aplicar el cociente fijo GOLD (<0,70) frente al criterio fisiológico ATS/ERS (LIN / Z-score)?", "hint": "Evalúa el descenso fisiológico de VEF₁/CVF con la edad y la posición de GOLD 2026 ante casos limítrofes.", "a": "El cociente fijo GOLD (<0,70) lo clasificaría ERRÓNEAMENTE como obstrucción/EPOC (0,67 < 0,70). En cambio, bajo ecuaciones GLI / ATS-ERS su relación supera el LIN (0,67 > 0,64; Z-score −1,25 ≥ −1,64), confirmando una espirometría NORMAL para su edad. GOLD 2026 advierte explícitamente este sobrediagnóstico en adultos mayores sanos y recomienda emplear LIN / Z-score en casos limítrofes."}, {"q": "Paciente de 54 años con ELA (18 meses) consulta por ortopnea reciente y cefalea matutina. Espirometría sentada: CVF 2,6 L (68%), VEF₁ 2,2 L (70%), VEF₁/CVF 0,85. En decúbito supino la CVF cae a 1,8 L (caída del 30,7%). ¿Por qué la espirometría sentada subestimó la severidad y qué indica esta caída postural?", "hint": "Relaciona la caída tardía de CVF sentada en ENM con el empuje visceral en supino y el corte ≥25%.", "a": "En ENM la CVF sentada cae tardíamente (solo tras perder 50–75% de fuerza muscular PIM/PEM). En decúbito supino las vísceras abdominales empujan cefálicamente el diafragma debilitado: una caída ≥25% (30,7%) confirma DEBILIDAD DIAFRAGMÁTICA SEVERA e hipoventilación nocturna, explicando la ortopnea y cefalea matinal y justificando estudio de sueño/GSA al despertar e inicio de AVNI nocturna."}, {"q": "Varón de 61 años (40 paq-año) con disnea progresiva. Espirometría: CVF 58%, VEF₁ 36%, VEF₁/CVF 0,48 sin respuesta BD; el informe automatizado sugiere «trastorno ventilatorio mixto». Pletismografía: CPT 118%, VR 165%, VR/CPT 48% y DLCO 42%. ¿Por qué la espirometría sugirió patrón mixto y cuál es el diagnóstico fisiopatológico definitivo?", "hint": "Cruza CPT 118% (no < LIN), VR 165% y DLCO 42%.", "a": "NO tiene un trastorno mixto: la pletismografía descarta restricción porque su CPT es normal-alta (118%, no < LIN). La caída de CVF (58%) en la espirometría obedeció a ATRAPAMIENTO AÉREO GRAVE (VR 165%, VR/CPT 48%) por colapso espiratorio dinámico. Sumado a una DLCO severamente disminuida (42%), el diagnóstico definitivo es obstrucción severa con atrapamiento aéreo y destrucción parenquimatosa (enfisema pulmonar)."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con EPOC acude a realizarse espirometría con prueba broncodilatadora. ¿Cuánto tiempo antes debe suspender respectivamente un BD de acción corta (salbutamol/ipratropio) y uno de acción prolongada, y cómo se calibra el equipo?", "options": ["Corta acción 24 h y larga 48 h; calibración semanal con control biológico sano.", "Corta acción 4 h y larga 12–24 h; verificación diaria con jeringa certificada de 3 L (±3% o ±0,05 L), que nunca es reemplazada por control biológico.", "No deben suspenderse nunca; calibración mensual.", "Corta acción 1 h y larga 4 h; basta verificar con flujómetro Mini Wright."], "correct": 1, "exp": "Se suspenden 4 h los BD de acción corta y 12–24 h los de acción prolongada; la verificación diaria con jeringa de 3 L es obligatoria y no sustituible por control biológico."}, {"q": "Al revisar una espirometría de un adulto de 45 años bajo criterios ATS/ERS, ¿qué conjunto de hallazgos INVALIDA la maniobra?", "options": ["Tres maniobras aceptables con diferencia de 110 mL en VEF₁ y 130 mL en CVF.", "Volumen extrapolado (Vext) de 9% de la CVF, tos durante el primer segundo de espiración o diferencia de 220 mL entre las dos mejores CVF.", "Uso de los mayores valores de VEF₁ y CVF provenientes de dos curvas aceptables distintas.", "Espiración continua hasta meseta con <0,025 L en el último segundo."], "correct": 1, "exp": "ATS/ERS exige Vext ≤5% o ≤0,15 L, ausencia de tos en el 1er segundo y repetibilidad ≤150 mL en >6 años (≤100 mL en <6 años)."}, {"q": "En la interpretación de una espirometría según las ecuaciones multiétnicas GLI, ¿qué representa un Z-score de −1,64?", "options": ["El límite superior de la normalidad (percentil 95).", "El LIN (Límite Inferior de la Normalidad, percentil 5), bajo el cual se considera anormal el parámetro.", "La indicación inmediata de ventilación mecánica invasiva.", "El porcentaje de respuesta broncodilatadora positiva."], "correct": 1, "exp": "En las ecuaciones GLI, el percentil 5 equivale a Z-score = −1,64 (LIN), definiendo anormalidad todo valor por debajo."}, {"q": "Un paciente con disnea de esfuerzo presenta CVF 62%, VEF₁ 66% y VEF₁/CVF 0,86. Según el algoritmo ATS/ERS, ¿cuál es la conducta diagnóstica correcta?", "options": ["Diagnosticar definitivamente fibrosis pulmonar idiopática solo con esta espirometría.", "Informar patrón sugerente de restricción y solicitar volúmenes pulmonares estáticos (pletismografía) para confirmar si CPT < LIN, junto a DLCO.", "Diagnosticar obstrucción leve porque VEF₁ está bajo 80%.", "Iniciar salbutamol 400 µg cada 4 h por 3 meses sin más estudios."], "correct": 1, "exp": "La espirometría no mide CPT ni VR y por sí sola solo sugiere restricción; es obligatorio confirmar CPT < LIN por pletismografía y diferenciar parenquimatosa vs. ENM con DLCO."}, {"q": "En la curva flujo-volumen (F/V) de un paciente con estridor progresivo tras intubación prolongada se observa aplanamiento en meseta («en caja») tanto en el asa inspiratoria como en la espiratoria. ¿A qué trastorno corresponde?", "options": ["Obstrucción periférica de vía aérea pequeña por enfisema.", "Obstrucción fija de vía aérea central (como estenosis traqueal rígida).", "Obstrucción variable extratorácica pura.", "Patrón restrictivo puro por cifoescoliosis."], "correct": 1, "exp": "Una obstrucción fija central limita el flujo de manera simétrica en inspiración y espiración, aplanando ambas ramas en forma de caja."}, {"q": "En un paciente con ENM, ¿qué hallazgo espirométrico postural indica debilidad diafragmática severa y probable hipoxemia nocturna, y cuándo se indica VM en una crisis aguda de SGB?", "options": ["Aumento del VEF₁ en supino >10%; VM con CVF <80%.", "Caída de la CVF en decúbito supino ≥25% respecto a sedestación; indicación de VM cuando la CV cae bajo <15–20 mL/kg (PIM <30 cmH₂O, PEM <40 cmH₂O).", "VEF₁/CVF <0,50 en sedestación; VM solo si SpO₂ <70%.", "Caída del FEF₂₅₋₇₅ en bipedestación; VM con CV >60 mL/kg."], "correct": 1, "exp": "Una caída postural de CVF ≥25% (>7% inicial) confirma debilidad diafragmática severa, y la regla 20/30/40 (CV <15–20 mL/kg, PIM <30, PEM <40) indica soporte ventilatorio en SGB."}, {"q": "Respecto a las pruebas de función pulmonar en preescolares y lactantes no colaboradores, señale la afirmación CORRECTA:", "options": ["La espirometría forzada de 6 s desde CPT es rutina en lactantes de 6 meses.", "En preescolares desde los 3 años pueden usarse FOT/IOS (BD positiva si Rrs5 cae ≥30%) y Rint, mientras en lactantes sedados se utilizan RCTA-VC (V'máxFRC) e IAP (LCI <7,8 normal).", "El flujómetro Mini Wright es el estándar de oro para menores de 4 años.", "El VEF₀,₅ carece de utilidad en preescolares porque exhalan más lento que los adultos."], "correct": 1, "exp": "Los preescolares exhalan rápido (VEF₀,₄/VEF₀,₅) y admiten FOT/IOS (BD+ si Rrs5 ↓ ≥30%) y Rint desde los 3 años; en lactantes sedados se usan RCTA e IAP (<7,8 normal)."}, {"q": "Según el Manual Operativo MINSAL y la SER para Atención Primaria en Chile, ¿cuál afirmación es CORRECTA?", "options": ["La espirometría en Sala ERA dura 15 min (4/h) y no requiere calibración con jeringa.", "La espirometría en Sala IRA-ERA tiene duración de 45 min (1,3/h), se realiza anual o bianualmente en ERA estables, y la flujometría APS usa el gráfico de Gregg y Nunn considerando estable un FEM ≥90%.", "La flujometría reemplaza a la espirometría para confirmar EPOC.", "En APS basta una sola maniobra de FEM sin entrenamiento."], "correct": 1, "exp": "El Manual Operativo MINSAL asigna 45 min (1,3/h) a la espirometría con control anual/bianual en ERA, y la SER usa Gregg y Nunn considerando estable FEM ≥90%."}, {"q": "En el autocontrol domiciliario del asma mediante semáforo PEF (GINA), ¿qué valores y conducta corresponden respectivamente a la zona amarilla y la zona roja?", "options": ["Amarilla >80% (continuar igual); Roja 60–80% (esperar 7 días).", "Amarilla 60–80% del mejor personal (alerta de exacerbación, ajustar tratamiento según plan escrito); Roja <60% del mejor personal (urgencia médica si no revierte tras BD).", "Amarilla 30–50%; Roja <20% solo si hay cianosis.", "Amarilla <90%; Roja <80%."], "correct": 1, "exp": "El semáforo GINA establece Verde 80–100%, Amarilla 60–80% (escalamiento del plan escrito) y Roja <60% (atención médica de urgencia si no responde al broncodilatador)."}, {"q": "¿En cuál situación está CONTRAINDICADO realizar una prueba de provocación bronquial con metacolina?", "options": ["Paciente de 28 años con tos crónica, VEF₁ basal 95% y sin infecciones recientes.", "Paciente embarazada o paciente con VEF₁ basal <80% del predicho (o con infección respiratoria aguda hace 10 días).", "Paciente con sospecha de asma ocupacional que suspendió salbutamol hace 12 h.", "Adulto mayor con espirometría normal y sospecha de hiperreactividad."], "correct": 1, "exp": "La provocación bronquial está contraindicada con VEF₁ <80% (absoluta <40%), la metacolina está contraindicada en el embarazo y exige 3–4 semanas sin infección respiratoria aguda."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'prep';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (LABORATORIO VIRTUAL DE ESPIROMETRÍA)
+function setSpiroPreset(fev, fvc, cpt, dlco, age, bdp, bdm, mod) {
+  document.getElementById('spFev').value = fev;
+  document.getElementById('spFvc').value = fvc;
+  document.getElementById('spCpt').value = cpt;
+  document.getElementById('spDlco').value = dlco;
+  document.getElementById('spAge').value = age;
+  document.getElementById('spBdP').value = bdp;
+  document.getElementById('spBdM').value = bdm;
+  document.getElementById('spMod').value = mod;
+  updateSpiro();
+}
+function updateSpiro() {
+  const fev = Number(document.getElementById('spFev').value);
+  const fvc = Number(document.getElementById('spFvc').value);
+  const cpt = Number(document.getElementById('spCpt').value);
+  const dlco = Number(document.getElementById('spDlco').value);
+  const age = Number(document.getElementById('spAge').value);
+  const bdp = Number(document.getElementById('spBdP').value);
+  const bdm = Number(document.getElementById('spBdM').value);
+  const mod = document.getElementById('spMod').value;
+
+  document.getElementById('spFevTxt').textContent = fev + '%';
+  document.getElementById('spFvcTxt').textContent = fvc + '%';
+  document.getElementById('spCptTxt').textContent = cpt + '%';
+  document.getElementById('spDlcoTxt').textContent = dlco + '%';
+  document.getElementById('spAgeTxt').textContent = age;
+  document.getElementById('spBdPTxt').textContent = bdp + '%';
+  document.getElementById('spBdMTxt').textContent = bdm;
+
+  // Relación VEF1/CVF fisiológica predicha desciende con la edad (~0,85 joven → ~0,73 anciano)
+  const predRatio = Math.max(0.71, 0.87 - 0.0019 * age);
+  const lln = Math.max(0.61, predRatio - 0.095);
+  const ratio = Math.min(0.96, Math.max(0.32, predRatio * (fev / Math.max(30, fvc))));
+  const zScore = ((ratio - predRatio) / 0.058);
+  const obstrGli = ratio < lln;
+  const obstrGold = ratio < 0.70;
+  const bdPos = bdp >= 12 && bdm >= 200;
+  const techErr = mod === 'vext' || mod === 'tos' || mod === 'prem';
+
+  document.getElementById('spStats').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">VEF₁/CVF vs LIN</div><div class="text-sm font-black font-mono ${obstrGli ? 'text-rose-600' : 'text-emerald-600'}">${ratio.toFixed(2).replace('.', ',')} / ${lln.toFixed(2).replace('.', ',')}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Z-score (≥−1,64)</div><div class="text-sm font-black font-mono ${zScore < -1.64 ? 'text-rose-600' : 'text-emerald-600'}">${zScore.toFixed(2).replace('.', ',')}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">BD / Calidad</div><div class="text-xs font-extrabold mt-0.5 ${techErr ? 'text-rose-600' : (bdPos ? 'text-sky-600' : 'text-slate-600')}">${techErr ? '🚫 Grado F' : (bdPos ? '✓ BD (+)' : 'BD (−)')}</div></div>
+  `;
+
+  // Curva Flujo-Volumen (izquierda) y Volumen-Tiempo (derecha)
+  const wFvc = Math.max(45, Math.min(165, fvc * 1.48));
+  const peakH = Math.max(24, Math.min(92, fev * 0.88));
+  let fvPath = '', vtPath = '';
+  if (mod === 'fija') {
+    fvPath = `M32 118 L46 72 L${32 + wFvc - 18} 72 L${32 + wFvc} 118 L${32 + wFvc - 18} 146 L46 146 Z`;
+  } else if (mod === 'extra') {
+    fvPath = `M32 118 L52 ${118 - peakH} Q${32 + wFvc * 0.55} ${118 - peakH * 0.45} ${32 + wFvc} 118 L${32 + wFvc - 16} 140 L48 140 Z`;
+  } else if (mod === 'tos') {
+    fvPath = `M32 118 L48 ${118 - peakH} L64 ${118 - peakH * 0.35} L76 ${118 - peakH * 0.8} L92 ${118 - peakH * 0.3} L${32 + wFvc} 118 Q${32 + wFvc * 0.5} 154 32 118`;
+  } else if (mod === 'vext') {
+    fvPath = `M32 118 Q68 112 84 ${118 - peakH * 0.72} Q${32 + wFvc * 0.6} 102 ${32 + wFvc} 118 Q${32 + wFvc * 0.5} 154 32 118`;
+  } else if (mod === 'prem') {
+    fvPath = `M32 118 L48 ${118 - peakH} L${32 + wFvc * 0.58} ${118 - peakH * 0.42} L${32 + wFvc * 0.58} 118 Q${32 + wFvc * 0.3} 148 32 118`;
+  } else if (obstrGli) {
+    fvPath = `M32 118 L48 ${118 - peakH} Q${32 + wFvc * 0.25} 112 ${32 + wFvc} 118 Q${32 + wFvc * 0.5} 154 32 118`;
+  } else {
+    fvPath = `M32 118 L48 ${118 - peakH} Q${32 + wFvc * 0.55} ${118 - peakH * 0.45} ${32 + wFvc} 118 Q${32 + wFvc * 0.5} 154 32 118`;
+  }
+  const vtTopY = Math.max(34, 146 - fvc * 0.95);
+  vtPath = mod === 'prem'
+    ? `M248 146 Q275 ${vtTopY + 18} 325 ${vtTopY + 10}`
+    : (mod === 'vext' ? `M248 146 L278 142 Q305 ${vtTopY} 418 ${vtTopY}` : `M248 146 Q268 ${vtTopY + (obstrGli ? 22 : 2)} 418 ${vtTopY}`);
+
+  const col = techErr ? '#e11d48' : (obstrGli || mod === 'fija' || mod === 'extra' ? '#7c3aed' : (fvc < 80 ? '#d97706' : '#059669'));
+  document.getElementById('spSvg').innerHTML = `
+    <text x="118" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Curva Flujo-Volumen (F/V)</text>
+    <line x1="28" y1="118" x2="210" y2="118" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="28" y1="24" x2="28" y2="162" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Referencia normal punteada -->
+    <path d="M32 118 L48 34 Q115 72 184 118 Q108 156 32 118" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <path d="${fvPath}" fill="none" stroke="${col}" stroke-width="2.8"/>
+
+    <line x1="226" y1="18" x2="226" y2="164" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="332" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Curva Volumen-Tiempo (V/T)</text>
+    <line x1="248" y1="146" x2="424" y2="146" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="248" y1="24" x2="248" y2="146" stroke="#64748b" stroke-width="1.5"/>
+    <path d="${vtPath}" fill="none" stroke="${col}" stroke-width="2.8"/>
+    <text x="336" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">Tiempo (s) — Meseta &lt;0,025 L/s</text>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (techErr) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push(`<strong>🚫 MANIOBRA NO ACEPTABLE (GRADO F — NO INTERPRETAR):</strong> ${mod === 'vext' ? 'Volumen extrapolado &gt;5% o &gt;0,15 L por inicio vacilante.' : (mod === 'tos' ? 'Tos en el primer segundo invalida el VEF₁.' : 'Terminación prematura sin alcanzar meseta (&lt;0,025 L/s).')} Repetir maniobra.`);
+  } else if (mod === 'fija') {
+    cls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+    msgs.push('<strong>Obstrucción FIJA de vía aérea central:</strong> aplanamiento en meseta («en caja») de ambas asas (inspiratoria y espiratoria) → sospechar estenosis traqueal post-intubación.');
+  } else if (mod === 'extra') {
+    cls = 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+    msgs.push('<strong>Obstrucción VARIABLE EXTRATORÁCICA:</strong> aplanamiento selectivo del asa inspiratoria (FEF₅₀/FIF₅₀ &gt;1) → sospechar disfunción de cuerdas vocales o parálisis laríngea.');
+  } else {
+    if (!obstrGli && obstrGold) {
+      cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+      msgs.push(`<strong>⚠ DISCORDANCIA GOLD vs. GLI (Edad ${age} a):</strong> VEF₁/CVF = ${ratio.toFixed(2).replace('.', ',')} está bajo 0,70 pero SOBRE el LIN (${lln.toFixed(2).replace('.', ',')}; Z = ${zScore.toFixed(2).replace('.', ',')}). Es <strong>NORMAL para su edad</strong> (evitar sobrediagnóstico de EPOC).`);
+    } else if (obstrGli) {
+      cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+      const pseudoMix = fvc < 80 && cpt >= 80;
+      msgs.push(`<strong>Patrón Obstructivo (VEF₁/CVF &lt; LIN):</strong> ${pseudoMix ? 'CVF baja por <strong>atrapamiento aéreo</strong> (CPT ' + cpt + '% ≥80% descarta patrón mixto).' : (fvc < 80 && cpt < 80 ? '<strong>Trastorno Mixto confirmado</strong> (obstrucción + CPT ' + cpt + '% &lt;80%).' : 'Concavidad espiratoria característica.')} ${dlco < 75 ? 'DLCO baja (' + dlco + '%) orienta a <strong>enfisema</strong>.' : 'DLCO normal orienta a asma/bronquitis.'} ${bdPos ? '✓ <strong>BD Positiva</strong> (≥12% y ≥200 mL).' : ''}`);
+    } else if (fvc < 80) {
+      cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+      msgs.push(`<strong>Espirometría Sugerente de Restricción (CVF ${fvc}%):</strong> ${cpt < 80 ? '✓ <strong>Restricción CONFIRMADA por pletismografía</strong> (CPT ' + cpt + '% &lt;80%) → ' + (dlco < 75 ? 'DLCO baja (' + dlco + '%) = <strong>Restricción Parenquimatosa (EPID)</strong>.' : 'DLCO normal (' + dlco + '%) = <strong>Extraparenquimatosa (ENM / caja torácica)</strong>.') : 'CPT normal (' + cpt + '%) descarta restricción verdadera (revisar esfuerzo o atrapamiento).'}`);
+    } else {
+      msgs.push('<strong>✓ Espirometría normal (GLI / LIN):</strong> si persiste sospecha clínica de asma, indicar provocación con metacolina (sin infección &lt;3–4 sem) o monitoreo seriado de PEF.');
+    }
+  }
+  const fb = document.getElementById('spFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (SEMÁFORO PEF Y METACOLINA PC20)
+function setPefPreset(best, am, pm, fev, pc20, preg, inf) {
+  document.getElementById('pBest').value = best;
+  document.getElementById('pAm').value = am;
+  document.getElementById('pPm').value = pm;
+  document.getElementById('mFev').value = fev;
+  document.getElementById('mPc20').value = String(pc20);
+  document.getElementById('mPreg').checked = preg;
+  document.getElementById('mInf').checked = inf;
+  updatePefSim();
+}
+function updatePefSim() {
+  const best = Number(document.getElementById('pBest').value);
+  const am = Number(document.getElementById('pAm').value);
+  const pm = Number(document.getElementById('pPm').value);
+  const fev = Number(document.getElementById('mFev').value);
+  const pc20 = Number(document.getElementById('mPc20').value);
+  const preg = document.getElementById('mPreg').checked;
+  const inf = document.getElementById('mInf').checked;
+
+  document.getElementById('pBestTxt').textContent = best;
+  document.getElementById('pAmTxt').textContent = am;
+  document.getElementById('pPmTxt').textContent = pm;
+  document.getElementById('mFevTxt').textContent = fev + '%';
+
+  const lowPef = Math.min(am, pm), highPef = Math.max(am, pm);
+  const pctBest = Math.round((lowPef / best) * 100);
+  const varPct = Math.round(((highPef - lowPef) / Math.max(1, lowPef)) * 100);
+
+  let zCls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+  let zTit = `🟢 ZONA VERDE (${pctBest}% del mejor personal)`, zDesc = 'Asma controlada: mantener terapia de mantención habitual.' + (pctBest >= 90 ? ' Cumple criterio SER APS (≥90% estable).' : '');
+  if (pctBest < 60 || lowPef < 150) {
+    zCls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    zTit = `🔴 ZONA ROJA (${pctBest}% — ${lowPef} L/min)`;
+    zDesc = '🚨 Alerta médica: rescatar con broncodilatador y acudir a URGENCIAS si no revierte. Alta solo al recuperar PEF &gt;70% estable ≥60 min.';
+  } else if (pctBest < 80) {
+    zCls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    zTit = `🟡 ZONA AMARILLA (${pctBest}% del mejor personal)`;
+    zDesc = 'Alerta de exacerbación: iniciar ajuste escalonado del plan de acción escrito (rescate y corticoides según indicación).';
+  }
+
+  let metCls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800', metTxt = '';
+  if (preg || fev < 80 || inf) {
+    metCls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    metTxt = `🚫 <strong>PRUEBA DE METACOLINA BLOQUEADA:</strong> ${preg ? 'Contraindicada en embarazo. ' : ''}${fev < 80 ? 'VEF₁ basal (' + fev + '%) &lt;80% (riesgo de broncoespasmo grave). ' : ''}${inf ? 'Infección respiratoria reciente (&lt;3–4 semanas) genera falsos positivos → diferir.' : ''}`;
+  } else {
+    const labelPc = pc20 > 8 ? 'Normal (&gt;8 mg/mL — aleja asma por alta sensibilidad)' : (pc20 >= 4 ? 'Limítrofe (4–8 mg/mL)' : (pc20 >= 1 ? 'Hiperreactividad leve (1–4 mg/mL)' : (pc20 >= 0.25 ? 'Hiperreactividad moderada (0,25–1 mg/mL)' : 'Hiperreactividad severa (&lt;0,25 mg/mL)')));
+    metTxt = `✓ <strong>Metacolina habilitada (VEF₁ ${fev}% ≥80%):</strong> criterio positivo = <strong>caída de VEF₁ ≥20%</strong> (NO CVF) → PC₂₀: <strong>${labelPc}</strong>.`;
+  }
+
+  document.getElementById('pefOut').innerHTML = `
+    <div class="p-4 rounded-2xl border-2 text-xs sm:text-sm space-y-1.5 ${zCls}">
+      <div class="font-extrabold text-base">${zTit} • Variabilidad diaria: <span class="font-mono">${varPct}%</span></div>
+      <div>${zDesc}</div>
+      ${varPct > 20 ? '<div class="font-bold text-amber-800 dark:text-amber-300">⚠ Variabilidad diaria &gt;20% (' + varPct + '%): apoya diagnóstico o mal control de asma.</div>' : ''}
+    </div>
+    <div class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed ${metCls}">${metTxt}</div>
+  `;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.12 Espirometría y Flujometría</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateSpiro();
+updatePefSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>

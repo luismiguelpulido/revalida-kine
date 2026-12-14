@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.6 Apneas-Hipoapneas — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.6</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky • West • Hough • Cruz Mena • Bertrand • SOCHINEP • MINSAL)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Apneas-hipoapneas y trastornos respiratorios del sueño</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Espectro continuo desde el ronquido primario hasta SAHOS/OSA (colapso faríngeo con esfuerzo conservado), ACS/Cheyne-Stokes (pausa del impulso central), apnea de la prematuridad (AOP) y síndromes de hipoventilación nocturna (OHS, síndrome de superposición y ENM). Su manejo integra tamizaje clínico, confirmación por PSG frente a HSAT y titulación de soporte con presión positiva.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">Definición AASM (Adultos)</div>
+          <div class="text-lg font-black mt-0.5">≥10 s • ≥90% / ≥30% flujo</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Hipopnea: desat ≥3–4% o arousal • AOP: ≥15–20 s (o bradic.)</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Gravedad IAH (Eventos/h)</div>
+          <div class="text-lg font-black mt-0.5">5–14,9 • 15–29,9 • ≥30</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Normal &lt;5/h • Niño quirúrgico: IAH &gt;5,0/h sintomático</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Prevalencia Chile y Global</div>
+          <div class="text-lg font-black mt-0.5">4% Sínd. • 18% TRS Niño</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">SAOS infantil ~1% Chile • ACS = 5–10% de TRS</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Incidencia AOP por Edad Gest.</div>
+          <div class="text-lg font-black mt-0.5">100% (&lt;29) • 54% (30–31)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">15% (32–33 sem) • 7% (34–35 sem) • Cafeína + CPAP 4–6</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Cribados de Examen</div>
+          <div class="text-lg font-black mt-0.5">STOP-BANG ≥3 • PSQ &gt;8</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Epworth &gt;10 • Sivan &gt;10 (REM 5:00 AM) • Cuello &gt;42–43/40</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">OHS y Soporte Ventilatorio</div>
+          <div class="text-lg font-black mt-0.5">IMC &gt;30 + PaCO₂ &gt;45</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">CPAP 4–20 • BiPAP Δ ≥6 (OHS) / ≥7 (ENM) • EPAP ≥4</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🌙 Fisiopatología, Flujo e Índices</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Analizador PSG/HSAT • Titulador CPAP/BiPAP)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadro Comparativo</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Cribados, Manejo, SOCHINEP/ALTE, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: FISIOPATOLOGÍA, FLUJO E ÍNDICES ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Ruta Diagnóstica y Terapéutica en TRS (5 Nodos Clicables)</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde el tamizaje clínico hasta la adherencia y sueño seguro</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos de los Trastornos Respiratorios del Sueño</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Sueño REM • SAHOS • ACS/Cheyne-Stokes/AOP • OHS/ENM • Cribado/CPAP)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE ÍNDICES -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Fórmulas Polisomnográficas y Umbrales Clínicos</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">IAH y RDI (PSG vs. HSAT)</div>
+            <div class="font-mono">IAH = (Apneas + Hipopneas) / h sueño</div>
+            <div class="font-mono">RDI = (Apneas + Hipopneas + RERA) / h</div>
+            <div>• HSAT divide por tiempo en cama → subestima IAH.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">IMC y Umbrales Nocturnos</div>
+            <div class="font-mono">IMC = Peso (kg) / Talla² (m²)</div>
+            <div>• Obesidad &gt;30 • Mórbida &gt;40 • Superobes. &gt;50.</div>
+            <div>• ENM: SpO₂ &lt;88% &gt;5 min o PetCO₂ ≥50 mmHg.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">Consenso SOCHINEP (ALTE/AOP)</div>
+            <div>• Apnea: <strong>≥15 s</strong> (&lt;44 sem) • <strong>≥20 s</strong> (término).</div>
+            <div>• Bradicardia: &lt;100 (&lt;40 s), &lt;80 (&lt;1 m), &lt;70 (1–3 m), &lt;60 (3–12 m).</div>
+            <div>• ID pediátrico (&gt;1 a): caídas ≥4% &lt;4/h normal.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: ANALIZADOR POLISOMNOGRÁFICO INTERACTIVO -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Trazado Polisomnográfico (Flujo, Esfuerzo Toracoabdominal, SpO₂ y EEG)</span>
+            <h2 class="text-lg font-extrabold">Diferencia Apnea Obstructiva, Central, Mixta, Hipopnea, Cheyne-Stokes y Biot (+ PSG vs. HSAT)</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="psgBtns"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Intervención aplicada durante el registro:</label>
+                <select id="psgTx" onchange="updatePsgSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="none" selected>Sin soporte (Basal diagnóstico)</option>
+                  <option value="cpap">CPAP titulada (férula neumática faríngea)</option>
+                  <option value="bipap">BiPAP S/T (con frecuencia de respaldo)</option>
+                  <option value="o2only">O₂ aislado sin soporte ventilatorio (¡probar alerta!)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div>
+                  <div class="flex justify-between font-bold"><span>Horas en cama (HSAT)</span><span id="psgBedTxt" class="font-mono">8,0 h</span></div>
+                  <input id="psgBed" type="range" min="50" max="90" step="5" value="80" oninput="updatePsgSim()" class="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>Horas sueño real (PSG)</span><span id="psgSleepTxt" class="font-mono text-sky-600">4,5 h</span></div>
+                  <input id="psgSleep" type="range" min="30" max="80" step="5" value="45" oninput="updatePsgSim()" class="w-full accent-sky-600" />
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center" id="psgMetrics"></div>
+            <div id="psgFb" class="p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-3">
+            <svg viewBox="0 0 440 210" class="w-full h-auto" id="psgSvg"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: TITULADOR DE INTERFASES Y PRESIONES CPAP / BIPAP -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Simulador Visual 2 • Titulación de CPAP / BiPAP, Calibre Faríngeo y Adherencia</span>
+            <h2 class="text-lg font-extrabold">Efecto de EPAP, IPAP, Humidificación Térmica e Interfase sobre Permeabilidad y CO₂</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPapPreset('osa',10,10,'nasal',true,false)" class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 text-xs font-bold">OSA en CPAP 10</button>
+            <button onclick="setPapPreset('ohs',10,18,'oronasal',true,false)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 2 (OHS BiPAP)</button>
+            <button onclick="setPapPreset('enm',4,14,'nasal',true,false)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">ENM AVNI Δ10</button>
+            <button onclick="setPapPreset('osa',2,22,'nasal',false,true)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Errores Titulación</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <label class="font-bold block mb-1">Perfil clínico:</label>
+                <select id="papProf" onchange="updatePapSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="osa" selected>SAHOS / OSA puro (colapso faríngeo)</option>
+                  <option value="ohs">OHS con hipercapnia persistente</option>
+                  <option value="enm">ENM con hipoventilación nocturna</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="flex justify-between font-bold"><span>EPAP (cmH₂O)</span><span id="pEpapTxt" class="font-mono text-sky-600">10</span></div>
+                  <input id="pEpap" type="range" min="0" max="16" value="10" oninput="updatePapSim()" class="w-full accent-sky-600" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold"><span>IPAP (cmH₂O)</span><span id="pIpapTxt" class="font-mono text-violet-600">10</span></div>
+                  <input id="pIpap" type="range" min="4" max="26" value="10" oninput="updatePapSim()" class="w-full accent-violet-600" />
+                </div>
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Interfase seleccionada:</label>
+                <select id="papMask" onchange="updatePapSim()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                  <option value="nasal" selected>Mascarilla nasal</option>
+                  <option value="olivas">Olivas nasales</option>
+                  <option value="oronasal">Mascarilla oronasal (fuga bucal)</option>
+                  <option value="bucal">Pieza bucal diurna (kiss trigger — ENM)</option>
+                </select>
+              </div>
+              <div class="space-y-1.5 pt-1 font-bold">
+                <label class="flex items-center gap-2 cursor-pointer"><input id="pHumid" type="checkbox" checked onchange="updatePapSim()" class="accent-emerald-600" /> Humidificación térmica + Rampa (5–45 min)</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input id="pLeak" type="checkbox" onchange="updatePapSim()" class="accent-rose-600" /> Fuga elevada (&gt;40 L/min) / Arnés sobreapretado</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs" id="papStats"></div>
+            <div id="papFb" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADRO COMPARATIVO ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Clasificación de las Apneas e Hipoventilaciones del Sueño</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Trastorno</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Flujo / Esfuerzo</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mecanismo Central</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Clínica / Manejo Pilar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">OSA / SAHOS</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓≥90%/≥30% (≥10 s) • <strong>Esfuerzo presente</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Colapso orofaríngeo en sueño + estrechez anatómica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">CPAP (4–20) en adulto • Adenotonsilectomía en niño (IAH &gt;5)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">ACS / CSA</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓≥90% (≥10 s) • <strong>Esfuerzo ausente</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Pausa del comando bulbar (ICC Cheyne-Stokes, opioides, ACV)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Tratar causa base, CPAP, acetazolamida, BiPAP S/T o ASV</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Apnea Mixta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓≥90% • <strong>Ausente inicial → presente</strong></td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Pausa central seguida de esfuerzo contra faringe colapsada</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">AOP, SAHOS grave y ENM</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">AOP (Prematuro)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">≥15–20 s (o bradic./desat.) • Central/mixta/obstr.</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Inmadurez bulbar, respuesta paradojal a hipoxemia, VAS inestable</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Descartar secundarias + cafeína + CPAP nasal (4–6 cmH₂O)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">OHS / SOHA</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Hipoventilación crónica • Sobrecargado + embotado</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓CCW, CRF &lt; CC, PEEPi y pérdida quimiosensibilidad CO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">IMC &gt;30 + PaCO₂ &gt;45 • CPAP 1ª línea → BiPAP (Δ ≥6) / AVAPS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">4 Discrepancias entre Autores (Egan's / AASM / Levitzky / Cruz Mena / SOCHINEP)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CRIBADOS, MANEJO, SOCHINEP/ALTE, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Evaluación, Alternativas Terapéuticas y Adherencia</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Cribado adulto y pediátrico:</strong> STOP-BANG (≥3 alta prob., &gt;5 mod-grave), Epworth (&gt;10 patológico); en niños PSQ de Chervin (&gt;8/22, S &gt;80%), Video-score de Sivan (&gt;10 pts a las 5:00–5:30 AM), BEARS (2–18 a), BISQ (&lt;1 a) y nasofibroscopia.</li>
+            <li>• <strong>Alternativas en OSA adulto:</strong> medidas generales (peso, sin alcohol/sedantes, terapia posicional con pelota interescapular si supino-dependiente), dispositivos de avance mandibular (leve-mod. o intolerantes a CPAP), cirugía multinivel / estimulación del hipogloso (IAH 15–65, &lt;25% central, IMC &lt;35) y TQT como último recurso. Fármacos NO de rutina en OSA.</li>
+            <li>• <strong>Adherencia CPAP/VNI (~80% tol., ~60% al año):</strong> humidificador térmico (previene ~65% sequedad/rinitis), rampa 5–45 min, lavado diario, apósito hidrocoloide y rotación de interfases sin sobreapretar.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Estándar Chileno (SOCHINEP ALTE 2014 y MINSAL)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Consenso SOCHINEP sobre ALTE (2014):</strong> hospitalización inicial, alta tras 24–48 h sin eventos, capacitación familiar en RCP y dormir seguro (supino estricto), y monitor cardiorrespiratorio domiciliario por mínimo <strong>6 semanas sin alarmas reales</strong> y hasta ≥3 meses de vida (6 meses con factores de riesgo).</li>
+            <li>• <strong>Programas AVNI/AVI MINSAL (2015):</strong> coordinación APS + nivel secundario + SAMU para niños y adultos con hipoventilación crónica y TRS.</li>
+            <li>• <strong>SAOS infantil:</strong> corticoides intranasales (6 sem) y/o montelukast (12 sem) en leves; <strong>adenotonsilectomía</strong> primera línea si IAH &gt;5,0/h sintomático.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">O₂ Aislado (Error Mortal)</strong>Prohibido O₂ sin soporte ventilatorio en ENM, OHS u OSA grave: prolonga apneas, deprime estímulo hipóxico y precipita narcosis CO₂ y paro.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Neonatos y Fracaso VNI</strong>Pausas ≥15 s (&lt;44 sem) o ≥20 s (término) o con bradicardia/cianosis; ALTE grave; fracaso VNI en 1–4 h (pH &lt;7,25, deterioro conciencia) o &gt;48 h → intubación inmediata.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">CI Absolutas CPAP / VNI</strong>Paro, coma/vía aérea desprotegida, trauma/quemadura facial que impide sello y <strong>neumotórax no drenado</strong>. En PSG infantil prohibido sedar.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">CI Relativas y Vulnerables</strong>Shock, PIC &gt;15–20, vómitos/HDA, cirugía facial/esofágica, bullas. Alto riesgo postoperatorio con opioides/supino en OSA no diagnosticada, síndrome de Down y dismorfias craneofaciales.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia en control respiratorio, permeabilidad faríngea nocturna, bomba ventilatoria (ENM/OHS) y función cardiovascular (HTA, HTP, arritmias, poliglobulia) → patrones E y F APTA.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación en vigilancia sostenida (riesgo de accidentes vehiculares/laborales), memoria, aprendizaje escolar en niños, fatiga, disnea en AVD y menor tolerancia al ejercicio.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción laboral, escolar y dinámica familiar/conyugal (ronquido disruptivo, ausentismo, hospitalizaciones), reversible mediante CPAP/AVNI y educación familiar.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.6 Apneas-Hipoapneas (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.6", "topicTitle": "Apneas-hipoapneas", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Tamizaje", "sub": "STOP-BANG • PSQ", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Sospecha Clínica y Herramientas de Tamizaje", "bullets": ["Adulto: tríada de ronquido habitual intenso, apneas presenciadas (mayor valor diagnóstico) y SDE (Somnolencia Diurna Excesiva); cuello >42–43 cm en hombres y >40 cm en mujeres, IMC >30–35 kg/m², Mallampati ≥3. STOP-BANG ≥3 (alta probabilidad; >5 moderada-grave) y Epworth >10 (somnolencia patológica).", "Pediatría (2–8 años): hipertrofia adenoamigdalar (grado 4 kissing tonsils), respiración bucal, hiperactividad/mal rendimiento escolar. Cribado: PSQ de Chervin (>8 de 22 ítems, S >80%) y video-score de Sivan (>10 puntos en grabación 5:00–5:30 AM en REM).", "Prematuros (<34 sem: monitorización continua) y ENM (CV <60% altera REM, PIM <60 cmH₂O, GSA al despertar PaCO₂ >40–45 mmHg predice hipoventilación nocturna con S >90%)."]}, {"id": "B", "short": "B. PSG vs. HSAT", "sub": "EEG • Flujo • Esf.", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Confirmación Diagnóstica (Polisomnografía vs. Poligrafía)", "bullets": ["PSG (Polisomnografía) nocturna en laboratorio = estándar de oro (adultos y niños): registra EEG/EOG/EMG (etapas de sueño y microdespertares) + flujo, esfuerzo toracoabdominal, SpO₂, ETCO₂/PtcCO₂, ECG, ronquido y posición.", "PR / HSAT domiciliaria (sin EEG; S ~86%, E ~64%): útil solo en adultos con STOP-BANG ≥3 sin comorbilidades mayores. Divide por tiempo en cama (no tiempo real de sueño) y omite RERA → puede subestimar IAH (si sale negativa con alta sospecha, hacer PSG).", "PSG obligatoria ante ICC, EPOC, sospecha de ACS, ENM o IMC >50 kg/m². La oximetría nocturna aislada NO es aceptable como método único (VPN <50% en niños); en PSG pediátrica está prohibido sedar."]}, {"id": "C", "short": "C. Clasificación", "sub": "OSA • ACS • OHS • AOP", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Clasificación Fisiopatológica del Evento", "bullets": ["OSA / SAHOS: cese de flujo ≥90% (apnea) o caída ≥30% con desaturación ≥3–4% o microdespertar (hipopnea) por ≥10 s CON esfuerzo toracoabdominal presente. IAH adulto: <5 normal, 5–14,9 leve, 15–29,9 moderado, ≥30/h grave.", "ACS / CSA (5–10% de TRS): cese de flujo ≥90% por ≥10 s SIN esfuerzo respiratorio (ICC con Cheyne-Stokes crescendo-decrescendo 30–100 s, opioides, ACV, Ondina). Biot es completamente caótica (daño bulbar/protuberancial).", "OHS (IMC >30 kg/m² + PaCO₂ diurna >45 mmHg sin otra causa), Overlap Syndrome (EPOC + OSA), ENM (SpO₂ <88% >5 min o PetCO₂ ≥50 mmHg) y AOP (≥15 s en <44 sem corregidas o ≥20 s en término, o menor con bradicardia/cianosis)."]}, {"id": "D", "short": "D. Terapia", "sub": "CPAP • BiPAP • Cirug.", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo D: Selección Terapéutica (CPAP, BiPAP, Cirugía y Metilxantinas)", "bullets": ["OSA adulto: descenso de peso, evitar alcohol/sedantes y decúbito supino (si posicional). CPAP (4–20 cmH₂O, férula neumática) primera línea en IAH ≥30 o leve-mod. sintomático/CV; APAP solo en OSA sin comorbilidad (NO en ICC, EPOC, ACS, ENM ni hipoventilación).", "OHS y ENM: en OHS estable con OSA severa, CPAP primera línea → cambiar a BiPAP (IPAP − EPAP ≥6 cmH₂O) o AVAPS (~8 mL/kg) si persiste hipercapnia. En ENM: AVNI binivel (diferencial ≥7, EPAP ≥4 cmH₂O) + tos asistida; JAMÁS dar O₂ aislado.", "Pediatría: SAOS infantil (IAH >5,0 sintomático) → adenotonsilectomía primera línea (corticoides nasales 6 sem / montelukast 12 sem en leves; CPAP si residual/Down/ENM). AOP → descartar causas secundarias + cafeína + CPAP nasal (4–6 cmH₂O)."]}, {"id": "E", "short": "E. Adherencia / Red", "sub": "Humid. • SOCHINEP", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo E: Adherencia, Efectos Adversos y Normativa Chilena", "bullets": ["Adherencia CPAP (~80% tolerancia, ~60% al año): selección y lavado diario de interfase, evitar sobreapretar (previene fuga ocular y úlceras del puente nasal), humidificación térmica (resuelve ~65% de sequedad bucal/rinitis) y rampa (5–45 min).", "Seguridad en neonatos/lactantes: dormir SIEMPRE en decúbito supino sobre superficie firme (Back to Sleep; prono y lateral aumentan riesgo de SMSL). Consenso SOCHINEP ALTE (2014): alta tras 24–48 h sin eventos, RCP familiar y monitor domiciliario mínimo 6 semanas sin alarmas reales hasta ≥3–6 meses.", "Red chilena MINSAL (2015): Programas nacionales AVNI/AVI domiciliarios (APS + secundario + SAMU) para adultos y niños con hipoventilación crónica y TRS."]}], "pillars": [{"id": "sueno", "label": "1. Fisiología del Sueño (NREM / REM) y Decúbito Supino", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Caída de CRF, Atonía en Sueño REM y Resistencia Faríngea", "items": ["Efecto del decúbito supino: se pierde el efecto gravitacional descendente abdominal sobre el diafragma, reduciendo la CRF (menor reserva de O₂ y subida más rápida de PACO₂) y desplazando la lengua hacia la pared faríngea posterior (↑ resistencia VAS).", "Transición vigilia → sueño: disminuye fisiológicamente el tono de los músculos dilatadores faríngeos (geniogloso y estabilizadores del hioides y paladar blando) y la quimiosensibilidad respiratoria.", "Sueño REM (~20% del sueño en adultos; ~50% en recién nacidos): atonía marcada de intercostales, accesorios y dilatadores faríngeos (preservando relativamente el diafragma), caída adicional de CRF, reducción del VT en ~25% y depresión máxima de la respuesta a hipoxia e hipercapnia.", "Implicancia clínica: los trastornos de bomba (ENM) y el síndrome de superposición (EPOC + OSA) debutan con desaturación e hipoventilación justamente durante el sueño REM."]}, {"id": "osa", "label": "2. SAHOS / OSA: Colapso Faríngeo y Daño Cardiovascular", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Fisiopatología de la Obstrucción Orofaríngea y Comorbilidades", "items": ["Colapso faríngeo: la presión negativa inspiratoria vence el tono disminuido de los dilatadores en una VAS estrechada (grasa retrofaríngea en obesidad, hipertrofia adenoamigdalar en niños de 2–8 años, retrognatia/micrognatia, alcohol o sedantes), generando apnea (≥90%) o hipopnea (≥30% + desat ≥3–4% o arousal) por ≥10 s.", "Círculo vicioso: esfuerzos inspiratorios crecientes contra vía cerrada generan presiones intratorácicas muy negativas que agravan el colapso hasta provocar un microdespertar (arousal) que reabre la faringe y fragmenta la arquitectura del sueño.", "Repercusión sistémica: hipoxia-reoxigenación e hiperactividad simpática sostenida → HTA refractaria, estrés oxidativo, disfunción endotelial, hipercoagulabilidad y deterioro cognitivo/accidentes laborales y viales.", "Consecuencias cardiopulmonares y renales: HPV repetitiva → HTP, eritropoyetina/poliglobulia y cor pulmonale; distensión auricular derecha por mayor retorno venoso → ↑PNA y ↓ADH (nicturia); vasodilatación hipercápnica → cefalea matinal."]}, {"id": "acs", "label": "3. ACS, Cheyne-Stokes vs. Biot y AOP Neonatal", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Pérdida de Impulso Central, Retraso Circulatorio e Inmadurez Prematura", "items": ["ACS / CSA (5–10% de TRS): cese simultáneo de flujo y esfuerzo respiratorio por pausa del comando del tronco encefálico (opioides, ACV, Chiari, Ondina, ENM, ICC). La apnea mixta inicia como central y termina como obstructiva.", "Cheyne-Stokes vs. Biot: Cheyne-Stokes presenta ciclos regulares crescendo-decrescendo de VT y FR con apneas centrales de 10–20 s (ciclos de 30–100 s) por retraso circulatorio en ICC o hipoxia de altura; Biot es completamente irregular en amplitud y frecuencia, traduciendo daño bulbar/protuberancial grave.", "AOP (Apnea de la Prematuridad — <37 sem): incidencia ~100% en <29 sem, 54% en 30–31 sem, 15% en 32–33 sem y 7% en 34–35 sem (suele resolver a las 34–35 sem corregidas). Duración patológica: ≥15 s en <44 sem corregidas (SOCHINEP) o ≥20 s en término, o menor si hay bradicardia/cianosis/desaturación.", "Mecanismos de AOP: inmadurez bulbar, respuesta «paradojal» depresora a la hipoxemia e inestabilidad de VAS (cuidado: los monitores de impedancia torácica NO detectan apneas obstructivas puras sino tardíamente por bradicardia). Diferenciar de respiración periódica benigna (pausas <6–10 s sin bradicardia ni cianosis)."]}, {"id": "ohs", "label": "4. OHS (Pickwick), Overlap Syndrome y ENM Nocturna", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Sobrecarga Mecánica, Embotamiento al CO₂ y Criterios de AVNI", "items": ["OHS / SOHA: IMC >30 kg/m² (frecuentemente >40) + TRS + hipercapnia diurna crónica (PaCO₂ >45 mmHg) sin otra causa. Combina ↓CCW, ↑Ppl basal, CRF < volumen de cierre, atelectasias basales, PEEPi, alto WOB y pérdida de quimiosensibilidad central al CO₂ (con retención renal de HCO₃⁻ que deprime más el impulso).", "Síndrome de superposición (Overlap = EPOC + OSA): desaturaciones nocturnas mucho más profundas (sobre todo en REM), hipercapnia severa y mayor mortalidad; requiere soporte ventilatorio y nunca O₂ aislado sin control.", "Hipoventilación en ENM (>80% con TRS): pesquisar anualmente (PSG o PR con capnografía) si CV <60% (<40% hipoventilación nocturna continua, <25% diurna), pérdida de marcha o debilidad diafragmática. GSA al despertar con PaCO₂ >40–45 mmHg tiene S >90% para hipoventilación nocturna.", "Criterios de inicio AVNI en ENM: síntomas de hipoventilación, CVF <50%, PIM <60 cmH₂O, SpO₂ <88% por >5 min continuos (o <90% frecuente en 8 h) o PetCO₂/PtcCO₂ ≥50 mmHg."]}, {"id": "terapia", "label": "5. Cribado, Titulación CPAP / BiPAP y Manejo Pediátrico", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Algoritmos de Presión Positiva, Cirugía Infantil y Sueño Seguro", "items": ["Cribados: Adultos STOP-BANG (≥3 alta prob., >5 mod-grave) y Epworth (>10 patológico); Niños PSQ de Chervin (>8/22 ítems, S >80%), Video-score de Sivan (>10 puntos, 5:00–5:30 AM) y nasofibroscopia (superior a Rx lateral de cuello).", "Titulación CPAP/BiPAP: CPAP (4–20 cmH₂O, usual 5–15) en OSA y en OHS estable con OSA severa. BiPAP si falla CPAP/persiste hipercapnia (IPAP − EPAP ≥6 cmH₂O en OHS; ≥7 cmH₂O en ENM; EPAP ≥3–5 cmH₂O [≥4] para evitar reinhalación de CO₂ en rama única; AVAPS meta VT ~8 mL/kg). En ACS/Cheyne-Stokes: tratar ICC, CPAP, acetazolamida o BiPAP S/T / ASV.", "Adherencia y complicaciones: humidificación térmica (resuelve ~65% sequedad bucal/rinitis), rampa 5–45 min, apósito hidrocoloide y rotación de interfases (evitar sobreapretar), lateral izquierdo si hay aerofagia.", "Pediatría y Neonatología: SAOS infantil (IAH >5,0 sintomático) → adenotonsilectomía (revierte disfunción VD y normaliza GH/IGF-1). AOP → cafeína (antagonista de adenosina: ↓GABA, ↑respuesta CO₂, ↑contractilidad diafragmática) + CPAP nasal (4–6 cmH₂O). Sueño seguro: decúbito supino estricto."]}], "traps": [{"myth": "«Si una poligrafía domiciliaria (PR / HSAT) informa IAH <5, se descarta definitivamente SAHOS»", "truth": "Falso (Egan's / Cruz Mena). Sin EEG, la HSAT divide por tiempo total en cama (no tiempo real de sueño) y no capta RERA, subestimando el IAH; si persiste sospecha clínica, es obligatoria la PSG en laboratorio."}, {"myth": "«Ante desaturación nocturna (SpO₂ <90%) en ENM u OHS, debe iniciarse O₂ nocturno aislado»", "truth": "Error potencialmente mortal. En falla primaria de bomba/hipoventilación, el O₂ sin soporte ventilatorio prolonga las apneas, deprime el estímulo hipóxico y precipita narcosis por CO₂ y paro respiratorio → indicar VNI / CPAP."}, {"myth": "«La APAP (CPAP automática) puede usarse en cualquier paciente con apneas sin necesidad de PSG»", "truth": "Falso (Egan's Cap. 34). La APAP está excluida/desaconsejada en ICC, EPOC, ACS, hipertensión pulmonar, ENM e hipoventilación, y falla ante fugas grandes de mascarilla."}, {"myth": "«Los monitores de impedancia torácica neonatal detectan todas las apneas del prematuro»", "truth": "Falso (Bertrand Cap. 36). La impedancia solo mide movimiento de pared torácica, por lo que NO detecta apneas obstructivas puras sino tardíamente por bradicardia y desaturación."}, {"myth": "«Acostar al lactante en decúbito lateral es una alternativa segura al supino para prevenir el SMSL»", "truth": "Falso (Bertrand Cap. 49). Tanto el prono como el decúbito lateral reducen el umbral de microdespertar y elevan el riesgo de SMSL; la única postura segura es decúbito supino sobre superficie firme."}, {"myth": "«Una gasometría arterial diurna normal en DMD o ELA descarta hipoventilación nocturna»", "truth": "Falso. La hipoventilación debuta en sueño REM mucho antes de manifestarse de día; exige estudio nocturno (PSG/capnografía/SpO₂) o GSA al despertar (PaCO₂ >40–45 mmHg, S >90%)."}], "discrepancies": [{"title": "1. Umbral diagnóstico de IAH para SAHOS en adultos", "detail": "Egan's (Box 34.3) y Cruz Mena (Cap. 57) fijan IAH ≥5 eventos/h con síntomas (o ≥15 sin síntomas) vs. Levitzky (Cap. 11) que define habitualmente OSA a partir de ≥15 apneas/h.", "rule": "Jerarquía clínica estándar: IAH ≥5 eventos/h con síntomas (Leve 5–14,9; Moderado 15–29,9; Grave ≥30/h)."}, {"title": "2. Reducción de flujo requerida para definir hipopnea", "detail": "Egan's (reglas AASM): caída ≥30% durante ≥10 s + desaturación ≥3–4% o microdespertar vs. Cruz Mena (Cap. 57): caída de 10% a 50% asociada a arousal o desaturación.", "rule": "Jerarquía vigente (AASM / Egan's): reducción de flujo ≥30% por ≥10 s acompañada de desaturación ≥3–4% o microdespertar."}, {"title": "3. Duración diagnóstica de AOP y respiración periódica neonatal", "detail": "Egan's: AOP >20 s (respiración periódica 5–10 s, anormal >15 s) vs. Consenso SOCHINEP Chile (ALTE): 15 s en <44 sem corregidas y 20 s en término (respiración periódica <6 s en salvas de ≥3).", "rule": "Jerarquía pediátrica chilena (SOCHINEP): ≥15 s en prematuros <44 semanas corregidas y ≥20 s en término (o menor si cursa con bradicardia/cianosis)."}, {"title": "4. Prevalencia poblacional de SAHOS en adultos", "detail": "Egan's reporta ~25% hombres y ~10% mujeres (criterio IAH ≥5 amplio) vs. Cruz Mena y Hough que reportan 2–4% hombres y 1–2% mujeres (4% global) para el síndrome clínico sintomático.", "rule": "Síntesis epidemiológica: ~4% con síndrome sintomático completo en adultos; en niños chilenos, 18% TRS y ~1% SAOS."}], "cases": [{"q": "Varón de 54 años, IMC 36 kg/m², hipertenso, cuello 44 cm, ronquido intenso y apneas presenciadas (STOP-BANG 7). Le realizan una poligrafía domiciliaria (HSAT) de 8 h en cama (solo durmió 4,5 h por incomodidad), informando IAH 4,2 eventos/h. ¿Descarta SAHOS, qué 2 limitaciones metodológicas explican el resultado y cuál es la conducta?", "hint": "Revisa el denominador del IAH en la HSAT y la ausencia de canales neurofisiológicos (EEG).", "a": "NO descarta SAHOS. Dos limitaciones explican la subestimación: (1) la HSAT divide los eventos por el tiempo total en cama (8 h) y no por el tiempo real de sueño (4,5 h), diluyendo el IAH; y (2) al carecer de EEG no detecta microdespertares, omitiendo RERA e hipopneas con arousal sin desaturación. Dada la alta probabilidad (STOP-BANG 7), corresponde realizar PSG nocturna completa en laboratorio."}, {"q": "Mujer de 49 años con IMC 43 kg/m², Epworth 17, edema maleolar, PaCO₂ diurna 58 mmHg (pH 7,37, HCO₃⁻ 33) y PSG con IAH 52/h (SpO₂ mín. 68%). Inicia CPAP 14 cmH₂O logrando IAH 3, pero al mes mantiene SpO₂ nocturna <85% prolongada y PaCO₂ diurna 55 mmHg. ¿Cuál es el diagnóstico completo y qué cambio ventilatorio corresponde?", "hint": "Cruza criterios de OHS y el escalamiento desde CPAP hacia soporte binivel cuando persiste hipercapnia.", "a": "OHS (Síndrome de Hipoventilación por Obesidad) + OSA severa (IMC >30 kg/m² + hipercapnia diurna crónica compensada). Aunque la CPAP es primera línea en OHS estable con OSA severa, al persistir hipoventilación e hipercapnia corresponde cambiar a BiPAP (con diferencial IPAP − EPAP ≥6 cmH₂O) o modo con volumen asegurado (AVAPS, meta VT ~8 mL/kg) para incrementar la ventilación alveolar y restaurar la quimiosensibilidad en 1–4 meses."}, {"q": "Niña de 5 años con ronquido habitual de 1 año, respiración bucal, enuresis nocturna, déficit atencional escolar y amígdalas grado 3. PSG: IAH obstructivo 9,5 eventos/h y SpO₂ mínima 86%. ¿Cuál es el diagnóstico, el tratamiento de primera línea y los beneficios post-intervención?", "hint": "Aplica el punto de corte quirúrgico pediátrico de IAH (>5,0/h) y la causa principal entre 2 y 8 años.", "a": "SAOS pediátrico secundario a hipertrofia adenoamigdalar (IAH >5,0/h sintomático). El tratamiento de primera línea es la adenotonsilectomía, que reduce o normaliza el IAH, mejora el rendimiento escolar y neurocognitivo, revierte la disfunción ventricular derecha y normaliza la secreción de GH e IGF-1."}, {"q": "RN prematuro de 30 semanas (4° día de vida) presenta 3 episodios en 1 hora de cese de flujo de 18 s con bradicardia (78 lpm) y SpO₂ 80%, revirtiendo con estimulación táctil suave. ¿Es respiración periódica benigna o AOP? ¿Qué debe descartarse antes de asumir inmadurez y qué terapia corresponde?", "hint": "Evalúa bradicardia (<100 lpm en <40 sem) + desaturación + duración ≥15 s (SOCHINEP), causas secundarias y metilxantinas.", "a": "Es AOP (Apnea de la Prematuridad) patológica (≥15 s en <44 sem corregidas y acompañada de bradicardia <100 lpm y desaturación, descartando respiración periódica benigna). Primero descartar causas secundarias (sepsis, hipoglicemia, hipocalcemia, hemorragia intracraneana, anemia, DAP, hipotermia). Manejo: monitorización continua, termoneutralidad, cuello neutro, metilxantinas (cafeína de elección) y CPAP nasal (4–6 cmH₂O) por frecuencia y desaturación."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Un paciente con sospecha clínica moderada-alta de SAHOS se realiza una poligrafía domiciliaria (HSAT) que informa IAH de 3,8 eventos/h. ¿Cuál es la explicación más probable y la conducta correcta?", "options": ["Descartar definitivamente el diagnóstico de SAHOS.", "La HSAT divide los eventos por el tiempo total en cama y no detecta microdespertares (sin EEG), subestimando el IAH; debe indicarse una PSG en laboratorio.", "Indicar inmediatamente una uvulopalatofaringoplastia.", "Repetir el cuestionario de Epworth y dar de alta."], "correct": 1, "exp": "Sin EEG, la HSAT diluye los eventos por el tiempo total de registro en cama y omite RERA/arousals; ante resultado negativo con alta sospecha clínica, la PSG en laboratorio es obligatoria."}, {"q": "¿En cuál paciente está CONTRAINDICADO el manejo ambulatorio directo con APAP (CPAP automática) sin estudio polisomnográfico en laboratorio?", "options": ["Varón de 42 años con STOP-BANG de 5 puntos sin otras comorbilidades.", "Paciente con ICC y respiración de Cheyne-Stokes, o paciente con EPOC grave / ENM.", "Adulto joven eutrófico con retrognatia leve y OSA aislada.", "Paciente con rinitis alérgica controlada y OSA moderada sin otra patología."], "correct": 1, "exp": "La APAP no se recomienda en ICC, EPOC, ACS, hipertensión pulmonar, ENM ni síndromes de hipoventilación; estos pacientes requieren PSG en laboratorio."}, {"q": "Respecto al tratamiento de primera línea del OHS (Síndrome de Hipoventilación por Obesidad) en un paciente estable con OSA severa concomitante, señale la afirmación CORRECTA:", "options": ["Debe tratarse exclusivamente con oxigenoterapia nocturna a 4 L/min.", "La CPAP suele ser primera línea y es igualmente efectiva que la BiPAP para reducir la PaCO₂ diurna; si persiste hipercapnia, se cambia a BiPAP con IPAP ≥6 cmH₂O sobre EPAP.", "Está contraindicada toda presión positiva por el peso abdominal.", "Solo responde a acetazolamida oral sin soporte ventilatorio."], "correct": 1, "exp": "En OHS estable con OSA severa, la CPAP es primera línea; si persiste hipercapnia o hipoxemia nocturna se escala a BiPAP (IPAP − EPAP ≥6 cmH₂O) o AVAPS (~8 mL/kg)."}, {"q": "Un joven con DMD presenta CVF 45%, PIM 48 cmH₂O y cefalea matinal, aunque su GSA a las 16:00 h muestra PaCO₂ 41 mmHg. ¿Cuál es la conducta correcta?", "options": ["Diferir todo soporte hasta que la PaCO₂ diurna supere 60 mmHg.", "Indicar oxígeno nocturno por cánula nasal a 2 L/min sin ventilación.", "Iniciar evaluación nocturna e instaurar AVNI nocturna binivel, ya que cumple criterios funcionales (CVF <50% y PIM <60 cmH₂O) y clínicos de hipoventilación nocturna.", "Realizar traqueostomía profiláctica inmediata."], "correct": 2, "exp": "En ENM la hipoventilación comienza en sueño REM antes de alterar la GSA diurna; CVF <50%, PIM <60 cmH₂O o síntomas nocturnos indican AVNI binivel (nunca O₂ aislado)."}, {"q": "En la titulación de BiPAP en un paciente con OSA e hipoventilación, ¿cómo se ajustan EPAP e IPAP y cuál es el mínimo de EPAP para evitar reinhalación de CO₂ en circuito de rama única?", "options": ["EPAP mínima de 0 cmH₂O y subir solo EPAP para el VT.", "Titular IPAP y EPAP juntas para abolir apneas obstructivas, luego subir IPAP independientemente para eliminar hipopneas/ronquidos y aumentar VT; mantener EPAP ≥3–5 cmH₂O (≥4) para lavar CO₂.", "Fijar IPAP igual a EPAP para generar soporte de presión máximo.", "Programar EPAP siempre >20 cmH₂O desde el inicio."], "correct": 1, "exp": "El diferencial IPAP − EPAP entrega el soporte ventilatorio (VT), mientras una EPAP mínima de 3–5 cmH₂O (≥4 cmH₂O) garantiza el lavado de CO₂ por el puerto espiratorio."}, {"q": "Según el Consenso Chileno SOCHINEP sobre ALTE, ¿cuál es el criterio de duración de apnea patológica en prematuros <44 semanas corregidas y el tiempo mínimo sin eventos para retirar el monitor domiciliario?", "options": ["10 s; retirar a las 2 semanas sin eventos.", "15 s (y bradicardia <100 en <40 sem o <80 en 40–44 sem); mínimo 6 semanas sin alarmas reales y al menos 3 meses de vida (6 meses con factores de riesgo).", "30 s; mantener indefinidamente hasta los 5 años.", "5 s; retirar al alta hospitalaria de 24 horas."], "correct": 1, "exp": "El Consenso SOCHINEP fija 15 s en <44 sem corregidas (20 s en término) y mínimo 6 semanas sin alarmas reales hasta los 3 meses (o 6 meses si existen factores de riesgo)."}, {"q": "¿Por qué la cafeína o teofilina (metilxantinas) son eficaces en la AOP (Apnea de la Prematuridad)?", "options": ["Bloquean receptores adrenérgicos bronquiales produciendo broncoconstricción.", "Antagonizan receptores de adenosina (disminuyendo inhibición mediada por GABA), estimulan el centro respiratorio, aumentan la respuesta al CO₂ y mejoran la contractilidad diafragmática.", "Paralizan el diafragma disminuyendo el consumo de O₂.", "Inducen sueño profundo REM."], "correct": 1, "exp": "Las metilxantinas (cafeína de elección por menos efectos adversos) antagonizan la adenosina, reducen la inhibición GABAérgica, aumentan la sensibilidad al CO₂ y potencian el diafragma."}, {"q": "Un usuario crónico de CPAP nasal consulta por sequedad nasal severa, epistaxis y conjuntivitis matinal. Su registro muestra fuga elevada (45 L/min) y eritema en el puente nasal por sobreapretar el arnés. ¿Cuál es la conducta correcta?", "options": ["Apretar aún más las correas y retirar la humidificación.", "Lavar diariamente la interfase, ajustar el sello sin sobreapretar (rotar/cambiar de máscara u oronasal si hay fuga bucal), proteger la piel y agregar humidificación térmica en línea.", "Suspender definitivamente la presión positiva y prescribir benzodiazepinas.", "Cambiar a oxigenoterapia a 1 L/min por naricera."], "correct": 1, "exp": "Sobreapretar empeora la fuga y las lesiones cutáneas; la solución es higiene diaria, ajuste o rotación de interfase, protección cutánea hidrocoloide y humidificación térmica."}, {"q": "En un niño de 4 años con SAOS moderado confirmado por PSG (IAH 11/h) e hipertrofia adenoamigdalar grado 3, ¿cuál es el tratamiento de primera línea?", "options": ["Dispositivo de avance mandibular de por vida.", "Adenotonsilectomía (extirpación quirúrgica de adenoides y amígdalas).", "Estimulación eléctrica del nervio hipogloso.", "Traqueostomía inmediata."], "correct": 1, "exp": "En niños sintomáticos con IAH >5,0/h e hipertrofia adenoamigdalar, la adenotonsilectomía es el tratamiento de primera línea."}, {"q": "¿Qué postura al dormir está indicada en un lactante sano o egresado de neonatología para prevenir el SMSL y cuál es la razón fisiológica?", "options": ["Decúbito prono sobre colchón blando para favorecer el drenaje gástrico.", "Decúbito lateral alternante apoyado con almohadas.", "Decúbito supino estricto sobre superficie firme; tanto el prono como el decúbito lateral reducen el umbral de microdespertar y favorecen la reinhalación de CO₂.", "Sentado en silla nido durante toda la noche."], "correct": 2, "exp": "La campaña Back to Sleep indica decúbito supino exclusivo sobre superficie firme porque tanto el prono como el lateral bajan el umbral de arousal y elevan el riesgo de SMSL."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'sueno';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (ANALIZADOR POLISOMNOGRÁFICO)
+let psgMode = 'osa';
+const PSG_MODES = {
+  osa: { label: 'Apnea Obstructiva', events: 34, rera: 8, desc: 'Flujo aéreo ausente (≥90% por ≥10 s) CON esfuerzo toracoabdominal paradójico persistente, seguido de desaturación y microdespertar en EEG.' },
+  csa: { label: 'Apnea Central', events: 30, rera: 2, desc: 'Ausencia simultánea de flujo aéreo Y de esfuerzo toracoabdominal (pausa del impulso bulbar).' },
+  mix: { label: 'Apnea Mixta', events: 36, rera: 4, desc: 'Inicia como pausa central sin esfuerzo seguida de esfuerzo paradójico contra faringe colapsada.' },
+  hyp: { label: 'Hipopnea / RERA', events: 32, rera: 18, desc: 'Caída de flujo ≥30% por ≥10 s con desaturación ≥3–4% o microdespertar (los RERA solo los captura el EEG de la PSG).' },
+  cs: { label: 'Cheyne-Stokes', events: 38, rera: 2, desc: 'Oscilación regular crescendo-decrescendo del VT (ciclos 30–100 s) alternada con apneas centrales (retraso circulatorio en ICC).' },
+  biot: { label: 'Biot (Atáxica)', events: 42, rera: 0, desc: 'Respiración completamente caótica e irregular en amplitud y frecuencia sin crescendo-decrescendo → daño bulbar/protuberancial grave.' }
+};
+function setPsgMode(m) { psgMode = m; updatePsgSim(); }
+function updatePsgSim() {
+  document.getElementById('psgBtns').innerHTML = Object.keys(PSG_MODES).map(k => `<button onclick="setPsgMode('${k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition ${k===psgMode ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${PSG_MODES[k].label}</button>`).join('');
+  const tx = document.getElementById('psgTx').value;
+  const bedH = Number(document.getElementById('psgBed').value) / 10;
+  const sleepH = Math.min(bedH, Number(document.getElementById('psgSleep').value) / 10);
+  document.getElementById('psgBedTxt').textContent = bedH.toFixed(1).replace('.', ',') + ' h';
+  document.getElementById('psgSleepTxt').textContent = sleepH.toFixed(1).replace('.', ',') + ' h';
+
+  const m = PSG_MODES[psgMode];
+  const resolved = (tx === 'cpap' && (psgMode === 'osa' || psgMode === 'hyp' || psgMode === 'mix')) || (tx === 'bipap' && psgMode !== 'biot');
+  const effEv = resolved ? Math.round(m.events * 0.12) : m.events;
+  const ahiPsg = effEv / Math.max(1, sleepH);
+  const ahiHsat = effEv / Math.max(1, bedH);
+  const rdiPsg = (effEv + (resolved ? 1 : m.rera)) / Math.max(1, sleepH);
+
+  document.getElementById('psgMetrics').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">IAH PSG / RDI</div><div class="text-sm font-black font-mono ${ahiPsg >= 5 ? 'text-rose-600' : 'text-emerald-600'}">${ahiPsg.toFixed(1).replace('.', ',')} / ${rdiPsg.toFixed(1).replace('.', ',')}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">IAH HSAT (en cama)</div><div class="text-sm font-black font-mono ${ahiHsat < 5 && ahiPsg >= 5 ? 'text-amber-600' : 'text-sky-600'}">${ahiHsat.toFixed(1).replace('.', ',')} / h</div></div>
+  `;
+
+  // Trazados SVG (4 canales: Flujo y=42, Esfuerzo y=92, SpO2 y=140, EEG y=182)
+  const normWave = (y, x1, x2, amp) => {
+    let d = `M${x1} ${y}`;
+    for (let x = x1; x < x2; x += 24) d += ` Q${x + 6} ${y - amp} ${x + 12} ${y} Q${x + 18} ${y + amp} ${x + 24} ${y}`;
+    return d;
+  };
+  let flowPath = '', effPath = '', spo2Path = '', eegPath = '';
+  if (resolved) {
+    flowPath = normWave(42, 48, 420, 14);
+    effPath = normWave(92, 48, 420, 13);
+    spo2Path = 'M48 134 L420 134';
+    eegPath = normWave(182, 48, 420, 3);
+  } else if (psgMode === 'osa') {
+    flowPath = normWave(42, 48, 120, 14) + ' L280 42 ' + normWave(42, 280, 420, 18);
+    effPath = normWave(92, 48, 420, 14); // Esfuerzo presente durante la apnea
+    spo2Path = 'M48 134 L145 134 Q220 162 290 158 Q330 134 420 134';
+    eegPath = normWave(182, 48, 270, 3) + normWave(182, 270, 320, 11) + normWave(182, 320, 420, 3);
+  } else if (psgMode === 'csa') {
+    flowPath = normWave(42, 48, 120, 14) + ' L280 42 ' + normWave(42, 280, 420, 16);
+    effPath = normWave(92, 48, 120, 13) + ' L280 92 ' + normWave(92, 280, 420, 14); // Esfuerzo AUSENTE
+    spo2Path = 'M48 134 L150 134 Q225 158 290 154 Q330 134 420 134';
+    eegPath = normWave(182, 48, 275, 3) + normWave(182, 275, 315, 9) + normWave(182, 315, 420, 3);
+  } else if (psgMode === 'mix') {
+    flowPath = normWave(42, 48, 100, 14) + ' L290 42 ' + normWave(42, 290, 420, 18);
+    effPath = normWave(92, 48, 100, 13) + ' L195 92 ' + normWave(92, 195, 420, 14); // Ausente → presente
+    spo2Path = 'M48 134 L135 134 Q225 162 300 158 Q340 134 420 134';
+    eegPath = normWave(182, 48, 280, 3) + normWave(182, 280, 330, 11) + normWave(182, 330, 420, 3);
+  } else if (psgMode === 'hyp') {
+    flowPath = normWave(42, 48, 120, 14) + normWave(42, 120, 280, 5) + normWave(42, 280, 420, 16);
+    effPath = normWave(92, 48, 420, 13);
+    spo2Path = 'M48 134 L155 134 Q225 150 285 148 Q330 134 420 134';
+    eegPath = normWave(182, 48, 270, 3) + normWave(182, 270, 318, 10) + normWave(182, 318, 420, 3);
+  } else if (psgMode === 'cs') {
+    flowPath = 'M48 42 L105 42 Q118 36 130 42 Q142 52 154 42 Q166 26 178 42 Q190 60 202 42 Q214 26 226 42 Q238 52 250 42 Q262 36 274 42 L345 42 Q358 34 370 42 Q382 54 394 42 Q406 28 420 42';
+    effPath = 'M48 92 L105 92 Q118 86 130 92 Q142 102 154 92 Q166 76 178 92 Q190 110 202 92 Q214 76 226 92 Q238 102 250 92 Q262 86 274 92 L345 92 Q358 84 370 92 Q382 104 394 92 Q406 78 420 92';
+    spo2Path = 'M48 150 Q120 156 190 134 Q260 134 330 154 Q380 156 420 138';
+    eegPath = normWave(182, 48, 420, 4);
+  } else {
+    flowPath = 'M48 42 L85 42 Q94 26 104 42 Q112 56 122 42 L175 42 Q182 32 190 42 L255 42 Q266 24 278 42 Q290 58 302 42 L370 42 Q380 30 392 42 L420 42';
+    effPath = 'M48 92 L85 92 Q94 76 104 92 Q112 106 122 92 L175 92 Q182 82 190 92 L255 92 Q266 74 278 92 Q290 108 302 92 L370 92 Q380 80 392 92 L420 92';
+    spo2Path = 'M48 140 Q150 158 230 152 Q310 162 420 148';
+    eegPath = normWave(182, 48, 420, 4);
+  }
+
+  document.getElementById('psgSvg').innerHTML = `
+    <text x="10" y="45" font-size="9" font-weight="800" fill="#38bdf8">Flujo</text>
+    <path d="${flowPath}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <text x="10" y="95" font-size="9" font-weight="800" fill="#fbbf24">Esf.</text>
+    <path d="${effPath}" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+    <text x="10" y="142" font-size="9" font-weight="800" fill="#fb7185">SpO₂</text>
+    <path d="${spo2Path}" fill="none" stroke="#fb7185" stroke-width="2.2"/>
+    <text x="10" y="185" font-size="9" font-weight="800" fill="#a78bfa">EEG</text>
+    <path d="${eegPath}" fill="none" stroke="#a78bfa" stroke-width="1.8"/>
+    <text x="235" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#e2e8f0">${m.label} ${resolved ? '— ✓ Resuelto con ' + tx.toUpperCase() : ''}</text>
+    ${!resolved && (psgMode === 'osa' || psgMode === 'hyp' || psgMode === 'mix') ? `<text x="296" y="204" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c4b5fd">↑ Microdespertar (Arousal) en EEG</text>` : ''}
+  `;
+
+  let cls = resolved ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800';
+  let msgs = [`<strong>${m.label}:</strong> ${m.desc}`];
+  if (tx === 'o2only') {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    msgs.push('<strong>🚨 ERROR CRÍTICO (O₂ aislado sin soporte ventilatorio):</strong> prolonga la duración de las apneas, suprime el estímulo hipóxico y precipita hipercapnia severa / narcosis por CO₂ (mortal en ENM y OHS).');
+  }
+  if (!resolved && ahiHsat < 5 && ahiPsg >= 5) {
+    msgs.push(`<strong>⚠ Falso negativo en HSAT:</strong> por dormir solo ${sleepH.toFixed(1).replace('.', ',')} h de ${bedH.toFixed(1).replace('.', ',')} h en cama, la HSAT diluyó el IAH a <strong>${ahiHsat.toFixed(1).replace('.', ',')}</strong> (&lt;5) cuando el IAH real por PSG es <strong>${ahiPsg.toFixed(1).replace('.', ',')}</strong> → pedir PSG.`);
+  }
+  const fb = document.getElementById('psgFb');
+  fb.className = `p-3.5 rounded-2xl border-2 text-xs leading-relaxed space-y-1 ${cls}`;
+  fb.innerHTML = msgs.map(x => `<div>${x}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (TITULADOR CPAP / BIPAP)
+function setPapPreset(prof, epap, ipap, mask, humid, leak) {
+  document.getElementById('papProf').value = prof;
+  document.getElementById('pEpap').value = epap;
+  document.getElementById('pIpap').value = ipap;
+  document.getElementById('papMask').value = mask;
+  document.getElementById('pHumid').checked = humid;
+  document.getElementById('pLeak').checked = leak;
+  updatePapSim();
+}
+function updatePapSim() {
+  const prof = document.getElementById('papProf').value;
+  let epap = Number(document.getElementById('pEpap').value);
+  let ipap = Number(document.getElementById('pIpap').value);
+  if (ipap < epap) { ipap = epap; document.getElementById('pIpap').value = ipap; }
+  const mask = document.getElementById('papMask').value;
+  const humid = document.getElementById('pHumid').checked;
+  const leak = document.getElementById('pLeak').checked;
+
+  document.getElementById('pEpapTxt').textContent = epap;
+  document.getElementById('pIpapTxt').textContent = ipap;
+
+  const ps = ipap - epap;
+  const modeTxt = ps === 0 ? `CPAP ${epap}` : `BiPAP ${ipap}/${epap} (Δ ${ps})`;
+  const openPharynx = prof === 'enm' ? epap >= 4 : epap >= 8;
+  const co2Ok = prof === 'osa' ? (epap >= 4 && openPharynx) : (prof === 'ohs' ? ps >= 6 : ps >= 7);
+
+  document.getElementById('papStats').innerHTML = `
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Modalidad</div><div class="text-xs font-black font-mono mt-0.5 text-sky-600">${modeTxt}</div></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Faringe (Férula)</div><div class="text-xs font-extrabold mt-0.5 ${openPharynx ? 'text-emerald-600' : 'text-rose-600'}">${openPharynx ? '✓ Permeable' : '⚠ Colapsable'}</div></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Lavado CO₂</div><div class="text-xs font-extrabold mt-0.5 ${co2Ok && epap >= 4 ? 'text-emerald-600' : 'text-rose-600'}">${epap < 4 ? '🚫 Reinhalación' : (co2Ok ? '✓ Adecuado' : '⚠ Insuficiente')}</div></div>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', msgs = [];
+  if (epap < 4) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push('<strong>🚨 RIESGO DE REINHALACIÓN DE CO₂:</strong> en circuitos de rama única se exige <strong>EPAP mínima ≥3–5 cmH₂O (≥4 cmH₂O)</strong> para lavar el CO₂ por el puerto espiratorio.');
+  }
+  if (prof === 'ohs' && ps < 6) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>⚠ OHS con hipercapnia persistente:</strong> requiere BiPAP con diferencial <strong>IPAP − EPAP ≥6 cmH₂O</strong> (o AVAPS meta VT ~8 mL/kg) para barrer CO₂ y descargar los músculos inspiratorios.');
+  }
+  if (prof === 'enm' && ps < 7) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>⚠ ENM con hipoventilación nocturna:</strong> requiere AVNI binivel con diferencial alto (<strong>≥7 cmH₂O</strong>) y EPAP mínima (4 cmH₂O, mayor solo si coexiste OSA).');
+  }
+  if (ipap > 20) {
+    if (cls.includes('emerald')) cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    msgs.push('<strong>⚠ Presión inspiratoria alta (&gt;20 cmH₂O):</strong> aumenta riesgo de aerofagia/distensión gástrica (considerar lateral izquierdo), fugas e hipotensión por caída del retorno venoso.');
+  }
+  if (!humid) msgs.push('<strong>⚠ Sin humidificación térmica:</strong> alto riesgo de boca seca (~65%), rinitis y epistaxis, reduciendo la adherencia precoz.');
+  if (leak) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    msgs.push('<strong>🚨 FUGA ELEVADA / SOBREAPRIETE:</strong> causa conjuntivitis matinal, úlcera en puente nasal y fallo de ciclado/APAP. Lavar diariamente, proteger piel con hidrocoloide y cambiar a mascarilla oronasal si hay fuga bucal.');
+  }
+  if (mask === 'bucal' && prof !== 'enm') msgs.push('<strong>Nota interfase:</strong> la pieza bucal (kiss trigger) se usa para ventilación diurna en ENM, no como interfase nocturna de OSA.');
+  if (!msgs.length) msgs.push(`<strong>✓ Titulación óptima (${modeTxt}):</strong> férula faríngea efectiva, lavado de CO₂ asegurado y soporte humidificado para maximizar adherencia.`);
+
+  const box = document.getElementById('papFb');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5 ${cls}`;
+  box.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.6 Apneas-Hipoapneas</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updatePsgSim();
+updatePapSim();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
