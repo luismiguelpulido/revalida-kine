@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2.2 Alteraciones del Equilibrio Ácido-Base — Reválida Kinesiología</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .svg-part { cursor: pointer; transition: all 0.2s ease; }
+    .svg-part:hover { filter: brightness(0.95); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <nav class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="index.html#a3" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ← Respiratoria
+        </a>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
+          Portal Maestro
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bestScorePill" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold"></span>
+        <button onclick="toggleTheme()" id="btnTheme" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" title="Cambiar modo claro/oscuro">🌙</button>
+        <button id="btnRecall" onclick="toggleRecall()" class="px-3 py-2 rounded-xl text-xs font-bold border transition">○ Marcar Recall</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO Y 6 CIFRAS DE REFERENCIA -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-mono">3.2.2</span>
+        <span>Área 3 • Bloque 3.2 Fisiopatología y Semiología</span>
+        <span>•</span>
+        <span>Edición Bilingüe Exhaustiva (Egan's 13ª • Levitzky • West • Hough • Patiño • Cristancho • Cruz Mena • Crespo)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Alteraciones del equilibrio ácido-base</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+        Homeostasis de [H⁺] extracelular sostenida por sistemas tampón abiertos (bicarbonato) y cerrados (hemoglobina), ventilación alveolar (PaCO₂) y regulación renal (HCO₃⁻). Su lectura rigurosa cruza consistencia interna de Henderson, fórmula de Winter, brecha aniónica corregida por albúmina, ΔAG, electrolitos urinarios y teoría fisicoquímica de Stewart.
+      </p>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900">
+          <div class="text-[11px] font-bold uppercase text-sky-700 dark:text-sky-400">pH Arterial y [H⁺]</div>
+          <div class="text-lg font-black mt-0.5">7,35–7,45 (35–45 nmol/L)</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">pH 7,40 = 40 nmol/L • ↓0,3 pH duplica [H⁺] • alerta &lt;7,25 / &gt;7,55</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
+          <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">PaCO₂, HCO₃⁻ y BE Normales</div>
+          <div class="text-lg font-black mt-0.5">35–45 • 22–26 • ±2 mEq/L</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Relación 20:1 → pH 7,40 • Volátil 13–24k mmol/d vs. Fijo 50–70 mEq/d</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-900">
+          <div class="text-[11px] font-bold uppercase text-violet-700 dark:text-violet-400">Brecha Aniónica y Stewart</div>
+          <div class="text-lg font-black mt-0.5">AG 10–12 • DIF 40–42 mEq/L</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Corregir AG +2,5 por c/1 g/dL albúmina &lt;4 • Cl⁻u &lt;15–20 sensible</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+          <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Tiempos de Compensación</div>
+          <div class="text-lg font-black mt-0.5">Seg • Min–24 h • 3–7 días</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Solo alcalosis respiratoria crónica normaliza completamente el pH</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+          <div class="text-[11px] font-bold uppercase text-rose-700 dark:text-rose-400">Umbrales de Riesgo Vital</div>
+          <div class="text-lg font-black mt-0.5">pH &lt;7,20 • &gt;7,55 • Lac &gt;4</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Arritmias malignas • PaCO₂ &lt;25 = tetania / FV / desvío izq. Hb</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-900">
+          <div class="text-[11px] font-bold uppercase text-cyan-700 dark:text-cyan-400">Prueba de Allen y VNI EPOC</div>
+          <div class="text-lg font-black mt-0.5">Allen 5–10 s • VNI 7,10–7,35</div>
+          <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">SpO₂ 88–92% • Destete exige pH 7,35–7,45 y K⁺/PO₄/Mg normales</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <button onclick="switchTab('fisiopat')" id="tab-fisiopat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🧪 Bioquímica, Flujo y Fórmulas</button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🎛️ Laboratorio (Calculadora GSA/Winter/ΔAG • Simulador O₂/VNI EPOC)</button>
+      <button onclick="switchTab('trampas')" id="tab-trampas" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">⚠️ Discrepancias, Trampas y Cuadros Comparativos</button>
+      <button onclick="switchTab('clinica')" id="tab-clinica" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">🩺 Preanalítica, Manejo/Destete, CIF y 4 Casos</button>
+      <button onclick="switchTab('examen')" id="tab-examen" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition">📝 Examen Teórico (10 Preguntas)</button>
+    </div>
+
+    <!-- ==================== TAB 1: BIOQUÍMICA, FLUJO Y FÓRMULAS ==================== -->
+    <section id="panel-fisiopat" class="tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Algoritmo Clínico Ácido-Base en 5 Nodos Clicables</span>
+            <h2 class="text-lg font-extrabold">Toca cada nodo desde la prueba de Allen hasta la terapia y destete de VM</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">SVG Interactivo</span>
+        </div>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 780 155" class="w-full min-w-[600px] h-auto" id="flowSvg"></svg>
+        </div>
+        <div id="flowDetailCard" class="p-5 rounded-2xl border-2"></div>
+      </div>
+
+      <!-- 5 PILARES FISIOPATOLÓGICOS -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Fundamentos del Equilibrio Ácido-Base</span>
+          <h2 class="text-lg font-extrabold">Explora los 5 pilares (Bioquímica/Tampones • Respiratorios • Metabólicos • Mixtos/Stewart • Preanalítica/VM)</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 space-y-2" id="pillarButtons"></div>
+          <div class="lg:col-span-8 p-5 rounded-2xl border-2" id="pillarDetail"></div>
+        </div>
+      </div>
+
+      <!-- BLOQUE OSCURO DE FÓRMULAS -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-800 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Formulario Esencial de Gasometría, Compensación y Stewart</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-sky-300 text-sm">Henderson-Hasselbalch y Consistencia</div>
+            <div class="font-mono">pH = 6,1 + log([HCO₃⁻] / [0,03 × PaCO₂])</div>
+            <div class="font-mono">[H⁺] nmol/L = (24 × PaCO₂) / [HCO₃⁻]</div>
+            <div>• pH 7,40 → 40 nmol/L (20:1).</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-amber-300 text-sm">Winter y Reglas de Compensación</div>
+            <div class="font-mono">Winter: PaCO₂ = (1,5 × HCO₃⁻) + 8 ± 2</div>
+            <div>• <strong>Alcalosis met.:</strong> +0,7 mmHg PaCO₂ / +1 HCO₃⁻.</div>
+            <div>• <strong>Ac. resp.:</strong> +1 (ag) / +3,5–4 (cr) • <strong>Alc. resp.:</strong> −2 / −4–5.</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700 space-y-1">
+            <div class="font-bold text-emerald-300 text-sm">AG, ΔAG, AGU y DIF (Stewart)</div>
+            <div class="font-mono">AGcorr = AG + 2,5 × (4 − Albúmina)</div>
+            <div class="font-mono">HCO₃⁻ previo = (AG − 10) + HCO₃⁻ actual</div>
+            <div class="font-mono">DIF = (Na⁺ + K⁺) − Cl⁻ (40–42) • AGU = (Na⁺u+K⁺u)−Cl⁻u</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LABORATORIO INTERACTIVO ==================== -->
+    <section id="panel-lab" class="hidden tab-panel fade-in space-y-6">
+
+      <!-- SIMULADOR 1: CALCULADORA GASOMÉTRICA + DAVENPORT + WINTER + ΔAG -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400">Simulador Visual 1 • Verificador de Henderson, Winter, AG Corregida y ΔAG</span>
+            <h2 class="text-lg font-extrabold">Calculadora Gasométrica Completa + Diagrama de Davenport en Tiempo Real</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setGsaPreset(7.40,40,24,140,104,4.0)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Normal</button>
+            <button onclick="setGsaPreset(7.22,20,8,138,100,4.0)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Caso 1 (CAD + ΔAG)</button>
+            <button onclick="setGsaPreset(7.26,72,32,140,98,4.0)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Caso 2 (EPOC Ag/Cr)</button>
+            <button onclick="setGsaPreset(7.49,48,36,140,88,4.0)" class="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-300 text-xs font-bold">Caso 4 (Posthiperc.)</button>
+            <button onclick="setGsaPreset(7.52,55,14,140,104,4.0)" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">Error Lab</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 col-span-2 space-y-2">
+              <div>
+                <div class="flex justify-between font-bold"><span>pH arterial:</span><span id="gPhTxt" class="font-mono text-sky-600">7,22</span></div>
+                <input id="gPh" type="range" min="695" max="765" value="722" oninput="updateGsaSim()" class="w-full accent-sky-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>PaCO₂ (mmHg):</span><span id="gCo2Txt" class="font-mono text-amber-600">20</span></div>
+                <input id="gCo2" type="range" min="14" max="95" value="20" oninput="updateGsaSim()" class="w-full accent-amber-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold"><span>HCO₃⁻ (mEq/L):</span><span id="gHco3Txt" class="font-mono text-emerald-600">8</span></div>
+                <input id="gHco3" type="range" min="4" max="48" value="8" oninput="updateGsaSim()" class="w-full accent-emerald-600" />
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="flex justify-between font-bold"><span>Na⁺</span><span id="gNaTxt" class="font-mono">138</span></div>
+              <input id="gNa" type="range" min="120" max="156" value="138" oninput="updateGsaSim()" class="w-full accent-violet-600" />
+              <div class="flex justify-between font-bold"><span>Cl⁻</span><span id="gClTxt" class="font-mono">100</span></div>
+              <input id="gCl" type="range" min="75" max="130" value="100" oninput="updateGsaSim()" class="w-full accent-violet-600" />
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="flex justify-between font-bold"><span>Albúmina (g/dL)</span><span id="gAlbTxt" class="font-mono">4,0</span></div>
+              <input id="gAlb" type="range" min="15" max="45" value="40" oninput="updateGsaSim()" class="w-full accent-rose-600" />
+              <div class="text-[10px] text-slate-500 pt-1">Corrige AG (+2,5 por c/1 g/dL &lt;4) y ATOT de Stewart.</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 430 165" class="w-full h-auto" id="davenportSvg"></svg>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs" id="gsaMetrics"></div>
+            <div id="gsaDiagBox" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 2: OXIGENOTERAPIA, VNI Y ALCALOSIS POSTHIPERCÁPNICA EN EPOC -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400">Simulador Visual 2 • EPOC Hipercápnico Crónico Descompensado</span>
+            <h2 class="text-lg font-extrabold">Efecto de FiO₂ Alta sin VNI (Carbonarcosis) vs. VNI + SpO₂ 88–92% + Reposición Cl⁻/KCl</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setEpocAbPreset(28,true,true)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">VNI + O₂ 88–92% + Cl⁻</button>
+            <button onclick="setEpocAbPreset(80,false,false)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-bold">Hiperoxia sin VNI</button>
+            <button onclick="setEpocAbPreset(28,true,false)" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">Riesgo Posthipercápnica</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div>
+                <div class="flex justify-between font-bold"><span>FiO₂ administrada (%):</span><span id="epFio2Txt" class="font-mono text-rose-600">28%</span></div>
+                <input id="epFio2" type="range" min="21" max="100" value="28" oninput="updateEpocAb()" class="w-full accent-rose-600" />
+              </div>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="epVni" type="checkbox" checked onchange="updateEpocAb()" class="accent-emerald-600 w-4 h-4" /> VNI activa (IPAP 14 / EPAP 5 cmH₂O)</label>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="epKcl" type="checkbox" checked onchange="updateEpocAb()" class="accent-sky-600 w-4 h-4" /> Aporte adecuado de NaCl + KCl (prevenir alcalosis posthipercápnica)</label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs" id="epAbStats"></div>
+            <div id="epAbFb" class="p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DISCREPANCIAS, TRAMPAS Y CUADROS COMPARATIVOS ==================== -->
+    <section id="panel-trampas" class="hidden tab-panel fade-in space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-amber-200 dark:border-amber-900 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400">Alto Rendimiento para Reválida U. de Chile</span>
+          <h2 class="text-lg font-extrabold">6 Trampas Clásicas de Examen Teórico</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm" id="trapsGrid"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla Comparativa: Los 4 Trastornos Ácido-Base Primarios</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Trastorno Primario</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Defecto Inicial</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Compensación Esperada</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Límite / Causas Clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Acidosis respiratoria</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↑ PaCO₂ (&gt;45), ↓ pH</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Aguda: +1 • Crónica: +3,5–4 mEq/L HCO₃⁻ por +10 PaCO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">HCO₃⁻ ≤45 (3–7 d) • SNC, ENM, EPOC, asma severa</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Alcalosis respiratoria</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ PaCO₂ (&lt;35), ↑ pH</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Aguda: −2 a −2,5 • Crónica: −4 a −5 mEq/L por −10 PaCO₂</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Única que normaliza pH</strong> (12–15) • Hipoxemia, ansiedad, sepsis, TEP</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Acidosis metabólica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ HCO₃⁻ (&lt;22), ↓ pH, BE &lt;−2</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>Winter: (1,5 × HCO₃⁻) + 8 ± 2</strong> (−1,2 PaCO₂ / −1 HCO₃⁻)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaCO₂ mín. ~10 (12–24 h) • AG ↑ (láctica, CAD, IRC) vs. AG N (diarrea, ATR, NaCl)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Alcalosis metabólica</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↑ HCO₃⁻ (&gt;26), ↑ pH, BE &gt;+2</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">+0,7 mmHg PaCO₂ por cada +1 mEq/L de HCO₃⁻</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">PaCO₂ máx. 55–65 • Cl⁻u &lt;15–20 (vómitos/diuréticos) vs. &gt;15–20 (aldosterona)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-extrabold mb-3">Tabla de Errores Preanalíticos en GSA (Gases en Sangre Arterial)</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800">
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Error Preanalítico</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">PaCO₂</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">pH</th>
+              <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">PaO₂ / Nota Técnica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Burbujas de aire</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">↓ Disminuye</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-emerald-600 font-bold">↑ Aumenta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Se aproxima a ~150 mmHg (sube si era baja; cae si era muy alta)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Retraso &gt;15 min sin hielo</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-amber-600 font-bold">↑ Aumenta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">↓ Disminuye</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ Disminuye (metabolismo leucocitario consume O₂ y produce CO₂)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Mezcla venosa (≥0,1 mL)</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-amber-600 font-bold">↑ Aumenta</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">↓ Disminuye</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">↓ Cae ~25% con solo 1/10 del volumen (común en femoral)</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Exceso de heparina</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">↓ Disminuye</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">↓ Disminuye</td>
+              <td class="p-3 border border-slate-200 dark:border-slate-700">Efecto dilucional ácido; usar jeringas preheparinizadas secas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Auditoría Bibliográfica Bilingüe • Jerarquía Aplicada</span>
+          <h2 class="text-lg font-extrabold">5 Discrepancias entre Autores (Egan's / Levitzky / West / Patiño / Cristancho / Cruz Mena)</h2>
+        </div>
+        <div class="space-y-3" id="discrepanciesList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PREANALÍTICA, MANEJO/DESTETE, CIF Y 4 CASOS ==================== -->
+    <section id="panel-clinica" class="hidden tab-panel fade-in space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-sky-200 dark:border-sky-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-sky-800 dark:text-sky-400 text-base">🔎 Algoritmo de 8 Pasos y Conducta Clínica</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Lectura sistemática:</strong> 1) Consistencia de Henderson; 2) Categorizar pH; 3) PaCO₂; 4) HCO₃⁻ y BE; 5) Compensación esperada (Winter/respiratorias); 6) AG corregida por albúmina; 7) HCO₃⁻ previo (ΔAG + HCO₃⁻); 8) Cl⁻u / AGU y P(A-a)O₂.</li>
+            <li>• <strong>Acidosis respiratoria:</strong> VNI en EPOC (pH 7,10–7,35; IPAP 10–20, EPAP 4–5, SpO₂ 88–92%, GSA &lt;4 h) y ENM. En SDRA/SDR neonatal: ventilación protectora (VT ≤6 mL/kg, Pplat &lt;30) con hipercapnia permisiva mientras pH &gt;7,25.</li>
+            <li>• <strong>Metabólicas y destete:</strong> NaHCO₃ IV solo si pH &lt;7,20 o post-paro (meta &gt;7,20). Alcalosis metabólica/posthipercápnica: NaCl + KCl + acetazolamida (HCl 0,1–0,2 N central solo si refractaria grave). <strong>Destete exige pH 7,35–7,45</strong> y electrolitos (K⁺, PO₄³⁻, Mg²⁺, Ca²⁺) normales.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900 p-5 shadow-sm space-y-2.5 text-sm">
+          <h3 class="font-extrabold text-emerald-800 dark:text-emerald-400 text-base">🇨🇱 Estándar Chileno (MINSAL / AUGE SDR / Guía 2026)</h3>
+          <ul class="space-y-2 text-slate-700 dark:text-slate-300">
+            <li>• <strong>Manual Operativo MINSAL:</strong> regula oxigenoterapia en Salas IRA y ERA para urgencias y descompensaciones respiratorias.</li>
+            <li>• <strong>Guía de Estudio (2026):</strong> estandariza lectura gasométrica en 4 pasos, fórmula de Winter y criterios de oxigenoterapia crónica en EPOC (PaO₂ ≤55 mmHg o SpO₂ &lt;88%).</li>
+            <li>• <strong>Guía Clínica AUGE/GES SDR Neonatal (MINSAL):</strong> adopta hipercapnia permisiva (PaCO₂ hasta 60 mmHg con pH &gt;7,25) y metas de SaO₂ 88–94%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-rose-50 dark:bg-rose-950/30 rounded-2xl border-2 border-rose-200 dark:border-rose-900 p-5 space-y-3">
+        <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-base">🚩 Banderas Rojas y Contraindicaciones</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">pH &lt;7,20 y Fatiga</strong>Arritmias ventriculares malignas y colapso hemodinámico. En acidosis metabólica grave, una PaCO₂ que sube (&gt;45–50) indica fatiga inminente → VM urgente.</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">pH &gt;7,55 y PaCO₂ &lt;25</strong>Desvío izquierdo Hb, vasoconstricción cerebral, tetania/convulsiones por ↓Ca²⁺ iónico y fibrilación ventricular (en especial digitalizados).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">NaHCO₃ IV y TEC</strong>Prohibido NaHCO₃ de rutina en pH ≥7,20 o acidosis respiratoria sin ventilación (empeora acidosis intracelular/LCR). En TEC evitar hiperventilación prolongada &gt;24–48 h (isquemia; meta PaCO₂ ~35).</div>
+          <div class="bg-white/90 dark:bg-slate-900 p-3.5 rounded-xl border border-rose-200 dark:border-rose-900"><strong class="text-rose-700 dark:text-rose-400 block mb-1">Iatrogenia en VM y Punción</strong>NO pasar bruscamente una acidosis metabólica de asistido a controlado con FR baja (acidemia letal); NO bajar bruscamente PaCO₂ crónica. Evitar punción arterial ante IAM con fibrinólisis o coagulopatía severa.</div>
+        </div>
+      </div>
+
+      <div class="bg-sky-50 dark:bg-sky-950/30 rounded-2xl border border-sky-200 dark:border-sky-900 p-5">
+        <h3 class="font-extrabold text-sky-900 dark:text-sky-300 mb-3">Integración al Modelo CIF (Clasificación Internacional del Funcionamiento, de la Discapacidad y de la Salud)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Estructura y Función</span><p class="text-slate-700 dark:text-slate-300 mt-1">Deficiencia respiratoria, cardiovascular, renal o neuromuscular (hipoventilación, V/Q, depresión miocárdica y diafragmática por acidemia/alcalemia y trastornos electrolíticos).</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Actividad</span><p class="text-slate-700 dark:text-slate-300 mt-1">Limitación leve a completa de tolerancia al esfuerzo, movilidad en cama, transferencias y AVD por disnea intensa, ↑WOB, fatiga, carbonarcosis o tetania hipocalcémica.</p></div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-sky-100 dark:border-slate-800"><span class="text-xs font-bold uppercase text-sky-700 dark:text-sky-400">Participación</span><p class="text-slate-700 dark:text-slate-300 mt-1">Restricción transitoria o completa de la participación social/laboral durante UCI o dependencia de soporte ventilatorio, mitigada mediante educación para manejo domiciliario seguro.</p></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="font-extrabold text-lg">🧠 Razonamiento Activo (4 Casos Clínicos)</h3>
+        <div id="casesContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: EXAMEN TEÓRICO (10 PREGUNTAS) ==================== -->
+    <section id="panel-examen" class="hidden tab-panel fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold">Examen Teórico Exigente — Punto 3.2.2 Ácido-Base (10 preguntas)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizado con el Semáforo, Checklist (≥80%) y Banco de Errores de tu Portal Maestro.</p>
+        </div>
+        <span id="examProgressBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0/10 respondidas</span>
+      </div>
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+  </div>
+
+<script id="app-data" type="application/json">{"topicId": "3.2.2", "topicTitle": "Alteraciones del equilibrio ácido-base", "areaId": "a3", "nodes": [{"id": "A", "short": "A. Muestra / Allen", "sub": "5–10 s • Henderson", "fill": "#e0f2fe", "stroke": "#0284c7", "boxCls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Nodo A: Toma de Muestra, Errores Preanalíticos y Validación de Henderson", "bullets": ["Prueba de Allen modificada obligatoria antes de punción radial: normal («positiva») si el rubor palmar retorna en 5–10 s tras liberar arteria cubital. Esperar 20–30 min tras cambio de FiO₂/VM; puncionar a 45° (muñeca 30°) con flujo pulsátil sin aspirar (0,5–1 mL).", "Errores preanalíticos: burbujas de aire (↓PaCO₂, ↑pH, desplaza PaO₂); mezcla venosa (0,1 mL reduce PaO₂ 25%, ↑PaCO₂, ↓pH); exceso de heparina (↓PaCO₂ y ↓pH); retraso >15 min sin hielo (↑PaCO₂, ↓pH, ↓PaO₂). Capilar arterializada (42 °C × 10 min) estima pH y PaCO₂ pero NO PaO₂.", "Paso 1 — Consistencia interna (Ecuación de Henderson): [H⁺] nmol/L = (24 × PaCO₂) / [HCO₃⁻] (pH 7,40 = 40 nmol/L; cada 0,01 de pH ≈ 1 nmol/L cerca del rango normal)."]}, {"id": "B", "short": "B. pH y Eje Prim.", "sub": "7,35–7,45 • 20:1", "fill": "#fef3c7", "stroke": "#d97706", "boxCls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Nodo B: Lectura del pH (Potencial de Hidrógeno) y Componente Primario", "bullets": ["Rango arterial normal: pH 7,35–7,45 ([H⁺] 35–45 nmol/L), PaCO₂ 35–45 mmHg (ideal 40), HCO₃⁻ 22–26 mEq/L (ideal 24) y BE −2 a +2 mEq/L, manteniendo cociente HCO₃⁻ / (0,03 × PaCO₂) = 20:1.", "Distinción estricta: acidemia (<7,35) y alcalemia (>7,45) describen el pH sanguíneo; acidosis y alcalosis designan el proceso fisiopatológico primario subyacente.", "Regla de compensación: salvo en la alcalosis respiratoria crónica, la compensación fisiológica NO sobrecompensa el pH más allá de 7,40 (un pH 7,35–7,39 apunta a acidosis compensada y 7,41–7,45 a alcalosis compensada)."]}, {"id": "C", "short": "C. Winter / AG / ΔAG", "sub": "Simple vs. Mixto", "fill": "#ede9fe", "stroke": "#7c3aed", "boxCls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Nodo C: Compensación Esperada, Brecha Aniónica, ΔAG y Stewart", "bullets": ["Reglas de compensación: Acidosis respiratoria (+1 aguda / +3,5–4 crónica mEq/L HCO₃⁻ por +10 PaCO₂); Alcalosis respiratoria (−2 a −2,5 aguda / −4 a −5 crónica por −10 PaCO₂); Acidosis metabólica (Winter = [1,5 × HCO₃⁻] + 8 ± 2); Alcalosis metabólica (+0,7 mmHg PaCO₂ por +1 HCO₃⁻). Si se desvía → Trastorno MIXTO.", "En acidosis metabólica: calcular AG = Na⁺ − (Cl⁻ + HCO₃⁻) (normal 10–12 mEq/L) corregida por albúmina (+2,5 por cada 1 g/dL bajo 4). Si AG elevada → HCO₃⁻ previo esperado = ΔAG + HCO₃⁻ actual (>24: alcalosis metabólica oculta; <24: acidosis hiperclorémica coexistente).", "Electrolitos urinarios y Stewart: Cl⁻u (<15–20 salinosensible vs. >15–20 salinorresistente), AGU (0 a −50 extrarrenal vs. positiva en ATR distal) y DIF de Stewart ([Na⁺ + K⁺] − Cl⁻; normal 40–42 mEq/L)."]}, {"id": "D", "short": "D. Alertas Vitales", "sub": "<7,20 • >7,55 • Lac", "fill": "#ffe4e6", "stroke": "#e11d48", "boxCls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Nodo D: Banderas Rojas Gasométricas y Electrolíticas", "bullets": ["Acidemia severa (pH <7,20): riesgo crítico de arritmias ventriculares malignas refractarias, depresión miocárdica y vasodilatación con colapso hemodinámico (evaluar VM / ECMO o NaHCO₃ transitorio buscando solo superar 7,20).", "Alcalemia severa (pH >7,55) y PaCO₂ <25 mmHg: desvío izquierdo de curva Hb, vasoconstricción cerebral, hipocalcemia iónica (tetania/convulsiones) e hipokalemia con alto riesgo de fibrilación ventricular.", "Otras alarmas: PaCO₂ normalizando o >45 mmHg en acidosis metabólica grave (fatiga ventilatoria inminente), lactato >4 mmol/L (hipoperfusión), carbonarcosis (somnolencia, asterixis) e hiperkalemia ≥7 o hipokalemia <2,8 mmol/L."]}, {"id": "E", "short": "E. Terapia / Destete", "sub": "VNI • Cl⁻/KCl • pH N", "fill": "#d1fae5", "stroke": "#059669", "boxCls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Nodo E: Conducta Terapéutica, Hipercapnia Permisiva y Destete de VM", "bullets": ["Acidosis respiratoria: VNI primera línea en EPOC (pH 7,10–7,35; IPAP 10–20, EPAP 4–5, SpO₂ 88–92%, control GSA <4 h) y ENM. En SDRA/SDR neonatal: ventilación protectora (VT ≤6 mL/kg, Pplat <30) con hipercapnia permisiva (pH >7,25; PaCO₂ ≤60 mmHg en guía AUGE neonatal).", "Oxigenoterapia en retenedores crónicos: FiO₂ baja y precisa (24–28% Venturi, GSA a los 30 min, meta SpO₂ 88–92%). Alcalosis metabólica (y posthipercápnica): reponer NaCl + KCl y considerar acetazolamida (HCl 0,1–0,2 N central solo si refractaria grave).", "Requisito previo al destete (weaning) de VM: normalizar pH (7,35–7,45) y electrolitos (K⁺, PO₄³⁻, Mg²⁺, Ca²⁺) — la acidosis aumenta el WOB y la alcalosis metabólica deprime el impulso ventilatorio."]}], "pillars": [{"id": "bioq", "label": "1. Bioquímica, Tampones y Regulación Renal/Pulmonar", "cls": "border-sky-300 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/30", "title": "Henderson-Hasselbalch, Sistemas Abierto/Cerrado, Principio Isohídrico y Riñón", "items": ["Carga ácida diaria: el metabolismo genera 13.000–24.000 mmol/día de CO₂ (ácido volátil H₂CO₃, solubilidad 0,03) eliminados por el pulmón, y 50–70 mEq/día (<100 mEq/d) de ácidos fijos excretados por el riñón (que regenera ~70 mEq/d de HCO₃⁻).", "Tampones (principio isohídrico): el sistema bicarbonato (53%: 35% plasmático + 18% eritrocitario) es un sistema ABIERTO (altamente eficaz frente a ácidos fijos, pero incapaz de amortiguar H₂CO₃ en hipercapnia). Los no bicarbonato (47%: Hb 35%, proteínas 7%, fosfatos 5%) son sistemas CERRADOS y los únicos que amortiguan la acidosis respiratoria aguda (la desoxi-Hb es mejor aceptor de H⁺: efecto Haldane).", "Control ventilatorio y tiempos: tampón químico (segundos), respuesta respiratoria (1–15 min; máxima en 12–24 h en acidosis metabólica por baja permeabilidad de BHE al HCO₃⁻) y compensación renal (horas a 3–7 días).", "Mecanismos renales: reabsorción proximal (>80% del HCO₃⁻ vía intercambio Na⁺/H⁺ y anhidrasa carbónica), excreción de acidez titulable (HPO₄²⁻ → H₂PO₄⁻, pH urinario límite 4,0–4,5) y amoniogénesis desde glutamina (excreta NH₄Cl generando nuevo HCO₃⁻ e hipocloremia compensatoria)."]}, {"id": "resp", "label": "2. Trastornos Respiratorios (Agudo vs. Crónico)", "cls": "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30", "title": "Acidosis y Alcalosis Respiratoria, Davenport y Alcalosis Posthipercápnica", "items": ["Acidosis respiratoria (PaCO₂ >45 mmHg): por hipoventilación (SNC, ENM, caja torácica, EPOC, asma severa) o V/Q extremo. Fase aguda (<24–48 h): sin compensación renal; HCO₃⁻ sube solo +1 mEq/L por cada +10 mmHg de PaCO₂ (tamponamiento intracelular ~50% y Hb ~30%, sobre la línea tampón de Davenport).", "Acidosis respiratoria crónica (>3–6 días): compensación renal eleva HCO₃⁻ en +3,5–4 mEq/L por cada +10 mmHg de PaCO₂ (límite ~45 mEq/L) con hipocloremia. Corrección brusca en VM genera alcalosis metabólica posthipercápnica (agravada si falta Cl⁻).", "Alcalosis respiratoria (PaCO₂ <35 mmHg): por hipoxemia, ansiedad, dolor, fiebre, sepsis Gram −, TEP, asma leve-mod., embarazo, altura o VM excesiva. Aguda: ↓HCO₃⁻ 2–2,5 mEq/L por −10 PaCO₂ (vasoconstricción cerebral, parestesias/tetania por ↓Ca²⁺ iónico).", "Alcalosis respiratoria crónica (24–72 h): ↓HCO₃⁻ 4–5 mEq/L por −10 PaCO₂ (límite 12–15 mEq/L); es el ÚNICO trastorno ácido-base capaz de normalizar completamente el pH."]}, {"id": "metab", "label": "3. Trastornos Metabólicos: AG, AGU y Cloro Urinario", "cls": "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/30", "title": "Acidosis con AG Alta vs. Normal y Alcalosis Salinosensible vs. Resistente", "items": ["Acidosis metabólica con AG elevada (normoclorémica): acumulación de aniones no medidos (lactato >4–5 mmol/L en shock/hipoxia, cetoacidosis diabética/alcohólica/ayuno, uremia/IRC, metanol, etilenglicol, salicilatos). Corregir siempre la AG por albúmina: AGcorr = AG + 2,5 × (4 − Albúmina).", "Acidosis metabólica con AG normal (hiperclorémica): pérdida de HCO₃⁻ (diarrea, fístula pancreática/ileostomía, ATR proximal/distal, acetazolamida) o dilución masiva con NaCl 0,9%. AGU = (Na⁺u + K⁺u) − Cl⁻u: negativa (0 a −50) = origen extrarrenal (adecuada excreción de NH₄⁺); positiva = ATR distal.", "Alcalosis metabólica (HCO₃⁻ >26 mEq/L): requiere fase de generación (vómitos/SNG, diuréticos de asa/tiazidas, aporte de álcali/citrato) + fase de mantenimiento renal (hipovolemia, hipocloremia, hipokalemia o mineralocorticoides).", "Cloro urinario (Cl⁻u): <15–20 mEq/L = salinosensible (vómitos, diuréticos previos → corrige con NaCl + KCl); >15–20 mEq/L = salinorresistente (hiperaldosteronismo, Cushing, hipokalemia severa). La hipoventilación compensatoria es limitada por hipoxemia (PaCO₂ máxima ~55–65 mmHg)."]}, {"id": "mixtos", "label": "4. Trastornos Mixtos, ΔAG, Siggaard-Andersen y Stewart", "cls": "border-violet-300 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/30", "title": "Desenmascarando Trastornos Ocultos y Modelo Fisicoquímico de Stewart", "items": ["Detección de trastornos mixtos: sospechar cuando la PaCO₂ o HCO₃⁻ se desvían de la compensación esperada (Winter / reglas respiratorias), cuando el pH es normal pese a alteraciones moderadas-graves, o en escenarios típicos (paro = acidosis respiratoria + láctica; EPOC + diuréticos = acidosis respiratoria + alcalosis metabólica).", "Delta de Brecha Aniónica (ΔAG): en acidosis metabólica con AG elevada, calcular HCO₃⁻ previo esperado = (AG − 10) + HCO₃⁻ actual. Si >24 mEq/L → alcalosis metabólica oculta asociada (ej. cetoacidosis + vómitos); si <24 mEq/L → acidosis hiperclorémica coexistente.", "Bicarbonato estándar y BE (Siggaard-Andersen): titulan in vitro a PaCO₂ 40 mmHg y 37 °C; trampa clásica: en acidosis respiratoria crónica compensada el BE es positivo por retención renal compensatoria, NO por alcalosis metabólica primaria.", "Teoría de Stewart: [H⁺] y [HCO₃⁻] son variables dependientes gobernadas por 3 independientes: (1) PaCO₂, (2) DIF = [Na⁺ + K⁺] − [Cl⁻] (normal 40–42 mEq/L; ↓DIF por exceso de Cl⁻ o lactato = acidosis; ↑DIF por pérdida de Cl⁻ = alcalosis) y (3) ATOT (albúmina y fosfatos: hipoalbuminemia crítica produce alcalosis metabólica; hiperfosfatemia produce acidosis)."]}, {"id": "preanalit", "label": "5. Toma de GSA, Errores Preanalíticos y Destete VM", "cls": "border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/30", "title": "Prueba de Allen, Artefactos de Muestra, VNI y Criterios de Destete", "items": ["Técnica GSA: Allen modificada normal en 5–10 s (si 25 s → evaluar contralateral); esperar 20–30 min tras cambios de FiO₂/VM; punción radial a 45° (muñeca 30°) con flujo pulsátil sin aspirar. En ENM estables preferir capnografía/HCO₃⁻ venoso (el dolor causa hiperventilación reactiva).", "Impacto de errores preanalíticos: burbujas de aire (↓PaCO₂, ↑pH, desplaza PaO₂ a ~150); mezcla venosa (0,1 mL baja PaO₂ 25%, ↑PaCO₂, ↓pH); exceso de heparina (↓PaCO₂ y ↓pH); retraso >15 min sin hielo (↑PaCO₂, ↓pH, ↓PaO₂).", "VNI e hipercapnia permisiva: en EPOC con pH 7,10–7,35 iniciar VNI (IPAP 10–20, EPAP 4–5, SpO₂ 88–92%, GSA <4 h). En SDRA/SDR neonatal (Guía AUGE MINSAL) tolerar PaCO₂ alta mientras pH >7,25 (si pH 7,15–7,30 subir FR hasta 35 rpm; solo si <7,15 subir VT de 1 en 1 mL/kg).", "Destete (weaning) de VM: exigir pH 7,35–7,45 y corrección de K⁺, PO₄³⁻, Mg²⁺ y Ca²⁺. Nunca cambiar bruscamente un paciente con acidosis metabólica de modo asistido (FR alta) a controlado con FR baja (acidemia letal inmediata)."]}], "traps": [{"myth": "«Un paciente con PaCO₂ 60 mmHg, HCO₃⁻ 36 mEq/L y pH 7,38 tiene una alcalosis metabólica compensada»", "truth": "Falso. El lado del pH (7,38, lado acidémico de 7,35–7,45) delata el trastorno primario: acidosis respiratoria crónica compensada. La compensación fisiológica renal nunca sobrecompensa más allá de 7,40."}, {"myth": "«Un BE (Exceso de Base) de +10 mEq/L significa necesariamente alcalosis metabólica primaria»", "truth": "Falso (Egan's Cap. 14). En la acidosis respiratoria crónica compensada, la retención renal de bicarbonato genera un BE muy positivo sin existir alcalosis metabólica primaria."}, {"myth": "«Si la PaCO₂ en una cetoacidosis diabética es 40 mmHg, su ventilación está normal y sin riesgo»", "truth": "Error grave. Ante acidosis metabólica se espera hipocapnia marcada (fórmula de Winter); una PaCO₂ «normal» de 40 mmHg demuestra acidosis respiratoria sobreagregada por fatiga muscular e inminente falla ventilatoria."}, {"myth": "«Para distinguir acidosis láctica por shock de exceso de suero fisiológico (NaCl 0,9%) basta mirar pH y HCO₃⁻»", "truth": "Falso (Egan's Cap. 17). El shock láctico eleva la Brecha Aniónica (AG >16 mEq/L), mientras que la infusión masiva de NaCl 0,9% provoca acidosis metabólica hiperclorémica con AG normal (↓DIF en Stewart)."}, {"myth": "«En una GSA con burbujas de aire o retraso sin hielo, todos los parámetros caen en la misma dirección»", "truth": "Falso. Las burbujas de aire BAJAN PaCO₂ y SUBEN pH; en cambio, el retraso metabólico (>15 min sin hielo) SUBE PaCO₂ y BAJA pH y PaO₂."}, {"myth": "«Administrar O₂ al 100% en un paciente con EPOC hipercápnico es seguro si logra SpO₂ 99%»", "truth": "Falso. Anula la vasoconstricción pulmonar hipóxica (empeora V/Q), deprime el estímulo hipóxico periférico y libera CO₂ por efecto Haldane, precipitando carbonarcosis; la meta es SpO₂ 88–92%."}], "discrepancies": [{"title": "1. Rango normal de pH arterial y PaCO₂ según altitud", "detail": "West acota pH normal a 7,38–7,42 vs. Egan's, Levitzky, Cruz Mena y Patiño (7,35–7,45). Patiño reporta PaCO₂ normal en Bogotá (2.640 m) de 31–35 mmHg frente a 35–45 mmHg a nivel del mar.", "rule": "Jerarquía estándar a nivel del mar: pH 7,35–7,45 y PaCO₂ 35–45 mmHg."}, {"title": "2. Rango de normalidad del BE (Exceso de Base)", "detail": "Egan's, Levitzky, Hough y West: −2 a +2 mEq/L vs. Patiño (±2,5), Cruz Mena (±3) y Cristancho en UCI (±5 mEq/L).", "rule": "Jerarquía fisiológica estándar: −2 a +2 mEq/L (valores fuera de ±3 mEq/L son metabólicamente inequívocos)."}, {"title": "3. Fórmula y rango normal de la AG (Brecha Aniónica)", "detail": "Sin K⁺: 9. Indicaciones y Patiño usan 10 ± 2; Egan's Cap. 17 usa 4–12; Egan's Cap. 14/Cristancho 8–16; Cruz Mena/Levitzky 12 ± 4. Con K⁺: 12–20 mmol/L.", "rule": "Jerarquía para cálculos de ΔAG: fórmula sin K⁺ (Na⁺ − [Cl⁻ + HCO₃⁻]) con basal 10–12 mEq/L, siempre corregida por albúmina."}, {"title": "4. Umbral de cloro urinario (Cl⁻u) en alcalosis metabólica", "detail": "9. Indicaciones fija el corte en 15 mEq/L vs. Patiño en 20 mEq/L para separar salinosensible de salinorresistente.", "rule": "Consenso práctico: Cl⁻u <15–20 mEq/L define alcalosis metabólica salinosensible (depleción de Cl⁻ que responde a NaCl + KCl)."}, {"title": "5. Reglas cuantitativas de compensación y terminología «-emia / -osis»", "detail": "Egan's, Cruz Mena y GUIA DE ESTUDIO usan +1 / +3,5–4 (acidosis resp.) y −2 / −4–5 (alcalosis resp.) con distinción estricta entre acidemia/alcalemia (pH) y acidosis/alcalosis (proceso) vs. coeficientes alternativos en Patiño Tabla V-3.", "rule": "Jerarquía clínica: prevalecen Egan's, Levitzky y GUIA DE ESTUDIO (+1/+3,5–4; −2/−4–5; Winter) y la distinción estricta acidemia vs. acidosis."}], "cases": [{"q": "Mujer de 42 años con DM tipo 1 ingresa con respiración de Kussmaul. GSA: pH 7,22, PaCO₂ 20 mmHg, HCO₃⁻ 8 mEq/L, Na⁺ 138 mEq/L, Cl⁻ 100 mEq/L (albúmina 4 g/dL). ¿Cuál es el diagnóstico ácido-base completo (incluyendo Winter, AG y ΔAG) y está indicado NaHCO₃ IV inmediato?", "hint": "Calcula Winter = (1,5 × 8) + 8 ± 2, AG = 138 − (100 + 8) y HCO₃⁻ previo esperado = ΔAG + 8.", "a": "Acidosis metabólica primaria parcialmente compensada (pH 7,22, HCO₃⁻ 8). Winter = (1,5 × 8) + 8 = 20 ± 2 mmHg (coincide con PaCO₂ 20 mmHg → compensación respiratoria adecuada). AG = 138 − (100 + 8) = 30 mEq/L (elevada); ΔAG = 30 − 10 = 20 → HCO₃⁻ previo esperado = 20 + 8 = 28 mEq/L (>24, sugiere alcalosis metabólica oculta leve asociada, ej. por vómitos). Con pH 7,22 (>7,20) NO está indicado bicarbonato IV; tratar con insulina y fluidos."}, {"q": "Varón de 68 años con EPOC avanzada recibe O₂ al 100% con reservorio en urgencias, evolucionando con somnolencia profunda. GSA: pH 7,26, PaCO₂ 72 mmHg, HCO₃⁻ 32 mEq/L, PaO₂ 110 mmHg. ¿Cuál es el trastorno, por qué empeoró con O₂ 100% y cuál es la conducta inmediata?", "hint": "Evalúa la retención crónica de HCO₃⁻ (32) frente al pH agudamente ácido (7,26) y las metas de VNI/O₂ en EPOC.", "a": "Acidosis respiratoria aguda sobre crónica (descompensada): el HCO₃⁻ de 32 mEq/L traduce compensación renal crónica previa, pero la caída del pH a 7,26 evidencia alza aguda adicional de PaCO₂. El O₂ 100% anuló la vasoconstricción pulmonar hipóxica (empeorando V/Q), deprimió el estímulo hipóxico y liberó CO₂ por efecto Haldane. Conducta: titular O₂ para SpO₂ 88–92% e iniciar VNI (IPAP 10–20, EPAP 4–5 cmH₂O) con GSA de control <4 horas (intubar si no mejora conciencia/pH)."}, {"q": "Paciente de 55 años en UCI tras shock hemorrágico reanimado masivamente con NaCl 0,9%: pH 7,25, PaCO₂ 25 mmHg, HCO₃⁻ 10,6 mEq/L, BE −14,9 mEq/L, Na⁺ 150, Cl⁻ 122, CO₂ total 20 (o HCO₃⁻ 11). ¿La acidosis se debe a lactato persistente o a otra causa? Sustenta con AG y Stewart.", "hint": "Observa la hipercloremia (Cl⁻ 122), la AG y el impacto sobre la DIF (Diferencia de Iones Fuertes).", "a": "Se trata de una acidosis metabólica hiperclorémica de AG normal secundaria a la infusión masiva de NaCl 0,9% (en el ejemplo de Egan's con CO₂ total 20, AG = 150 − [122 + 20] = 8 mEq/L normal; Cl⁻ 122 muy elevado). Según la teoría de Stewart, el exceso de anión fuerte Cl⁻ desploma la DIF ([Na⁺ + K⁺] − Cl⁻) por debajo de 40–42 mEq/L, incrementando la disociación de H⁺."}, {"q": "Paciente de 60 años con EPOC en VM por acidosis respiratoria crónica descompensada ya resolvió su broncoespasmo y normalizó rápidamente la ventilación: pH 7,49, PaCO₂ 48 mmHg, HCO₃⁻ 36 mEq/L, K⁺ 3,0, Cl⁻ 88, Cl⁻u 10 mEq/L. Al intentar prueba en tubo en T hipoventila y fracasa el destete. ¿Qué trastorno lo explica y qué 3 medidas lo corrigen?", "hint": "Relaciona el HCO₃⁻ retenido con hipocloremia, hipokalemia (Cl⁻u <15) y supresión del impulso respiratorio.", "a": "Alcalosis metabólica posthipercápnica (salinosensible, Cl⁻u 10 <15 mEq/L), mantenida por hipocloremia e hipokalemia que impiden al riñón excretar el exceso de HCO₃⁻. La alcalemia deprime el impulso ventilatorio y la hipokalemia debilita el diafragma haciendo fracasar el destete. Medidas: (1) corregir/evitar la hiperventilación mecánica; (2) reponer volumen con NaCl y KCl; (3) considerar acetazolamida para acelerar la eliminación renal de HCO₃⁻ hasta lograr pH 7,35–7,45."}]}</script>
+<script id="quiz-data" type="application/json">[{"q": "Antes de realizar una punción de arteria radial para GSA (Gases en Sangre Arterial), ¿cuál es el tiempo máximo normal de llenado palmar tras liberar la arteria cubital en una prueba de Allen modificada («positiva»)?", "options": ["25 a 30 segundos.", "5 a 10 segundos.", "45 a 60 segundos.", "No importa el tiempo si el pulso radial es saltón."], "correct": 1, "exp": "La prueba de Allen modificada normal («positiva») exige retorno del rubor palmar en 5 a 10 segundos tras liberar la arteria cubital; tiempos mayores (ej. 25 s) indican circulación colateral inadecuada."}, {"q": "En una muestra de GSA, ¿qué error preanalítico produce específicamente la presencia de BURBUJAS DE AIRE?", "options": ["Aumento de PaCO₂ y caída del pH.", "Caída de PaCO₂, aumento del pH y desplazamiento de la PaO₂ hacia la del aire ambiente (elevando PaO₂ bajas o reduciendo PaO₂ muy altas).", "Hiperkalemia artefactual inmediata.", "Aumento exclusivo del HCO₃⁻ sin variar el pH."], "correct": 1, "exp": "El aire ambiente tiene PCO₂ ≈ 0 mmHg y PO₂ ≈ 150 mmHg, por lo que las burbujas extraen CO₂ de la sangre (bajando PaCO₂ y elevando pH) y desplazan la PaO₂."}, {"q": "Un paciente ingresa con pH 7,32, PaCO₂ 48 mmHg y HCO₃⁻ 24 mEq/L. Aplicando la ecuación de consistencia interna de Henderson ([H⁺] = 24 × PaCO₂ / HCO₃⁻), ¿cuál es la [H⁺] calculada y qué concluye?", "options": ["24 nmol/L; el examen es inconsistente y debe repetirse.", "48 nmol/L; coincide exactamente con un pH de 7,32, confirmando que el informe es veraz y consistente.", "63 nmol/L; existe error de calibración del electrodo.", "35 nmol/L; corresponde a alcalemia respiratoria."], "correct": 1, "exp": "[H⁺] = (24 × 48) / 24 = 48 nmol/L, que coincide exactamente con pH 7,32 (40 nmol/L a pH 7,40; ~+1 nmol/L por cada −0,01 de pH), validando la consistencia del informe."}, {"q": "Un paciente con sepsis urinaria presenta pH 7,26, HCO₃⁻ 14 mEq/L y PaCO₂ 29 mmHg. Según la fórmula de Winter (PaCO₂ esperada = [1,5 × HCO₃⁻] + 8 ± 2), ¿cómo se interpreta?", "options": ["Acidosis metabólica con acidosis respiratoria agregada porque la PaCO₂ debería ser 15 mmHg.", "Acidosis metabólica parcialmente compensada pura (PaCO₂ esperada 27–31 mmHg, coincidente con 29 mmHg).", "Alcalosis respiratoria crónica compensada.", "Acidosis respiratoria aguda no compensada."], "correct": 1, "exp": "Winter = (1,5 × 14) + 8 = 29 ± 2 (27–31 mmHg); la PaCO₂ medida (29 mmHg) coincide exactamente con la compensación respiratoria esperada."}, {"q": "Un paciente con cetoacidosis diabética y vómitos profusos presenta pH 7,30, PaCO₂ 30 mmHg, HCO₃⁻ 15 mEq/L, Na⁺ 140 y Cl⁻ 95 (albúmina 4 g/dL). Calculando AG (basal 10) y HCO₃⁻ previo esperado (ΔAG + HCO₃⁻), ¿qué concluye?", "options": ["Acidosis metabólica pura con AG normal.", "Acidosis metabólica de AG elevada (AG = 30) asociada a una alcalosis metabólica oculta (HCO₃⁻ previo esperado = 35 mEq/L, >24).", "Acidosis metabólica hiperclorémica asociada a diarrea.", "Error de laboratorio en el sodio sérico."], "correct": 1, "exp": "AG = 140 − (95 + 15) = 30 mEq/L; ΔAG = 30 − 10 = 20; HCO₃⁻ previo esperado = 20 + 15 = 35 mEq/L (>24), desenmascarando alcalosis metabólica coexistente por los vómitos."}, {"q": "En un paciente con alcalosis metabólica persistente tras diuréticos de asa y sonda nasogástrica, ¿qué hallazgo urinario y qué conducta terapéutica son característicos?", "options": ["Cl⁻u >20 mEq/L; tratamiento exclusivo con bicarbonato de sodio.", "Cl⁻u <15–20 mEq/L (alcalosis salinosensible); reposición de volumen con NaCl y KCl (Cloruro de Potasio).", "AGU positiva; uso de furosemida en bolo.", "Hiperkalemia severa; restricción absoluta de sodio y cloro."], "correct": 1, "exp": "Las pérdidas digestivas y por diuréticos causan alcalosis metabólica salinosensible (Cl⁻u <15–20 mEq/L), mantenida por hipovolemia, hipocloremia e hipokalemia, que corrige con NaCl + KCl."}, {"q": "Durante una crisis de pánico, un paciente desarrolla alcalosis respiratoria aguda severa (pH 7,58, PaCO₂ 22 mmHg). ¿Qué efecto fisiológico directo explica las parestesias peribucales y la tetania?", "options": ["Aumento del calcio iónico plasmático por hiperventilación.", "Disminución del calcio iónico sérico libre (al aumentar su unión a proteínas plasmáticas por el alza de pH), incrementando la excitabilidad neuromuscular.", "Desviación hacia la derecha de la curva de disociación de la hemoglobina.", "Hiperkalemia extracelular aguda."], "correct": 1, "exp": "La alcalemia aguda aumenta la unión del calcio a proteínas plasmáticas reduciendo el Ca²⁺ ionizado libre, lo que eleva la excitabilidad neuromuscular (parestesias, tetania y convulsiones)."}, {"q": "Según la teoría fisicoquímica de Stewart en UCI, ¿qué efecto ácido-base producen la HIPOALBUMINEMIA severa y la infusión masiva de NaCl 0,9%?", "options": ["La hipoalbuminemia causa acidosis y el NaCl 0,9% causa alcalosis.", "La hipoalbuminemia causa alcalosis metabólica (al reducir ATOT, ácidos débiles) y el exceso de Cl⁻ del NaCl 0,9% causa acidosis metabólica hiperclorémica (al disminuir la DIF).", "Ambas producen acidosis respiratoria aguda.", "Ninguna modifica [H⁺] porque son variables dependientes."], "correct": 1, "exp": "En el modelo de Stewart, reducir la DIF (exceso de Cl⁻) provoca acidosis metabólica hiperclorémica, mientras que reducir ATOT (hipoalbuminemia) provoca alcalosis metabólica."}, {"q": "¿En cuál situación está indicado considerar la administración intravenosa de NaHCO₃ (Bicarbonato de Sodio) de forma transitoria buscando llevar el pH sobre 7,20?", "options": ["En toda acidosis láctica leve con pH 7,31.", "En acidemia metabólica grave con pH <7,20 (por riesgo de arritmias ventriculares refractarias) o tras paro cardiorrespiratorio para restablecer la función miocárdica.", "En la acidosis respiratoria crónica compensada de la EPOC con pH 7,36.", "En la alcalosis metabólica posthipercápnica."], "correct": 1, "exp": "El NaHCO₃ IV se reserva para acidemia severa (pH <7,20) o post-paro buscando solo superar 7,20; está contraindicado como rutina en pH ≥7,20 o acidosis respiratoria no ventilada."}, {"q": "Un paciente en VM por EPOC ya resolvió su infección, pero fracasa repetidamente en la prueba de respiración espontánea por hipoventilación: pH 7,49, PaCO₂ 49 mmHg, HCO₃⁻ 37 mEq/L y K⁺ 2,9 mEq/L. ¿Por qué falla el destete?", "options": ["Por acidosis láctica refractaria.", "Por alcalosis metabólica (posthipercápnica / hipokalémica) que deprime el impulso ventilatorio central y debilita la musculatura respiratoria.", "Por exceso de PEEP intrínseca exclusivamente.", "Porque el pH ideal para destetar es >7,50."], "correct": 1, "exp": "Antes del destete debe normalizarse el pH (7,35–7,45) y los electrolitos; la alcalosis metabólica inhibe el impulso respiratorio y la hipokalemia debilita el diafragma."}]</script>
+<script>
+const APP = JSON.parse(document.getElementById('app-data').textContent);
+const QUIZ = JSON.parse(document.getElementById('quiz-data').textContent);
+const TOPIC_ID = APP.topicId;
+const TOPIC_TITLE = APP.topicTitle;
+const AREA_ID = APP.areaId;
+const STORAGE_KEY = 'revalida_kine_progress_v1';
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        completed: p.completed || {}, scores: p.scores || {}, checklist: p.checklist || {},
+        lastReviewed: p.lastReviewed || {}, reviewCount: p.reviewCount || {}, wrongBank: p.wrongBank || {},
+        settings: p.settings || { darkMode: false }, updatedAt: p.updatedAt || null
+      };
+    }
+  } catch {}
+  return { completed: {}, scores: {}, checklist: {}, lastReviewed: {}, reviewCount: {}, wrongBank: {}, settings: { darkMode: false }, updatedAt: null };
+}
+function saveProgress(p) {
+  p.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
+  renderHeaderState();
+}
+function applyTheme() {
+  const p = loadProgress();
+  document.documentElement.classList.toggle('dark', !!p.settings.darkMode);
+  document.getElementById('btnTheme').textContent = p.settings.darkMode ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const p = loadProgress();
+  p.settings.darkMode = !p.settings.darkMode;
+  saveProgress(p);
+  applyTheme();
+}
+function markAppVisited() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  else p.checklist[TOPIC_ID].app = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  saveProgress(p);
+}
+function toggleRecall() {
+  const p = loadProgress();
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].recall = !p.checklist[TOPIC_ID].recall;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  const c = p.checklist[TOPIC_ID];
+  if (c.app && c.exam && c.recall) p.completed[TOPIC_ID] = true; else delete p.completed[TOPIC_ID];
+  saveProgress(p);
+}
+function renderHeaderState() {
+  const p = loadProgress();
+  const rec = !!(p.checklist[TOPIC_ID]?.recall);
+  const btn = document.getElementById('btnRecall');
+  btn.textContent = rec ? '✓ Recall listo' : '○ Marcar Recall';
+  btn.className = rec
+    ? 'px-3 py-2 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition'
+    : 'px-3 py-2 rounded-xl text-xs font-bold border bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 transition';
+  const sc = p.scores[TOPIC_ID];
+  const pill = document.getElementById('bestScorePill');
+  if (sc) { pill.textContent = `Mejor: ${sc.score10}/10 (${sc.pct}%)`; pill.classList.remove('hidden'); }
+}
+
+function switchTab(tab) {
+  ['fisiopat', 'lab', 'trampas', 'clinica', 'examen'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    const b = document.getElementById('tab-' + t);
+    b.className = t === tab
+      ? 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 dark:bg-sky-600 text-white shadow-sm transition'
+      : 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+  });
+}
+
+// TAB 1: FLUJO 5 NODOS
+let activeNode = 'A';
+function renderFlow() {
+  document.getElementById('flowSvg').innerHTML = `
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
+    ${APP.nodes.map((n, i) => {
+      const x = 8 + i * 154;
+      const sel = n.id === activeNode;
+      return `
+        <g class="svg-part" onclick="activeNode='${n.id}'; renderFlow();">
+          <rect x="${x}" y="${sel ? 14 : 24}" width="136" height="${sel ? 116 : 96}" rx="14" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${sel ? 3.5 : 1.8}"/>
+          <text x="${x + 68}" y="58" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">${n.short}</text>
+          <text x="${x + 68}" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${n.sub}</text>
+          <text x="${x + 68}" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="${n.stroke}">${sel ? '● Seleccionado' : 'Clic para ver'}</text>
+        </g>
+        ${i < 4 ? `<line x1="${x + 136}" y1="72" x2="${x + 150}" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arrF)"/>` : ''}
+      `;
+    }).join('')}
+  `;
+  const n = APP.nodes.find(x => x.id === activeNode);
+  const card = document.getElementById('flowDetailCard');
+  card.className = `p-5 rounded-2xl border-2 space-y-2.5 ${n.boxCls}`;
+  card.innerHTML = `<h3 class="text-base font-extrabold">${n.title}</h3><ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${n.bullets.map(b => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${b}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 1: 5 PILARES
+let activePillar = 'bioq';
+function renderPillars() {
+  document.getElementById('pillarButtons').innerHTML = APP.pillars.map(p => `<button onclick="activePillar='${p.id}'; renderPillars();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${p.id===activePillar ? 'bg-slate-900 dark:bg-sky-600 text-white border-slate-900 dark:border-sky-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">${p.label}</button>`).join('');
+  const p = APP.pillars.find(x => x.id === activePillar);
+  const box = document.getElementById('pillarDetail');
+  box.className = `lg:col-span-8 p-5 rounded-2xl border-2 space-y-3 ${p.cls}`;
+  box.innerHTML = `<h3 class="text-base sm:text-lg font-extrabold">${p.title}</h3><ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.items.map(i => `<li class="flex items-start gap-2"><span class="font-bold">•</span><span>${i}</span></li>`).join('')}</ul>`;
+}
+
+// TAB 2: SIMULADOR 1 (CALCULADORA GASOMÉTRICA + DAVENPORT + WINTER + ΔAG)
+function setGsaPreset(ph, co2, hco3, na, cl, alb) {
+  document.getElementById('gPh').value = Math.round(ph * 100);
+  document.getElementById('gCo2').value = co2;
+  document.getElementById('gHco3').value = hco3;
+  document.getElementById('gNa').value = na;
+  document.getElementById('gCl').value = cl;
+  document.getElementById('gAlb').value = Math.round(alb * 10);
+  updateGsaSim();
+}
+function updateGsaSim() {
+  const ph = Number(document.getElementById('gPh').value) / 100;
+  const co2 = Number(document.getElementById('gCo2').value);
+  const hco3 = Number(document.getElementById('gHco3').value);
+  const na = Number(document.getElementById('gNa').value);
+  const cl = Number(document.getElementById('gCl').value);
+  const alb = Number(document.getElementById('gAlb').value) / 10;
+
+  document.getElementById('gPhTxt').textContent = ph.toFixed(2).replace('.', ',');
+  document.getElementById('gCo2Txt').textContent = co2;
+  document.getElementById('gHco3Txt').textContent = hco3;
+  document.getElementById('gNaTxt').textContent = na;
+  document.getElementById('gClTxt').textContent = cl;
+  document.getElementById('gAlbTxt').textContent = alb.toFixed(1).replace('.', ',');
+
+  // 1. Consistencia interna de Henderson
+  const hCalc = (24 * co2) / hco3;
+  const phCalc = 6.1 + Math.log10(hco3 / (0.03 * co2));
+  const consistent = Math.abs(ph - phCalc) <= 0.06;
+
+  // 2. AG, AG corregida y ΔAG
+  const agRaw = na - (cl + hco3);
+  const agCorr = agRaw + 2.5 * (4.0 - alb);
+  const hco3Prev = (agCorr - 10) + hco3;
+  const winter = 1.5 * hco3 + 8;
+
+  // Diagrama de Davenport simplificado (X: pH 7,0–7,7 -> 45..395; Y: HCO3 4..48 -> 142..22)
+  const px = Math.min(395, Math.max(45, 45 + ((ph - 7.0) / 0.7) * 350));
+  const py = Math.min(142, Math.max(22, 142 - ((hco3 - 4) / 44) * 120));
+  const nx = 45 + ((7.4 - 7.0) / 0.7) * 350;
+  const ny = 142 - ((24 - 4) / 44) * 120;
+  const dotCol = !consistent ? '#ef4444' : (ph < 7.20 || ph > 7.55 ? '#e11d48' : (ph >= 7.35 && ph <= 7.45 ? '#059669' : '#7c3aed'));
+
+  document.getElementById('davenportSvg').innerHTML = `
+    <line x1="45" y1="142" x2="405" y2="142" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="45" y1="18" x2="45" y2="142" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Banda normal pH 7,35-7,45 -->
+    <rect x="${45 + (0.35 / 0.7) * 350}" y="20" width="${(0.10 / 0.7) * 350}" height="122" fill="#10b981" fill-opacity="0.12"/>
+    <!-- Línea amortiguadora normal -->
+    <line x1="${nx - 95}" y1="${ny - 26}" x2="${nx + 95}" y2="${ny + 26}" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <!-- Isobara PaCO2 40 -->
+    <path d="M120 132 Q${nx} ${ny} 340 24" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="3,3"/>
+    <circle cx="${nx}" cy="${ny}" r="5" fill="#059669"/>
+    <circle cx="${px}" cy="${py}" r="7.5" fill="${dotCol}" stroke="#ffffff" stroke-width="2"/>
+    <text x="225" y="158" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">Diagrama de Davenport (pH 7,0 → 7,7 • Punto verde = Normal 7,40 / 24)</text>
+    <text x="15" y="82" text-anchor="middle" transform="rotate(-90 15 82)" font-size="9.5" font-weight="800" fill="#64748b">HCO₃⁻</text>
+    <text x="398" y="30" text-anchor="end" font-size="9" font-weight="800" fill="#0284c7">Isobara PaCO₂ 40</text>
+  `;
+
+  document.getElementById('gsaMetrics').innerHTML = `
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">[H⁺] Henderson</div><div class="text-sm font-black font-mono">${hCalc.toFixed(0)} nmol/L</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">AG / AG corr.</div><div class="text-sm font-black font-mono ${agCorr > 14 ? 'text-rose-600' : 'text-emerald-600'}">${agRaw} / ${agCorr.toFixed(1).replace('.', ',')}</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Winter PaCO₂</div><div class="text-sm font-black font-mono">${winter.toFixed(0)} ± 2</div></div>
+    <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">HCO₃⁻ previo</div><div class="text-sm font-black font-mono">${hco3Prev.toFixed(0)} mEq/L</div></div>
+  `;
+
+  let cls = 'bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800', msgs = [];
+  if (!consistent) {
+    cls = 'bg-rose-100 dark:bg-rose-950/60 border-rose-400 dark:border-rose-700';
+    msgs.push(`<strong>🚨 INCONSISTENCIA DE HENDERSON (Error de laboratorio o transcripción):</strong> con PaCO₂ ${co2} y HCO₃⁻ ${hco3}, el pH real debe ser <strong>${phCalc.toFixed(2).replace('.', ',')}</strong> ([H⁺] = ${hCalc.toFixed(0)} nmol/L), incompatible con el pH ingresado (${ph.toFixed(2).replace('.', ',')}). Repetir muestra.`);
+  } else {
+    // Clasificación clínica automática
+    if (ph >= 7.35 && ph <= 7.45 && co2 >= 35 && co2 <= 45 && hco3 >= 22 && hco3 <= 26) {
+      cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800';
+      msgs.push('<strong>✓ Equilibrio ácido-base normal</strong> (verificar AG corregida por si existe acidosis oculta compensada).');
+    } else if (ph < 7.35) {
+      cls = ph < 7.20 ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' : 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+      if (hco3 < 22 && co2 <= 45) {
+        let comp = Math.abs(co2 - winter) <= 2.5 ? 'compensación respiratoria adecuada (simple)' : (co2 > winter + 2.5 ? '<strong>+ Acidosis respiratoria agregada (¡alerta de fatiga!)</strong>' : '<strong>+ Alcalosis respiratoria agregada</strong>');
+        msgs.push(`<strong>Acidosis metabólica primaria</strong> — Winter esperada: ${winter.toFixed(1).replace('.', ',')} ± 2 mmHg → ${comp}.`);
+        if (agCorr > 14) {
+          let deltaTxt = hco3Prev > 26 ? `<strong>alcalosis metabólica oculta asociada</strong> (HCO₃⁻ previo ${hco3Prev.toFixed(1)} &gt;24)` : (hco3Prev < 21 ? `<strong>acidosis metabólica hiperclorémica coexistente</strong> (HCO₃⁻ previo ${hco3Prev.toFixed(1)} &lt;24)` : 'sin segundo trastorno metabólico oculto');
+          msgs.push(`<strong>AG corregida elevada (${agCorr.toFixed(1).replace('.', ',')} mEq/L):</strong> láctica, cetoacidosis, uremia o tóxicos • ΔAG sugiere ${deltaTxt}.`);
+        } else {
+          msgs.push(`<strong>AG corregida normal (${agCorr.toFixed(1).replace('.', ',')} mEq/L — hiperclorémica):</strong> diarrea, ATR o exceso de NaCl 0,9% (solicitar AGU).`);
+        }
+      } else if (co2 > 45) {
+        const expAg = 24 + ((co2 - 40) / 10) * 1;
+        const expCr = 24 + ((co2 - 40) / 10) * 3.5;
+        let phase = Math.abs(hco3 - expAg) <= 2.5 ? 'Acidosis respiratoria AGUDA' : (hco3 > expAg + 2.5 && hco3 < expCr - 1 ? 'Acidosis respiratoria AGUDA SOBRE CRÓNICA (descompensada)' : (hco3 < expAg - 2 ? 'Trastorno MIXTO: Acidosis respiratoria + Acidosis metabólica' : 'Acidosis respiratoria crónica parcialmente compensada'));
+        msgs.push(`<strong>${phase}</strong> (HCO₃⁻ esperado: agudo ~${expAg.toFixed(0)} vs. crónico ~${expCr.toFixed(0)} mEq/L).`);
+      } else {
+        msgs.push('<strong>Trastorno acidémico mixto.</strong>');
+      }
+      if (ph < 7.20) msgs.push('<strong>🚨 BANDERA ROJA (pH &lt;7,20):</strong> alto riesgo de arritmias ventriculares malignas y colapso hemodinámico.');
+    } else if (ph > 7.45) {
+      cls = ph > 7.55 ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800' : 'bg-violet-50 dark:bg-violet-950/30 border-violet-300 dark:border-violet-800';
+      if (hco3 > 26 && co2 >= 35) {
+        const expCo2 = 40 + 0.7 * (hco3 - 24);
+        msgs.push(`<strong>Alcalosis metabólica primaria</strong> (PaCO₂ esperada ~${expCo2.toFixed(0)} mmHg; límite 55–65). Evaluar Cl⁻u (&lt;15–20 salinosensible → NaCl + KCl).`);
+      } else if (co2 < 35) {
+        const expAg = 24 - ((40 - co2) / 10) * 2;
+        msgs.push(`<strong>Alcalosis respiratoria primaria</strong> (HCO₃⁻ esperado agudo ~${expAg.toFixed(0)} mEq/L; vigilar hipocalcemia iónica y parestesias).`);
+      } else {
+        msgs.push('<strong>Alcalemia mixta (respiratoria + metabólica).</strong>');
+      }
+      if (ph > 7.55 || co2 < 25) msgs.push('<strong>🚨 BANDERA ROJA (pH &gt;7,55 o PaCO₂ &lt;25):</strong> desvío izquierdo Hb, tetania y riesgo de fibrilación ventricular.');
+    } else {
+      msgs.push(`<strong>Trastorno compensado (pH ${ph.toFixed(2).replace('.', ',')}, lado ${ph < 7.40 ? 'acidémico → acidosis primaria' : 'alcalémico → alcalosis primaria'}):</strong> recordar que solo la alcalosis respiratoria crónica normaliza por completo el pH; si hay alteraciones severas de PaCO₂ y HCO₃⁻ con pH 7,40, sospechar trastorno mixto.`);
+    }
+  }
+  const box = document.getElementById('gsaDiagBox');
+  box.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed space-y-1.5 ${cls}`;
+  box.innerHTML = msgs.map(m => `<div>${m}</div>`).join('');
+}
+
+// TAB 2: SIMULADOR 2 (OXIGENOTERAPIA, VNI Y POSTHIPERCÁPNICA EN EPOC)
+function setEpocAbPreset(fio2, vni, kcl) {
+  document.getElementById('epFio2').value = fio2;
+  document.getElementById('epVni').checked = vni;
+  document.getElementById('epKcl').checked = kcl;
+  updateEpocAb();
+}
+function updateEpocAb() {
+  const fio2 = Number(document.getElementById('epFio2').value);
+  const vni = document.getElementById('epVni').checked;
+  const kcl = document.getElementById('epKcl').checked;
+  document.getElementById('epFio2Txt').textContent = fio2 + '%';
+
+  let pao2 = Math.round(45 + (fio2 - 21) * 1.4);
+  let spo2 = Math.min(100, Math.round(80 + (fio2 - 21) * 0.95));
+  let paco2 = vni ? 48 : Math.round(62 + Math.max(0, fio2 - 30) * 0.45);
+  let hco3 = kcl ? 29 : 36;
+  let ph = 6.1 + Math.log10(hco3 / (0.03 * paco2));
+  let neuro = 'Vigil';
+  if (!vni && paco2 >= 75) neuro = '🚨 Carbonarcosis';
+  else if (!vni && paco2 >= 65) neuro = '⚠ Somnoliento';
+  else if (ph > 7.46) neuro = '⚠ Hipovent. destete';
+
+  document.getElementById('epAbStats').innerHTML = `
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">SpO₂ / PaO₂</div><div class="text-sm font-black font-mono">${spo2}% / ${pao2}</div></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">PaCO₂</div><div class="text-sm font-black font-mono ${paco2 > 65 ? 'text-rose-600' : 'text-emerald-600'}">${paco2} mmHg</div></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">pH / HCO₃⁻</div><div class="text-sm font-black font-mono">${ph.toFixed(2).replace('.', ',')} / ${hco3}</div></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-slate-500">Estado Clínico</div><div class="text-xs font-extrabold mt-0.5">${neuro}</div></div>
+  `;
+
+  let cls = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800', txt = '';
+  if (!vni && fio2 > 40) {
+    cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800';
+    txt = `<strong>🚨 Hiperoxia sin VNI (FiO₂ ${fio2}% → SpO₂ ${spo2}%):</strong> suprime el estímulo hipóxico, anula la vasoconstricción pulmonar hipóxica (empeora V/Q) y libera CO₂ por efecto Haldane → PaCO₂ ${paco2} mmHg, pH ${ph.toFixed(2).replace('.', ',')} y <strong>carbonarcosis</strong>. Titular FiO₂ a 24–28% (SpO₂ 88–92%) e iniciar VNI.`;
+  } else if (vni && !kcl) {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    txt = `<strong>⚠ Alcalosis metabólica posthipercápnica (pH ${ph.toFixed(2).replace('.', ',')}, HCO₃⁻ ${hco3}):</strong> al corregir la PaCO₂ sin reponer Cl⁻ ni KCl, el riñón no puede excretar el bicarbonato retenido → deprime el impulso ventilatorio y hace fracasar el destete. Reponer NaCl + KCl y considerar acetazolamida.`;
+  } else if (vni && spo2 >= 88 && spo2 <= 94) {
+    txt = `<strong>✓ Manejo óptimo (VNI + SpO₂ ${spo2}% + reposición Cl⁻/KCl):</strong> el pH se normaliza (${ph.toFixed(2).replace('.', ',')}) dentro de 7,35–7,45 evitando carbonarcosis y alcalosis posthipercápnica, dejando al paciente apto para destete.`;
+  } else {
+    cls = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800';
+    txt = `<strong>Acidosis respiratoria descompensada (pH ${ph.toFixed(2).replace('.', ',')}):</strong> activar VNI (IPAP 10–20, EPAP 4–5 cmH₂O) con meta SpO₂ 88–92% y control gasométrico antes de las 4 horas.`;
+  }
+  const fb = document.getElementById('epAbFb');
+  fb.className = `p-4 rounded-2xl border-2 text-xs sm:text-sm leading-relaxed ${cls}`;
+  fb.innerHTML = txt;
+}
+
+// TAB 3: TRAMPAS Y DISCREPANCIAS
+function renderTraps() {
+  document.getElementById('trapsGrid').innerHTML = APP.traps.map((t, i) => `
+    <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-1.5">
+      <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">Trampa #${i+1}: ${t.myth}</div>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Realidad:</strong> ${t.truth}</p>
+    </div>
+  `).join('');
+}
+function renderDiscrepancies() {
+  document.getElementById('discrepanciesList').innerHTML = APP.discrepancies.map(d => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+      <div class="font-extrabold text-slate-900 dark:text-slate-100">${d.title}</div>
+      <div class="text-slate-600 dark:text-slate-400">${d.detail}</div>
+      <div class="text-violet-700 dark:text-violet-400 font-bold pt-0.5">${d.rule}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 4: 4 CASOS CLÍNICOS
+let openCases = {};
+function renderCases() {
+  document.getElementById('casesContainer').innerHTML = APP.cases.map((c, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+      <div class="font-bold text-sm">${idx + 1}. ${c.q}</div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openCases['h${idx}']=!openCases['h${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold">💡 ${openCases['h'+idx] ? 'Ocultar pista' : 'Ver pista'}</button>
+        <button onclick="openCases['a${idx}']=!openCases['a${idx}']; renderCases();" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-xs font-bold">${openCases['a'+idx] ? 'Ocultar resolución' : 'Ver resolución fundamentada'}</button>
+      </div>
+      ${openCases['h'+idx] ? `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"><strong>Pista:</strong> ${c.hint}</div>` : ''}
+      ${openCases['a'+idx] ? `<div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm leading-relaxed">${c.a}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// TAB 5: EXAMEN 10 PREGUNTAS
+let answers = {}, submitted = false;
+function renderQuiz() {
+  const answered = Object.keys(answers).length;
+  document.getElementById('examProgressBadge').textContent = `${answered}/${QUIZ.length} respondidas`;
+  const box = document.getElementById('quizContainer');
+  if (!submitted) {
+    box.innerHTML = QUIZ.map((q, qi) => `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="font-bold text-sm sm:text-base mb-3">${qi + 1}. ${q.q}</div>
+        <div class="space-y-2">
+          ${q.options.map((opt, oi) => {
+            const sel = answers[qi] === oi;
+            return `<button onclick="answers[${qi}]=${oi}; renderQuiz();" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 font-semibold' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${String.fromCharCode(65 + oi)}</span><span>${opt}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('') + `<div class="flex justify-end pt-2"><button ${answered < QUIZ.length ? 'disabled' : ''} onclick="submitQuiz()" class="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 text-white font-bold text-sm shadow-sm transition">Finalizar y calificar (${answered}/${QUIZ.length})</button></div>`;
+    return;
+  }
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = ((correct / QUIZ.length) * 10).toFixed(1);
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-sky-200 dark:border-sky-800 p-6 text-center shadow-sm">
+      <div class="text-3xl mb-1">${pct >= 80 ? '🏆' : '📌'}</div>
+      <h3 class="text-xl font-extrabold">Resultado — Punto 3.2.2 Ácido-Base</h3>
+      <div class="text-3xl sm:text-4xl font-black text-sky-600 dark:text-sky-400 mt-2">${score10} / 10 — ${pct}% (${correct}/${QUIZ.length})</div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Nota, semáforo y banco de errores sincronizados con el Portal Maestro.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button onclick="answers={}; submitted=false; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-bold">↺ Reintentar</button>
+        <a href="index.html#a3" class="px-4 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold">← Volver a Respiratoria</a>
+      </div>
+    </div>
+  ` + QUIZ.map((q, qi) => {
+    const ok = answers[qi] === q.correct;
+    return `<div class="bg-white dark:bg-slate-900 rounded-2xl border-2 p-5 ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'}">
+      <div class="font-bold text-sm mb-2">${qi + 1}. ${q.q}</div>
+      <p class="text-sm"><span class="text-slate-500">Tu respuesta:</span> <strong class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${q.options[answers[qi]]}</strong></p>
+      ${!ok ? `<p class="text-sm mt-1"><span class="text-slate-500">Correcta:</span> <strong class="text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</strong></p>` : ''}
+      <div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs leading-relaxed"><strong>Justificación:</strong> ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+function submitQuiz() {
+  const correct = QUIZ.reduce((acc, q, i) => acc + (answers[i] === q.correct ? 1 : 0), 0);
+  const pct = Math.round((correct / QUIZ.length) * 100);
+  const score10 = Number(((correct / QUIZ.length) * 10).toFixed(1));
+  const p = loadProgress();
+  const prev = p.scores[TOPIC_ID];
+  if (!prev || score10 >= prev.score10) p.scores[TOPIC_ID] = { correct, total: QUIZ.length, pct, score10 };
+  if (!p.checklist[TOPIC_ID]) p.checklist[TOPIC_ID] = { app: true, exam: false, recall: false };
+  p.checklist[TOPIC_ID].app = true;
+  if (pct >= 80) p.checklist[TOPIC_ID].exam = true;
+  p.lastReviewed[TOPIC_ID] = new Date().toISOString();
+  QUIZ.forEach((q, idx) => {
+    const qid = `${TOPIC_ID}#${idx}`;
+    if (answers[idx] === q.correct) { if (p.wrongBank[qid]) delete p.wrongBank[qid]; }
+    else p.wrongBank[qid] = { q: q.q, options: q.options, correct: q.correct, exp: q.exp, topicId: TOPIC_ID, topicTitle: TOPIC_TITLE, areaId: AREA_ID, misses: (p.wrongBank[qid]?.misses || 0) + 1 };
+  });
+  if (p.checklist[TOPIC_ID].app && p.checklist[TOPIC_ID].exam && p.checklist[TOPIC_ID].recall) p.completed[TOPIC_ID] = true;
+  saveProgress(p);
+  submitted = true;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ARRANQUE
+applyTheme();
+markAppVisited();
+switchTab('fisiopat');
+renderFlow();
+renderPillars();
+updateGsaSim();
+updateEpocAb();
+renderTraps();
+renderDiscrepancies();
+renderCases();
+renderQuiz();
+</script>
+</body>
+</html>
