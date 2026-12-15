@@ -1,10 +1,41 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario al Toque +
-// Capa 0 + 3 Micro-juegos + Examen Nivel B + Flashcards + Reporte de Feedback
+// Capa 0 (Fisher-Yates) + 3 Micro-juegos (Secuencia 2-toques/arrastre +
+// Emparejamiento bidireccional + V/F) + Examen Nivel B + Cronómetro Activo +
+// Flashcards + Reporte de Feedback
 // ============================================================================
 (function() {
   window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+  // Estilos adicionales del motor v3.1 (evita tener que modificar core/styles.css)
+  function injectEngineStyles() {
+    if (document.getElementById('rk-engine-extra-css')) return;
+    const style = document.createElement('style');
+    style.id = 'rk-engine-extra-css';
+    style.textContent = `
+      .seq-item { cursor: pointer; transition: border-color 0.14s, background 0.14s, box-shadow 0.14s, opacity 0.14s; }
+      .seq-item.seq-selected { border-color: var(--c-active) !important; background: var(--c-active-bg) !important; box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16); }
+      .seq-item.seq-target-hint:hover { border-color: var(--c-active); border-style: dashed; }
+      .seq-item.seq-dragging { opacity: 0.55; border-color: var(--c-active) !important; background: var(--c-active-bg) !important; }
+      .seq-item.seq-drop-before { box-shadow: inset 0 4px 0 0 var(--c-active); }
+      .seq-item.seq-drop-after { box-shadow: inset 0 -4px 0 0 var(--c-active); }
+      .seq-handle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; min-height: 36px; border-radius: 9px;
+        background: var(--bg-subtle); border: 1px solid var(--border);
+        color: var(--text-muted); font-size: 16px; line-height: 1;
+        cursor: grab; touch-action: none; user-select: none; flex-shrink: 0;
+      }
+      .seq-handle:active { cursor: grabbing; background: var(--c-active-bg); color: var(--c-active-dark); border-color: var(--c-active); }
+      .seq-banner {
+        font-size: 12px; font-weight: 750; color: var(--c-active-dark);
+        background: var(--c-active-bg); border: 1px solid var(--c-active-bd);
+        border-radius: 10px; padding: 8px 12px;
+      }
+    `;
+    document.head.appendChild(style);
+  }
 
   function escHtml(str) {
     return String(str == null ? '' : str)
@@ -28,24 +59,50 @@
     return html;
   }
 
-  function formatDuration(sec) {
-    const m = Math.max(1, Math.round(sec / 60));
-    return `${m} min`;
-  }
-
   function initLessonApp() {
+    injectEngineStyles();
+
     const dataEl = document.getElementById('lesson-data');
     const root = document.getElementById('app-root');
     if (!dataEl || !root) return;
 
     const lesson = JSON.parse(dataEl.textContent);
     const glossary = lesson.glossary || {};
-    const sessionStart = Date.now();
+
+    // ---- CRONÓMETRO DE TIEMPO ACTIVO REAL ----
+    // Se pausa automáticamente al pasar a segundo plano o tras 3 min sin interacción
+    const IDLE_LIMIT_MS = 180000;
+    let activeSec = 0;
+    let lastSavedActiveSec = 0;
+    let lastActivityTs = Date.now();
+    let lastTickTs = Date.now();
+
+    function markUserActivity() {
+      lastActivityTs = Date.now();
+    }
+    ['pointerdown', 'keydown', 'scroll', 'touchstart', 'input', 'click'].forEach(ev => {
+      window.addEventListener(ev, markUserActivity, { passive: true });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        lastActivityTs = Date.now();
+        lastTickTs = Date.now();
+      }
+    });
+    setInterval(() => {
+      const now = Date.now();
+      const delta = Math.max(0, Math.min(5, Math.round((now - lastTickTs) / 1000)));
+      lastTickTs = now;
+      if (!document.hidden && (now - lastActivityTs) <= IDLE_LIMIT_MS) {
+        activeSec += delta;
+      }
+    }, 1000);
 
     // Estado volátil de la sesión
     const session = {
       activeTab: 0,
-      capa0Answers: {},
+      capa0Order: {},       // { secKey: [ { ...q, origIdx, shuffledOptions } ] }
+      capa0Answers: {},     // { qIdx: shuffledOptIdx }
       capa0Submitted: false,
       examMode: 'practica', // 'practica' | 'examen'
       examOrder: [],
@@ -56,8 +113,21 @@
       fbClarity: null,
       fbDifficulty: null,
       fbGames: null,
-      gameStates: {}
+      gameStates: {},
+      _unsubSync: null
     };
+
+    // Preparar orden aleatorizado de opciones para Filtro Capa 0 (Fisher-Yates)
+    function prepareCapa0Order(key, filterQuestions) {
+      session.capa0Order[key] = (filterQuestions || []).map((q, origIdx) => {
+        const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct, origIdx: idx }));
+        return {
+          ...q,
+          origIdx,
+          shuffledOptions: window.RK_CLOUD.fisherYates(indexedOpts)
+        };
+      });
+    }
 
     // Preparar orden aleatorizado de opciones para Examen Nivel B (Fisher-Yates)
     function prepareExamAttempt() {
@@ -184,7 +254,13 @@
     }
 
     function renderCapa0(sec, container) {
-      const qs = sec.filterQuestions || [];
+      const key = sec._key || sec.id || 'capa0';
+      const rawQs = sec.filterQuestions || [];
+      if (rawQs.length && !session.capa0Order[key]) {
+        prepareCapa0Order(key, rawQs);
+      }
+      const qs = session.capa0Order[key] || [];
+
       const card = document.createElement('div');
       card.className = 'stack-lg';
 
@@ -209,7 +285,7 @@
         </div>
       `;
 
-      // Filtro de comprensión rápida (3 preguntas relámpago)
+      // Filtro de comprensión rápida (3 preguntas relámpago con aleatorización Fisher-Yates)
       if (qs.length) {
         const filterBox = document.createElement('div');
         filterBox.className = 'card stack-md';
@@ -236,17 +312,17 @@
           qDiv.innerHTML = `
             <div style="font-weight:750;font-size:14px;margin-bottom:10px;">${idx + 1}. ${renderRichText(q.q, glossary)}</div>
             <div class="stack-sm">
-              ${q.options.map((opt, oIdx) => {
+              ${q.shuffledOptions.map((opt, sIdx) => {
                 let cls = 'option-btn';
                 if (session.capa0Submitted) {
-                  if (oIdx === q.correct) cls += ' is-correct';
-                  else if (picked === oIdx) cls += ' is-wrong';
-                } else if (picked === oIdx) {
+                  if (opt.isCorrect) cls += ' is-correct';
+                  else if (picked === sIdx) cls += ' is-wrong';
+                } else if (picked === sIdx) {
                   cls += ' selected';
                 }
-                return `<button type="button" class="${cls}" data-c0q="${idx}" data-c0o="${oIdx}" ${session.capa0Submitted ? 'disabled' : ''}>
-                  <span class="opt-letter">${String.fromCharCode(65 + oIdx)}</span>
-                  <span>${renderRichText(opt, glossary)}</span>
+                return `<button type="button" class="${cls}" data-c0q="${idx}" data-c0o="${sIdx}" ${session.capa0Submitted ? 'disabled' : ''}>
+                  <span class="opt-letter">${String.fromCharCode(65 + sIdx)}</span>
+                  <span>${renderRichText(opt.text, glossary)}</span>
                 </button>`;
               }).join('')}
             </div>
@@ -263,11 +339,14 @@
             <button type="button" class="btn btn-success" id="rk-capa0-check" ${answeredCount < qs.length ? 'disabled' : ''}>Verificar base</button>
           `;
         } else {
-          const hits = qs.filter((q, idx) => session.capa0Answers[idx] === q.correct).length;
+          const hits = qs.filter((q, idx) => {
+            const chosen = q.shuffledOptions[session.capa0Answers[idx]];
+            return chosen && chosen.isCorrect;
+          }).length;
           act.innerHTML = `
             <span class="pill ${hits === qs.length ? 'pill-intuition' : 'pill-metric'}">Resultado del filtro: ${hits}/${qs.length}</span>
             <div class="row">
-              <button type="button" class="btn btn-sm" id="rk-capa0-retry">Reintentar</button>
+              <button type="button" class="btn btn-sm" id="rk-capa0-retry">Reintentar (re-mezclar)</button>
               <button type="button" class="btn btn-primary btn-sm" id="rk-capa0-next">Seguir al contenido →</button>
             </div>
           `;
@@ -283,7 +362,10 @@
         if (checkBtn) {
           checkBtn.onclick = () => {
             session.capa0Submitted = true;
-            const hits = qs.filter((q, idx) => session.capa0Answers[idx] === q.correct).length;
+            const hits = qs.filter((q, idx) => {
+              const chosen = q.shuffledOptions[session.capa0Answers[idx]];
+              return chosen && chosen.isCorrect;
+            }).length;
             window.RK_CLOUD.mutate(st => {
               const rec = st.lessons[lesson.id] || { status: 'in_progress' };
               rec.capa0Passed = hits >= Math.ceil(qs.length * 0.66);
@@ -298,9 +380,22 @@
           };
         }
         const retryBtn = filterBox.querySelector('#rk-capa0-retry');
-        if (retryBtn) retryBtn.onclick = () => { session.capa0Answers = {}; session.capa0Submitted = false; renderApp(); };
+        if (retryBtn) {
+          retryBtn.onclick = () => {
+            session.capa0Answers = {};
+            session.capa0Submitted = false;
+            prepareCapa0Order(key, rawQs);
+            renderApp();
+          };
+        }
         const nextBtn = filterBox.querySelector('#rk-capa0-next');
-        if (nextBtn) nextBtn.onclick = () => { session.activeTab = Math.min(tabs.length - 1, session.activeTab + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); renderApp(); };
+        if (nextBtn) {
+          nextBtn.onclick = () => {
+            session.activeTab = Math.min(tabs.length - 1, session.activeTab + 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderApp();
+          };
+        }
       }
 
       container.appendChild(card);
@@ -370,19 +465,27 @@
       }
     }
 
-    // ---- MICRO-JUEGO 1: CONSTRUCTOR DE RECORRIDOS / SECUENCIAS ----
+    // ---- MICRO-JUEGO 1: CONSTRUCTOR DE SECUENCIAS (2 TOQUES + ARRASTRE ☰ + FLECHAS) ----
     function renderGameSequence(sec, container) {
       const key = sec._key || sec.id || 'seq';
       if (!session.gameStates[key]) {
         const indexed = sec.steps.map((s, idx) => ({ ...s, correctIdx: idx }));
         let shuffled = window.RK_CLOUD.fisherYates(indexed);
-        // Evitar que salga ya ordenado por azar
         if (shuffled.every((x, i) => x.correctIdx === i) && shuffled.length > 1) {
           [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
         }
-        session.gameStates[key] = { items: shuffled, checked: false };
+        session.gameStates[key] = { items: shuffled, checked: false, selectedIdx: null };
       }
       const gs = session.gameStates[key];
+
+      function moveItem(fromIdx, toIdx) {
+        if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= gs.items.length || toIdx >= gs.items.length) return;
+        const [moved] = gs.items.splice(fromIdx, 1);
+        gs.items.splice(toIdx, 0, moved);
+        gs.checked = false;
+        gs.selectedIdx = null;
+        renderApp();
+      }
 
       const card = document.createElement('div');
       card.className = 'card stack-md';
@@ -391,10 +494,11 @@
           <div>
             <span class="kicker k-active">Micro-juego • Constructor de Secuencia</span>
             <h3>${escHtml(sec.title)}</h3>
-            <p class="text-xs muted" style="margin:4px 0 0 0;">${escHtml(sec.instruction || 'Usa las flechas ↑ ↓ para ordenar la secuencia del paso 1 al último.')}</p>
+            <p class="text-xs muted" style="margin:4px 0 0 0;">Toca un paso y luego toca la posición destino para moverlo directo, arrastra desde <strong>☰</strong> o ajusta con ↑ ↓.</p>
           </div>
           <span class="pill pill-active">${gs.items.length} pasos</span>
         </div>
+        ${gs.selectedIdx !== null ? `<div class="seq-banner">Paso #${gs.selectedIdx + 1} seleccionado — Toca la posición donde deseas colocarlo (o tócalo de nuevo para cancelar).</div>` : ''}
         <div class="stack-sm" id="seq-list"></div>
         <div class="row-between" id="seq-footer"></div>
       `;
@@ -403,12 +507,17 @@
       gs.items.forEach((it, idx) => {
         const isOk = gs.checked && it.correctIdx === idx;
         const isBad = gs.checked && it.correctIdx !== idx;
+        const isSel = gs.selectedIdx === idx;
+        const isTargetHint = gs.selectedIdx !== null && gs.selectedIdx !== idx;
+
         const row = document.createElement('div');
-        row.className = `seq-item ${isOk ? 'ok' : isBad ? 'bad' : ''}`;
+        row.className = `seq-item ${isOk ? 'ok' : isBad ? 'bad' : ''} ${isSel ? 'seq-selected' : ''} ${isTargetHint ? 'seq-target-hint' : ''}`;
+        row.dataset.seqRow = String(idx);
         row.innerHTML = `
           <div style="display:flex;align-items:flex-start;gap:10px;flex:1;">
+            <span class="seq-handle" data-drag-idx="${idx}" title="Arrastrar para reordenar" aria-label="Arrastrar paso ${idx + 1}">☰</span>
             <span class="opt-letter" style="background:${isOk ? 'var(--c-intuition)' : isBad ? 'var(--c-trap)' : 'var(--c-active)'};color:#fff;">${idx + 1}</span>
-            <div>
+            <div style="flex:1;">
               <div style="font-weight:750;font-size:14px;">${renderRichText(it.label, glossary)}</div>
               ${gs.checked && it.detail ? `<div class="text-xs muted" style="margin-top:2px;">${renderRichText(it.detail, glossary)}</div>` : ''}
             </div>
@@ -418,6 +527,71 @@
             <button type="button" class="btn btn-sm" data-move="1" data-idx="${idx}" ${idx === gs.items.length - 1 ? 'disabled' : ''}>↓</button>
           </div>
         `;
+
+        // Selección directa en 2 toques (ignora clics en botones, glosario o manipulador de arrastre)
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('button, .gloss-term, .seq-handle')) return;
+          if (gs.selectedIdx === null) {
+            gs.selectedIdx = idx;
+            renderApp();
+          } else if (gs.selectedIdx === idx) {
+            gs.selectedIdx = null;
+            renderApp();
+          } else {
+            moveItem(gs.selectedIdx, idx);
+          }
+        });
+
+        // Arrastre táctil y con ratón desde el manipulador ☰ (Pointer Events)
+        const handle = row.querySelector('.seq-handle');
+        handle.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const fromIdx = idx;
+          let overIdx = fromIdx;
+          gs.selectedIdx = null;
+          row.classList.add('seq-dragging');
+
+          const rows = Array.from(listEl.querySelectorAll('.seq-item'));
+          function clearDropIndicators() {
+            rows.forEach(r => r.classList.remove('seq-drop-before', 'seq-drop-after'));
+          }
+
+          function onMove(ev) {
+            const y = ev.clientY;
+            let target = fromIdx;
+            for (let i = 0; i < rows.length; i++) {
+              const rect = rows[i].getBoundingClientRect();
+              if (y >= rect.top && y <= rect.bottom) {
+                target = i;
+                break;
+              }
+              if (i === 0 && y < rect.top) { target = 0; break; }
+              if (i === rows.length - 1 && y > rect.bottom) { target = rows.length - 1; break; }
+            }
+            overIdx = target;
+            clearDropIndicators();
+            if (overIdx !== fromIdx) {
+              rows[overIdx].classList.add(overIdx < fromIdx ? 'seq-drop-before' : 'seq-drop-after');
+            }
+          }
+
+          function onUp() {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            row.classList.remove('seq-dragging');
+            clearDropIndicators();
+            if (overIdx !== fromIdx) {
+              moveItem(fromIdx, overIdx);
+            }
+          }
+
+          window.addEventListener('pointermove', onMove, { passive: true });
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
+
         listEl.appendChild(row);
       });
 
@@ -432,18 +606,18 @@
       `;
 
       card.querySelectorAll('[data-move]').forEach(btn => {
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
           const i = Number(btn.dataset.idx);
           const dir = Number(btn.dataset.move);
           const target = i + dir;
           if (target < 0 || target >= gs.items.length) return;
-          [gs.items[i], gs.items[target]] = [gs.items[target], gs.items[i]];
-          gs.checked = false;
-          renderApp();
+          moveItem(i, target);
         };
       });
       card.querySelector('#seq-check').onclick = () => {
         gs.checked = true;
+        gs.selectedIdx = null;
         window.RK_CLOUD.recordStudyActivity();
         renderApp();
       };
@@ -454,7 +628,7 @@
       container.appendChild(card);
     }
 
-    // ---- MICRO-JUEGO 2: EMPAREJAMIENTO RELÁMPAGO ----
+    // ---- MICRO-JUEGO 2: EMPAREJAMIENTO RELÁMPAGO (BIDIRECCIONAL) ----
     function renderGameMatch(sec, container) {
       const key = sec._key || sec.id || 'match';
       if (!session.gameStates[key]) {
@@ -462,14 +636,20 @@
           leftOrder: window.RK_CLOUD.fisherYates(sec.pairs.map((p, i) => ({ id: i, text: p.left }))),
           rightOrder: window.RK_CLOUD.fisherYates(sec.pairs.map((p, i) => ({ id: i, text: p.right }))),
           selLeft: null,
+          selRight: null,
           paired: [],
           errors: 0,
-          flashErr: null
+          flashErr: null // { side: 'left'|'right', id: number }
         };
       }
       const gs = session.gameStates[key];
       const total = sec.pairs.length;
       const done = gs.paired.length === total;
+
+      let statusMsg = 'Selecciona un elemento en cualquiera de las dos columnas.';
+      if (done) statusMsg = '¡Completado! Todas las correspondencias fueron asociadas correctamente.';
+      else if (gs.selLeft !== null) statusMsg = 'Ahora selecciona su pareja en la columna derecha.';
+      else if (gs.selRight !== null) statusMsg = 'Ahora selecciona su pareja en la columna izquierda.';
 
       const card = document.createElement('div');
       card.className = 'card stack-md';
@@ -478,7 +658,7 @@
           <div>
             <span class="kicker k-active">Micro-juego • Emparejamiento Relámpago</span>
             <h3>${escHtml(sec.title)}</h3>
-            <p class="text-xs muted" style="margin:4px 0 0 0;">Toca un elemento de la izquierda y luego su pareja correspondiente a la derecha.</p>
+            <p class="text-xs muted" style="margin:4px 0 0 0;">Toca un elemento de cualquiera de las dos columnas y luego su pareja correspondiente en la opuesta.</p>
           </div>
           <span class="pill ${done ? 'pill-intuition' : 'pill-active'}">${gs.paired.length}/${total} parejas • ${gs.errors} errores</span>
         </div>
@@ -488,7 +668,7 @@
         </div>
         <div class="row-between">
           <span class="text-xs ${done ? 'k-intuition' : 'muted'}" style="font-weight:${done ? 750 : 400};">
-            ${done ? '¡Completado! Todas las correspondencias fueron asociadas correctamente.' : (gs.selLeft !== null ? 'Ahora selecciona su pareja en la columna derecha.' : 'Selecciona un concepto en la columna izquierda.')}
+            ${statusMsg}
           </span>
           <button type="button" class="btn btn-sm" id="m-reset">Reiniciar parejas</button>
         </div>
@@ -500,14 +680,27 @@
       gs.leftOrder.forEach(item => {
         const isPaired = gs.paired.includes(item.id);
         const isSel = gs.selLeft === item.id;
+        const isErr = gs.flashErr && gs.flashErr.side === 'left' && gs.flashErr.id === item.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `match-btn ${isPaired ? 'paired' : isSel ? 'sel' : ''}`;
+        btn.className = `match-btn ${isPaired ? 'paired' : isSel ? 'sel' : isErr ? 'err' : ''}`;
         btn.disabled = isPaired;
         btn.innerHTML = `${isPaired ? '✓ ' : ''}${renderRichText(item.text, glossary)}`;
         btn.onclick = () => {
-          gs.selLeft = item.id;
           gs.flashErr = null;
+          if (gs.selRight !== null) {
+            if (gs.selRight === item.id) {
+              gs.paired.push(item.id);
+              gs.selLeft = null;
+              gs.selRight = null;
+              if (gs.paired.length === total) window.RK_CLOUD.recordStudyActivity();
+            } else {
+              gs.errors++;
+              gs.flashErr = { side: 'left', id: item.id };
+            }
+          } else {
+            gs.selLeft = (gs.selLeft === item.id) ? null : item.id;
+          }
           renderApp();
         };
         lEl.appendChild(btn);
@@ -515,22 +708,27 @@
 
       gs.rightOrder.forEach(item => {
         const isPaired = gs.paired.includes(item.id);
-        const isErr = gs.flashErr === item.id;
+        const isSel = gs.selRight === item.id;
+        const isErr = gs.flashErr && gs.flashErr.side === 'right' && gs.flashErr.id === item.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `match-btn ${isPaired ? 'paired' : isErr ? 'err' : ''}`;
+        btn.className = `match-btn ${isPaired ? 'paired' : isSel ? 'sel' : isErr ? 'err' : ''}`;
         btn.disabled = isPaired;
         btn.innerHTML = `${isPaired ? '✓ ' : ''}${renderRichText(item.text, glossary)}`;
         btn.onclick = () => {
-          if (gs.selLeft === null) return;
-          if (gs.selLeft === item.id) {
-            gs.paired.push(item.id);
-            gs.selLeft = null;
-            gs.flashErr = null;
-            if (gs.paired.length === total) window.RK_CLOUD.recordStudyActivity();
+          gs.flashErr = null;
+          if (gs.selLeft !== null) {
+            if (gs.selLeft === item.id) {
+              gs.paired.push(item.id);
+              gs.selLeft = null;
+              gs.selRight = null;
+              if (gs.paired.length === total) window.RK_CLOUD.recordStudyActivity();
+            } else {
+              gs.errors++;
+              gs.flashErr = { side: 'right', id: item.id };
+            }
           } else {
-            gs.errors++;
-            gs.flashErr = item.id;
+            gs.selRight = (gs.selRight === item.id) ? null : item.id;
           }
           renderApp();
         };
@@ -714,7 +912,8 @@
         subBtn.onclick = () => {
           let hits = 0;
           const missedStems = [];
-          const elapsedSec = Math.round((Date.now() - sessionStart) / 1000);
+          const deltaActiveSec = Math.max(1, activeSec - lastSavedActiveSec);
+          lastSavedActiveSec = activeSec;
 
           window.RK_CLOUD.mutate(st => {
             qs.forEach((q, qIdx) => {
@@ -749,7 +948,7 @@
               bestScore: `${hits}/${qs.length}`,
               lastPct: pct,
               lastStudied: window.RK_CLOUD.todayISO(),
-              timeSpentSec: (prev.timeSpentSec || 0) + elapsedSec,
+              timeSpentSec: (prev.timeSpentSec || 0) + deltaActiveSec,
               examAttempts: (prev.examAttempts || 0) + 1
             };
             const today = window.RK_CLOUD.todayISO();
@@ -781,7 +980,7 @@
     function renderClosure(container) {
       const fcs = lesson.flashcards || [];
       const ankiText = fcs.map(f => `${f.front.replace(/;/g, ',')};${f.back.replace(/;/g, ',')}`).join('\n');
-      const elapsedMin = Math.max(1, Math.round((Date.now() - sessionStart) / 60000));
+      const elapsedMin = Math.max(1, Math.round(activeSec / 60));
       const stLesson = (window.RK_CLOUD.getState().lessons || {})[lesson.id] || {};
 
       const wrap = document.createElement('div');
@@ -841,8 +1040,8 @@
         </div>
 
         <div class="row-between">
-          <div class="text-xs muted">
-            Sesión actual: <strong>${elapsedMin} min</strong> • Mejor nota: <strong>${stLesson.bestPct != null ? stLesson.bestPct + '%' : 'Sin examen'}</strong>
+          <div class="text-xs muted" title="El cronómetro se pausa automáticamente al cambiar de pestaña o tras 3 min sin interacción.">
+            Tiempo activo: <strong>${elapsedMin} min</strong> • Mejor nota: <strong>${stLesson.bestPct != null ? stLesson.bestPct + '%' : 'Sin examen'}</strong>
           </div>
           <button type="button" class="btn btn-dark" id="btn-copy-fb">Copiar reporte de feedback</button>
         </div>
@@ -852,12 +1051,13 @@
       fbCard.querySelectorAll('[data-fb-d]').forEach(b => b.onclick = () => { session.fbDifficulty = b.dataset.fbD; renderApp(); });
       fbCard.querySelectorAll('[data-fb-g]').forEach(b => b.onclick = () => { session.fbGames = b.dataset.fbG; renderApp(); });
       fbCard.querySelector('#btn-copy-fb').onclick = (e) => {
+        const liveActiveMin = Math.max(1, Math.round(activeSec / 60));
         const missed = (session.examResult && session.examResult.missedStems && session.examResult.missedStems.length)
           ? session.examResult.missedStems.map(m => `  - ${m}`).join('\n')
           : '  - Ninguna registrada en esta sesión';
         const report = [
           `REPORTE POST-ESTUDIO — ${lesson.id} (${lesson.blockId} • ${lesson.title})`,
-          `- Tiempo invertido en esta sesión: ${elapsedMin} min`,
+          `- Tiempo activo en esta sesión: ${liveActiveMin} min`,
           `- Filtro Capa 0: ${stLesson.capa0Score || 'No completado'}`,
           `- Examen Nivel B: ${session.examResult ? `${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)` : (stLesson.bestPct != null ? `Mejor histórico ${stLesson.bestPct}%` : 'Pendiente')}`,
           `- Claridad desde cero: ${session.fbClarity ? session.fbClarity + '/5' : 'Sin marcar'}`,
