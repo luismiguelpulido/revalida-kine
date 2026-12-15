@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 134 — Mecanismos de defensa del aparato respiratorio | Reválida Kine</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L134",
+  "num": 134,
+  "blockId": "3.1",
+  "title": "Mecanismos de defensa del aparato respiratorio",
+  "domain": "basico",
+  "duration": "30–45 min",
+  "glossary": {
+    "Impactacion": {
+      "short": "impactación inercial",
+      "term": "Impactación inercial",
+      "simple": "Choque de partículas grandes contra paredes curvas de la vía aérea donde el aire cambia bruscamente de dirección.",
+      "role": "Filtra partículas mayores de 5–10 µm en nariz, faringe y grandes bronquios protegiendo la vía distal."
+    },
+    "Sedimentacion": {
+      "short": "sedimentación gravitacional",
+      "term": "Sedimentación gravitacional",
+      "simple": "Depósito de partículas medianas por acción de la gravedad en vías pequeñas de flujo lento y laminar.",
+      "role": "Retiene partículas de 1–5 µm en bronquiolos terminales y respiratorios antes de alcanzar el alvéolo."
+    },
+    "TMC": {
+      "short": "transporte mucociliar (TMC)",
+      "term": "Transporte Mucociliar (TMC)",
+      "simple": "Cinta móvil de mucus en dos capas (sol y gel) impulsada coordinadamente por cilios epiteliales (9+2).",
+      "role": "Barre partículas atrapadas y microorganismos desde bronquiolos terminales hasta la faringe para su deglución."
+    },
+    "Mucinas": {
+      "short": "mucinas (MUC5AC y MUC5B)",
+      "term": "Glicoproteínas mucínicas (MUC5AC / MUC5B)",
+      "simple": "Proteínas glicosiladas gigantes secretadas por células caliciformes y glándulas submucosas hacia la superficie epitelial.",
+      "role": "Otorgan propiedades viscoelásticas a la fase gel del moco y atrapan agentes inhalados."
+    },
+    "OndaMetacronica": {
+      "short": "onda metacrónica",
+      "term": "Batido ciliar metacrónico (Onda metacrónica)",
+      "simple": "Movimiento secuencial y coordinado de millones de cilios vecinos que generan una ola direccional continua.",
+      "role": "Propulsa uniformemente el manto de mucus hacia la laringe y faringe sin reflujo."
+    },
+    "ATP": {
+      "short": "adenosín trifosfato (ATP)",
+      "term": "Adenosín Trifosfato (ATP)",
+      "simple": "Molécula portadora de energía química utilizada por las células para impulsar motores proteicos.",
+      "role": "Activa junto al magnesio (Mg²⁺) los brazos de dineína que deslizan los microtúbulos ciliares."
+    },
+    "CPT": {
+      "short": "capacidad pulmonar total (CPT)",
+      "term": "Capacidad Pulmonar Total (CPT)",
+      "simple": "Volumen máximo de aire que pueden contener los pulmones tras una inspiración máxima voluntaria.",
+      "role": "En la tos eficaz, la fase inspiratoria alcanza 60–80% de la CPT para optimizar la fuerza espiratoria."
+    },
+    "PIP": {
+      "short": "punto de igual presión (PIP)",
+      "term": "Punto de Igual Presión (PIP)",
+      "simple": "Nivel de la vía aérea donde la presión interna bronquial iguala a la presión pleural circundante al espirar.",
+      "role": "Durante la tos provoca compresión dinámica proximal, acelerando el flujo de aire para desprender moco."
+    },
+    "RAR": {
+      "short": "receptores de adaptación rápida (RAR)",
+      "term": "Receptores de Adaptación Rápida (RAR)",
+      "simple": "Terminaciones nerviosas epiteliales de la vía aérea conectadas al nervio vago sensibles a irritantes.",
+      "role": "Desencadenan reflejos protectores inmediatos como tos y aumento del tono broncoconstrictor."
+    },
+    "MA": {
+      "short": "macrófagos alveolares (MA)",
+      "term": "Macrófago Alveolar (MA)",
+      "simple": "Célula fagocítica mononuclear ameboide residente en la interfase aire-surfactante (85–90% de células alveolares libres).",
+      "role": "Fagocita partículas finas y patógenos en los alvéolos carentes de cilios y presenta antígenos."
+    },
+    "Colectinas": {
+      "short": "proteínas del surfactante A y D (SP-A y SP-D)",
+      "term": "Proteínas del Surfactante A y D (Colectinas SP-A / SP-D)",
+      "simple": "Proteínas solubles tipo lectina producidas por neumocitos tipo II y células de Clara en el alvéolo.",
+      "role": "Se unen a bacterias, virus y hongos para opsonizarlos y potenciar su fagocitosis por macrófagos."
+    },
+    "sIgA": {
+      "short": "inmunoglobulina A secretora (sIgA)",
+      "term": "Inmunoglobulina A secretora (sIgA)",
+      "simple": "Anticuerpo dimérico secretado por glándulas submucosas unido mediante proteína J y componente secretor.",
+      "role": "Neutraliza virus, toxinas y bacterias en la mucosa impidiendo su adhesión y facilitando su barrido."
+    },
+    "IgG": {
+      "short": "inmunoglobulina G (IgG)",
+      "term": "Inmunoglobulina G (IgG)",
+      "simple": "Anticuerpo predominante en el espacio alveolar (5% de proteínas del lavado broncoalveolar normal).",
+      "role": "Opsoniza patógenos en los alvéolos y fija el complemento (especialmente subclases IgG1 e IgG3)."
+    },
+    "CD": {
+      "short": "células dendríticas (CD)",
+      "term": "Célula Dendrítica (CD)",
+      "simple": "Célula fagocítica presentadora de antígenos distribuida desde la tráquea hasta las unidades respiratorias terminales.",
+      "role": "Discrimina antígenos inocuos (tolerancia) de patógenos reales, migrando a linfonodos para activar linfocitos T."
+    },
+    "PRR": {
+      "short": "receptores de reconocimiento de patrones (PRR)",
+      "term": "Receptores de Reconocimiento de Patrones (PRR)",
+      "simple": "Sensores moleculares de la inmunidad innata presentes en células epiteliales, macrófagos y células dendríticas.",
+      "role": "Identifican estructuras microbianas conservadas (como lipopolisacáridos) para distinguir peligro biológico."
+    },
+    "TLR": {
+      "short": "receptores tipo Toll (TLR)",
+      "term": "Receptores tipo Toll (TLR)",
+      "simple": "Familia principal de receptores de reconocimiento de patrones (11 tipos humanos) en epitelio, macrófagos y CD.",
+      "role": "Detectan moléculas microbianas específicas activando la síntesis de péptidos antimicrobianos y citoquinas."
+    },
+    "NALT_BALT": {
+      "short": "tejido linfoide nasal y bronquial (NALT y BALT)",
+      "term": "Tejido Linfoide Asociado a Nariz (NALT) y Bronquio (BALT)",
+      "simple": "Acúmulos linfáticos no encapsulados sin linfáticos aferentes, parte del tejido linfoide asociado a mucosas (MALT).",
+      "role": "Responden rápidamente a antígenos epiteliales activando linfocitos B productores de anticuerpos y linfocitos T locales."
+    },
+    "LinfT": {
+      "short": "linfocitos T (CD4⁺ y CD8⁺)",
+      "term": "Linfocitos T colaboradores (CD4⁺) y citotóxicos (CD8⁺)",
+      "simple": "Células de la inmunidad adaptativa celular ubicadas en la lámina propia (CD4⁺) y el epitelio (CD8⁺).",
+      "role": "Los CD4⁺ coordinan la respuesta inmune y los CD8⁺ eliminan células infectadas tras ser activados."
+    },
+    "NK": {
+      "short": "células asesinas naturales (NK)",
+      "term": "Células Asesinas Naturales (Natural Killer / NK)",
+      "simple": "Linfocitos de la inmunidad innata (marcadores de superficie CD56⁺, CD3⁻) que vigilan células alteradas o infectadas.",
+      "role": "Complementan la respuesta innata destruyendo células infectadas por virus sin requerir sensibilización previa."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "El mapa mental antes de los tecnicismos",
+      "intro": "Cada día inhalas unos 10.000 litros de aire con polvo, polen y microbios. Antes de estudiar cifras y moléculas, fija estas 4 imágenes sobre cómo tu aparato respiratorio filtra, barre y vigila sin inflamarse innecesariamente.",
+      "analogies": [
+        {
+          "title": "Un filtro de aeropuerto en cascada (tamaño y curvas)",
+          "body": "La vía aérea no filtra todo en un solo punto. Las partículas grandes (>5–10 µm) chocan en la nariz y faringe por {{Impactacion}}; las medianas (1–5 µm) caen por su propio peso en los bronquiolos mediante {{Sedimentacion}}; y solo las diminutas alcanzan los alvéolos por difusión.",
+          "analogy": "Es como un aeropuerto con varios controles según el tamaño: un camión rápido no alcanza a doblar en una esquina cerrada y choca en la entrada, mientras partículas medianas solo se posan cuando el aire casi se detiene en las salas del fondo."
+        },
+        {
+          "title": "Una cinta transportadora húmeda de dos pisos",
+          "body": "Desde la nariz hasta los bronquiolos terminales opera el {{TMC}}: millones de cilios baten dentro de una fase líquida inferior (**capa sol**) para impulsar una alfombra pegajosa superior (**capa gel** con {{Mucinas}}) hacia la garganta.",
+          "analogy": "Imagina millones de brazos microscópicos remando libremente en una piscina acuosa liviana, sosteniendo por encima una alfombra pegajosa donde quedan atrapados el polvo y los microbios hasta ser tragados sin que lo notes."
+        },
+        {
+          "title": "Una alarma antirrobo con eyección de emergencia",
+          "body": "Cuando un cuerpo extraño o un exceso de moco entra en la laringe, tráquea o grandes bronquios, la cinta ciliar no basta. Se activan {{RAR}} que disparan el reflejo de la tos: inhalación profunda, cierre de la glotis para elevar la presión y apertura explosiva.",
+          "analogy": "Funciona como el asiento eyector de un avión: acumulas altísima presión detrás de una compuerta cerrada (la glotis) y la abres de golpe para lanzar un chorro supersónico de aire que arranca el material adherido."
+        },
+        {
+          "title": "Guardias silenciosos que evitan falsas alarmas",
+          "body": "Como los alvéolos carecen de cilios y de receptores de tos, allí patrullan los {{MA}} fagocitando partículas finas. Al mismo tiempo, las {{CD}} mantienen por defecto un **modo tolerante** frente a partículas inocuas, activando defensa agresiva solo ante peligro biológico real.",
+          "analogy": "Son guardias de seguridad entrenados para no disparar la alarma contra cada visitante inofensivo (polen o polvo común), preservando intacta la delicada zona de intercambio de oxígeno."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Por qué las partículas grandes (>10 µm) quedan atrapadas principalmente en la nariz y la faringe?",
+          "options": [
+            "Porque los alvéolos las devuelven hacia arriba mediante sus propios cilios.",
+            "Porque su masa y la alta velocidad del flujo turbulento las hacen chocar en las curvas anatómicas por impactación inercial.",
+            "Porque la capa sol del moco las disuelve antes de que ingresen por las narinas."
+          ],
+          "correct": 1,
+          "exp": "La impactación inercial ocurre en zonas de flujo turbulento y cambios bruscos de dirección, haciendo colisionar partículas pesadas contra la mucosa."
+        },
+        {
+          "q": "¿Qué función cumple la capa sol (periciliar) respecto a la capa gel en el {{TMC}}?",
+          "options": [
+            "Aporta un medio acuoso de baja viscosidad para que los cilios batan libremente e impulsen la capa gel superior.",
+            "Pega las partículas inhaladas directamente a la membrana basal para impedir su movimiento.",
+            "Reemplaza por completo a las inmunoglobulinas y macrófagos en la región alveolar."
+          ],
+          "correct": 0,
+          "exp": "Los cilios baten en la fase fluida (sol) y sus puntas enganchan la capa gelatinosa superficial (gel) para propulsarla hacia la faringe."
+        },
+        {
+          "q": "¿Por qué el sistema inmune respiratorio mantiene una respuesta tolerogénica basal en la mucosa?",
+          "options": [
+            "Porque carece de linfocitos y anticuerpos capaces de reconocer microorganismos.",
+            "Para evitar una inflamación continua frente a la exposición constante a antígenos ambientales no patogénicos.",
+            "Porque los macrófagos alveolares impiden la llegada de oxígeno a través de la membrana alvéolo-capilar."
+          ],
+          "correct": 1,
+          "exp": "La mucosa inhala continuamente antígenos inocuos, por lo que células dendríticas y macrófagos frenan respuestas inflamatorias innecesarias."
+        }
+      ]
+    },
+    {
+      "id": "sec_filtro_tmc",
+      "tabLabel": "1. Filtro y TMC",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Acondicionamiento y Física del Depósito",
+          "title": "Acondicionamiento nasal, barreras y depósito por tamaño",
+          "intro": "Antes de que el aire llegue a la tráquea ya ha sido acondicionado térmicamente y sometido a tres mecanismos físicos secuenciales que dependen del diámetro aerodinámico de cada partícula y del régimen de flujo.",
+          "metrics": [
+            {
+              "label": "Acondicionamiento traqueal",
+              "value": "37 °C • 100% humedad",
+              "note": "Los cornetes nasales (ángulo de 90°) calientan, saturan de humedad y reciclan agua al espirar."
+            },
+            {
+              "label": "Impactación inercial",
+              "value": ">5–10 µm",
+              "note": "Flujo turbulento rápido (>30 L/min) en las primeras 10 generaciones (nariz ≥11 µm, faringe y carina)."
+            },
+            {
+              "label": "Sedimentación / Difusión",
+              "value": "1–5 µm / ≤1 µm",
+              "note": "Gravedad en bronquiolos (flujo laminar lento) y movimiento browniano en conductos/alvéolos."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Barreras anatómicas proximales",
+              "title": "Cavidad nasal, anillo linfoide faríngeo y cierre epiglótico",
+              "tone": "concept",
+              "bullets": [
+                "**Intercambiador nasal:** Orientada a **90°** respecto a la tráquea, la cavidad nasal posee cornetes muy vascularizados que llevan el aire a **37 °C y 100% de humedad relativa** al llegar a la tráquea y recuperan calor y agua por condensación durante la espiración. En lactantes, la nariz aporta ~80% de la resistencia total, actuando como filtro principal.",
+                "**Protección de entrada:** Las amígdalas y adenoides resguardan la orofaringe, mientras el **cierre reflejo de la epiglotis** al deglutir bloquea el ingreso de alimentos y secreciones hacia la tráquea."
+              ]
+            },
+            {
+              "tag": "Los 3 mecanismos físicos de depósito",
+              "title": "Impactación inercial, sedimentación gravitacional y difusión browniana",
+              "tone": "concept",
+              "bullets": [
+                "**{{Impactacion|Impactación inercial}}:** En zonas de flujo turbulento rápido (>30 L/min) y curvas bruscas (primeras 10 generaciones), las partículas pesadas no alcanzan a doblar y chocan contra la mucosa: **≥10–11 µm** en nariz/nasofaringe, **5–10 µm** en faringe/laringe, **3,3–4,7 µm** en tráquea/bronquios principales y **2,1–3,3 µm** en bronquios secundarios.",
+                "**{{Sedimentacion|Sedimentación gravitacional}}:** En las vías pequeñas (<2 mm) el área transversal crece exponencialmente, el flujo se vuelve **laminar y muy lento** y las partículas medianas (**1–5 µm**, especialmente 1,1–2,5 µm en bronquiolos terminales) caen por gravedad. Una **pausa al final de la inspiración** aumenta este depósito.",
+                "**Difusión (movimiento browniano):** Las partículas muy finas (**0,65–1,1 µm** hasta **≤0,1 µm**) alcanzan conductos alveolares y alvéolos, donde chocan al azar contra moléculas de gas y se depositan en las paredes; muchas partículas submicrónicas permanecen suspendidas y se exhalan."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 1",
+          "title": "Simulador de Filtro Aerodinámico por Tamaño de Partícula",
+          "intro": "Recorre paso a paso con las flechas ← / → (o tocando los hitos) desde partículas grandes hasta submicrónicas y compara el efecto del flujo rápido frente a la pausa teleinspiratoria.",
+          "widgetId": "sim_filtro_aerodinamico"
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Transporte Mucociliar (TMC)",
+          "title": "Moco bicapa, ultraestructura ciliar 9+2 y cifras fisiológicas",
+          "intro": "El {{TMC}} tapiza la vía aérea desde la cavidad nasal y laringe hasta los bronquiolos terminales (ausente en alvéolos), subiendo continuamente el moco hacia la faringe para su deglución.",
+          "metrics": [
+            {
+              "label": "Producción diaria",
+              "value": "10–100 mL/día",
+              "note": "97% agua y 3% solutos (pH 6,6–6,9); promedio ~100 mL/día, con ~90% aclarado en 24 h."
+            },
+            {
+              "label": "Batido ciliar basal",
+              "value": "10–20 Hz",
+              "note": "600–1.200 batidos/min (hasta 27 Hz según registro); genera la {{OndaMetacronica}} (~20 µm)."
+            },
+            {
+              "label": "Velocidad traqueal",
+              "value": "10–20 mm/min",
+              "note": "Acelera desde 0,5–1 mm/min en bronquiolos (1–2 mm) hasta 10–20 mm/min en tráquea."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Manto mucoso en dos fases",
+              "title": "Capa sol (periciliar) + Capa gel (viscoelástica)",
+              "tone": "concept",
+              "bullets": [
+                "**Origen y composición:** Producido por **glándulas submucosas** (predominan en vías grandes) y **células caliciformes** (predominan en vías pequeñas). Contiene **97% de agua y 3% de solutos** (glicoproteínas, lípidos y minerales) con pH **6,6–6,9**.",
+                "**Capa sol (interna o periciliar):** Fase acuosa de baja viscosidad en contacto con la célula epitelial que hidrata y permite el libre desplazamiento de los cilios.",
+                "**Capa gel (externa):** Lámina superficial viscoelástica formada por **{{Mucinas}}** secretadas oligoméricas (junto a MUC2, MUC8 y MUC19) donde se adhieren las partículas. Además existen mucinas ancladas a la membrana apical (como MUC1 y MUC4) que actúan como receptores de señalización celular."
+              ]
+            },
+            {
+              "tag": "Motor ciliar y jerarquía de cifras",
+              "title": "Arquitectura 9+2, dineína-ATP y onda metacrónica",
+              "tone": "metric",
+              "bullets": [
+                "**Ultraestructura ciliar:** Cada célula ciliada posee **~200 cilios** (1–2 mil millones por cm²; longitud ~6 µm, diámetro ~0,2 µm) con diseño **9+2** (nueve pares externos de microtúbulos alrededor de un par central) unidos por **nexina**.",
+                "**Ciclo bifásico:** En presencia de **magnesio (Mg²⁺)** y **{{ATP}}**, los **brazos de dineína** deslizan los microtúbulos generando un golpe propulsor rápido (el cilio extendido engancha la capa gel) seguido de un retorno lento paralelo a la célula. La coordinación secuencial crea la **{{OndaMetacronica}}**.",
+                "**Discrepancias resueltas entre autores:** Volumen basal **10–100 mL/día** (Postiaux 10 mL drenados vs. Egan's ~100 mL), frecuencia **10–20 Hz** (Egan's/Levitzky ~15 Hz, Hough ~20 Hz, Bertrand & Sánchez 13–27 Hz) y velocidad traqueal **10–20 mm/min** (frenada por sueño, edad, aire seco o alta viscosidad)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 2",
+          "title": "Zoom Interactivo de la Mucosa Bronquial y Cilio 9+2",
+          "intro": "Ajusta paso a paso la frecuencia de batido ciliar (10–20 Hz) y alterna la hidratación de la capa sol para observar cómo cambian el barrido de la capa gel y la velocidad traqueal.",
+          "widgetId": "sim_mucosa_ciliar"
+        }
+      ]
+    },
+    {
+      "id": "sec_reflejos_tos",
+      "tabLabel": "2. Reflejos y Tos",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Reflejos Protectores de la Vía Aérea",
+          "title": "Arco reflejo de la tos, sus 4 fases, estornudo y broncoconstricción",
+          "intro": "Cuando un irritante supera la barrera nasal o el volumen de moco desborda al transporte mucociliar, los reflejos neuro-mecánicos expulsan el material y limitan su penetración distal.",
+          "metrics": [
+            {
+              "label": "Volumen inspiratorio",
+              "value": "60–80% CPT",
+              "note": "Inhalación profunda de 1–2 L en adultos; determina gran parte de la eficacia de la tos."
+            },
+            {
+              "label": "Presión compresiva",
+              "value": ">136 cmH₂O",
+              "note": "Puede alcanzar hasta 300 mmHg con la glotis cerrada y contracción toracoabdominal."
+            },
+            {
+              "label": "Flujo pico expulsivo",
+              "value": ">500 L/min",
+              "note": "Velocidad lineal >30% de la velocidad del sonido por compresión dinámica bajo el {{PIP}}."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Anatomía del arco reflejo tusígeno",
+              "title": "Receptores proximales, vía aferente vagal y eferencias motoras",
+              "tone": "concept",
+              "bullets": [
+                "**Ubicación de receptores:** Los receptores tusígenos (mecánicos, químicos, térmicos e inflamatorios) se concentran en **laringe, tráquea y bifurcaciones de bronquios gruesos y medianos**. **Bronquiolos y alvéolos carecen de receptores tusígenos** (sus partículas deben ascender primero por {{TMC}}). Existen también receptores extrarrespiratorios en oído externo, estómago, pericardio y diafragma.",
+                "**Vías nerviosas:** La **aferencia** viaja por el **nervio vago (X par craneal)** hasta el centro medular de la tos en el tronco encefálico; las **eferencias** descienden por los **nervios frénicos** (diafragma), nervios motores de músculos espiratorios toracoabdominales y **nervios laríngeos** (glotis)."
+              ]
+            },
+            {
+              "tag": "Fases mecánicas y otros reflejos",
+              "title": "3 fases motoras (tos voluntaria) vs. 4 fases (tos refleja)",
+              "tone": "metric",
+              "bullets": [
+                "**Jerarquía de fases:** Se reconocen **4 fases en la tos refleja** (sumando la fase irritativa de Egan's y el Consenso Chileno) y **3 fases motoras** en la tos voluntaria (Cruz Mena): **1) Irritativa** (activación vagal), **2) Inspiratoria** (inhalación profunda de 1–2 L o 60–80% de la {{CPT}}), **3) Compresiva** (cierre glótico y contracción espiratoria elevando la presión intratorácica >136 cmH₂O) y **4) Expulsiva** (apertura súbita de la glotis con compresión dinámica proximal bajo el {{PIP}}, cizallando el moco por interacción gas-líquido).",
+                "**Estornudo:** Estimulación de receptores irritativos de la mucosa nasal que envían aferencias por las vías **trigeminal (V par)** y **olfatoria (I par)**.",
+                "**Broncoconstricción refleja:** Partículas o gases irritantes activan {{RAR}} epiteliales mediados por el nervio vago, elevando el tono del músculo liso bronquial para restringir el paso hacia zonas distales."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 3",
+          "title": "Secuenciador Visual de las 4 Fases de la Tos Refleja",
+          "intro": "Avanza fase por fase con ← / → para observar el estado de la glotis, el volumen torácico, la presión alveolar y la compresión dinámica en el punto de igual presión (PIP).",
+          "widgetId": "sim_tos_refleja"
+        },
+        {
+          "type": "game_sequence",
+          "id": "game_a_tos",
+          "title": "Cascada mecánica y nerviosa de la tos refleja",
+          "instruction": "Ordena los 6 pasos desde el estímulo irritante (1) hasta el aclaramiento del moco hacia la faringe (6).",
+          "steps": [
+            {
+              "label": "Fase irritativa (receptores aferentes)",
+              "detail": "Estímulos mecánicos, químicos o térmicos activan {{RAR}} ubicados en laringe, tráquea y bifurcaciones de grandes bronquios."
+            },
+            {
+              "label": "Conducción aferente vagal",
+              "detail": "La señal sensitiva viaja por el nervio vago (X par craneal) hasta el centro integrador medular de la tos en el tronco encefálico."
+            },
+            {
+              "label": "Fase inspiratoria profunda",
+              "detail": "Por vía eferente frénica y torácica se inhala 1–2 L (60–80% de la {{CPT}}) optimizando la longitud de los músculos espiratorios."
+            },
+            {
+              "label": "Fase compresiva a glotis cerrada",
+              "detail": "La glotis se cierra por los nervios laríngeos mientras se contraen los músculos espiratorios toracoabdominales (>136 cmH₂O)."
+            },
+            {
+              "label": "Fase expulsiva y compresión dinámica",
+              "detail": "La glotis se abre bruscamente liberando flujos >500 L/min con compresión dinámica proximal bajo el {{PIP}}."
+            },
+            {
+              "label": "Arrastre y aclaramiento mucoso",
+              "detail": "La interacción gas-líquido cizalla la capa gel del manto mucoso desprendiendo partículas y secreciones hacia la faringe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_inmunidad",
+      "tabLabel": "3. Inmunidad Pulmonar",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 4 • Inmunidad Innata y Adaptativa del Pulmón",
+          "title": "Defensa humoral, macrófagos alveolares, tolerancia y tejido linfoide",
+          "intro": "En la vía aérea de conducción y en el espacio alveolar operan líneas complementarias de defensa molecular y celular diseñadas para neutralizar patógenos sin dañar la delicada membrana alvéolo-capilar.",
+          "metrics": [
+            {
+              "label": "Macrófagos alveolares",
+              "value": "85–90%",
+              "note": "Proporción de células libres del lavado broncoalveolar sano; vida media de 1 a 5 semanas."
+            },
+            {
+              "label": "Anticuerpo por zona",
+              "value": "sIgA vs. IgG",
+              "note": "{{sIgA}} domina en vías de conducción; {{IgG}} domina en el alvéolo (5% proteínas del lavado)."
+            },
+            {
+              "label": "Sensores microbianos",
+              "value": "11 tipos TLR",
+              "note": "{{TLR}} en epitelio, {{MA}} y {{CD}} distinguen antígenos inocuos de patógenos."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Inmunidad innata humoral",
+              "title": "Péptidos antimicrobianos y colectinas del surfactante (SP-A y SP-D)",
+              "tone": "concept",
+              "bullets": [
+                "**Factores antimicrobianos del fluido superficial:** Incluyen **lisozima** (muramidasa), **lactoferrina**, **peroxidasas**, **defensinas** (alfa-defensinas neutrofílicas, beta-defensinas epiteliales y theta-defensinas), **catelicidina** (péptido antimicrobiano LL-37), histatinas, interferones y factores del complemento.",
+                "**{{Colectinas}}:** Sintetizadas por neumocitos tipo II y células de Clara. A diferencia de los fosfolípidos y la proteína del surfactante B (SP-B), **no reducen principalmente la tensión superficial**: actúan como **opsoninas innatas** que ligan bacterias (como lipopolisacáridos mediante SP-A), virus, micobacterias y hongos para potenciar su fagocitosis."
+              ]
+            },
+            {
+              "tag": "Inmunidad innata celular y tolerancia",
+              "title": "Macrófagos alveolares, células dendríticas y equilibrio tolerogénico",
+              "tone": "concept",
+              "bullets": [
+                "**{{MA|Macrófagos alveolares (MA)}}:** Derivados de monocitos sanguíneos, patrullan la capa de surfactante (85–90% celular alveolar libre) porque el alvéolo no tiene cilios. Destruyen microbios con lisozima, defensinas y radicales de oxígeno. Los cargados con material no digerible salen por dos rutas: hacia la **escalera mucociliar** (incluso cruzando poros de Köhn) o hacia el **intersticio septal y vasos linfáticos**. También regulan remodelado con metaloproteasas y presentan antígenos.",
+                "**{{CD|Células dendríticas (CD)}} y {{PRR}}:** Presentes desde la tráquea hasta los alvéolos, expresan 11 tipos de {{TLR}}. Ante antígenos ambientales inocuos mantienen un **modo tolerogénico basal** (apoyado por MA y linfocitos T anérgicos vasculares) para evitar inflamación crónica; ante patógenos reales maduran y migran a los **linfonodos pulmonares** para activar {{LinfT}} vírgenes.",
+                "**Células innatas complementarias:** {{NK}}, neutrófilos polimorfonucleares y eosinófilos."
+              ]
+            },
+            {
+              "tag": "Inmunidad adaptativa regional",
+              "title": "sIgA en vía aérea, IgG en alvéolo y tejido NALT / BALT",
+              "tone": "metric",
+              "bullets": [
+                "**{{sIgA|Inmunoglobulina A secretora (sIgA)}} (vía de conducción):** Dímero unido por proteína J y componente secretor liberado por glándulas submucosas y células plasmáticas; neutraliza virus, toxinas y bacterias impidiendo su adhesión al epitelio.",
+                "**{{IgG|Inmunoglobulina G (IgG)}} (espacio alveolar):** Principal opsonina alveolar; las subclases **IgG1** (~65%) e **IgG3** (<10%) fijan el complemento, mientras **IgG2** responde frente a bacterias encapsuladas.",
+                "**{{NALT_BALT|Tejido linfoide nasal (NALT) y bronquial (BALT)}}:** Forman parte del tejido linfoide asociado a mucosas (MALT). Son acúmulos **no encapsulados y sin vasos linfáticos aferentes** que responden rápido ante antígenos epiteliales mediante linfocitos B y {{LinfT}} (CD8⁺ intraepiteliales y CD4⁺ en lámina propia), siendo muy activos en etapas tempranas e involucionando en la adultez."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 4",
+          "title": "Comparador Inmunológico: Vía Aérea vs. Alvéolo (Tolerancia vs. Patógeno)",
+          "intro": "Alterna entre compartimento anatómico y tipo de estímulo inhalado para visualizar qué anticuerpos, colectinas y células actúan en cada escenario.",
+          "widgetId": "sim_inmunidad_pulmonar"
+        },
+        {
+          "type": "game_match",
+          "id": "game_b_defensa",
+          "title": "Mecanismo defensivo ↔ Rol fisiológico",
+          "pairs": [
+            {
+              "left": "Impactación inercial",
+              "right": "Choque de partículas mayores de 5–10 µm en curvas anatómicas con flujo turbulento rápido."
+            },
+            {
+              "left": "Capa sol (periciliar)",
+              "right": "Fase acuosa de baja viscosidad donde baten libremente los cilios bajo la capa gel."
+            },
+            {
+              "left": "Mucinas secretadas (MUC5AC y MUC5B)",
+              "right": "Glicoproteínas poliméricas que otorgan viscoelasticidad a la capa gel atrapando agentes inhalados."
+            },
+            {
+              "left": "Proteínas del surfactante A y D (SP-A y SP-D)",
+              "right": "Colectinas alveolares que opsonizan microorganismos para potenciar su fagocitosis por macrófagos alveolares."
+            },
+            {
+              "left": "Inmunoglobulina A secretora (sIgA)",
+              "right": "Dímero predominante en vías de conducción que neutraliza virus y bacterias impidiendo su adhesión epitelial."
+            },
+            {
+              "left": "Células dendríticas (CD)",
+              "right": "Centinelas con receptores tipo Toll (TLR) que mantienen tolerancia basal o migran a linfonodos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. Reto V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "game_c_vf",
+          "title": "Juzga estas 5 afirmaciones de ciencia básica defensiva",
+          "items": [
+            {
+              "statement": "Los bronquiolos terminales y los alvéolos poseen la mayor densidad de receptores tusígenos de todo el aparato respiratorio.",
+              "isTrue": false,
+              "exp": "Los receptores tusígenos se concentran en laringe, tráquea y grandes bronquios; los bronquiolos y alvéolos carecen de ellos y dependen del {{TMC}} y los {{MA}}."
+            },
+            {
+              "statement": "Cada cilio epitelial presenta una estructura interna de nueve pares externos de microtúbulos alrededor de un par central (9+2) y bate gracias a brazos de dineína dependientes de {{ATP}}.",
+              "isTrue": true,
+              "exp": "La arquitectura 9+2 unida por nexina se desliza mediante brazos de dineína en presencia de magnesio (Mg²⁺) y adenosín trifosfato (ATP), generando la {{OndaMetacronica}}."
+            },
+            {
+              "statement": "La {{Sedimentacion}} ocurre principalmente en la nasofaringe y laringe debido a la alta velocidad del flujo turbulento.",
+              "isTrue": false,
+              "exp": "La sedimentación gravitacional ocurre en las vías aéreas pequeñas donde el flujo es laminar y lento (1–5 µm); en nasofaringe y laringe predomina la {{Impactacion}}."
+            },
+            {
+              "statement": "En el espacio alveolar sano, la {{IgG}} es el anticuerpo predominante y los {{MA}} constituyen 85–90% de las células libres.",
+              "isTrue": true,
+              "exp": "A diferencia de las vías de conducción (donde domina la {{sIgA}}), el compartimento alveolar concentra inmunoglobulina G (IgG) opsonizante y macrófagos alveolares."
+            },
+            {
+              "statement": "El {{NALT_BALT}} está rodeado por una cápsula fibrosa y recibe múltiples vasos linfáticos aferentes.",
+              "isTrue": false,
+              "exp": "Tanto el tejido linfoide asociado a la nariz (NALT) como al bronquio (BALT) son acúmulos linfoides **no encapsulados y carentes de linfáticos aferentes**."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "title": "5 Trampas clásicas de examen en mecanismos de defensa",
+          "items": [
+            {
+              "myth": "La nariz solo entibia el aire y no participa de forma relevante en la filtración de partículas.",
+              "reality": "Por su orientación en 90° respecto a la tráquea y sus cornetes vascularizados, retiene por {{Impactacion}} la mayoría de las partículas ≥10–11 µm, además de calentar el aire a 37 °C y saturarlo al 100% de humedad."
+            },
+            {
+              "myth": "El moco respiratorio es una capa homogénea única adherida directamente a las puntas de los cilios.",
+              "reality": "Consta de dos fases superpuestas: una **capa sol** acuosa interna donde baten libremente los cilios y una **capa gel** viscoelástica superficial con {{Mucinas}} que atrapa partículas."
+            },
+            {
+              "myth": "Las partículas inhaladas que llegan al alvéolo se eliminan principalmente mediante el reflejo de la tos alveolar.",
+              "reality": "Los alvéolos carecen de cilios y de receptores tusígenos; el aclaramiento de partículas finas depende de los {{MA}}, que luego migran hacia la escalera mucociliar o a los vasos linfáticos."
+            },
+            {
+              "myth": "Las proteínas del surfactante A y D (SP-A y SP-D) tienen como función principal disminuir la tensión superficial alveolar.",
+              "reality": "A diferencia de los fosfolípidos y la proteína B del surfactante (SP-B), las {{Colectinas}} actúan principalmente como moléculas de inmunidad innata que opsonizan patógenos para facilitar su fagocitosis."
+            },
+            {
+              "myth": "La activación de los receptores tipo Toll (TLR) en la mucosa respiratoria genera siempre una respuesta inflamatoria agresiva ante cualquier antígeno inhalado.",
+              "reality": "En condiciones basales frente a antígenos ambientales inocuos, las {{CD}} y los {{MA}} mantienen una respuesta tolerogénica activa que protege la integridad del intercambio gaseoso."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "¿Mediante qué mecanismo físico y en qué región anatómica se depositan predominantemente las partículas inhaladas con diámetro aerodinámico de 2 a 4 µm cuando el aire alcanza baja velocidad y flujo laminar?",
+      "hint": "Relaciona la caída brusca de la velocidad aérea al aumentar el área transversal distal con la acción de la gravedad.",
+      "options": [
+        "En los bronquiolos terminales y respiratorios mediante sedimentación gravitacional por flujo laminar lento.",
+        "En la nasofaringe y laringe mediante impactación inercial por choque contra paredes curvas.",
+        "En los sacos alveolares mediante difusión browniana por choque aleatorio con gases respiratorios.",
+        "En la tráquea proximal mediante filtración turbulenta por contracción del músculo liso bronquial."
+      ],
+      "correct": 0,
+      "exp": "Al aumentar exponencialmente el área transversal en las vías pequeñas, el flujo se torna laminar y lento, permitiendo que las partículas medianas (1–5 µm) se depositen por sedimentación gravitacional en bronquiolos terminales y respiratorios."
+    },
+    {
+      "q": "En la organización funcional del transporte mucociliar (TMC), ¿cómo interactúan la capa sol y la capa gel sobre el epitelio respiratorio?",
+      "hint": "Distingue cuál fase ofrece baja resistencia mecánica para el desplazamiento ciliar y cuál retiene las partículas en la superficie.",
+      "options": [
+        "La capa gel es un fluido acuoso basal que permite el libre batido ciliar.",
+        "La capa sol contiene mucinas oligoméricas densas para adherir partículas sólidas del aire inspirado.",
+        "La capa sol es acuosa para el batido ciliar bajo la capa gel viscoelástica.",
+        "Ambas capas carecen de glucoproteínas y se impulsan exclusivamente mediante la presión negativa pleural."
+      ],
+      "correct": 2,
+      "exp": "Los cilios baten en la capa sol acuosa interna (periciliar) y sus puntas enganchan la capa gel superficial rica en mucinas secretadas (MUC5AC y MUC5B) para propulsar el manto mucoso hacia la faringe."
+    },
+    {
+      "q": "¿Cuál es la arquitectura microtubular interna característica de cada cilio respiratorio y qué proteínas impulsan su movimiento propulsor?",
+      "hint": "Recuerda la disposición transversal clásica del axonema ciliar y el motor molecular dependiente de energía celular.",
+      "options": [
+        "Nueve pares periféricos sin par central que deslizan microtúbulos mediante calcio y mucinas.",
+        "Nueve pares periféricos y un par central impulsados por dineína y adenosín trifosfato.",
+        "Siete pares periféricos y dos pares centrales activados por contracción de células caliciformes.",
+        "Nueve tripletes periféricos rígidos que baten simultáneamente sin requerir energía metabólica celular."
+      ],
+      "correct": 1,
+      "exp": "Cada cilio posee una estructura 9+2 (nueve pares externos alrededor de un par central) unidos por nexina, cuyo deslizamiento depende de brazos de dineína activados por magnesio (Mg²⁺) y adenosín trifosfato (ATP)."
+    },
+    {
+      "q": "Respecto al arco reflejo de la tos fisiológica, ¿dónde se concentran sus receptores sensitivos y qué nervio conduce la vía aferente hacia el tronco encefálico?",
+      "hint": "Considera que el parénquima distal carece de estos receptores y distingue entre la inervación nasal y la traqueobronquial.",
+      "options": [
+        "Abundan en los sacos alveolares y envían aferencias por el nervio frénico hacia la corteza.",
+        "Se localizan en los bronquiolos terminales y transmiten aferencias por el nervio trigémino al bulbo.",
+        "Predominan en el parénquima alveolar y activan eferencias únicamente hacia el músculo diafragma inspiratorio.",
+        "Se concentran en laringe, tráquea y grandes bronquios enviando aferencias por el nervio vago."
+      ],
+      "correct": 3,
+      "exp": "Los receptores tusígenos mecánicos y químicos se ubican en laringe, tráquea y bifurcaciones de bronquios gruesos y medianos (ausentes en bronquiolos y alvéolos), viajando su aferencia por el nervio vago (X par craneal)."
+    },
+    {
+      "q": "Durante la secuencia mecánica de una tos eficaz, ¿qué eventos ocurren específicamente en la fase compresiva y en la fase expulsiva?",
+      "hint": "Evalúa el estado de la glotis, la presión intratorácica generada y el fenómeno de compresión dinámica en el punto de igual presión (PIP).",
+      "options": [
+        "En la fase compresiva se cierra la glotis y en la expulsiva actúa la compresión dinámica.",
+        "En la fase inspiratoria se cierra la glotis y en la expulsiva se relajan los abdominales.",
+        "En la fase compresiva se abre la glotis y en la expulsiva disminuye la presión intratorácica.",
+        "En la fase irritativa se contraen los bronquiolos y en la compresiva asciende el flujo pico."
+      ],
+      "correct": 0,
+      "exp": "Tras la inspiración profunda (60–80% de la capacidad pulmonar total [CPT]), la fase compresiva cierra la glotis para elevar la presión intratorácica (>136 cmH₂O), y la fase expulsiva abre la glotis generando compresión dinámica proximal bajo el punto de igual presión (PIP)."
+    },
+    {
+      "q": "¿Qué función defensiva específica cumplen las proteínas del surfactante A (SP-A) y D (SP-D) en el compartimento alveolar?",
+      "hint": "Diferencia el rol biofísico de la proteína del surfactante B (SP-B) y los fosfolípidos frente al rol inmunológico de las colectinas.",
+      "options": [
+        "Reducen la tensión superficial alveolar reemplazando por completo a los fosfolípidos del surfactante pulmonar.",
+        "Impulsan el manto mucociliar bronquial aumentando la frecuencia de batido de las células ciliadas.",
+        "Opsonizan bacterias, virus y hongos para potenciar su fagocitosis por los macrófagos alveolares.",
+        "Activan directamente el reflejo del estornudo al estimular terminaciones trigeminales de la mucosa nasal."
+      ],
+      "correct": 2,
+      "exp": "Las colectinas SP-A y SP-D, sintetizadas por neumocitos tipo II y células de Clara, actúan como opsoninas de inmunidad innata que unen lipopolisacáridos y microorganismos para facilitar su fagocitosis por macrófagos alveolares (MA)."
+    },
+    {
+      "q": "En relación con los macrófagos alveolares (MA) residentes en el pulmón sano, ¿cuál es su proporción celular aproximada y hacia dónde migran tras fagocitar partículas no digeribles?",
+      "hint": "Recuerda su predominio en el lavado broncoalveolar normal y sus dos vías anatómicas de evacuación desde un alvéolo sin cilios.",
+      "options": [
+        "Constituyen la mitad celular del espacio alveolar y regresan exclusivamente hacia la circulación arterial.",
+        "Representan diez por ciento de las células alveolares y se eliminan solo por tos.",
+        "Predominan en la tráquea proximal y degradan partículas utilizando exclusivamente inmunoglobulina A secretora.",
+        "Conforman ochenta y cinco a noventa por ciento y migran hacia cilios o linfáticos."
+      ],
+      "correct": 3,
+      "exp": "Los macrófagos alveolares (MA) representan 85–90% de las células libres del lavado broncoalveolar normal; los cargados con material inerte salen migrando hacia la escalera mucociliar (incluso vía poros de Köhn) o hacia el intersticio y vasos linfáticos."
+    },
+    {
+      "q": "¿Cómo se distribuyen regionalmente los dos anticuerpos principales de la inmunidad humoral adaptativa dentro del aparato respiratorio normal?",
+      "hint": "Contrasta el anticuerpo dimérico secretado por glándulas de la vía de conducción frente al anticuerpo opsonizante del espacio alveolar.",
+      "options": [
+        "La inmunoglobulina G predomina en vías de conducción y la inmunoglobulina A en alvéolos.",
+        "La inmunoglobulina A secretora predomina en vía aérea y la inmunoglobulina G en alvéolos.",
+        "Ambas inmunoglobulinas se secretan únicamente en los bronquiolos respiratorios como monómeros sin porción secretora.",
+        "La inmunoglobulina A secretora fija complemento en los alvéolos desplazando totalmente a la inmunoglobulina G."
+      ],
+      "correct": 1,
+      "exp": "La inmunoglobulina A secretora (sIgA) predomina en las secreciones de la vía aérea alta y de conducción (impidiendo la adhesión microbiana), mientras la inmunoglobulina G (IgG) predomina en el alvéolo como opsonina principal."
+    },
+    {
+      "q": "¿Cuál es el comportamiento funcional de las células dendríticas (CD) respiratorias frente a la exposición cotidiana a partículas ambientales inocuas versus patógenos?",
+      "hint": "Piensa por qué no desarrollamos inflamación pulmonar continua pese a inhalar miles de litros de aire con antígenos ambientales cada día.",
+      "options": [
+        "Desencadenan inflamación aguda permanente ante cualquier partícula inerte que ingresa con el aire inspirado.",
+        "Carecen de receptores tipo Toll y delegan el reconocimiento microbiano solo a los neutrófilos.",
+        "Mantienen tolerancia ante antígenos inocuos y migran a linfonodos al detectar patógenos reales.",
+        "Residen únicamente en la cavidad nasal sin alcanzar bronquios ni unidades respiratorias terminales."
+      ],
+      "correct": 2,
+      "exp": "Las células dendríticas (CD), distribuidas desde la tráquea hasta los alvéolos, inducen tolerancia inmunológica basal ante antígenos inofensivos; al reconocer señales de peligro mediante receptores tipo Toll (TLR), maduran y migran a linfonodos para activar linfocitos T."
+    },
+    {
+      "q": "Respecto a las características estructurales y funcionales del tejido linfoide asociado a la nariz (NALT) y al bronquio (BALT), señale la afirmación correcta:",
+      "hint": "Recuerda si estos acúmulos mucosos poseen cápsula o vasos linfáticos aferentes y cómo responden a los antígenos epiteliales.",
+      "options": [
+        "Poseen cápsula fibrosa gruesa, abundantes vasos linfáticos aferentes y máxima actividad en adultos mayores.",
+        "Carecen de cápsula y linfáticos aferentes, activando linfocitos locales frente a antígenos epiteliales.",
+        "Se ubican dentro de los tabiques alveolares y producen surfactante junto con mucinas oligoméricas.",
+        "Transportan directamente el oxígeno desde el espacio muerto anatómico hacia las venas pulmonares."
+      ],
+      "correct": 1,
+      "exp": "El tejido linfoide asociado a la nariz (NALT) y al bronquio (BALT) forma parte del tejido linfoide asociado a mucosas (MALT): son agregados no encapsulados sin linfáticos aferentes que responden localmente mediante linfocitos B y T ante antígenos que cruzan el epitelio."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué mecanismos físicos depositan partículas según su tamaño en la vía aérea?",
+      "back": "Impactación inercial para partículas mayores de 5 a 10 micras en nariz y grandes vías, sedimentación gravitacional de 1 a 5 micras en bronquiolos y difusión browniana submicrónica en alvéolos"
+    },
+    {
+      "front": "¿Cómo se compone el moco respiratorio normal y en qué dos capas se organiza?",
+      "back": "Contiene 97 por ciento de agua y 3 por ciento de solutos con pH 6,6 a 6,9, organizado en una capa sol acuosa interna para el batido ciliar y una capa gel superficial con mucinas MUC5AC y MUC5B"
+    },
+    {
+      "front": "¿Cuál es la ultraestructura de los cilios respiratorios y sus cifras basales de batido y velocidad traqueal?",
+      "back": "Presentan arquitectura 9 más 2 con brazos de dineína dependientes de ATP, baten a 10 a 20 Hz generando una onda metacrónica que mueve el moco a 10 a 20 mm por minuto en tráquea"
+    },
+    {
+      "front": "¿Dónde se ubican los receptores tusígenos y por qué vías nerviosas viajan?",
+      "back": "Se concentran en laringe, tráquea y grandes bronquios estando ausentes en bronquiolos y alvéolos, con vía aferente por el nervio vago y eferente por nervios frénicos, espinales y laríngeos"
+    },
+    {
+      "front": "¿Cuáles son las cuatro fases de la tos refleja y sus presiones o flujos normales?",
+      "back": "Fase irritativa, fase inspiratoria profunda de 60 a 80 por ciento de CPT, fase compresiva con glotis cerrada y presión mayor a 136 cmH2O y fase expulsiva con flujo mayor a 500 L por minuto"
+    },
+    {
+      "front": "¿Qué factores humorales de inmunidad innata destacan en el líquido superficial respiratorio?",
+      "back": "Lisozima, lactoferrina, peroxidasas, defensinas alfa y beta, catelicidina LL-37, factores del complemento y las colectinas del surfactante SP-A y SP-D"
+    },
+    {
+      "front": "¿Qué función cumplen las proteínas del surfactante SP-A y SP-D en la defensa alveolar?",
+      "back": "Actúan como opsoninas de inmunidad innata producidas por neumocitos tipo II y células de Clara que unen patógenos y potencian su fagocitosis por macrófagos alveolares"
+    },
+    {
+      "front": "¿Qué proporción celular ocupan los macrófagos alveolares y por qué rutas abandonan el alvéolo?",
+      "back": "Constituyen 85 a 90 por ciento de las células libres alveolares y migran hacia la escalera mucociliar incluso vía poros de Köhn o hacia el intersticio y vasos linfáticos"
+    },
+    {
+      "front": "¿En qué se diferencian la inmunoglobulina A secretora y la inmunoglobulina G en el aparato respiratorio?",
+      "back": "La inmunoglobulina A secretora predomina en vías de conducción neutralizando adherencia microbiana y la inmunoglobulina G predomina en alvéolos como opsonina fijadora de complemento"
+    },
+    {
+      "front": "¿Qué rol cumplen las células dendríticas junto a los receptores tipo Toll y el tejido NALT y BALT?",
+      "back": "Las células dendríticas mantienen tolerancia basal ante antígenos inocuos o migran a linfonodos tras activar sus 11 receptores tipo Toll y el tejido linfoide mucoso no encapsulado activa linfocitos locales"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script>
+
+(function() {
+  window.RK_WIDGETS = window.RK_WIDGETS || {};
+  // Estado persistente entre re-renders de la misma pestaña (evita reset al usar micro-juegos)
+  const W_STATE = {
+    filtro: { idx: 0, flow: 'fast' },
+    mucosa: { hz: 15, hydration: 'normal' },
+    tos: { phase: 0 },
+    inmuno: { zone: 'airway', stimulus: 'innocuous' }
+  };
+
+  // ==========================================================================
+  // WIDGET 1: SIMULADOR DE FILTRO AERODINÁMICO (con botones ← / → e hitos)
+  // ==========================================================================
+  const PARTICLE_STEPS = [
+    {
+      size: '≥11 µm',
+      label: 'Polvo grueso / polen grande',
+      zoneKey: 'nose',
+      zoneName: 'Cavidad nasal y nasofaringe',
+      mech: 'Impactación inercial',
+      mechTone: 'pill-trap',
+      flowNoteFast: 'El giro de 90° nasal y los cornetes frenan casi el 100% por choque inercial.',
+      flowNotePause: 'Incluso en inspiración lenta, su gran masa impide doblar en la nasofaringe.',
+      detail: 'Primera línea de filtrado: la mucosa nasal además entibia el aire a 37 °C y lo satura al 100% de humedad relativa.'
+    },
+    {
+      size: '5–10 µm',
+      label: 'Gotículas y partículas medianas-grandes',
+      zoneKey: 'pharynx',
+      zoneName: 'Orofaringe, hipofaringe y laringe',
+      mech: 'Impactación inercial',
+      mechTone: 'pill-trap',
+      flowNoteFast: 'A flujos altos (>30 L/min), la turbulencia faríngea y laríngea precipita su choque mural.',
+      flowNotePause: 'Al bajar la velocidad inspiratoria, una fracción logra superar la faringe hacia la tráquea.',
+      detail: 'Retenidas en la entrada de la vía aérea (4,7–7 µm en faringe) y aclaradas hacia la deglución.'
+    },
+    {
+      size: '3,3–4,7 µm',
+      label: 'Partículas de conducción proximal',
+      zoneKey: 'trachea',
+      zoneName: 'Tráquea y bronquios principales (carina)',
+      mech: 'Impactación inercial',
+      mechTone: 'pill-metric',
+      flowNoteFast: 'Chocan contra el espolón carinal y las primeras bifurcaciones bronquiales.',
+      flowNotePause: 'Con flujo más suave penetran hasta bronquios secundarios y bronquiolos.',
+      detail: 'Quedan adheridas a la capa gel del transporte mucociliar y ascienden a 10–20 mm/min en la tráquea.'
+    },
+    {
+      size: '2,1–3,3 µm',
+      label: 'Partículas de bronquios medianos',
+      zoneKey: 'bronchi',
+      zoneName: 'Bronquios secundarios y subsegmentarios',
+      mech: 'Impactación → Sedimentación',
+      mechTone: 'pill-metric',
+      flowNoteFast: 'Predomina aún la impactación en las bifurcaciones hasta la ~10.ª generación.',
+      flowNotePause: 'La transición a flujo laminar inicia su caída gravitacional en bronquios pequeños.',
+      detail: 'Zona de transición física entre el choque por inercia y el depósito por gravedad.'
+    },
+    {
+      size: '1,1–2,5 µm',
+      label: 'Aerosoles finos bronquiolares',
+      zoneKey: 'bronchioles',
+      zoneName: 'Bronquiolos terminales y respiratorios',
+      mech: 'Sedimentación gravitacional',
+      mechTone: 'pill-concept',
+      flowNoteFast: 'Sin pausa, una parte no alcanza a posarse antes de iniciar la espiración.',
+      flowNotePause: 'La pausa teleinspiratoria maximiza el tiempo de residencia y potencia la caída por gravedad.',
+      detail: 'El enorme aumento del área transversal vuelve el flujo laminar y casi nulo, permitiendo el depósito gravitacional.'
+    },
+    {
+      size: '0,65–1,1 µm',
+      label: 'Partículas ultrafinas alveolares',
+      zoneKey: 'alveoli',
+      zoneName: 'Conductos y sacos alveolares',
+      mech: 'Difusión (movimiento browniano)',
+      mechTone: 'pill-intuition',
+      flowNoteFast: 'Llegan al alvéolo y chocan al azar contra moléculas de gas depositándose en la pared.',
+      flowNotePause: 'Mayor tiempo en reposo alveolar aumenta la probabilidad de contacto con el epitelio.',
+      detail: 'Sin cilios ni receptores tusígenos: su aclaramiento depende de los macrófagos alveolares (MA).'
+    },
+    {
+      size: '≤0,5 µm',
+      label: 'Submicrónicas (fracción exhalable)',
+      zoneKey: 'exhaled',
+      zoneName: 'Alvéolos (parte depositada / parte exhalada)',
+      mech: 'Difusión browniana / Suspensión',
+      mechTone: 'pill-active',
+      flowNoteFast: 'Gran proporción permanece suspendida en el gas alveolar y vuelve a salir al espirar.',
+      flowNotePause: 'La pausa incrementa el depósito difusivo en la interfase aire-surfactante (≤0,1 µm).',
+      detail: 'Las que logran depositarse son fagocitadas por macrófagos alveolares y opsonizadas por colectinas SP-A y SP-D.'
+    }
+  ];
+
+  window.RK_WIDGETS.sim_filtro_aerodinamico = function(mountEl, lesson, helpers) {
+    const st = W_STATE.filtro;
+
+    function draw() {
+      const cur = PARTICLE_STEPS[st.idx];
+      const z = cur.zoneKey;
+      const hi = (k) => z === k;
+
+      mountEl.innerHTML = `
+        <div class="box-active stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-active">Paso ${st.idx + 1} de ${PARTICLE_STEPS.length} • Diámetro aerodinámico</div>
+              <h3 style="margin:0;">${helpers.escHtml(cur.size)} — ${helpers.escHtml(cur.label)}</h3>
+            </div>
+            <span class="pill ${cur.mechTone}">${helpers.escHtml(cur.mech)}</span>
+          </div>
+
+          <div class="row" style="gap:8px;align-items:center;">
+            <button type="button" class="btn btn-sm" id="f-prev" ${st.idx === 0 ? 'disabled' : ''}>← Más grande</button>
+            <input type="range" id="f-slider" min="0" max="${PARTICLE_STEPS.length - 1}" step="1" value="${st.idx}" style="flex:1;min-width:140px;accent-color:#6D28D9;cursor:pointer;" />
+            <button type="button" class="btn btn-sm" id="f-next" ${st.idx === PARTICLE_STEPS.length - 1 ? 'disabled' : ''}>Más fina →</button>
+          </div>
+
+          <div class="row" style="gap:6px;">
+            ${PARTICLE_STEPS.map((p, i) => `
+              <button type="button" class="btn btn-sm ${i === st.idx ? 'btn-active' : ''}" data-fidx="${i}" style="font-size:11.5px;min-height:30px;padding:4px 9px;">${helpers.escHtml(p.size)}</button>
+            `).join('')}
+          </div>
+
+          <div class="row" style="gap:8px;">
+            <span class="text-xs muted" style="font-weight:750;">Patrón respiratorio:</span>
+            <button type="button" class="btn btn-sm ${st.flow === 'fast' ? 'btn-dark' : ''}" data-fflow="fast">Flujo rápido turbulento</button>
+            <button type="button" class="btn btn-sm ${st.flow === 'pause' ? 'btn-success' : ''}" data-fflow="pause">Inspiración lenta + Pausa</button>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 280 235" width="100%" style="background:#FAF8F5;border-radius:16px;border:1.5px solid #E5DFD3;" role="img" aria-label="Depósito de partículas según nivel de la vía aérea">
+              <!-- Cavidad nasal (ángulo 90°) -->
+              <rect x="30" y="16" width="105" height="28" rx="10" fill="${hi('nose') ? '#FFE4E6' : '#FFFFFF'}" stroke="${hi('nose') ? '#BE123C' : '#CBD5E1'}" stroke-width="${hi('nose') ? 3 : 1.5}" />
+              <text x="82" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="${hi('nose') ? '#881337' : '#475569'}">Nariz / Nasofaringe (90°)</text>
+
+              <!-- Faringe / Laringe -->
+              <rect x="115" y="48" width="50" height="32" rx="8" fill="${hi('pharynx') ? '#FFE4E6' : '#FFFFFF'}" stroke="${hi('pharynx') ? '#BE123C' : '#CBD5E1'}" stroke-width="${hi('pharynx') ? 3 : 1.5}" />
+              <text x="140" y="68" text-anchor="middle" font-size="9.5" font-weight="800" fill="${hi('pharynx') ? '#881337' : '#475569'}">Faringe</text>
+
+              <!-- Tráquea y Carina -->
+              <path d="M 127 84 L 153 84 L 153 116 L 176 130 L 168 139 L 140 124 L 112 139 L 104 130 L 127 116 Z" fill="${hi('trachea') ? '#FEF3C7' : '#FFFFFF'}" stroke="${hi('trachea') ? '#B45309' : '#CBD5E1'}" stroke-width="${hi('trachea') ? 3 : 1.5}" />
+              <text x="215" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="${hi('trachea') ? '#78350F' : '#64748B'}">Tráquea / Carina</text>
+
+              <!-- Bronquios medianos -->
+              <rect x="46" y="138" width="70" height="26" rx="8" fill="${hi('bronchi') ? '#FEF3C7' : '#FFFFFF'}" stroke="${hi('bronchi') ? '#B45309' : '#CBD5E1'}" stroke-width="${hi('bronchi') ? 3 : 1.5}" />
+              <rect x="164" y="138" width="70" height="26" rx="8" fill="${hi('bronchi') ? '#FEF3C7' : '#FFFFFF'}" stroke="${hi('bronchi') ? '#B45309' : '#CBD5E1'}" stroke-width="${hi('bronchi') ? 3 : 1.5}" />
+              <text x="140" y="155" text-anchor="middle" font-size="9.5" font-weight="800" fill="${hi('bronchi') ? '#78350F' : '#64748B'}">Bronquios</text>
+
+              <!-- Bronquiolos -->
+              <rect x="34" y="170" width="212" height="24" rx="8" fill="${hi('bronchioles') ? '#EFF6FF' : '#FFFFFF'}" stroke="${hi('bronchioles') ? '#1D4ED8' : '#CBD5E1'}" stroke-width="${hi('bronchioles') ? 3 : 1.5}" />
+              <text x="140" y="186" text-anchor="middle" font-size="9.5" font-weight="800" fill="${hi('bronchioles') ? '#1E3A8A' : '#475569'}">Bronquiolos terminales y respiratorios (flujo laminar)</text>
+
+              <!-- Alvéolos -->
+              <rect x="34" y="200" width="212" height="26" rx="12" fill="${(hi('alveoli') || hi('exhaled')) ? '#ECFDF5' : '#FFFFFF'}" stroke="${(hi('alveoli') || hi('exhaled')) ? '#047857' : '#CBD5E1'}" stroke-width="${(hi('alveoli') || hi('exhaled')) ? 3 : 1.5}" />
+              <text x="140" y="217" text-anchor="middle" font-size="9.5" font-weight="800" fill="${(hi('alveoli') || hi('exhaled')) ? '#064E3B' : '#475569'}">${hi('exhaled') ? 'Alvéolos (difusión parcial + fracción exhalada)' : 'Conductos y sacos alveolares (difusión)'}</text>
+            </svg>
+
+            <div class="stack-sm">
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+                <div class="text-xs muted">Zona principal de depósito</div>
+                <div style="font-weight:850;font-size:15px;color:var(--c-concept-dark);">${helpers.escHtml(cur.zoneName)}</div>
+              </div>
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                <div><strong>Efecto del patrón elegido:</strong> ${helpers.escHtml(st.flow === 'fast' ? cur.flowNoteFast : cur.flowNotePause)}</div>
+                <div style="margin-top:6px;"><strong>Clave fisiológica:</strong> ${helpers.escHtml(cur.detail)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelector('#f-prev').onclick = () => { if (st.idx > 0) { st.idx--; draw(); } };
+      mountEl.querySelector('#f-next').onclick = () => { if (st.idx < PARTICLE_STEPS.length - 1) { st.idx++; draw(); } };
+      mountEl.querySelector('#f-slider').oninput = (e) => { st.idx = Number(e.target.value); draw(); };
+      mountEl.querySelectorAll('[data-fidx]').forEach(b => b.onclick = () => { st.idx = Number(b.dataset.fidx); draw(); });
+      mountEl.querySelectorAll('[data-fflow]').forEach(b => b.onclick = () => { st.flow = b.dataset.fflow; draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 2: ZOOM INTERACTIVO DE MUCOSA BRONQUIAL Y CILIO 9+2
+  // ==========================================================================
+  window.RK_WIDGETS.sim_mucosa_ciliar = function(mountEl, lesson, helpers) {
+    const st = W_STATE.mucosa;
+
+    function draw() {
+      const isDry = st.hydration === 'dry';
+      const velocity = isDry ? Math.max(3, Math.round(st.hz * 0.45)) : Math.round(st.hz * 1.0);
+      const solH = isDry ? 22 : 44;
+      const gelY = isDry ? 64 : 40;
+      const gelH = isDry ? 34 : 24;
+
+      // Generar 9 pares periféricos de microtúbulos (arquitectura 9+2)
+      let doublets = '';
+      for (let i = 0; i < 9; i++) {
+        const ang = (i * 40 - 90) * Math.PI / 180;
+        const x1 = 70 + Math.cos(ang) * 38;
+        const y1 = 70 + Math.sin(ang) * 38;
+        const x2 = 70 + Math.cos(ang + 0.16) * 38;
+        const y2 = 70 + Math.sin(ang + 0.16) * 38;
+        const dx = 70 + Math.cos(ang + 0.28) * 32;
+        const dy = 70 + Math.sin(ang + 0.28) * 32;
+        doublets += `
+          <line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="#BE123C" stroke-width="2.2" />
+          <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.5" fill="#1D4ED8" />
+          <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4.5" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1" />
+        `;
+      }
+
+      mountEl.innerHTML = `
+        <div class="box-concept stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-concept">Escalera Mucociliar en Vivo</div>
+              <h3 style="margin:0;">Frecuencia: ${st.hz} Hz • Velocidad traqueal estimada: ~${velocity} mm/min</h3>
+            </div>
+            <span class="pill ${isDry ? 'pill-trap' : 'pill-intuition'}">${isDry ? 'Capa sol reducida (aire seco)' : 'Hidratación fisiológica óptima'}</span>
+          </div>
+
+          <div class="row" style="gap:8px;align-items:center;">
+            <button type="button" class="btn btn-sm" id="m-prev" ${st.hz <= 10 ? 'disabled' : ''}>← −1 Hz</button>
+            <input type="range" id="m-hz" min="10" max="20" step="1" value="${st.hz}" style="flex:1;min-width:130px;accent-color:#1D4ED8;cursor:pointer;" />
+            <button type="button" class="btn btn-sm" id="m-next" ${st.hz >= 20 ? 'disabled' : ''}>+1 Hz →</button>
+            <button type="button" class="btn btn-sm ${!isDry ? 'btn-success' : ''}" data-mhyd="normal">Capa sol normal</button>
+            <button type="button" class="btn btn-sm ${isDry ? 'btn-danger' : ''}" data-mhyd="dry">Aire seco / espeso</button>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <!-- Corte longitudinal capa sol / gel -->
+            <div>
+              <svg viewBox="0 0 280 170" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Capas sol y gel sobre el epitelio ciliado">
+                <!-- Capa Gel -->
+                <rect x="12" y="${gelY}" width="256" height="${gelH}" rx="8" fill="${isDry ? '#FDE68A' : '#DCFCE7'}" stroke="${isDry ? '#B45309' : '#047857'}" stroke-width="2" />
+                <text x="140" y="${gelY + 15}" text-anchor="middle" font-size="10" font-weight="800" fill="${isDry ? '#78350F' : '#064E3B'}">Capa GEL viscoelástica (MUC5AC / MUC5B) → hacia faringe</text>
+                <!-- Partículas atrapadas -->
+                <circle cx="52" cy="${gelY + gelH/2 + 4}" r="4" fill="#BE123C" />
+                <circle cx="146" cy="${gelY + gelH/2 + 4}" r="3.5" fill="#BE123C" />
+                <circle cx="222" cy="${gelY + gelH/2 + 4}" r="4.5" fill="#BE123C" />
+
+                <!-- Capa Sol -->
+                <rect x="12" y="${gelY + gelH}" width="256" height="${solH}" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+                <text x="140" y="${gelY + gelH + solH/2 + 3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Capa SOL acuosa periciliar (${isDry ? 'colapsada' : 'libre batido'})</text>
+
+                <!-- Cilios en onda metacrónica -->
+                ${[28,46,64,82,100,118,136,154,172,190,208,226,244].map((x, idx) => {
+                  const baseY = gelY + gelH + solH;
+                  const topY = isDry ? baseY - 22 : baseY - 46;
+                  const bend = ((idx % 4) - 1) * (isDry ? 3 : 8);
+                  return `<path d="M ${x} ${baseY} Q ${x + bend} ${(baseY + topY)/2} ${x + bend * 1.4} ${topY}" fill="none" stroke="#6D28D9" stroke-width="3" stroke-linecap="round" />`;
+                }).join('')}
+
+                <!-- Epitelio columnar ciliado -->
+                <rect x="12" y="${gelY + gelH + solH}" width="256" height="${162 - (gelY + gelH + solH)}" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" />
+                <text x="140" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">Epitelio columnar ciliado (~200 cilios/célula)</text>
+              </svg>
+            </div>
+
+            <!-- Corte transversal Cilio 9+2 -->
+            <div class="stack-sm" style="align-items:center;">
+              <svg viewBox="0 0 140 140" width="150" height="150" style="background:#FFFFFF;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Corte transversal del cilio 9+2">
+                <circle cx="70" cy="70" r="56" fill="#FAF8F5" stroke="#6D28D9" stroke-width="3" />
+                <circle cx="70" cy="70" r="38" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3" />
+                ${doublets}
+                <!-- Par central (+2) -->
+                <circle cx="64" cy="70" r="5" fill="#047857" />
+                <circle cx="76" cy="70" r="5" fill="#047857" />
+                <text x="70" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4C1D95">Axonema 9 + 2</text>
+              </svg>
+              <div class="card-sm text-xs" style="background:#fff;border:1px solid var(--border);width:100%;">
+                <div><strong>Motor molecular:</strong> 9 pares externos (azul) + 1 par central (verde) + puentes de nexina + <strong>brazos de dineína (rojo)</strong> dependientes de <strong>ATP y magnesio (Mg²⁺)</strong>.</div>
+                <div style="margin-top:5px;"><strong>Resultado:</strong> ${isDry
+                  ? 'Al adelgazarse la capa sol y espesarse la capa gel, los cilios quedan atrapados y el aclaramiento traqueal se frena drásticamente.'
+                  : 'Con 10–20 Hz en capa sol fluida, la onda metacrónica (~20 µm) barre ~90% del moco producido cada 24 horas hacia la faringe.'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelector('#m-prev').onclick = () => { if (st.hz > 10) { st.hz--; draw(); } };
+      mountEl.querySelector('#m-next').onclick = () => { if (st.hz < 20) { st.hz++; draw(); } };
+      mountEl.querySelector('#m-hz').oninput = (e) => { st.hz = Number(e.target.value); draw(); };
+      mountEl.querySelectorAll('[data-mhyd]').forEach(b => b.onclick = () => { st.hydration = b.dataset.mhyd; draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 3: SECUENCIADOR VISUAL DE LAS 4 FASES DE LA TOS REFLEJA
+  // ==========================================================================
+  const COUGH_PHASES = [
+    {
+      num: 1,
+      name: 'Fase Irritativa',
+      glottis: 'Abierta',
+      glottisOpen: true,
+      pressure: 'Basal (~0 cmH₂O)',
+      flow: 'Reposo',
+      nerves: 'Aferencia: Nervio vago (X par craneal) desde laringe, tráquea y grandes bronquios.',
+      detail: 'Un estímulo mecánico, químico o térmico activa receptores de adaptación rápida (RAR) en la vía aérea proximal (ausentes en bronquiolos y alvéolos).',
+      chestScale: 1.0,
+      badge: 'pill-active'
+    },
+    {
+      num: 2,
+      name: 'Fase Inspiratoria',
+      glottis: 'Abierta ampliamente',
+      glottisOpen: true,
+      pressure: 'Negativa (succión)',
+      flow: 'Entrada rápida (1–2 L)',
+      nerves: 'Eferencia: Nervio frénico (diafragma) y músculos inspiratorios torácicos.',
+      detail: 'Inhalación profunda de 1–2 L (60–80% de la capacidad pulmonar total [CPT]), alargando las fibras espiratorias para generar máxima fuerza posterior.',
+      chestScale: 1.15,
+      badge: 'pill-concept'
+    },
+    {
+      num: 3,
+      name: 'Fase Compresiva',
+      glottis: 'CERRADA herméticamente',
+      glottisOpen: false,
+      pressure: '>136 cmH₂O (hasta 300 mmHg)',
+      flow: '0 L/min (compresión isométrica)',
+      nerves: 'Eferencia: Nervios laríngeos (cierre glótico) + músculos espiratorios toracoabdominales.',
+      detail: 'La contracción abdominal e intercostal interna contra la glotis cerrada dispara la presión intratorácica y alveolar.',
+      chestScale: 1.06,
+      badge: 'pill-trap'
+    },
+    {
+      num: 4,
+      name: 'Fase Expulsiva',
+      glottis: 'Apertura súbita',
+      glottisOpen: true,
+      pressure: 'Caída brusca → Compresión dinámica (PIP)',
+      flow: 'Flujo pico >500 L/min',
+      nerves: 'Apertura laríngea + contracción abdominal sostenida.',
+      detail: 'El chorro alcanza >30% de la velocidad del sonido. La compresión dinámica proximal bajo el punto de igual presión (PIP) estrecha la luz y cizalla el moco hacia la faringe.',
+      chestScale: 0.90,
+      badge: 'pill-intuition'
+    }
+  ];
+
+  window.RK_WIDGETS.sim_tos_refleja = function(mountEl, lesson, helpers) {
+    const st = W_STATE.tos;
+
+    function draw() {
+      const p = COUGH_PHASES[st.phase];
+      const lungW = Math.round(62 * p.chestScale);
+      const lungH = Math.round(78 * p.chestScale);
+      const isExp = st.phase === 3;
+      const isComp = st.phase === 2;
+
+      mountEl.innerHTML = `
+        <div class="box-metric stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-metric">Fase ${p.num} de 4 • Mecánica Tusígena</div>
+              <h3 style="margin:0;">${helpers.escHtml(p.name)}</h3>
+            </div>
+            <span class="pill ${p.badge}">Glotis: ${helpers.escHtml(p.glottis)}</span>
+          </div>
+
+          <div class="row" style="gap:6px;align-items:center;">
+            <button type="button" class="btn btn-sm" id="t-prev" ${st.phase === 0 ? 'disabled' : ''}>← Fase anterior</button>
+            ${COUGH_PHASES.map((ph, i) => `
+              <button type="button" class="btn btn-sm ${i === st.phase ? 'btn-dark' : ''}" data-tph="${i}">${ph.num}. ${helpers.escHtml(ph.name.replace('Fase ', ''))}</button>
+            `).join('')}
+            <button type="button" class="btn btn-sm" id="t-next" ${st.phase === 3 ? 'disabled' : ''}>Fase siguiente →</button>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 260 190" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema de las fases mecánicas de la tos">
+              <!-- Laringe y Glotis -->
+              <rect x="115" y="14" width="30" height="24" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+              ${p.glottisOpen
+                ? `<line x1="122" y1="26" x2="122" y2="26" stroke="#047857" stroke-width="5" stroke-linecap="round" />
+                   <line x1="138" y1="26" x2="138" y2="26" stroke="#047857" stroke-width="5" stroke-linecap="round" />
+                   <text x="198" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">Glotis abierta</text>`
+                : `<line x1="117" y1="26" x2="143" y2="26" stroke="#BE123C" stroke-width="6" stroke-linecap="round" />
+                   <text x="198" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="#BE123C">Glotis CERRADA</text>`}
+
+              <!-- Tráquea (con compresión dinámica PIP en fase expulsiva) -->
+              <path d="${isExp
+                ? 'M 122 38 L 122 52 Q 126 68 122 86 L 138 86 Q 134 68 138 52 L 138 38 Z'
+                : 'M 121 38 L 121 86 L 139 86 L 139 38 Z'}"
+                fill="${isExp ? '#FEF3C7' : '#EFF6FF'}" stroke="${isExp ? '#B45309' : '#1D4ED8'}" stroke-width="2" />
+              ${isExp ? `<text x="200" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#B45309">Compresión PIP</text>` : ''}
+              ${isExp ? `<path d="M 130 80 L 130 8" stroke="#047857" stroke-width="3.5" stroke-dasharray="5 3" /><polygon points="130,3 125,12 135,12" fill="#047857" />` : ''}
+              ${st.phase === 1 ? `<path d="M 130 8 L 130 78" stroke="#1D4ED8" stroke-width="3.5" stroke-dasharray="5 3" /><polygon points="130,84 125,75 135,75" fill="#1D4ED8" />` : ''}
+
+              <!-- Pulmones (escalados por volumen torácico) -->
+              <rect x="${124 - lungW}" y="${168 - lungH}" width="${lungW}" height="${lungH}" rx="18" fill="${isComp ? '#FFE4E6' : '#ECFDF5'}" stroke="${isComp ? '#BE123C' : '#047857'}" stroke-width="2.5" />
+              <rect x="136" y="${168 - lungH}" width="${lungW}" height="${lungH}" rx="18" fill="${isComp ? '#FFE4E6' : '#ECFDF5'}" stroke="${isComp ? '#BE123C' : '#047857'}" stroke-width="2.5" />
+              <text x="130" y="182" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">Presión: ${helpers.escHtml(p.pressure)}</text>
+            </svg>
+
+            <div class="stack-sm">
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                <div><strong>Flujo aéreo:</strong> ${helpers.escHtml(p.flow)}</div>
+                <div style="margin-top:5px;"><strong>Control nervioso:</strong> ${helpers.escHtml(p.nerves)}</div>
+                <div style="margin-top:5px;"><strong>Mecánica:</strong> ${helpers.escHtml(p.detail)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelector('#t-prev').onclick = () => { if (st.phase > 0) { st.phase--; draw(); } };
+      mountEl.querySelector('#t-next').onclick = () => { if (st.phase < 3) { st.phase++; draw(); } };
+      mountEl.querySelectorAll('[data-tph]').forEach(b => b.onclick = () => { st.phase = Number(b.dataset.tph); draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 4: COMPARADOR INMUNOLÓGICO (VÍA AÉREA vs ALVÉOLO / TOLERANCIA vs PATÓGENO)
+  // ==========================================================================
+  window.RK_WIDGETS.sim_inmunidad_pulmonar = function(mountEl, lesson, helpers) {
+    const st = W_STATE.inmuno;
+
+    function draw() {
+      const isAirway = st.zone === 'airway';
+      const isPathogen = st.stimulus === 'pathogen';
+
+      const summaryTitle = isAirway
+        ? (isPathogen ? 'Vía de Conducción ante Patógeno' : 'Vía de Conducción ante Antígeno Inocuo')
+        : (isPathogen ? 'Espacio Alveolar ante Patógeno' : 'Espacio Alveolar ante Antígeno Inocuo');
+
+      const bullets = isAirway
+        ? (isPathogen
+            ? [
+                'Inmunoglobulina A secretora (sIgA dimérica) neutraliza virus, toxinas y bacterias impidiendo su adhesión epitelial.',
+                'Péptidos antimicrobianos (lisozima, lactoferrina, defensinas, catelicidina LL-37) atacan la pared microbiana en el moco.',
+                'Los receptores tipo Toll (TLR) epiteliales y el tejido linfoide mucoso no encapsulado (NALT/BALT) activan linfocitos B y T locales.'
+              ]
+            : [
+                'Las partículas inertes quedan atrapadas en la capa gel (MUC5AC/MUC5B) y son barridas hacia la faringe sin respuesta inflamatoria.',
+                'Las células dendríticas (CD) muestrean el antígeno inocuo y mantienen un estado tolerogénico activo.',
+                'Se preserva intacto el epitelio ciliado evitando inflamación mucosa innecesaria.'
+              ])
+        : (isPathogen
+            ? [
+                'Colectinas del surfactante (SP-A y SP-D) e inmunoglobulina G (IgG1/IgG3 fijadoras de complemento) opsonizan el microorganismo.',
+                'Macrófagos alveolares (85–90% celular libre) fagocitan y destruyen el patógeno con lisozima, defensinas y radicales de oxígeno.',
+                'Células dendríticas activan sus receptores tipo Toll (TLR), maduran y migran a linfonodos para activar linfocitos T (CD4⁺ y CD8⁺).'
+              ]
+            : [
+                'Sin cilios ni receptores tusígenos, los macrófagos alveolares engloban silenciosamente el polvo fino sin liberar cascada inflamatoria.',
+                'Células dendríticas y macrófagos mantienen la tolerancia inmunológica basal para proteger el intercambio gaseoso.',
+                'Los macrófagos cargados con material no digerible migran hacia la escalera mucociliar (incluso vía poros de Köhn) o a vasos linfáticos.'
+              ]);
+
+      mountEl.innerHTML = `
+        <div class="box-intuition stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-intuition">Vigilancia Inmunológica Regional</div>
+              <h3 style="margin:0;">${helpers.escHtml(summaryTitle)}</h3>
+            </div>
+            <span class="pill ${isPathogen ? 'pill-trap' : 'pill-intuition'}">${isPathogen ? 'Respuesta defensiva activada' : 'Modo tolerogénico basal'}</span>
+          </div>
+
+          <div class="row" style="gap:8px;">
+            <button type="button" class="btn btn-sm ${isAirway ? 'btn-primary' : ''}" data-izone="airway">1. Vía Aérea de Conducción</button>
+            <button type="button" class="btn btn-sm ${!isAirway ? 'btn-primary' : ''}" data-izone="alveoli">2. Compartimento Alveolar</button>
+            <span style="width:8px;"></span>
+            <button type="button" class="btn btn-sm ${!isPathogen ? 'btn-success' : ''}" data-istim="innocuous">Antígeno inocuo (polen/polvo)</button>
+            <button type="button" class="btn btn-sm ${isPathogen ? 'btn-danger' : ''}" data-istim="pathogen">Patógeno real (bacteria/virus)</button>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 260 175" width="100%" style="background:#FFFFFF;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema inmunológico por compartimento">
+              ${isAirway ? `
+                <!-- Vía de conducción -->
+                <rect x="14" y="16" width="232" height="44" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+                <text x="130" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">Luz bronquial: sIgA dimérica + péptidos</text>
+                <text x="130" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isPathogen ? '#BE123C' : '#047857'}">${isPathogen ? 'sIgA bloquea adhesión + lisozima/defensinas' : 'Barrido silencioso por capa gel hacia faringe'}</text>
+
+                <rect x="14" y="68" width="232" height="36" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" />
+                <text x="130" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">Epitelio con TLR + Linfocitos T CD8⁺</text>
+
+                <rect x="14" y="112" width="232" height="48" rx="10" fill="${isPathogen ? '#FFE4E6' : '#ECFDF5'}" stroke="${isPathogen ? '#BE123C' : '#047857'}" stroke-width="2" />
+                <text x="130" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="${isPathogen ? '#881337' : '#064E3B'}">NALT / BALT (sin cápsula ni aferentes)</text>
+                <text x="130" y="149" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${isPathogen ? 'Activación local de linfocitos B y T CD4⁺' : 'Células dendríticas mantienen tolerancia'}</text>
+              ` : `
+                <!-- Alvéolo -->
+                <circle cx="130" cy="88" r="72" fill="${isPathogen ? '#FFF1F2' : '#ECFDF5'}" stroke="${isPathogen ? '#BE123C' : '#047857'}" stroke-width="2.5" />
+                <text x="130" y="38" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E3A8A">Alvéolo (sin cilios ni tos)</text>
+                <!-- Macrófago Alveolar -->
+                <circle cx="96" cy="92" r="24" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2.5" />
+                <text x="96" y="90" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4C1D95">MA</text>
+                <text x="96" y="102" text-anchor="middle" font-size="8" font-weight="700" fill="#4C1D95">85–90%</text>
+                <!-- Opsoninas / CD -->
+                <rect x="130" y="66" width="60" height="48" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" />
+                <text x="160" y="83" text-anchor="middle" font-size="9" font-weight="800" fill="#1E3A8A">${isPathogen ? 'SP-A / SP-D' : 'CD + MA'}</text>
+                <text x="160" y="97" text-anchor="middle" font-size="9" font-weight="800" fill="${isPathogen ? '#BE123C' : '#047857'}">${isPathogen ? '+ IgG' : 'Tolerancia'}</text>
+                <text x="160" y="109" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">${isPathogen ? 'Opsonizan' : 'Sin daño'}</text>
+                <text x="130" y="142" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">${isPathogen ? 'CD (TLR) → Linfonodo (Linfocitos T)' : 'Salida MA → TMC / Linfáticos'}</text>
+              `}
+            </svg>
+
+            <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+              <ul class="text-sm" style="margin:0;padding-left:18px;">
+                ${bullets.map(b => `<li style="margin-bottom:6px;">${helpers.escHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelectorAll('[data-izone]').forEach(b => b.onclick = () => { st.zone = b.dataset.izone; draw(); });
+      mountEl.querySelectorAll('[data-istim]').forEach(b => b.onclick = () => { st.stimulus = b.dataset.istim; draw(); });
+    }
+
+    draw();
+  };
+})();
+
+  </script>
+  <script src="../core/engine.js"></script>
+</body>
+</html>
