@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 133 — Estructura y función básica del aparato respiratorio | Reválida Kine</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L133",
+  "num": 133,
+  "blockId": "3.1",
+  "title": "Estructura y función básica del aparato respiratorio",
+  "domain": "basico",
+  "duration": "30–45 min",
+  "glossary": {
+    "EM": {
+      "short": "Espacio muerto anatómico (EM)",
+      "term": "Espacio Muerto anatómico (EM)",
+      "simple": "Volumen de las vías aéreas de conducción que no contienen alvéolos (~150 mL en adultos).",
+      "role": "Conduce, filtra, calienta y humidifica el aire inspirado sin participar en el intercambio gaseoso."
+    },
+    "Acino": {
+      "short": "ácino pulmonar",
+      "term": "Ácino pulmonar",
+      "simple": "Unidad estructural formada por todo el territorio alveolar que depende de un bronquiolo terminal.",
+      "role": "Constituye la unidad funcional básica donde ocurre el intercambio de gases con los capilares."
+    },
+    "NI": {
+      "short": "neumocitos tipo I",
+      "term": "Neumocito tipo I (NI)",
+      "simple": "Célula epitelial alveolar muy plana y extensa que cubre 90–95% de la superficie.",
+      "role": "Forma la cara delgada de la membrana alvéolo-capilar permitiendo la difusión rápida de gases."
+    },
+    "NII": {
+      "short": "neumocitos tipo II",
+      "term": "Neumocito tipo II (NII)",
+      "simple": "Célula epitelial alveolar cuboidal con cuerpos lamelares, ubicada en las esquinas alveolares.",
+      "role": "Sintetiza surfactante pulmonar, repara el epitelio dañado y cumple funciones metabólicas locales."
+    },
+    "Surfactante": {
+      "short": "surfactante pulmonar",
+      "term": "Agente tensioactivo pulmonar (Surfactante)",
+      "simple": "Mezcla de fosfolípidos (principalmente dipalmitoilfosfatidilcolina) y proteínas que tapiza el interior alveolar.",
+      "role": "Disminuye la tensión superficial aire-líquido, evitando el colapso alveolar y aumentando la distensibilidad."
+    },
+    "Kohn": {
+      "short": "poros de Köhn",
+      "term": "Poros de Köhn (comunicaciones interalveolares)",
+      "simple": "Pequeños orificios microscópicos situados en los tabiques que separan alvéolos vecinos (~3 µm).",
+      "role": "Permiten ventilación colateral entre alvéolos adyacentes y el tránsito de macrófagos alveolares."
+    },
+    "Lambert": {
+      "short": "canales de Lambert",
+      "term": "Canales de Lambert (conexiones bronquiolo-alveolares)",
+      "simple": "Conductos accesorios cortos (~30 µm) que comunican bronquiolos terminales o respiratorios con alvéolos.",
+      "role": "Suministran aire colateral directo a los alvéolos cuando la vía principal presenta mayor resistencia."
+    },
+    "TMC": {
+      "short": "transporte mucociliar (TMC)",
+      "term": "Transporte Mucociliar (TMC)",
+      "simple": "Cinta móvil formada por dos capas de mucus impulsadas por cilios epiteliales (9+2).",
+      "role": "Barre partículas inhaladas y microorganismos desde las vías aéreas bajas hacia la faringe."
+    },
+    "MAC": {
+      "short": "membrana alvéolo-capilar (MAC)",
+      "term": "Membrana Alvéolo-Capilar (MAC)",
+      "simple": "Barrera tisular ultradelgada (~0,3 µm en su lado fino) entre aire alveolar y sangre.",
+      "role": "Facilita el paso pasivo de oxígeno y dióxido de carbono por gradiente de presión."
+    },
+    "VPH": {
+      "short": "vasoconstricción pulmonar hipóxica (VPH)",
+      "term": "Vasoconstricción Pulmonar Hipóxica (VPH)",
+      "simple": "Contracción local del músculo liso arteriolar pulmonar frente a baja presión alveolar de oxígeno.",
+      "role": "Redirige la sangre venosa desde zonas poco ventiladas hacia alvéolos mejor oxigenados."
+    },
+    "CRF": {
+      "short": "Capacidad Residual Funcional (CRF)",
+      "term": "Capacidad Residual Funcional (CRF)",
+      "simple": "Volumen de aire que permanece en los pulmones al final de una espiración tranquila.",
+      "role": "Mantiene los alvéolos abiertos y amortigua las fluctuaciones gaseosas entre respiraciones."
+    },
+    "Pleura": {
+      "short": "pleura",
+      "term": "Membrana serosa pleural",
+      "simple": "Doble hoja mesotelial (visceral y parietal) separada por un espacio virtual con líquido seroso.",
+      "role": "Acopla el pulmón a la pared torácica por vacío y reduce la fricción respiratoria."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "El mapa mental antes de los tecnicismos",
+      "intro": "Antes de entrar en generaciones de Weibel, histología o zonas de West, construye estas 4 imágenes mentales sobre cómo está armado y cómo opera el aparato respiratorio sano.",
+      "analogies": [
+        {
+          "title": "Un árbol invertido con dos trabajos distintos (conducir vs. intercambiar)",
+          "body": "El árbol aéreo se divide en aproximadamente **23 generaciones**. Las primeras 16 solo llevan, filtran y entibian el aire —conformando el {{EM}}— sin intercambiar gases; recién desde la generación 17 a la 23 aparecen los alvéolos donde el oxígeno pasa a la sangre.",
+          "analogy": "Es como las tuberías y los radiadores de una casa: los tubos gruesos y medianos solo transportan agua caliente desde la caldera sin calentar el cuarto; el intercambio real ocurre únicamente en las puntas microscópicas del final."
+        },
+        {
+          "title": "El fuelle y la bomba de bicicleta",
+          "body": "Los pulmones son esponjas elásticas pasivas sin músculos propios para abrirse. Al contraerse el diafragma y elevarse las costillas, la caja torácica se agranda, acoplada al pulmón mediante la {{Pleura}}; baja la presión interna y el aire entra solo. En reposo, la elasticidad pulmonar lo desinfla hasta la {{CRF}}.",
+          "analogy": "Funciona igual que un fuelle de chimenea: al separar sus tapas se crea vacío y el aire entra por sí solo; al soltarlo, el retorno elástico expulsa el aire sin esfuerzo muscular."
+        },
+        {
+          "title": "Una película húmeda con «jabón» estabilizador",
+          "body": "Cada alvéolo está tapizado internamente por una finísima película líquida cuya tensión superficial tendería a colapsarlo al espirar. Los {{NII}} producen {{Surfactante}} para estabilizar burbujas alveolares de distinto tamaño.",
+          "analogy": "Actúa exactamente igual que el detergente en el agua jabonosa: rompe la atracción entre moléculas de agua para que puedas inflar burbujas pequeñas y grandes sin que colapsen al botar el aire."
+        },
+        {
+          "title": "Una aduana y planta procesadora de sangre",
+          "body": "Respiras unos **10.000 litros de aire diarios** y toda la sangre del ventrículo derecho atraviesa la red capilar pulmonar cada minuto. El {{TMC}} barre partículas hacia la faringe, mientras el endotelio capilar filtra microcoágulos y activa o inactiva mensajeros químicos.",
+          "analogy": "Opera simultáneamente como una cinta transportadora con escobillas para el aire y un filtro bioquímico de paso obligatorio para toda la sangre del organismo."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Por qué entra el aire a los pulmones durante una inspiración tranquila?",
+          "options": [
+            "Porque los alvéolos tienen músculo liso que se contrae y succiona aire.",
+            "Porque la expansión de la caja torácica genera una presión interna menor que la atmosférica.",
+            "Porque los cilios bronquiales empujan el aire hacia los alvéolos."
+          ],
+          "correct": 1,
+          "exp": "Los pulmones carecen de motilidad propia y se llenan pasivamente cuando los músculos ensanchan el tórax y crean un gradiente de presión subatmosférico."
+        },
+        {
+          "q": "¿Qué función cumple el {{Surfactante}} en la analogía de la burbuja de jabón?",
+          "options": [
+            "Aumenta la tensión superficial para vaciar los alvéolos más rápido.",
+            "Disminuye la tensión superficial de la interfase aire-líquido para evitar el colapso alveolar.",
+            "Reemplaza al cartílago en la tráquea para mantenerla rígida."
+          ],
+          "correct": 1,
+          "exp": "Al reducir la tensión superficial en la capa líquida interna, estabiliza los alvéolos de distinto tamaño durante la espiración."
+        },
+        {
+          "q": "¿Dónde ocurre el intercambio gaseoso real entre el aire y la sangre?",
+          "options": [
+            "A lo largo de toda la tráquea y bronquios principales.",
+            "Únicamente en la zona de transición y respiratoria donde existen alvéolos.",
+            "Exclusivamente en la cavidad nasal y faringe gracias a los cornetes."
+          ],
+          "correct": 1,
+          "exp": "Las primeras 16 generaciones carecen de alvéolos y forman el espacio muerto anatómico; el intercambio ocurre solo donde hay alvéolos (generaciones 17 a 23)."
+        }
+      ]
+    },
+    {
+      "id": "sec_via_aerea",
+      "tabLabel": "1. Vía Aérea",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Arquitectura de la Vía Aérea",
+          "title": "División anatómica, generaciones de Weibel y vía proximal",
+          "intro": "El cartílago cricoides separa la vía aérea alta (extratorácica: cavidad nasal, faringe y laringe) de la baja (intratorácica: tráquea, bronquios, bronquiolos y alvéolos). El árbol traqueobronquial se ramifica de forma dicotómica asimétrica en ~23 generaciones.",
+          "metrics": [
+            {
+              "label": "Espacio muerto anatómico",
+              "value": "~150 mL",
+              "note": "Generaciones 0–16 (~2,2 mL/kg; ~30% del volumen corriente adulto)."
+            },
+            {
+              "label": "Área transversal distal",
+              "value": "2,54 → 10⁴ cm²",
+              "note": "Crece desde la tráquea (2,54 cm²) hasta los sacos alveolares (~10.000 cm²)."
+            },
+            {
+              "label": "Bifurcación carinal",
+              "value": "T4–T5",
+              "note": "Bronquio derecho: 20°–30° (más ancho y corto); izquierdo: 45°–55°."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Compartimentos de Weibel",
+              "title": "Conducción (0–16) → Transición (17–19) → Respiratoria (20–23)",
+              "tone": "concept",
+              "bullets": [
+                "**Zona de conducción (gen. 0–16):** Tráquea, bronquios principales, lobares, segmentarios, subsegmentarios, bronquiolos y bronquiolos terminales. Carece de alvéolos y conforma el {{EM}}.",
+                "**Zona de transición (gen. 17–19):** Bronquiolos respiratorios, donde brotan los primeros alvéolos en sus paredes e inicia el {{Acino}}.",
+                "**Zona respiratoria (gen. 20–23):** Conductos y sacos alveolares (~2,5–3 L en reposo). El aumento exponencial del área transversal frena el flujo convectivo y da paso a la **difusión pasiva**."
+              ]
+            },
+            {
+              "tag": "Vía proximal y resistencia",
+              "title": "Nariz, laringe, tráquea y distribución de la resistencia",
+              "tone": "concept",
+              "bullets": [
+                "**Cavidad nasal:** Orientada a 90° respecto a la tráquea; sus cornetes (~160 cm²) calientan el aire a **37 °C**, lo saturan de vapor y filtran partículas. Aporta ~50% de la resistencia total en el adulto sano.",
+                "**Laringe:** Coordina ventilación (apertura), deglución (cierre), fonación (vibración) y tos (cierre/apertura brusca).",
+                "**Tráquea y carina:** 10–15 cm de largo, 17–26 mm de diámetro, 16–20 anillos cartilaginosos en «C» abiertos al músculo traqueal posterior. En la carina (T4–T5, ángulo de Louis) nace un bronquio derecho más corto, ancho y vertical (20°–30°) y uno izquierdo más largo y horizontal (45°–55°).",
+                "**Zona silenciosa (<2 mm):** En el adulto, ~80% de la resistencia intratorácica reside en vías >2 mm (hasta 7.ª–9.ª generación); las vías <2 mm aportan <20% gracias a su enorme área en paralelo."
+              ]
+            },
+            {
+              "tag": "Nota de desarrollo (Jerarquía de fuentes)",
+              "title": "Referencia anatómica comparada del lactante (resumen)",
+              "tone": "metric",
+              "body": "En recién nacidos la respiración es preferentemente nasal (3–5 meses), la laringe es alta (C3–C4) y las vías ≤2 mm aportan hasta 40–50% de la resistencia. **Discrepancia resuelta:** aunque los moldes cadavéricos clásicos situaban el punto más estrecho en el cricoides (laringe cónica), estudios *in vivo* con RM/TC muestran que el menor diámetro transverso es glótico/subglótico; sin embargo, el **anillo cricoideo** sigue siendo funcionalmente crítico por ser el único anillo cartilaginoso completo e inextensible."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "game_a_ruta",
+          "title": "Ruta del aire inspirado (Carina → Membrana Alvéolo-Capilar)",
+          "instruction": "Ordena los 6 segmentos anatómicos desde proximal (1) hasta el sitio de intercambio gaseoso (6).",
+          "steps": [
+            {
+              "label": "Carina y bronquios principales (T4–T5)",
+              "detail": "La tráquea se bifurca a nivel del ángulo de Louis en un bronquio derecho más corto, ancho y vertical (20°–30°) y uno izquierdo más horizontal (45°–55°)."
+            },
+            {
+              "label": "Bronquios lobares, segmentarios y subsegmentarios",
+              "detail": "Se ramifican dicotómicamente conservando placas de cartílago hialino, glándulas submucosas y epitelio pseudoestratificado ciliado."
+            },
+            {
+              "label": "Bronquiolos terminales (generación 16)",
+              "detail": "Pierden el cartílago y las glándulas (<1–2 mm), cierran la zona de conducción (~150 mL de {{EM}}) y dependen de la tracción elástica alveolar."
+            },
+            {
+              "label": "Bronquiolos respiratorios (generaciones 17–19)",
+              "detail": "Constituyen la zona de transición, donde aparecen los primeros alvéolos junto a epitelio cuboidal y células de Clara."
+            },
+            {
+              "label": "Conductos y sacos alveolares (generaciones 20–23)",
+              "detail": "Forman la zona respiratoria (~2,5–3 L), donde el área transversal crece exponencialmente y la difusión reemplaza al flujo convectivo."
+            },
+            {
+              "label": "Membrana alvéolo-capilar (cara delgada)",
+              "detail": "El oxígeno cruza la película de {{Surfactante}}, el {{NI|neumocito tipo I}}, las láminas basales fusionadas (~0,3 µm) y el endotelio capilar hacia el eritrocito (0,75 s de tránsito)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_histologia",
+      "tabLabel": "2. Alvéolo e Histología",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Histología, Unidad Alvéolo-Capilar y Colaterales",
+          "title": "De la pared bronquial al intercambio en 0,3 micras",
+          "intro": "Al avanzar hacia la periferia cambia el epitelio, desaparece el cartílago y emerge una arquitectura microscópica diseñada para maximizar la superficie de intercambio sin colapsar.",
+          "metrics": [
+            {
+              "label": "Alvéolos adultos",
+              "value": "300–480 M",
+              "note": "Diámetro 200–250 µm; superficie útil 70–140 m²; crecimiento continuo hasta ~21 años."
+            },
+            {
+              "label": "Cara delgada MAC",
+              "value": "~0,3 µm",
+              "note": "Rango 0,2–0,5 µm: láminas basales fusionadas (lámina densa) para difusión rápida."
+            },
+            {
+              "label": "Vías colaterales",
+              "value": "3 µm / 30 µm",
+              "note": "{{Kohn}} (~3 µm, interalveolares) y {{Lambert}} (~30 µm, bronquiolo-alveolares)."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Transición histológica",
+              "title": "Capas de la pared, epitelio y sostén sin cartílago",
+              "tone": "concept",
+              "bullets": [
+                "**Capas y epitelio:** Mucosa, submucosa y adventicia. El epitelio pasa de **pseudoestratificado columnar ciliado** (tráquea/bronquios) a **simple columnar/cuboidal** (bronquiolos) y **escamoso plano** (alvéolos).",
+                "**Células especializadas:** Caliciformes (secretan mucina), basales (regeneración), **células de Clara** no ciliadas en bronquiolos (secretan apoproteínas SpA, SpB, SpD, modulan el fluido luminal y regeneran el epitelio) y células neuroendocrinas de Kulchitsky (censan hipoxia y estrés mecánico).",
+                "**Cartílago vs. músculo liso:** Bajo **1–2 mm** (bronquiolos) desaparecen el cartílago y las glándulas submucosas; su luz se mantiene abierta por presión negativa intratorácica y **tracción radial elástica**. El **músculo liso persiste** hasta los bronquiolos terminales e incluso conductos alveolares."
+              ]
+            },
+            {
+              "tag": "Unidad alvéolo-capilar",
+              "title": "Neumocitos I y II, membrana y ventilación colateral",
+              "tone": "concept",
+              "bullets": [
+                "**{{NI|Neumocitos tipo I}}:** Muy planos (0,1–0,5 µm), representan ~8% del total celular pero cubren **90–95% de la superficie** alveolar para la difusión rápida.",
+                "**{{NII|Neumocitos tipo II}}:** Cuboidales, ~el doble de numerosos (~5% de la superficie); sus cuerpos lamelares secretan {{Surfactante}} (dipalmitoilfosfatidilcolina + proteínas A, B, C, D) y proliferan para reparar a los tipo I.",
+                "**{{MAC|Membrana alvéolo-capilar}}:** Su **cara delgada (~0,3 µm)** fusiona láminas basales epitelial y endotelial (lámina densa) para máxima difusión; su **cara gruesa** contiene matriz intersticial, colágeno, elastina y linfáticos.",
+                "**Ventilación colateral:** {{Kohn}} (interalveolares ~3 µm, permiten paso de aire y macrófagos), {{Lambert}} (bronquiolo-alveolares ~30 µm) y **canales de Martin** (interbronquiolares). Maduran progresivamente entre los 3 y 8 años."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "game_b_match",
+          "title": "Estructura ↔ Función clave",
+          "pairs": [
+            {
+              "left": "Neumocito tipo I",
+              "right": "Célula escamosa plana que cubre 90–95% de la superficie alveolar permitiendo la difusión rápida de gases."
+            },
+            {
+              "left": "Neumocito tipo II",
+              "right": "Célula cuboidal con cuerpos lamelares que sintetiza surfactante, repara el epitelio y cumple rol metabólico."
+            },
+            {
+              "left": "Célula de Clara (no ciliada)",
+              "right": "Célula secretora bronquiolar progenitora que produce apoproteínas del surfactante (SpA, SpB, SpD) y modula fluidos."
+            },
+            {
+              "left": "Poros de Köhn",
+              "right": "Orificios interalveolares de ~3 µm en los septos que permiten ventilación colateral y paso de macrófagos."
+            },
+            {
+              "left": "Canales de Lambert",
+              "right": "Conductos accesorios de ~30 µm que comunican directamente bronquiolos terminales o respiratorios con alvéolos."
+            },
+            {
+              "left": "Arterias bronquiales",
+              "right": "Vasos sistémicos (1–2% del gasto cardíaco) que nutren la vía aérea hasta los bronquiolos terminales y la pleura visceral."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_macro_circ",
+      "tabLabel": "3. Macroscopía y Circulación",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtemas 3 y 4 • Pulmones, Pleura, Lobulillo y Doble Circulación",
+          "title": "Arquitectura macroscópica, irrigación y funciones metabólicas",
+          "intro": "Cada pulmón se organiza en lóbulos, segmentos independientes y lobulillos secundarios acoplados al tórax mediante la pleura, irrigados por un sistema vascular doble de alta precisión.",
+          "metrics": [
+            {
+              "label": "Capacidad derecha / izq.",
+              "value": "60% / 40%",
+              "note": "Derecho: 3 lóbulos, 2 cisuras, 10 segmentos. Izquierdo: 2 lóbulos + língula, 1 cisura."
+            },
+            {
+              "label": "Tránsito capilar",
+              "value": "0,75 s",
+              "note": "Presión media arterial pulmonar ~15 mmHg (capilar 5–12 mmHg)."
+            },
+            {
+              "label": "Líquido pleural",
+              "value": "<15 mL",
+              "note": "Espesor 7–20 µm; drenado por estomas linfáticos de la pleura parietal."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Macroscopía y pleura",
+              "title": "Lóbulos, cisuras, pleuras y acoplamiento torácico",
+              "tone": "concept",
+              "bullets": [
+                "**Pulmones y segmentos:** Forma cónica (caras costal, diafragmática y mediastínica). El pulmón derecho (~60%) tiene cisuras oblicua y horizontal (3 lóbulos, 10 segmentos); el izquierdo (~40%) tiene cisura oblicua (2 lóbulos con língula, 8–10 segmentos).",
+                "**{{Pleura|Hojas pleurales}}:** La **pleura visceral** reviste el parénquima e ingresa hasta el fondo de las cisuras (irrigada por arterias bronquiales); la **pleura parietal** tapiza pared torácica, mediastino y diafragma, y contiene los **estomas linfáticos** que drenan el líquido seroso (0,1–0,2 mL/kg/día).",
+                "**Caja torácica (visión base):** 12 pares de costillas (1–7 verdaderas, 8–10 falsas, 11–12 flotantes) que amplían el tórax en «asa de bomba» (anteroposterior), «asa de balde» (transversal) y «caliper» inferior, impulsadas en inspiración por el diafragma (nervio frénico C3–C5), siendo la espiración en reposo pasiva por retracción elástica."
+              ]
+            },
+            {
+              "tag": "Doble circulación y lobulillo",
+              "title": "Lobulillo pulmonar secundario, Zonas de West y endotelio",
+              "tone": "concept",
+              "bullets": [
+                "**Lobulillo secundario (1–2,5 cm):** La **arteria pulmonar** y el **bronquiolo** discurren por el **centro**; las **venas pulmonares** y los **linfáticos** viajan por los **tabiques fibrosos periféricos**.",
+                "**Circulación funcional vs. nutricia:** La arteria pulmonar recibe el 100% del gasto cardíaco derecho (baja presión) y regresa por 4 venas pulmonares. Las **arterias bronquiales** (1–2% del gasto cardíaco, desde aorta/intercostales) nutren las vías hasta bronquiolos terminales y pleura visceral; parte drena a venas pulmonares creando el **cortocircuito anatómico normal**.",
+                "**Zonas gravitacionales de West (bipedestación):** **Zona 1** (PA > Pa > Pv, ausente en reposo sano), **Zona 2** (Pa > PA > Pv, flujo dependiente de Pa − PA) y **Zona 3** (Pa > Pv > PA, flujo dependiente del gradiente arteriovenoso con distensión y reclutamiento capilar). Además, la {{VPH}} redirige flujo desde zonas hipóxicas.",
+                "**Funciones no respiratorias del endotelio:** Filtra microtrombos, **activa angiotensina I en angiotensina II** e **inactiva** serotonina, bradicinina, acetilcolina, norepinefrina y prostaglandinas (E1, E2, F2α), dejando intactas a adrenalina, angiotensina II y vasopresina."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "game_vf",
+          "id": "game_c_vf",
+          "title": "Juzga estas 5 afirmaciones de ciencia básica",
+          "items": [
+            {
+              "statement": "En el árbol bronquial normal, el cartílago desaparece en vías menores de 1–2 mm de diámetro, mientras el músculo liso continúa hasta los bronquiolos terminales.",
+              "isTrue": true,
+              "exp": "Al descender bajo 1–2 mm desaparecen cartílago y glándulas submucosas, pero las fibras de músculo liso persisten hasta los bronquiolos terminales e incluso paredes de conductos alveolares."
+            },
+            {
+              "statement": "Las venas pulmonares discurren junto a las arterias pulmonares y los bronquiolos por el centro del lobulillo pulmonar secundario.",
+              "isTrue": false,
+              "exp": "Las arterias pulmonares y los bronquiolos viajan por el centro del lobulillo secundario, mientras las venas pulmonares y los linfáticos discurren por la periferia en los tabiques fibrosos interlobulillares."
+            },
+            {
+              "statement": "En el adulto sano, la mayor proporción de la resistencia de la vía aérea intratorácica reside en los bronquiolos terminales por su radio diminuto.",
+              "isTrue": false,
+              "exp": "Debido a la enorme suma de su área transversal en paralelo (~10.000 cm²), las vías <2 mm («zona silenciosa») aportan <20% de la resistencia total, concentrándose ~80% en vías mayores hasta la 7.ª–9.ª generación."
+            },
+            {
+              "statement": "La {{Pleura|pleura visceral}} recubre las cisuras interlobares y el drenaje linfático del líquido del espacio pleural ocurre a través de estomas en la pleura parietal.",
+              "isTrue": true,
+              "exp": "La pleura visceral ingresa al fondo de las cisuras, mientras los estomas de la pleura parietal comunican con lagunas linfáticas que drenan la cavidad pleural."
+            },
+            {
+              "statement": "En bipedestación, los alvéolos del vértice pulmonar tienen una presión intrapleural más negativa y un mayor volumen en reposo que los basales.",
+              "isTrue": true,
+              "exp": "Por el peso pulmonar, el gradiente gravitacional hace la presión intrapleural más negativa en el vértice, manteniendo más distendidos los alvéolos apicales en reposo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_atlas_trampas",
+      "tabLabel": "4. Atlas y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "custom_widget",
+          "kicker": "Recurso Interactivo Propio de L133",
+          "title": "Atlas Anatómico-Histológico Multicapa del Aparato Respiratorio",
+          "intro": "Explora las 3 vistas interactivas: (1) deslizador de generaciones de Weibel con corte de pared en vivo, (2) macroscopía pulmonar, pleura y lobulillo secundario clicables, y (3) membrana alvéolo-capilar, rutas colaterales y Zonas de West.",
+          "widgetId": "atlas_respiratorio"
+        },
+        {
+          "type": "traps",
+          "title": "5 Trampas clásicas de examen en estructura y función básica",
+          "items": [
+            {
+              "myth": "El espacio muerto anatómico incluye a los bronquiolos respiratorios.",
+              "reality": "Termina en los bronquiolos terminales (generación 16), porque desde la generación 17 brotan alvéolos capaces de realizar intercambio gaseoso."
+            },
+            {
+              "myth": "La desaparición del cartílago en los bronquiolos implica ausencia simultánea de músculo liso.",
+              "reality": "El cartílago desaparece bajo 1–2 mm de diámetro, pero la capa helicoidal de músculo liso persiste hasta los bronquiolos terminales e incluso conductos alveolares."
+            },
+            {
+              "myth": "Los neumocitos tipo I son el tipo celular más abundante en número dentro del alvéolo.",
+              "reality": "Los {{NII}} son aproximadamente el doble de numerosos que los tipo I, aunque los {{NI}} cubren 90–95% de la superficie por su extensa morfología plana."
+            },
+            {
+              "myth": "Las arterias bronquiales nutren los alvéolos y retornan toda su sangre exclusivamente al corazón derecho.",
+              "reality": "Nutren las vías aéreas solo hasta los bronquiolos terminales y pleura visceral; parte de su drenaje venoso desemboca en las venas pulmonares constituyendo un cortocircuito anatómico normal."
+            },
+            {
+              "myth": "Los alvéolos apicales ventilan más en bipedestación porque tienen mayor volumen basal en reposo.",
+              "reality": "Precisamente por estar más distendidos en reposo debido a una presión intrapleural más negativa, poseen menor reserva inspiratoria; las bases parten con menor volumen y en una zona más empinada de la curva presión-volumen, ventilando más."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Según el modelo morfométrico de Weibel, ¿en qué nivel del árbol respiratorio finaliza la zona de conducción y por qué cambia el mecanismo principal de transporte gaseoso hacia distal?",
+      "hint": "Ubica la generación exacta donde aún no existen alvéolos y relaciona el cambio de área transversal total con la velocidad del aire.",
+      "options": [
+        "En la generación 19, donde el calibre bronquiolar supera al traqueal y acelera la convección.",
+        "En la generación 16, donde el área transversal crece exponencialmente y predomina la difusión pasiva.",
+        "En la generación 11, donde desaparecen las glándulas submucosas y aumenta la velocidad del flujo.",
+        "En la generación 23, donde el espacio muerto anatómico alcanza su mayor volumen de reposo."
+      ],
+      "correct": 1,
+      "exp": "Las primeras 16 generaciones (hasta los bronquiolos terminales) carecen de alvéolos y forman la zona de conducción; desde la generación 17 aumenta exponencialmente el área transversal total, frenando el flujo convectivo para que domine la difusión."
+    },
+    {
+      "q": "¿Cuál es la ubicación anatómica habitual de la carina traqueal y la disposición comparativa de los bronquios principales en el adulto?",
+      "hint": "Relaciona el espolón de bifurcación con el hito vertebral torácico y compara longitud, diámetro y ángulo respecto a la línea media.",
+      "options": [
+        "Se ubica frente a T7 y posee un bronquio izquierdo más corto y vertical.",
+        "Se localiza en T2 con ambos bronquios principales simétricos en diámetro y trayecto.",
+        "Se sitúa frente al xifoides con un bronquio derecho más estrecho y casi horizontal.",
+        "Se proyecta en T4 con un bronquio derecho más ancho, corto y vertical."
+      ],
+      "correct": 3,
+      "exp": "La tráquea se bifurca en la carina a la altura del ángulo de Louis y T4; el bronquio principal derecho es más grueso, corto y vertical (20°–30°) que el izquierdo (45°–55°)."
+    },
+    {
+      "q": "Al descender desde los bronquios hacia los bronquiolos menores de 1–2 mm de diámetro, ¿qué cambio estructural ocurre en la pared que condiciona su permeabilidad?",
+      "hint": "Evalúa qué componente de sostén desaparece en la transición hacia bronquiolos y qué fuerzas externas mantienen abierta su luz.",
+      "options": [
+        "Desaparece el cartílago y la permeabilidad depende de la tracción elástica radial alveolar.",
+        "Aumentan los anillos cartilaginosos completos y desaparecen por completo las fibras de músculo liso.",
+        "Se engrosa la capa submucosa glandular y desaparece el tejido conectivo elástico circundante.",
+        "El epitelio escamoso reemplaza al cuboidal y los vasos linfáticos sostienen la pared bronquiolar."
+      ],
+      "correct": 0,
+      "exp": "Bajo 1–2 mm desaparecen las placas de cartílago y las glándulas submucosas; la permeabilidad bronquiolar pasa a depender de la presión negativa intratorácica y de la tracción radial de las fibras elásticas de los septos alveolares."
+    },
+    {
+      "q": "¿Qué tipo celular predomina funcionalmente en el epitelio de los bronquiolos como célula secretora no ciliada y progenitora local?",
+      "hint": "Recuerda la célula cuboidal con gránulos apicales que reemplaza progresivamente a las células caliciformes en la vía aérea distal.",
+      "options": [
+        "Los neumocitos tipo I, encargados de recubrir los bronquiolos y transportar oxígeno por difusión.",
+        "Las células caliciformes, responsables exclusivas de sintetizar fosfolípidos tensioactivos en los conductos alveolares.",
+        "Las células de Clara, que secretan apoproteínas del surfactante y regeneran el epitelio bronquiolar.",
+        "Los mastocitos mucosos, encargados de impulsar la capa gel del mucus hacia la faringe."
+      ],
+      "correct": 2,
+      "exp": "En los bronquiolos disminuyen las células caliciformes y abundan las células no ciliadas de Clara, que secretan apoproteínas del surfactante (SpA, SpB, SpD), lípidos y moduladores, además de actuar como progenitoras epiteliales."
+    },
+    {
+      "q": "En relación con las características morfológicas y funcionales de los neumocitos tipo I y tipo II en el alvéolo normal, señale la afirmación correcta:",
+      "hint": "Distingue entre proporción numérica de células y porcentaje de superficie alveolar recubierta.",
+      "options": [
+        "Los neumocitos tipo I superan en número a los tipo II y almacenan cuerpos lamelares.",
+        "Los neumocitos tipo I cubren casi toda la superficie pese a ser menos numerosos.",
+        "Los neumocitos tipo II recubren el noventa por ciento de la membrana alvéolo-capilar fina.",
+        "Los neumocitos tipo II carecen de capacidad proliferativa para regenerar el epitelio alveolar dañado."
+      ],
+      "correct": 1,
+      "exp": "Aunque los neumocitos tipo II son aproximadamente el doble de numerosos que los tipo I, estos últimos son muy planos y extensos, cubriendo 90–95% de la superficie alveolar (~93% según Egan's)."
+    },
+    {
+      "q": "¿Qué elementos componen exactamente el lado delgado (~0,3 µm) de la membrana alvéolo-capilar donde ocurre con mayor eficiencia la difusión gaseosa?",
+      "hint": "Identifica qué ocurre con las membranas basales epitelial y endotelial en la cara de intercambio rápido frente a la cara gruesa de sostén.",
+      "options": [
+        "Epitelio tipo I, láminas basales fusionadas en lámina densa y endotelio capilar.",
+        "Epitelio tipo II, intersticio laxo con vasos linfáticos y membrana basal capilar separada.",
+        "Capa de músculo liso alveolar, fibras colágenas gruesas y endotelio arteriolar bronquial.",
+        "Epitelio cuboidal ciliado, glándula submucosa bronquial y membrana basal del eritrocito."
+      ],
+      "correct": 0,
+      "exp": "En el lado delgado (~0,2–0,5 µm, promedio 0,3 µm), el citoplasma del neumocito tipo I y del endotelio capilar se unen mediante sus láminas basales fusionadas en la lámina densa, sin interposición de intersticio grueso."
+    },
+    {
+      "q": "Respecto a las vías anatómicas de ventilación colateral en el parénquima pulmonar adulto, ¿cuál asociación estructura-comunicación es correcta?",
+      "hint": "Diferencia entre conexiones interalveolares, bronquiolo-alveolares e interbronquiolares según su diámetro y localización.",
+      "options": [
+        "Los canales de Martin conectan directamente un alvéolo periférico con la pleura visceral adyacente.",
+        "Los poros de Köhn comunican bronquiolos terminales con sacos alveolares mediante conductos de treinta micras.",
+        "Los canales de Lambert atraviesan los tabiques interalveolares conectando dos alvéolos vecinos entre sí.",
+        "Los poros de Köhn comunican alvéolos adyacentes y permiten el tránsito de macrófagos alveolares."
+      ],
+      "correct": 3,
+      "exp": "Los poros de Köhn (~3 µm) son discontinuidades en los septos interalveolares que conectan alvéolos vecinos y permiten el paso de macrófagos; los canales de Lambert (~30 µm) unen bronquiolos con alvéolos y los de Martin unen bronquiolos entre sí."
+    },
+    {
+      "q": "Sobre la anatomía macroscópica pulmonar y la organización funcional de las hojas pleurales en condiciones normales, es correcto afirmar que:",
+      "hint": "Recuerda la relación de la pleura visceral con las cisuras interlobares y el sitio anatómico encargado del drenaje linfático de la cavidad pleural.",
+      "options": [
+        "La pleura visceral cubre solo la cara costal sin ingresar entre los lóbulos.",
+        "El drenaje del líquido pleural ocurre principalmente por estomas ubicados en la pleura visceral.",
+        "La pleura visceral penetra las cisuras y los estomas parietales drenan el líquido pleural.",
+        "Ambas cavidades pleurales se comunican libremente entre sí por delante del pericardio fibroso."
+      ],
+      "correct": 2,
+      "exp": "La pleura visceral reviste el pulmón e ingresa hasta el fondo de las cisuras (horizontal y oblicua derecha; oblicua izquierda), mientras los estomas de la pleura parietal reabsorben el líquido pleural hacia lagunas linfáticas."
+    },
+    {
+      "q": "En la organización vascular del lobulillo pulmonar secundario y la doble circulación del pulmón, ¿qué afirmación es correcta?",
+      "hint": "Contrasta el trayecto centro-lobulillar frente al septal periférico de los vasos pulmonares y el alcance de la circulación bronquial.",
+      "options": [
+        "Las arterias pulmonares acompañan a los bronquiolos y las venas discurren por tabiques periféricos.",
+        "Las venas pulmonares viajan junto a los bronquios por el centro del lobulillo secundario.",
+        "Las arterias bronquiales nacen de la arteria pulmonar para irrigar todos los sacos alveolares.",
+        "El retorno venoso bronquial desemboca totalmente en las venas ácigos sin mezclarse con sangre arterializada."
+      ],
+      "correct": 0,
+      "exp": "En el lobulillo pulmonar secundario, la arteria pulmonar y el bronquiolo discurren por el centro mientras venas y linfáticos se ubican en los tabiques fibrosos periféricos; además, parte de las venas bronquiales drenan en las venas pulmonares."
+    },
+    {
+      "q": "En el modelo gravitacional de las zonas de West en bipedestación y las funciones metabólicas del endotelio capilar pulmonar, señale la opción correcta:",
+      "hint": "Analiza la relación entre presión arterial (Pa), alveolar (PA) y venosa (Pv) en la Zona 3, junto con el metabolismo endotelial de sustancias vasoactivas.",
+      "options": [
+        "En la zona 1 fisiológica existe el mayor flujo sanguíneo por colapso venoso basal.",
+        "El endotelio capilar pulmonar inactiva la angiotensina II y activa la bradicinina circulante.",
+        "En la zona 2 el flujo depende exclusivamente de la diferencia entre presión venosa y alveolar.",
+        "En la zona 3 el flujo depende del gradiente arteriovenoso y distiende los capilares."
+      ],
+      "correct": 3,
+      "exp": "En la Zona 3 (Pa > Pv > PA), el flujo sanguíneo está determinado por la diferencia arteriovenosa y aumenta hacia la base por distensión y reclutamiento capilar; además, el endotelio activa angiotensina I en II e inactiva bradicinina y serotonina."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué generaciones de Weibel forman la zona de conducción y cuál es su volumen en adultos?",
+      "back": "Generaciones 0 a 16 desde tráquea hasta bronquiolos terminales formando el espacio muerto anatómico de unos 150 mL sin alvéolos"
+    },
+    {
+      "front": "¿Qué estructuras conforman la zona de transición y la zona respiratoria según Weibel?",
+      "back": "Generaciones 17 a 19 bronquiolos respiratorios de transición y generaciones 20 a 23 conductos y sacos alveolares donde domina la difusión"
+    },
+    {
+      "front": "¿Dónde se proyecta la carina traqueal y en qué se diferencia el bronquio principal derecho del izquierdo?",
+      "back": "Se proyecta en T4 a nivel del ángulo de Louis y el bronquio derecho es más ancho, corto y vertical con angulación de 20 a 30 grados"
+    },
+    {
+      "front": "¿Qué ocurre con el cartílago y el músculo liso al avanzar hacia los bronquiolos menores de 1 a 2 mm?",
+      "back": "El cartílago desaparece y dependen de tracción elástica radial mientras el músculo liso continúa hasta bronquiolos terminales y conductos alveolares"
+    },
+    {
+      "front": "¿Qué función cumplen las células de Clara en el epitelio bronquiolar?",
+      "back": "Son células cuboidales no ciliadas progenitoras que secretan apoproteínas del surfactante SpA, SpB y SpD y participan en el balance de fluidos"
+    },
+    {
+      "front": "¿En qué se diferencian cuantitativa y funcionalmente los neumocitos tipo I y tipo II?",
+      "back": "Los tipo I son planos y cubren 90 a 95 por ciento de la superficie para difusión y los tipo II son el doble en número, producen surfactante DPPC y reparan el epitelio"
+    },
+    {
+      "front": "¿Qué capas forman la cara delgada de la membrana alvéolo-capilar y cuánto mide?",
+      "back": "Mide alrededor de 0,3 micras y une epitelio tipo I, láminas basales fusionadas en lámina densa y endotelio capilar"
+    },
+    {
+      "front": "¿Cuál es la diferencia anatómica entre poros de Köhn, canales de Lambert y canales de Martin?",
+      "back": "Los poros de Köhn de 3 micras unen alvéolos vecinos, los canales de Lambert de 30 micras unen bronquiolos con alvéolos y los de Martin unen bronquiolos entre sí"
+    },
+    {
+      "front": "¿Cómo se distribuyen arterias, bronquiolos, venas y linfáticos dentro del lobulillo pulmonar secundario?",
+      "back": "La arteria pulmonar y el bronquiolo discurren por el centro mientras las venas pulmonares y los linfáticos van por los tabiques periféricos"
+    },
+    {
+      "front": "¿Cómo se diferencian la pleura visceral y parietal en cisuras y drenaje del espacio pleural?",
+      "back": "La pleura visceral ingresa en las cisuras e irriga desde arterias bronquiales y los estomas de la pleura parietal drenan el líquido pleural a lagunas linfáticas"
+    },
+    {
+      "front": "¿Qué volumen y rol fisiológico tiene la circulación bronquial y cómo genera cortocircuito anatómico normal?",
+      "back": "Recibe 1 a 2 por ciento del gasto cardíaco desde aorta e intercostales hasta bronquiolos terminales y parte drena a venas pulmonares aportando al shunt fisiológico normal"
+    },
+    {
+      "front": "¿Qué presiones definen las Zonas 1, 2 y 3 de West en bipedestación?",
+      "back": "Zona 1 alveolar mayor que arterial y venosa, Zona 2 arterial mayor que alveolar y venosa, y Zona 3 arterial mayor que venosa y alveolar"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script>
+
+(function() {
+  window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+  // Datos morfométricos de referencia de Weibel (generaciones 0 a 23)
+  function getWeibelProfile(gen) {
+    if (gen === 0) {
+      return {
+        name: 'Tráquea',
+        zone: 'Zona de conducción (EM)',
+        zoneTone: 'pill-concept',
+        area: '2,54 cm²',
+        diam: '17–26 mm',
+        resistance: 'Alta (parte del ~80% intratorácico >2 mm)',
+        flow: 'Convectivo (turbulento/transicional)',
+        epithelium: 'Pseudoestratificado columnar ciliado + abundantes caliciformes',
+        cartilage: '16–20 anillos hialinos en «C» abiertos al músculo traqueal posterior',
+        muscle: 'Músculo traqueal posterior',
+        glands: 'Glándulas submucosas abundantes',
+        alveoli: 'Sin alvéolos (0% intercambio)',
+        svgCartilage: 'c-ring',
+        svgMuscle: 'posterior',
+        svgAlveoli: false,
+        svgEpiColor: '#1D4ED8',
+        svgLumenR: 48
+      };
+    } else if (gen <= 4) {
+      return {
+        name: gen === 1 ? 'Bronquios principales' : gen === 2 ? 'Bronquios lobares' : 'Bronquios segmentarios',
+        zone: 'Zona de conducción (EM)',
+        zoneTone: 'pill-concept',
+        area: gen === 1 ? '2,3 cm²' : gen === 2 ? '2,1 cm²' : '3,5–6 cm²',
+        diam: gen === 1 ? '12 mm' : '5–8 mm',
+        resistance: 'Alta (concentra la mayor resistencia intratorácica)',
+        flow: 'Convectivo (transicional)',
+        epithelium: 'Pseudoestratificado columnar ciliado + células caliciformes y basales',
+        cartilage: 'Placas irregulares de cartílago hialino rodeando la luz',
+        muscle: 'Capa helicoidal continua de músculo liso',
+        glands: 'Glándulas submucosas presentes',
+        alveoli: 'Sin alvéolos (0% intercambio)',
+        svgCartilage: 'plates',
+        svgMuscle: 'ring',
+        svgAlveoli: false,
+        svgEpiColor: '#1D4ED8',
+        svgLumenR: 42
+      };
+    } else if (gen <= 11) {
+      return {
+        name: 'Bronquios subsegmentarios y pequeños',
+        zone: 'Zona de conducción (EM)',
+        zoneTone: 'pill-concept',
+        area: gen <= 7 ? '10–30 cm²' : '40–90 cm²',
+        diam: gen <= 7 ? '2–4 mm' : '1,1–2 mm',
+        resistance: gen <= 9 ? 'Alta a moderada (fin del ~80% de resistencia)' : 'Baja (inicio de la «zona silenciosa»)',
+        flow: 'Convectivo laminar',
+        epithelium: 'Columnar ciliado (disminuyen progresivamente las caliciformes)',
+        cartilage: 'Placas cartilaginosas cada vez más escasas (desaparecen bajo 1–2 mm)',
+        muscle: 'Músculo liso prominente en relación al calibre',
+        glands: 'Escasas (desaparecen junto al cartílago)',
+        alveoli: 'Sin alvéolos (0% intercambio)',
+        svgCartilage: gen <= 9 ? 'sparse-plates' : 'none',
+        svgMuscle: 'ring-thick',
+        svgAlveoli: false,
+        svgEpiColor: '#2563EB',
+        svgLumenR: 36
+      };
+    } else if (gen <= 16) {
+      return {
+        name: gen === 16 ? 'Bronquiolo terminal (fin zona conducción)' : 'Bronquiolos membranosos',
+        zone: 'Zona de conducción (EM ~150 mL)',
+        zoneTone: 'pill-concept',
+        area: gen === 16 ? '~180 cm²' : '100–160 cm²',
+        diam: '~0,5–1 mm (<1–2 mm)',
+        resistance: 'Muy baja (<20% del total en paralelo; «zona silenciosa»)',
+        flow: 'Convectivo muy lento',
+        epithelium: 'Simple cuboidal con células de Clara no ciliadas (secretan SpA, SpB, SpD)',
+        cartilage: 'AUSENTE — Permeabilidad por presión negativa y tracción radial elástica',
+        muscle: 'Músculo liso PRESENTE (capa helicoidal continua)',
+        glands: 'AUSENTES',
+        alveoli: 'Sin alvéolos aún (cierra el espacio muerto anatómico en gen. 16)',
+        svgCartilage: 'none',
+        svgMuscle: 'ring-thick',
+        svgAlveoli: false,
+        svgEpiColor: '#6D28D9',
+        svgLumenR: 32
+      };
+    } else if (gen <= 19) {
+      return {
+        name: 'Bronquiolos respiratorios',
+        zone: 'Zona de transición (inicio del ácino)',
+        zoneTone: 'pill-metric',
+        area: '300–1.000 cm²',
+        diam: '~0,4–0,5 mm',
+        resistance: 'Despreciable (área en paralelo masiva)',
+        flow: 'Transición: convección frenada → difusión pasiva',
+        epithelium: 'Cuboidal con células de Clara interrumpido por primeros alvéolos',
+        cartilage: 'AUSENTE (sostén por tracción elástica del parénquima)',
+        muscle: 'Fibras de músculo liso aún presentes entre brotes alveolares',
+        glands: 'AUSENTES',
+        alveoli: 'Primeros alvéolos en sus paredes (inicia intercambio gaseoso)',
+        svgCartilage: 'none',
+        svgMuscle: 'ring-thin',
+        svgAlveoli: 'partial',
+        svgEpiColor: '#B45309',
+        svgLumenR: 30
+      };
+    } else {
+      return {
+        name: gen <= 22 ? 'Conductos alveolares' : 'Sacos alveolares (gen. 23)',
+        zone: 'Zona respiratoria (~2,5–3 L)',
+        zoneTone: 'pill-intuition',
+        area: gen === 23 ? '~10.000 cm² (10⁴ cm²)' : '2.000–8.000 cm²',
+        diam: 'Alvéolos 200–250 µm',
+        resistance: 'Mínima (flujo convectivo prácticamente nulo)',
+        flow: 'Difusión gaseosa pasiva pura',
+        epithelium: 'Escamoso plano: Neumocitos tipo I (90–95% sup.) y tipo II (surfactante DPPC)',
+        cartilage: 'AUSENTE (interdependencia alveolar + elastina y colágeno)',
+        muscle: gen <= 22 ? 'Fibras finas en anillos de entrada alveolar' : 'Sin músculo liso en la pared alveolar',
+        glands: 'AUSENTES',
+        alveoli: 'Intercambio gaseoso pleno (cara delgada MAC ~0,3 µm)',
+        svgCartilage: 'none',
+        svgMuscle: gen <= 22 ? 'ring-faint' : 'none',
+        svgAlveoli: 'full',
+        svgEpiColor: '#047857',
+        svgLumenR: 28
+      };
+    }
+  }
+
+  function renderAirwaySVG(p) {
+    const cx = 110, cy = 110;
+    let cartilageEl = '';
+    if (p.svgCartilage === 'c-ring') {
+      cartilageEl = `<path d="M 52 145 A 68 68 0 1 1 168 145" fill="none" stroke="#1E3A8A" stroke-width="11" stroke-linecap="round" />
+        <line x1="60" y1="152" x2="160" y2="152" stroke="#BE123C" stroke-width="8" stroke-linecap="round" />`;
+    } else if (p.svgCartilage === 'plates') {
+      cartilageEl = `
+        <path d="M 55 72 A 64 64 0 0 1 115 46" fill="none" stroke="#1E3A8A" stroke-width="9" stroke-linecap="round" />
+        <path d="M 142 56 A 64 64 0 0 1 172 115" fill="none" stroke="#1E3A8A" stroke-width="9" stroke-linecap="round" />
+        <path d="M 155 152 A 64 64 0 0 1 85 170" fill="none" stroke="#1E3A8A" stroke-width="9" stroke-linecap="round" />
+        <path d="M 56 142 A 64 64 0 0 1 48 95" fill="none" stroke="#1E3A8A" stroke-width="9" stroke-linecap="round" />`;
+    } else if (p.svgCartilage === 'sparse-plates') {
+      cartilageEl = `
+        <path d="M 75 56 A 58 58 0 0 1 125 53" fill="none" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round" />
+        <path d="M 152 144 A 58 58 0 0 1 110 168" fill="none" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round" />`;
+    }
+
+    let muscleEl = '';
+    if (p.svgMuscle === 'ring' || p.svgMuscle === 'ring-thick') {
+      muscleEl = `<circle cx="${cx}" cy="${cy}" r="${p.svgLumenR + 13}" fill="none" stroke="#BE123C" stroke-width="${p.svgMuscle === 'ring-thick' ? 7 : 5}" stroke-dasharray="10 4" />`;
+    } else if (p.svgMuscle === 'ring-thin') {
+      muscleEl = `<circle cx="${cx}" cy="${cy}" r="${p.svgLumenR + 10}" fill="none" stroke="#BE123C" stroke-width="4" stroke-dasharray="6 8" />`;
+    } else if (p.svgMuscle === 'ring-faint') {
+      muscleEl = `<circle cx="${cx}" cy="${cy}" r="${p.svgLumenR + 8}" fill="none" stroke="#BE123C" stroke-width="2.5" stroke-dasharray="3 10" />`;
+    }
+
+    let tractionEl = '';
+    if (p.svgCartilage === 'none' && !p.svgAlveoli) {
+      // Tracción radial elástica alveolar
+      const rays = [0, 45, 90, 135, 180, 225, 270, 315];
+      tractionEl = rays.map(deg => {
+        const rad = deg * Math.PI / 180;
+        const x1 = cx + Math.cos(rad) * (p.svgLumenR + 19);
+        const y1 = cy + Math.sin(rad) * (p.svgLumenR + 19);
+        const x2 = cx + Math.cos(rad) * 92;
+        const y2 = cy + Math.sin(rad) * 92;
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#047857" stroke-width="2" stroke-dasharray="4 3" />`;
+      }).join('');
+    }
+
+    let alveoliEl = '';
+    if (p.svgAlveoli === 'partial') {
+      alveoliEl = `
+        <circle cx="155" cy="82" r="20" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+        <circle cx="64" cy="138" r="20" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+        <text x="155" y="86" text-anchor="middle" font-size="9" font-weight="700" fill="#064E3B">Alvéolo</text>
+        <text x="64" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#064E3B">Alvéolo</text>
+      `;
+    } else if (p.svgAlveoli === 'full') {
+      const pts = [[110, 46], [164, 78], [164, 142], [110, 174], [56, 142], [56, 78]];
+      alveoliEl = pts.map(([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="24" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />`
+      ).join('') + `<circle cx="${cx}" cy="${cy}" r="34" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" stroke-dasharray="3 3" />`;
+    }
+
+    return `
+      <svg viewBox="0 0 220 220" width="100%" style="max-width:230px;display:block;margin:0 auto;background:#FAF8F5;border-radius:16px;border:1.5px solid #E5DFD3;" role="img" aria-label="Corte transversal de la pared aérea">
+        ${tractionEl}
+        ${cartilageEl}
+        ${muscleEl}
+        ${alveoliEl}
+        ${p.svgAlveoli !== 'full' ? `<circle cx="${cx}" cy="${cy}" r="${p.svgLumenR}" fill="#FFFFFF" stroke="${p.svgEpiColor}" stroke-width="5" />` : ''}
+        <text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="11" font-weight="800" fill="#1E242B">${p.svgAlveoli === 'full' ? 'Saco' : 'Luz'}</text>
+        <text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="10" font-weight="700" fill="#5A6472">${p.diam}</text>
+      </svg>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:8px;font-size:11px;font-weight:700;">
+        <span><span class="dot" style="background:#1E3A8A;"></span> Cartílago</span>
+        <span><span class="dot" style="background:#BE123C;"></span> Músculo liso</span>
+        <span><span class="dot" style="background:#047857;"></span> Tracción / Alvéolos</span>
+      </div>
+    `;
+  }
+
+  window.RK_WIDGETS.atlas_respiratorio = function(mountEl, lesson, helpers) {
+    const state = {
+      mode: 'weibel',   // 'weibel' | 'macro' | 'mac_west'
+      gen: 0,
+      macroSub: 'lungs', // 'lungs' | 'lobule'
+      macroSel: 'carina',
+      lobuleSel: 'center',
+      macSide: 'thin',   // 'thin' | 'thick'
+      collateral: 'kohn',// 'kohn' | 'lambert' | 'martin'
+      westZone: 3        // 1 | 2 | 3
+    };
+
+    const MACRO_INFO = {
+      carina: {
+        title: 'Tráquea y Carina (T4–T5)',
+        tone: 'box-concept',
+        body: 'La tráquea (10–15 cm; 16–20 anillos en «C») se bifurca frente a T4–T5 (ángulo de Louis). El **bronquio principal derecho** es más ancho, corto y vertical (20°–30°), mientras el **izquierdo** es más largo y horizontal (45°–55°).'
+      },
+      right: {
+        title: 'Pulmón Derecho (~60% de la capacidad)',
+        tone: 'box-intuition',
+        body: 'Posee **3 lóbulos** (superior, medio e inferior) separados por **2 cisuras** (oblicua y horizontal) y **10 segmentos** broncopulmonares independientes.'
+      },
+      left: {
+        title: 'Pulmón Izquierdo (~40% de la capacidad)',
+        tone: 'box-concept',
+        body: 'Posee **2 lóbulos** (superior con língula e inferior) divididos por **1 cisura** (oblicua) y **8–10 segmentos** broncopulmonares.'
+      },
+      pleura: {
+        title: 'Espacio Pleural y Hojas Serosas',
+        tone: 'box-metric',
+        body: 'La **pleura visceral** reviste el parénquima e ingresa en las cisuras (irrigada por arterias bronquiales). La **pleura parietal** tapiza tórax, mediastino y diafragma y posee los **estomas linfáticos** que drenan el líquido pleural (<15 mL; espesor 7–20 µm).'
+      }
+    };
+
+    const LOBULE_INFO = {
+      center: {
+        title: 'Eje Centro-Lobulillar (Bronquiolo + Arteria Pulmonar)',
+        tone: 'box-concept',
+        body: 'Por el centro del lobulillo pulmonar secundario (1–2,5 cm) ingresan juntas la **arteria pulmonar** (rama funcional de baja presión) y el **bronquiolo**, acompañados por vasos linfáticos profundos.'
+      },
+      septa: {
+        title: 'Tabiques Fibrosos Periféricos (Venas Pulmonares + Linfáticos)',
+        tone: 'box-trap',
+        body: 'Las **venas pulmonares** (sangre arterializada hacia las 4 venas pulmonares) y los **linfáticos septales** NO viajan con el bronquiolo: discurren por los tabiques interlobulillares periféricos.'
+      },
+      bronchial: {
+        title: 'Circulación Nutricia (Arterias Bronquiales)',
+        tone: 'box-metric',
+        body: 'Recibe **1–2% del gasto cardíaco** (desde aorta o intercostales) para nutrir la vía aérea hasta los bronquiolos terminales y pleura visceral. Parte de su retorno venoso desemboca en las venas pulmonares formando un **cortocircuito anatómico normal**.'
+      }
+    };
+
+    const COLLATERAL_INFO = {
+      kohn: {
+        title: 'Poros de Köhn (~3 µm)',
+        body: 'Orificios microscópicos en los tabiques interalveolares que conectan **alvéolos adyacentes** y permiten ventilación colateral y tránsito de macrófagos alveolares.'
+      },
+      lambert: {
+        title: 'Canales de Lambert (~30 µm)',
+        body: 'Conductos accesorios cortos que conectan directamente **bronquiolos terminales o respiratorios con alvéolos** vecinos cuando la vía principal ofrece mayor resistencia.'
+      },
+      martin: {
+        title: 'Canales de Martin',
+        body: 'Comunicaciones **interbronquiolares** que enlazan bronquiolos vecinos entre sí, complementando las rutas de ventilación colateral periférica.'
+      }
+    };
+
+    const WEST_INFO = {
+      1: {
+        label: 'Zona 1 (Vértice)',
+        ineq: 'PA > Pa > Pv',
+        tone: 'box-trap',
+        flow: 'Ausente en reposo sano (si aparece, la presión alveolar colapsa al capilar).',
+        vent: 'Presión intrapleural más negativa → alvéolos más distendidos en reposo, pero con **menor reserva inspiratoria** (ventilan menos por ciclo).'
+      },
+      2: {
+        label: 'Zona 2 (Tercio medio)',
+        ineq: 'Pa > PA > Pv',
+        tone: 'box-metric',
+        flow: 'Flujo intermitente tipo «cascada»: depende de la diferencia entre presión arterial y alveolar (Pa − PA), no de la venosa.',
+        vent: 'Distensión alveolar intermedia con reclutamiento capilar progresivo hacia caudal.'
+      },
+      3: {
+        label: 'Zona 3 (Base pulmonar)',
+        ineq: 'Pa > Pv > PA',
+        tone: 'box-intuition',
+        flow: 'Mayor flujo sanguíneo continuo: depende del gradiente arteriovenoso (Pa − Pv) con máxima **distensión y reclutamiento capilar**.',
+        vent: 'Presión intrapleural menos negativa → alvéolos parten más pequeños en reposo, en zona empinada de la curva P-V, por lo que **ventilan más**.'
+      }
+    };
+
+    function draw() {
+      const navHtml = `
+        <div class="row" style="gap:8px;margin-bottom:14px;">
+          <button type="button" class="btn btn-sm ${state.mode === 'weibel' ? 'btn-active' : ''}" data-amode="weibel">1. Generaciones Weibel (0–23)</button>
+          <button type="button" class="btn btn-sm ${state.mode === 'macro' ? 'btn-active' : ''}" data-amode="macro">2. Macroscopía y Lobulillo</button>
+          <button type="button" class="btn btn-sm ${state.mode === 'mac_west' ? 'btn-active' : ''}" data-amode="mac_west">3. MAC, Colaterales y West</button>
+        </div>
+      `;
+
+      let bodyHtml = '';
+
+      if (state.mode === 'weibel') {
+        const p = getWeibelProfile(state.gen);
+        bodyHtml = `
+          <div class="box-active stack-md">
+            <div class="row-between">
+              <div>
+                <div class="kicker k-active">Generación de Weibel: ${state.gen} / 23</div>
+                <h3 style="margin:0;">${helpers.escHtml(p.name)}</h3>
+              </div>
+              <span class="pill ${p.zoneTone}">${helpers.escHtml(p.zone)}</span>
+            </div>
+
+            <div>
+              <input type="range" id="weibel-slider" min="0" max="23" step="1" value="${state.gen}" style="width:100%;accent-color:#6D28D9;cursor:pointer;" />
+              <div class="row-between text-xs muted" style="margin-top:4px;">
+                <span>0: Tráquea</span>
+                <span>11: Bronquio peq.</span>
+                <span>16: Bronq. terminal</span>
+                <span>17–19: Transición</span>
+                <span>23: Sacos alveolares</span>
+              </div>
+            </div>
+
+            <div class="grid-2" style="align-items:center;">
+              <div>${renderAirwaySVG(p)}</div>
+              <div class="stack-sm">
+                <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+                  <div class="text-xs muted">Área transversal total / Mecanismo de flujo</div>
+                  <div style="font-weight:850;color:var(--c-metric-dark);font-size:15px;">${helpers.escHtml(p.area)} • ${helpers.escHtml(p.flow)}</div>
+                </div>
+                <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                  <div><strong>Epitelio:</strong> ${helpers.escHtml(p.epithelium)}</div>
+                  <div style="margin-top:4px;"><strong>Cartílago:</strong> ${helpers.escHtml(p.cartilage)}</div>
+                  <div style="margin-top:4px;"><strong>Músculo liso:</strong> ${helpers.escHtml(p.muscle)}</div>
+                  <div style="margin-top:4px;"><strong>Resistencia:</strong> ${helpers.escHtml(p.resistance)}</div>
+                  <div style="margin-top:4px;"><strong>Alvéolos:</strong> ${helpers.escHtml(p.alveoli)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.mode === 'macro') {
+        if (state.macroSub === 'lungs') {
+          const info = MACRO_INFO[state.macroSel];
+          bodyHtml = `
+            <div class="stack-md">
+              <div class="row">
+                <button type="button" class="btn btn-sm btn-primary" data-msub="lungs">Pulmones, Cisuras y Pleura</button>
+                <button type="button" class="btn btn-sm" data-msub="lobule">Lobulillo Secundario (1–2,5 cm)</button>
+              </div>
+              <div class="grid-2" style="align-items:center;">
+                <svg viewBox="0 0 300 220" width="100%" style="background:#FAF8F5;border-radius:16px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema interactivo de pulmones y carina">
+                  <!-- Pleura parietal halo -->
+                  <rect x="18" y="14" width="264" height="192" rx="20" fill="none" stroke="${state.macroSel === 'pleura' ? '#B45309' : '#CFC7B8'}" stroke-width="${state.macroSel === 'pleura' ? 4 : 2}" stroke-dasharray="6 4" style="cursor:pointer;" data-msel="pleura" />
+                  <text x="150" y="200" text-anchor="middle" font-size="10" font-weight="800" fill="#78350F" style="cursor:pointer;" data-msel="pleura">Pleura parietal + estomas linfáticos (tocar)</text>
+
+                  <!-- Tráquea y Carina -->
+                  <g style="cursor:pointer;" data-msel="carina">
+                    <rect x="140" y="20" width="20" height="58" rx="6" fill="${state.macroSel === 'carina' ? '#1D4ED8' : '#93C5FD'}" stroke="#1E3A8A" stroke-width="2" />
+                    <path d="M 142 74 L 114 102 L 122 110 L 149 84 L 182 104 L 188 94 L 158 74 Z" fill="${state.macroSel === 'carina' ? '#1D4ED8' : '#93C5FD'}" stroke="#1E3A8A" stroke-width="2" />
+                    <text x="150" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">Carina T4–T5</text>
+                  </g>
+
+                  <!-- Pulmón Derecho (vista anatómica: izquierda del dibujo) -->
+                  <g style="cursor:pointer;" data-msel="right">
+                    <path d="M 118 58 C 72 52, 42 98, 42 152 C 42 174, 78 178, 118 168 Z" fill="${state.macroSel === 'right' ? '#A7F3D0' : '#ECFDF5'}" stroke="#047857" stroke-width="3" />
+                    <line x1="46" y1="112" x2="117" y2="112" stroke="#064E3B" stroke-width="2" stroke-dasharray="4 2" />
+                    <line x1="56" y1="158" x2="117" y2="95" stroke="#064E3B" stroke-width="2" />
+                    <text x="82" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">LSD</text>
+                    <text x="72" y="130" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">LMD</text>
+                    <text x="96" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">LID</text>
+                    <text x="80" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Derecho (60%)</text>
+                  </g>
+
+                  <!-- Pulmón Izquierdo -->
+                  <g style="cursor:pointer;" data-msel="left">
+                    <path d="M 182 58 C 228 52, 258 98, 258 152 C 258 174, 224 178, 184 166 C 194 148, 194 132, 182 122 Z" fill="${state.macroSel === 'left' ? '#BFDBFE' : '#EFF6FF'}" stroke="#1D4ED8" stroke-width="3" />
+                    <line x1="248" y1="156" x2="184" y2="94" stroke="#1E3A8A" stroke-width="2" />
+                    <text x="218" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">LSI (+língula)</text>
+                    <text x="216" y="154" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">LII</text>
+                    <text x="220" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">Izquierdo (40%)</text>
+                  </g>
+                </svg>
+
+                <div class="stack-sm">
+                  <div class="row" style="gap:6px;">
+                    <button type="button" class="btn btn-sm ${state.macroSel === 'carina' ? 'btn-dark' : ''}" data-msel="carina">Carina</button>
+                    <button type="button" class="btn btn-sm ${state.macroSel === 'right' ? 'btn-dark' : ''}" data-msel="right">P. Derecho</button>
+                    <button type="button" class="btn btn-sm ${state.macroSel === 'left' ? 'btn-dark' : ''}" data-msel="left">P. Izquierdo</button>
+                    <button type="button" class="btn btn-sm ${state.macroSel === 'pleura' ? 'btn-dark' : ''}" data-msel="pleura">Pleuras</button>
+                  </div>
+                  <div class="${info.tone}">
+                    <h3 style="margin-bottom:6px;">${helpers.escHtml(info.title)}</h3>
+                    <div class="text-sm">${helpers.renderRichText(info.body)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const lInfo = LOBULE_INFO[state.lobuleSel];
+          bodyHtml = `
+            <div class="stack-md">
+              <div class="row">
+                <button type="button" class="btn btn-sm" data-msub="lungs">Pulmones, Cisuras y Pleura</button>
+                <button type="button" class="btn btn-sm btn-primary" data-msub="lobule">Lobulillo Secundario (1–2,5 cm)</button>
+              </div>
+              <div class="grid-2" style="align-items:center;">
+                <svg viewBox="0 0 260 220" width="100%" style="background:#FAF8F5;border-radius:16px;border:1.5px solid #E5DFD3;" role="img" aria-label="Lobulillo pulmonar secundario">
+                  <!-- Hexágono del tabique fibroso periférico -->
+                  <polygon points="130,22 216,66 216,154 130,198 44,154 44,66" fill="#FFFFFF" stroke="${state.lobuleSel === 'septa' ? '#BE123C' : '#94A3B8'}" stroke-width="${state.lobuleSel === 'septa' ? 6 : 4}" style="cursor:pointer;" data-lsel="septa" />
+                  <!-- Venas pulmonares + linfáticos en los vértices septales -->
+                  <g style="cursor:pointer;" data-lsel="septa">
+                    <circle cx="130" cy="22" r="9" fill="#BE123C" />
+                    <circle cx="216" cy="154" r="9" fill="#BE123C" />
+                    <circle cx="44" cy="154" r="9" fill="#BE123C" />
+                    <circle cx="216" cy="66" r="7" fill="#047857" />
+                    <circle cx="44" cy="66" r="7" fill="#047857" />
+                    <text x="130" y="13" text-anchor="middle" font-size="9.5" font-weight="800" fill="#881337">Venas pulmonares + Linfáticos (periferia)</text>
+                  </g>
+                  <!-- Eje centro-lobulillar -->
+                  <g style="cursor:pointer;" data-lsel="center">
+                    <circle cx="130" cy="110" r="36" fill="${state.lobuleSel === 'center' ? '#EFF6FF' : '#F8FAFC'}" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="4 3" />
+                    <circle cx="118" cy="110" r="13" fill="#FFFFFF" stroke="#6D28D9" stroke-width="4" />
+                    <circle cx="144" cy="110" r="12" fill="#1D4ED8" />
+                    <text x="130" y="160" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">Centro: Bronquiolo + Arteria Pulmonar</text>
+                  </g>
+                  <!-- Rama nutricia bronquial -->
+                  <g style="cursor:pointer;" data-lsel="bronchial">
+                    <circle cx="118" cy="91" r="6" fill="#B45309" />
+                    <text x="130" y="212" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">Punto ámbar: Arteria bronquial nutricia (1–2% GC)</text>
+                  </g>
+                </svg>
+
+                <div class="stack-sm">
+                  <div class="row" style="gap:6px;">
+                    <button type="button" class="btn btn-sm ${state.lobuleSel === 'center' ? 'btn-dark' : ''}" data-lsel="center">Centro lobulillar</button>
+                    <button type="button" class="btn btn-sm ${state.lobuleSel === 'septa' ? 'btn-dark' : ''}" data-lsel="septa">Tabiques periféricos</button>
+                    <button type="button" class="btn btn-sm ${state.lobuleSel === 'bronchial' ? 'btn-dark' : ''}" data-lsel="bronchial">Art. bronquiales</button>
+                  </div>
+                  <div class="${lInfo.tone}">
+                    <h3 style="margin-bottom:6px;">${helpers.escHtml(lInfo.title)}</h3>
+                    <div class="text-sm">${helpers.renderRichText(lInfo.body)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        const cInfo = COLLATERAL_INFO[state.collateral];
+        const wInfo = WEST_INFO[state.westZone];
+        bodyHtml = `
+          <div class="grid-2">
+            <!-- Panel Izquierdo: MAC y Ventilación Colateral -->
+            <div class="card-sm stack-md" style="background:var(--bg-paper);border:1.5px solid var(--border);">
+              <div>
+                <div class="kicker k-concept">Membrana Alvéolo-Capilar (MAC)</div>
+                <div class="row" style="margin-top:6px;">
+                  <button type="button" class="btn btn-sm ${state.macSide === 'thin' ? 'btn-success' : ''}" data-mac="thin">Cara delgada (~0,3 µm)</button>
+                  <button type="button" class="btn btn-sm ${state.macSide === 'thick' ? 'btn-primary' : ''}" data-mac="thick">Cara gruesa (sostén)</button>
+                </div>
+              </div>
+              <div class="${state.macSide === 'thin' ? 'box-intuition' : 'box-concept'} text-sm">
+                ${state.macSide === 'thin'
+                  ? '<strong>Difusión máxima (0,2–0,5 µm):</strong> Surfactante → Citoplasma del <strong>Neumocito tipo I</strong> → <strong>Láminas basales fusionadas (lámina densa)</strong> → Endotelio capilar → Plasma y eritrocito (0,75 s).'
+                  : '<strong>Sostén y drenaje:</strong> Presenta matriz intersticial con colágeno, elastina y vasos linfáticos entre las láminas basales para absorber el ultrafiltrado capilar y mantener seco el alvéolo.'}
+              </div>
+
+              <div>
+                <div class="kicker k-active">Rutas de Ventilación Colateral</div>
+                <div class="row" style="margin-top:6px;gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.collateral === 'kohn' ? 'btn-active' : ''}" data-col="kohn">Poros de Köhn</button>
+                  <button type="button" class="btn btn-sm ${state.collateral === 'lambert' ? 'btn-active' : ''}" data-col="lambert">Canales de Lambert</button>
+                  <button type="button" class="btn btn-sm ${state.collateral === 'martin' ? 'btn-active' : ''}" data-col="martin">Canales de Martin</button>
+                </div>
+              </div>
+              <div class="box-active text-sm">
+                <strong>${helpers.escHtml(cInfo.title)}:</strong> ${helpers.renderRichText(cInfo.body)}
+              </div>
+            </div>
+
+            <!-- Panel Derecho: Zonas gravitacionales de West -->
+            <div class="card-sm stack-md" style="background:var(--bg-paper);border:1.5px solid var(--border);">
+              <div>
+                <div class="kicker k-metric">Gravedad en Bipedestación (Zonas de West)</div>
+                <div class="row" style="margin-top:6px;gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.westZone === 1 ? 'btn-danger' : ''}" data-west="1">Zona 1 (Vértice)</button>
+                  <button type="button" class="btn btn-sm ${state.westZone === 2 ? 'btn-dark' : ''}" data-west="2">Zona 2 (Medio)</button>
+                  <button type="button" class="btn btn-sm ${state.westZone === 3 ? 'btn-success' : ''}" data-west="3">Zona 3 (Base)</button>
+                </div>
+              </div>
+              <div class="${wInfo.tone} stack-sm">
+                <div class="row-between">
+                  <strong>${helpers.escHtml(wInfo.label)}</strong>
+                  <span class="pill pill-neutral mono" style="background:#fff;">${helpers.escHtml(wInfo.ineq)}</span>
+                </div>
+                <div class="text-sm"><strong>Perfusión:</strong> ${helpers.renderRichText(wInfo.flow)}</div>
+                <div class="text-sm"><strong>Ventilación basal:</strong> ${helpers.renderRichText(wInfo.vent)}</div>
+              </div>
+              <div class="box-concept text-xs">
+                <strong>Metabolismo endotelial clave:</strong> Activa <strong>Angiotensina I → II</strong>; inactiva serotonina, bradicinina, acetilcolina, norepinefrina y PG (E1, E2, F2α). Deja pasar intactas adrenalina, angiotensina II y vasopresina.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      mountEl.innerHTML = navHtml + bodyHtml;
+
+      mountEl.querySelectorAll('[data-amode]').forEach(b => {
+        b.onclick = () => { state.mode = b.dataset.amode; draw(); };
+      });
+      const sl = mountEl.querySelector('#weibel-slider');
+      if (sl) sl.oninput = (e) => { state.gen = Number(e.target.value); draw(); };
+      mountEl.querySelectorAll('[data-msub]').forEach(b => {
+        b.onclick = () => { state.macroSub = b.dataset.msub; draw(); };
+      });
+      mountEl.querySelectorAll('[data-msel]').forEach(b => {
+        b.onclick = () => { state.macroSel = b.dataset.msel; draw(); };
+      });
+      mountEl.querySelectorAll('[data-lsel]').forEach(b => {
+        b.onclick = () => { state.lobuleSel = b.dataset.lsel; draw(); };
+      });
+      mountEl.querySelectorAll('[data-mac]').forEach(b => {
+        b.onclick = () => { state.macSide = b.dataset.mac; draw(); };
+      });
+      mountEl.querySelectorAll('[data-col]').forEach(b => {
+        b.onclick = () => { state.collateral = b.dataset.col; draw(); };
+      });
+      mountEl.querySelectorAll('[data-west]').forEach(b => {
+        b.onclick = () => { state.westZone = Number(b.dataset.west); draw(); };
+      });
+    }
+
+    draw();
+  };
+})();
+
+  </script>
+  <script src="../core/engine.js"></script>
+</body>
+</html>
