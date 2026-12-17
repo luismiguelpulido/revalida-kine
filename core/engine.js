@@ -1,14 +1,15 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario al Toque +
 // Capa 0 (Fisher-Yates) + 3 Micro-juegos (Secuencia 2-toques/arrastre +
-// Emparejamiento bidireccional + V/F) + Examen Nivel B + Cronómetro Activo +
+// Emparejamiento bidireccional + V/F) + Examen Nivel B + Cronómetro Activo
+// Acumulado + Persistencia Automática de Borrador (PC <-> Tablet) +
 // Flashcards + Reporte de Feedback
 // ============================================================================
 (function() {
   window.RK_WIDGETS = window.RK_WIDGETS || {};
 
-  // Estilos adicionales del motor v3.1 (evita tener que modificar core/styles.css)
+  // Estilos adicionales del motor v3.2 (evita tener que modificar core/styles.css)
   function injectEngineStyles() {
     if (document.getElementById('rk-engine-extra-css')) return;
     const style = document.createElement('style');
@@ -69,13 +70,46 @@
     const lesson = JSON.parse(dataEl.textContent);
     const glossary = lesson.glossary || {};
 
-    // ---- CRONÓMETRO DE TIEMPO ACTIVO REAL ----
+    // Indexar secciones y bloques determinísticamente para hidratar/persistir borradores
+    const blockRegistry = {}; // { key: blockObj }
+    function registerBlocks(sec) {
+      if (!sec) return;
+      if (sec.type === 'composite') {
+        (sec.blocks || []).forEach((blk, bIdx) => {
+          blk._key = `${sec.id || 'c'}_${bIdx}`;
+          blockRegistry[blk._key] = blk;
+        });
+      } else {
+        const defKey = sec.type === 'capa0' ? 'capa0'
+          : sec.type === 'game_sequence' ? 'seq'
+          : sec.type === 'game_match' ? 'match'
+          : sec.type === 'game_vf' ? 'vf'
+          : (sec.id || sec.type);
+        sec._key = sec._key || sec.id || defKey;
+        blockRegistry[sec._key] = sec;
+      }
+    }
+    (lesson.sections || []).forEach(registerBlocks);
+
+    // Construir lista de pestañas dinámicas según las secciones de la lección
+    const tabs = (lesson.sections || []).map((sec, idx) => ({
+      idx,
+      id: sec.id || `sec_${idx}`,
+      label: sec.tabLabel || sec.title || `Paso ${idx + 1}`,
+      type: sec.type
+    }));
+    tabs.push({ idx: tabs.length, id: 'tab_exam', label: 'Examen Nivel B', type: 'exam' });
+    tabs.push({ idx: tabs.length, id: 'tab_closure', label: 'Cierre y Feedback', type: 'closure' });
+
+    // ---- CRONÓMETRO DE TIEMPO ACTIVO REAL ACUMULADO ----
     // Se pausa automáticamente al pasar a segundo plano o tras 3 min sin interacción
     const IDLE_LIMIT_MS = 180000;
+    const AUTO_FLUSH_SEC = 45;
     let activeSec = 0;
     let lastSavedActiveSec = 0;
     let lastActivityTs = Date.now();
     let lastTickTs = Date.now();
+    let userInteractedLocally = false;
 
     function markUserActivity() {
       lastActivityTs = Date.now();
@@ -83,22 +117,8 @@
     ['pointerdown', 'keydown', 'scroll', 'touchstart', 'input', 'click'].forEach(ev => {
       window.addEventListener(ev, markUserActivity, { passive: true });
     });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        lastActivityTs = Date.now();
-        lastTickTs = Date.now();
-      }
-    });
-    setInterval(() => {
-      const now = Date.now();
-      const delta = Math.max(0, Math.min(5, Math.round((now - lastTickTs) / 1000)));
-      lastTickTs = now;
-      if (!document.hidden && (now - lastActivityTs) <= IDLE_LIMIT_MS) {
-        activeSec += delta;
-      }
-    }, 1000);
 
-    // Estado volátil de la sesión
+    // Estado de la sesión (se hidrata desde localStorage/nube y se persiste en vivo)
     const session = {
       activeTab: 0,
       capa0Order: {},       // { secKey: [ { ...q, origIdx, shuffledOptions } ] }
@@ -117,23 +137,148 @@
       _unsubSync: null
     };
 
+    function getTotalActiveSec() {
+      const rec = (window.RK_CLOUD.getState().lessons || {})[lesson.id] || {};
+      const unflushed = Math.max(0, activeSec - lastSavedActiveSec);
+      return (rec.timeSpentSec || 0) + unflushed;
+    }
+
+    // Construye borrador compacto (solo índices/IDs, sin duplicar textos en el Gist)
+    function buildCompactDraft() {
+      const capa0Orders = {};
+      Object.keys(session.capa0Order).forEach(k => {
+        capa0Orders[k] = (session.capa0Order[k] || []).map(q =>
+          (q.shuffledOptions || []).map(o => o.origIdx)
+        );
+      });
+
+      const games = {};
+      Object.keys(session.gameStates).forEach(k => {
+        const gs = session.gameStates[k];
+        if (!gs) return;
+        if (Array.isArray(gs.items)) {
+          games[k] = { type: 'seq', order: gs.items.map(it => it.correctIdx), checked: !!gs.checked };
+        } else if (Array.isArray(gs.leftOrder) && Array.isArray(gs.rightOrder)) {
+          games[k] = {
+            type: 'match',
+            leftIds: gs.leftOrder.map(x => x.id),
+            rightIds: gs.rightOrder.map(x => x.id),
+            paired: [...(gs.paired || [])],
+            errors: gs.errors || 0
+          };
+        } else if (gs.answers && typeof gs.answers === 'object') {
+          games[k] = { type: 'vf', answers: { ...gs.answers } };
+        }
+      });
+
+      let examDraft = null;
+      if (!session.examSubmitted && Object.keys(session.examAnswers).length > 0) {
+        examDraft = {
+          mode: session.examMode,
+          orders: session.examOrder.map(q => (q.shuffledOptions || []).map(o => o.origIdx)),
+          answers: { ...session.examAnswers },
+          hints: { ...session.examHints }
+        };
+      }
+
+      return {
+        capa0: {
+          orders: capa0Orders,
+          answers: { ...session.capa0Answers },
+          submitted: !!session.capa0Submitted
+        },
+        games,
+        exam: examDraft
+      };
+    }
+
+    // Persiste pestaña actual, borrador y tiempo activo acumulado en la nube (localStorage + Gist)
+    function persistProgress(extraUpdater) {
+      const delta = Math.max(0, activeSec - lastSavedActiveSec);
+      lastSavedActiveSec = activeSec;
+      const curTab = tabs[session.activeTab] || tabs[0];
+      const draft = buildCompactDraft();
+
+      window.RK_CLOUD.mutate(st => {
+        const prev = st.lessons[lesson.id] || {};
+        const rec = {
+          ...prev,
+          status: (!prev.status || prev.status === 'unseen') ? 'in_progress' : prev.status,
+          lastStudied: window.RK_CLOUD.todayISO(),
+          lastTabIdx: session.activeTab,
+          lastTabLabel: curTab ? curTab.label : '',
+          timeSpentSec: (prev.timeSpentSec || 0) + delta,
+          draft
+        };
+        if (typeof extraUpdater === 'function') extraUpdater(rec, st);
+        st.lessons[lesson.id] = rec;
+        const today = window.RK_CLOUD.todayISO();
+        if (st.streak && Array.isArray(st.streak.activeDates) && !st.streak.activeDates.includes(today)) {
+          st.streak.activeDates.push(today);
+        }
+      });
+    }
+
+    function flushActiveTimeOnly() {
+      const delta = Math.max(0, activeSec - lastSavedActiveSec);
+      if (delta <= 0) return;
+      persistProgress();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        flushActiveTimeOnly();
+      } else {
+        lastActivityTs = Date.now();
+        lastTickTs = Date.now();
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      flushActiveTimeOnly();
+    });
+
+    setInterval(() => {
+      const now = Date.now();
+      const delta = Math.max(0, Math.min(5, Math.round((now - lastTickTs) / 1000)));
+      lastTickTs = now;
+      if (!document.hidden && (now - lastActivityTs) <= IDLE_LIMIT_MS) {
+        activeSec += delta;
+        if ((activeSec - lastSavedActiveSec) >= AUTO_FLUSH_SEC) {
+          flushActiveTimeOnly();
+        }
+      }
+    }, 1000);
+
     // Preparar orden aleatorizado de opciones para Filtro Capa 0 (Fisher-Yates)
-    function prepareCapa0Order(key, filterQuestions) {
+    function prepareCapa0Order(key, filterQuestions, savedOrders) {
       session.capa0Order[key] = (filterQuestions || []).map((q, origIdx) => {
         const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct, origIdx: idx }));
+        const saved = Array.isArray(savedOrders) && savedOrders[origIdx];
+        let shuffled;
+        if (Array.isArray(saved) && saved.length === indexedOpts.length && saved.every(i => indexedOpts[i])) {
+          shuffled = saved.map(i => indexedOpts[i]);
+        } else {
+          shuffled = window.RK_CLOUD.fisherYates(indexedOpts);
+        }
         return {
           ...q,
           origIdx,
-          shuffledOptions: window.RK_CLOUD.fisherYates(indexedOpts)
+          shuffledOptions: shuffled
         };
       });
     }
 
     // Preparar orden aleatorizado de opciones para Examen Nivel B (Fisher-Yates)
-    function prepareExamAttempt() {
+    function prepareExamAttempt(savedExam) {
       const qs = (lesson.exam || []).map((q, origIdx) => {
         const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct, origIdx: idx }));
-        const shuffled = window.RK_CLOUD.fisherYates(indexedOpts);
+        const savedOrd = savedExam && Array.isArray(savedExam.orders) && savedExam.orders[origIdx];
+        let shuffled;
+        if (Array.isArray(savedOrd) && savedOrd.length === indexedOpts.length && savedOrd.every(i => indexedOpts[i])) {
+          shuffled = savedOrd.map(i => indexedOpts[i]);
+        } else {
+          shuffled = window.RK_CLOUD.fisherYates(indexedOpts);
+        }
         return {
           ...q,
           origIdx,
@@ -141,25 +286,94 @@
         };
       });
       session.examOrder = qs;
-      session.examAnswers = {};
-      session.examHints = {};
+      if (savedExam) {
+        session.examMode = savedExam.mode === 'examen' ? 'examen' : 'practica';
+        session.examAnswers = { ...(savedExam.answers || {}) };
+        session.examHints = { ...(savedExam.hints || {}) };
+      } else {
+        session.examAnswers = {};
+        session.examHints = {};
+      }
       session.examSubmitted = false;
       session.examResult = null;
     }
+
+    // Hidratar sesión desde el estado guardado (localStorage o Gist recién sincronizado)
+    function hydrateFromState() {
+      const rec = (window.RK_CLOUD.getState().lessons || {})[lesson.id];
+      if (!rec) return;
+
+      if (typeof rec.lastTabIdx === 'number' && rec.lastTabIdx >= 0 && rec.lastTabIdx < tabs.length) {
+        session.activeTab = rec.lastTabIdx;
+      }
+
+      const draft = rec.draft;
+      if (!draft) return;
+
+      // 1. Capa 0
+      if (draft.capa0) {
+        Object.keys(blockRegistry).forEach(k => {
+          const blk = blockRegistry[k];
+          if (blk && blk.type === 'capa0' && Array.isArray(blk.filterQuestions)) {
+            const savedOrders = draft.capa0.orders && draft.capa0.orders[k];
+            if (savedOrders) {
+              prepareCapa0Order(k, blk.filterQuestions, savedOrders);
+            }
+          }
+        });
+        session.capa0Answers = { ...(draft.capa0.answers || {}) };
+        session.capa0Submitted = !!draft.capa0.submitted;
+      }
+
+      // 2. Micro-juegos
+      if (draft.games && typeof draft.games === 'object') {
+        Object.keys(draft.games).forEach(k => {
+          const saved = draft.games[k];
+          const blk = blockRegistry[k];
+          if (!saved || !blk) return;
+
+          if (saved.type === 'seq' && blk.type === 'game_sequence' && Array.isArray(blk.steps)) {
+            const indexed = blk.steps.map((s, idx) => ({ ...s, correctIdx: idx }));
+            if (Array.isArray(saved.order) && saved.order.length === indexed.length && saved.order.every(i => indexed[i])) {
+              session.gameStates[k] = {
+                items: saved.order.map(i => indexed[i]),
+                checked: !!saved.checked,
+                selectedIdx: null
+              };
+            }
+          } else if (saved.type === 'match' && blk.type === 'game_match' && Array.isArray(blk.pairs)) {
+            const leftMap = blk.pairs.map((p, i) => ({ id: i, text: p.left }));
+            const rightMap = blk.pairs.map((p, i) => ({ id: i, text: p.right }));
+            const validL = Array.isArray(saved.leftIds) && saved.leftIds.length === leftMap.length && saved.leftIds.every(i => leftMap[i]);
+            const validR = Array.isArray(saved.rightIds) && saved.rightIds.length === rightMap.length && saved.rightIds.every(i => rightMap[i]);
+            if (validL && validR) {
+              session.gameStates[k] = {
+                leftOrder: saved.leftIds.map(i => leftMap[i]),
+                rightOrder: saved.rightIds.map(i => rightMap[i]),
+                selLeft: null,
+                selRight: null,
+                paired: Array.isArray(saved.paired) ? [...saved.paired] : [],
+                errors: Number(saved.errors) || 0,
+                flashErr: null
+              };
+            }
+          } else if (saved.type === 'vf' && blk.type === 'game_vf' && Array.isArray(blk.items)) {
+            session.gameStates[k] = { answers: { ...(saved.answers || {}) } };
+          }
+        });
+      }
+
+      // 3. Borrador de examen en curso (si quedó sin finalizar)
+      if (draft.exam && Array.isArray(draft.exam.orders) && draft.exam.orders.length === (lesson.exam || []).length) {
+        prepareExamAttempt(draft.exam);
+      }
+    }
+
     prepareExamAttempt();
+    hydrateFromState();
 
     // Exponer preguntas al Simulacro Mixto si alguien abre el módulo en iframe/contexto
     window.MODULE_QUESTIONS = lesson.exam || [];
-
-    // Construir lista de pestañas dinámicas según las secciones de la lección
-    const tabs = (lesson.sections || []).map((sec, idx) => ({
-      idx,
-      id: sec.id || `sec_${idx}`,
-      label: sec.tabLabel || sec.title || `Paso ${idx + 1}`,
-      type: sec.type
-    }));
-    tabs.push({ idx: tabs.length, id: 'tab_exam', label: 'Examen Nivel B', type: 'exam' });
-    tabs.push({ idx: tabs.length, id: 'tab_closure', label: 'Cierre y Feedback', type: 'closure' });
 
     // Popover único del Glosario al Toque
     let popover = document.getElementById('rk-gloss-popover');
@@ -245,7 +459,7 @@
         wrap.className = 'stack-lg';
         (sec.blocks || []).forEach((blk, bIdx) => {
           const subEl = document.createElement('div');
-          blk._key = `${sec.id || 'c'}_${bIdx}`;
+          blk._key = blk._key || `${sec.id || 'c'}_${bIdx}`;
           renderSectionBody(blk, subEl);
           wrap.appendChild(subEl);
         });
@@ -354,27 +568,24 @@
 
         filterBox.querySelectorAll('[data-c0q]').forEach(btn => {
           btn.onclick = () => {
+            userInteractedLocally = true;
             session.capa0Answers[Number(btn.dataset.c0q)] = Number(btn.dataset.c0o);
+            persistProgress();
             renderApp();
           };
         });
         const checkBtn = filterBox.querySelector('#rk-capa0-check');
         if (checkBtn) {
           checkBtn.onclick = () => {
+            userInteractedLocally = true;
             session.capa0Submitted = true;
             const hits = qs.filter((q, idx) => {
               const chosen = q.shuffledOptions[session.capa0Answers[idx]];
               return chosen && chosen.isCorrect;
             }).length;
-            window.RK_CLOUD.mutate(st => {
-              const rec = st.lessons[lesson.id] || { status: 'in_progress' };
+            persistProgress(rec => {
               rec.capa0Passed = hits >= Math.ceil(qs.length * 0.66);
               rec.capa0Score = `${hits}/${qs.length}`;
-              if (!rec.status || rec.status === 'unseen') rec.status = 'in_progress';
-              rec.lastStudied = window.RK_CLOUD.todayISO();
-              st.lessons[lesson.id] = rec;
-              const t = window.RK_CLOUD.todayISO();
-              if (!st.streak.activeDates.includes(t)) st.streak.activeDates.push(t);
             });
             renderApp();
           };
@@ -382,16 +593,20 @@
         const retryBtn = filterBox.querySelector('#rk-capa0-retry');
         if (retryBtn) {
           retryBtn.onclick = () => {
+            userInteractedLocally = true;
             session.capa0Answers = {};
             session.capa0Submitted = false;
             prepareCapa0Order(key, rawQs);
+            persistProgress();
             renderApp();
           };
         }
         const nextBtn = filterBox.querySelector('#rk-capa0-next');
         if (nextBtn) {
           nextBtn.onclick = () => {
+            userInteractedLocally = true;
             session.activeTab = Math.min(tabs.length - 1, session.activeTab + 1);
+            persistProgress();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             renderApp();
           };
@@ -480,10 +695,12 @@
 
       function moveItem(fromIdx, toIdx) {
         if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= gs.items.length || toIdx >= gs.items.length) return;
+        userInteractedLocally = true;
         const [moved] = gs.items.splice(fromIdx, 1);
         gs.items.splice(toIdx, 0, moved);
         gs.checked = false;
         gs.selectedIdx = null;
+        persistProgress();
         renderApp();
       }
 
@@ -531,6 +748,7 @@
         // Selección directa en 2 toques (ignora clics en botones, glosario o manipulador de arrastre)
         row.addEventListener('click', (e) => {
           if (e.target.closest('button, .gloss-term, .seq-handle')) return;
+          userInteractedLocally = true;
           if (gs.selectedIdx === null) {
             gs.selectedIdx = idx;
             renderApp();
@@ -616,13 +834,16 @@
         };
       });
       card.querySelector('#seq-check').onclick = () => {
+        userInteractedLocally = true;
         gs.checked = true;
         gs.selectedIdx = null;
-        window.RK_CLOUD.recordStudyActivity();
+        persistProgress();
         renderApp();
       };
       card.querySelector('#seq-reset').onclick = () => {
+        userInteractedLocally = true;
         delete session.gameStates[key];
+        persistProgress();
         renderApp();
       };
       container.appendChild(card);
@@ -687,16 +908,18 @@
         btn.disabled = isPaired;
         btn.innerHTML = `${isPaired ? '✓ ' : ''}${renderRichText(item.text, glossary)}`;
         btn.onclick = () => {
+          userInteractedLocally = true;
           gs.flashErr = null;
           if (gs.selRight !== null) {
             if (gs.selRight === item.id) {
               gs.paired.push(item.id);
               gs.selLeft = null;
               gs.selRight = null;
-              if (gs.paired.length === total) window.RK_CLOUD.recordStudyActivity();
+              persistProgress();
             } else {
               gs.errors++;
               gs.flashErr = { side: 'left', id: item.id };
+              persistProgress();
             }
           } else {
             gs.selLeft = (gs.selLeft === item.id) ? null : item.id;
@@ -716,16 +939,18 @@
         btn.disabled = isPaired;
         btn.innerHTML = `${isPaired ? '✓ ' : ''}${renderRichText(item.text, glossary)}`;
         btn.onclick = () => {
+          userInteractedLocally = true;
           gs.flashErr = null;
           if (gs.selLeft !== null) {
             if (gs.selLeft === item.id) {
               gs.paired.push(item.id);
               gs.selLeft = null;
               gs.selRight = null;
-              if (gs.paired.length === total) window.RK_CLOUD.recordStudyActivity();
+              persistProgress();
             } else {
               gs.errors++;
               gs.flashErr = { side: 'right', id: item.id };
+              persistProgress();
             }
           } else {
             gs.selRight = (gs.selRight === item.id) ? null : item.id;
@@ -736,7 +961,9 @@
       });
 
       card.querySelector('#m-reset').onclick = () => {
+        userInteractedLocally = true;
         delete session.gameStates[key];
+        persistProgress();
         renderApp();
       };
       container.appendChild(card);
@@ -788,8 +1015,9 @@
 
       card.querySelectorAll('[data-vf]').forEach(btn => {
         btn.onclick = () => {
+          userInteractedLocally = true;
           gs.answers[Number(btn.dataset.vf)] = (btn.dataset.val === 'true');
-          window.RK_CLOUD.recordStudyActivity();
+          persistProgress();
           renderApp();
         };
       });
@@ -891,18 +1119,22 @@
         listEl.appendChild(qBox);
       });
 
-      card.querySelector('#mode-practica').onclick = () => { session.examMode = 'practica'; renderApp(); };
-      card.querySelector('#mode-examen').onclick = () => { session.examMode = 'examen'; session.examHints = {}; renderApp(); };
+      card.querySelector('#mode-practica').onclick = () => { userInteractedLocally = true; session.examMode = 'practica'; persistProgress(); renderApp(); };
+      card.querySelector('#mode-examen').onclick = () => { userInteractedLocally = true; session.examMode = 'examen'; session.examHints = {}; persistProgress(); renderApp(); };
       card.querySelectorAll('[data-hint]').forEach(btn => {
         btn.onclick = () => {
+          userInteractedLocally = true;
           const i = Number(btn.dataset.hint);
           session.examHints[i] = !session.examHints[i];
+          persistProgress();
           renderApp();
         };
       });
       card.querySelectorAll('[data-eq]').forEach(btn => {
         btn.onclick = () => {
+          userInteractedLocally = true;
           session.examAnswers[Number(btn.dataset.eq)] = Number(btn.dataset.eo);
+          persistProgress();
           renderApp();
         };
       });
@@ -910,12 +1142,12 @@
       const subBtn = card.querySelector('#exam-submit');
       if (subBtn) {
         subBtn.onclick = () => {
+          userInteractedLocally = true;
           let hits = 0;
           const missedStems = [];
-          const deltaActiveSec = Math.max(1, activeSec - lastSavedActiveSec);
-          lastSavedActiveSec = activeSec;
+          session.examSubmitted = true;
 
-          window.RK_CLOUD.mutate(st => {
+          persistProgress((rec, st) => {
             qs.forEach((q, qIdx) => {
               const chosen = q.shuffledOptions[session.examAnswers[qIdx]];
               const qKey = `${lesson.id}_q${q.origIdx}`;
@@ -939,26 +1171,18 @@
               }
             });
             const pct = Math.round((hits / qs.length) * 100);
-            const prev = st.lessons[lesson.id] || {};
-            const bestPct = Math.max(prev.bestPct || 0, pct);
-            st.lessons[lesson.id] = {
-              ...prev,
-              status: bestPct >= 80 ? 'mastered' : 'in_progress',
-              bestPct,
-              bestScore: `${hits}/${qs.length}`,
-              lastPct: pct,
-              lastStudied: window.RK_CLOUD.todayISO(),
-              timeSpentSec: (prev.timeSpentSec || 0) + deltaActiveSec,
-              examAttempts: (prev.examAttempts || 0) + 1
-            };
-            const today = window.RK_CLOUD.todayISO();
-            if (!st.streak.activeDates.includes(today)) st.streak.activeDates.push(today);
+            const bestPct = Math.max(rec.bestPct || 0, pct);
+            rec.status = bestPct >= 80 ? 'mastered' : 'in_progress';
+            rec.bestPct = bestPct;
+            rec.bestScore = `${hits}/${qs.length}`;
+            rec.lastPct = pct;
+            rec.examAttempts = (rec.examAttempts || 0) + 1;
+            if (rec.draft) rec.draft.exam = null;
           });
 
           // Sembrar flashcards en el SRS SM-2 del Hub
           window.RK_CLOUD.seedLessonSrs(lesson, lesson.flashcards || []);
 
-          session.examSubmitted = true;
           session.examResult = { hits, total: qs.length, pct: Math.round((hits / qs.length) * 100), missedStems };
           window.scrollTo({ top: 0, behavior: 'smooth' });
           renderApp();
@@ -968,7 +1192,9 @@
       const retryBtn = card.querySelector('#exam-retry');
       if (retryBtn) {
         retryBtn.onclick = () => {
+          userInteractedLocally = true;
           prepareExamAttempt();
+          persistProgress();
           renderApp();
         };
       }
@@ -980,7 +1206,7 @@
     function renderClosure(container) {
       const fcs = lesson.flashcards || [];
       const ankiText = fcs.map(f => `${f.front.replace(/;/g, ',')};${f.back.replace(/;/g, ',')}`).join('\n');
-      const elapsedMin = Math.max(1, Math.round(activeSec / 60));
+      const totalMin = Math.max(1, Math.round(getTotalActiveSec() / 60));
       const stLesson = (window.RK_CLOUD.getState().lessons || {})[lesson.id] || {};
 
       const wrap = document.createElement('div');
@@ -1040,8 +1266,8 @@
         </div>
 
         <div class="row-between">
-          <div class="text-xs muted" title="El cronómetro se pausa automáticamente al cambiar de pestaña o tras 3 min sin interacción.">
-            Tiempo activo: <strong>${elapsedMin} min</strong> • Mejor nota: <strong>${stLesson.bestPct != null ? stLesson.bestPct + '%' : 'Sin examen'}</strong>
+          <div class="text-xs muted" title="El cronómetro se pausa al cambiar de pestaña o tras 3 min sin interacción y se acumula automáticamente entre cierres y equipos.">
+            Tiempo activo acumulado: <strong>${totalMin} min</strong> • Mejor nota: <strong>${stLesson.bestPct != null ? stLesson.bestPct + '%' : 'Sin examen'}</strong>
           </div>
           <button type="button" class="btn btn-dark" id="btn-copy-fb">Copiar reporte de feedback</button>
         </div>
@@ -1051,13 +1277,14 @@
       fbCard.querySelectorAll('[data-fb-d]').forEach(b => b.onclick = () => { session.fbDifficulty = b.dataset.fbD; renderApp(); });
       fbCard.querySelectorAll('[data-fb-g]').forEach(b => b.onclick = () => { session.fbGames = b.dataset.fbG; renderApp(); });
       fbCard.querySelector('#btn-copy-fb').onclick = (e) => {
-        const liveActiveMin = Math.max(1, Math.round(activeSec / 60));
+        flushActiveTimeOnly();
+        const liveTotalMin = Math.max(1, Math.round(getTotalActiveSec() / 60));
         const missed = (session.examResult && session.examResult.missedStems && session.examResult.missedStems.length)
           ? session.examResult.missedStems.map(m => `  - ${m}`).join('\n')
           : '  - Ninguna registrada en esta sesión';
         const report = [
           `REPORTE POST-ESTUDIO — ${lesson.id} (${lesson.blockId} • ${lesson.title})`,
-          `- Tiempo activo en esta sesión: ${liveActiveMin} min`,
+          `- Tiempo activo acumulado en la lección: ${liveTotalMin} min`,
           `- Filtro Capa 0: ${stLesson.capa0Score || 'No completado'}`,
           `- Examen Nivel B: ${session.examResult ? `${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)` : (stLesson.bestPct != null ? `Mejor histórico ${stLesson.bestPct}%` : 'Pendiente')}`,
           `- Claridad desde cero: ${session.fbClarity ? session.fbClarity + '/5' : 'Sin marcar'}`,
@@ -1076,6 +1303,16 @@
     }
 
     // ---- RENDER PRINCIPAL DE LA MICRO-APP ----
+    function goToTab(newIdx) {
+      if (newIdx < 0 || newIdx >= tabs.length || newIdx === session.activeTab) return;
+      userInteractedLocally = true;
+      session.activeTab = newIdx;
+      hidePopover();
+      persistProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
     function renderApp() {
       const curTab = tabs[session.activeTab] || tabs[0];
       const st = window.RK_CLOUD.getState();
@@ -1085,7 +1322,7 @@
         <header class="topbar">
           <div class="topbar-inner">
             <div class="row" style="gap:10px;">
-              <a href="../index.html" class="btn btn-sm">← Portal</a>
+              <a href="../index.html" class="btn btn-sm" id="btn-back-portal">← Portal</a>
               <div>
                 <div class="row" style="gap:6px;">
                   <span class="pill pill-concept mono">Lección ${lesson.num} • ${escHtml(lesson.blockId)}</span>
@@ -1124,6 +1361,12 @@
         </main>
       `;
 
+      // Guardar tiempo y pestaña al pulsar "← Portal"
+      const backBtn = document.getElementById('btn-back-portal');
+      if (backBtn) {
+        backBtn.onclick = () => { persistProgress(); };
+      }
+
       // Bind sync pill (sin acumular listeners)
       const syncPill = document.getElementById('rk-sync-pill');
       if (session._unsubSync) session._unsubSync();
@@ -1135,18 +1378,13 @@
 
       // Bind tabs
       root.querySelectorAll('[data-tab]').forEach(b => {
-        b.onclick = () => {
-          session.activeTab = Number(b.dataset.tab);
-          hidePopover();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          renderApp();
-        };
+        b.onclick = () => goToTab(Number(b.dataset.tab));
       });
       document.getElementById('btn-prev-tab').onclick = () => {
-        if (session.activeTab > 0) { session.activeTab--; hidePopover(); window.scrollTo({ top: 0, behavior: 'smooth' }); renderApp(); }
+        if (session.activeTab > 0) goToTab(session.activeTab - 1);
       };
       document.getElementById('btn-next-tab').onclick = () => {
-        if (session.activeTab < tabs.length - 1) { session.activeTab++; hidePopover(); window.scrollTo({ top: 0, behavior: 'smooth' }); renderApp(); }
+        if (session.activeTab < tabs.length - 1) goToTab(session.activeTab + 1);
       };
 
       // Render active tab body
@@ -1162,9 +1400,12 @@
     }
 
     renderApp();
-    // Sincronizar con la nube en segundo plano al abrir la lección
+    // Sincronizar con la nube en segundo plano al abrir la lección y restaurar si hubo avances en otro equipo
     window.RK_CLOUD.pullFromGist().then(res => {
-      if (res && res.direction === 'pulled') renderApp();
+      if (res && res.direction === 'pulled') {
+        if (!userInteractedLocally) hydrateFromState();
+        renderApp();
+      }
     });
   }
 
