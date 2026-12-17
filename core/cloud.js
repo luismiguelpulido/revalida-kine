@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/CLOUD.JS — ESTADO UNIFICADO v3.4, SYNC GITHUB GIST PRIVADO, RACHA,
+// CORE/CLOUD.JS — ESTADO UNIFICADO v3.4.1, SYNC GITHUB GIST PRIVADO, RACHA,
 // SRS SM-2 Y GLOSARIO CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS)
 // ============================================================================
 (function() {
@@ -38,6 +38,15 @@
     return stripAccents(str)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '');
+  }
+
+  // Preserva el separador doble '__' en conceptId (slugify lo colapsaba a '_')
+  function normalizeConceptId(str) {
+    return stripAccents(str)
+      .toLowerCase()
+      .replace(/[^a-z0-9_]+/g, '_')
+      .replace(/_{3,}/g, '__')
       .replace(/^_+|_+$/g, '');
   }
 
@@ -92,7 +101,7 @@
 
   function makeGlossaryConceptId(termKey, entry) {
     const e = entry || {};
-    if (e.conceptId) return slugify(e.conceptId);
+    if (e.conceptId) return normalizeConceptId(e.conceptId);
     const type = inferGlossaryType(termKey, e);
     const abbr = extractGlossaryAbbr(termKey, e);
     const baseName = stripParens(e.term || e.short || termKey || '');
@@ -356,9 +365,15 @@
       const rec = rawStars[key];
       if (!rec || typeof rec !== 'object') return;
       const tKey = rec.termKey || (key.includes('::') ? key.split('::')[1] : key);
-      const cid = rec.conceptId ? slugify(rec.conceptId) : makeGlossaryConceptId(tKey, rec);
+      const rawCid = rec.conceptId ? normalizeConceptId(rec.conceptId) : '';
+      const cid = (rawCid && rawCid.includes('__')) ? rawCid : makeGlossaryConceptId(tKey, rec);
 
       legacyStarToConcept[key] = cid;
+      legacySrsToConcept[`gl_${key}`] = cid;
+      if (rawCid) {
+        legacyStarToConcept[rawCid] = cid;
+        legacySrsToConcept[`gl_${rawCid}`] = cid;
+      }
       if (rec.lessonId && tKey) {
         legacyStarToConcept[`${rec.lessonId}::${tKey}`] = cid;
         legacySrsToConcept[`${rec.lessonId}_gl_${tKey}`] = cid;
@@ -437,10 +452,15 @@
         return;
       }
 
-      let cid = card.conceptId ? slugify(card.conceptId) : null;
+      const rawCardCid = card.conceptId ? normalizeConceptId(card.conceptId) : null;
+      let cid = (rawCardCid && newStars[rawCardCid]) ? rawCardCid : null;
+      if (!cid && rawCardCid && legacyStarToConcept[rawCardCid]) cid = legacyStarToConcept[rawCardCid];
       if (!cid && card.starId && legacyStarToConcept[card.starId]) cid = legacyStarToConcept[card.starId];
       if (!cid && legacySrsToConcept[cardId]) cid = legacySrsToConcept[cardId];
-      if (!cid && cardId.startsWith('gl_')) cid = cardId.slice(3);
+      if (!cid && cardId.startsWith('gl_')) {
+        const stripped = cardId.slice(3);
+        cid = newStars[stripped] ? stripped : (legacyStarToConcept[stripped] || null);
+      }
 
       // Si existe estrella canónica correspondiente, fusionar en gl_{cid}
       if (cid && newStars[cid]) {
