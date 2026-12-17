@@ -1,6 +1,6 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.3 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
-// Paleta Papel Cálido + Código Semántico Cognitivo + Glosario al Toque v3.3
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.4 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
 // Capa 0 (Fisher-Yates) + 3 Micro-juegos (Secuencia 2-toques/arrastre +
@@ -187,7 +187,7 @@
       window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
     }
 
-    // Helpers de glosario retrocompatibles (funcionan incluso con cloud.js antiguo)
+    // Helpers de glosario canónico v3.4 (retrocompatibles con cloud.js v3.3 y v3.4)
     function getEntryType(termKey, entry) {
       if (window.RK_CLOUD && typeof window.RK_CLOUD.inferGlossaryType === 'function') {
         return window.RK_CLOUD.inferGlossaryType(termKey, entry);
@@ -197,28 +197,89 @@
       return /^[A-Z0-9]{1,6}$/.test(termKey) ? 'sigla' : 'termino';
     }
 
+    function getEntryAbbr(termKey, entry) {
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.extractGlossaryAbbr === 'function') {
+        return window.RK_CLOUD.extractGlossaryAbbr(termKey, entry);
+      }
+      const type = getEntryType(termKey, entry);
+      return (entry && entry.abbr) || (type === 'sigla' ? termKey : '');
+    }
+
+    function getConceptId(termKey, entry) {
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.makeGlossaryConceptId === 'function') {
+        return window.RK_CLOUD.makeGlossaryConceptId(termKey, entry);
+      }
+      return `${lesson.id}::${termKey}`;
+    }
+
+    function getStarRecordForTerm(termKey) {
+      const entry = glossary[termKey];
+      if (!entry || !window.RK_CLOUD) return null;
+      if (typeof window.RK_CLOUD.getGlossaryStar === 'function') {
+        return window.RK_CLOUD.getGlossaryStar(getConceptId(termKey, entry));
+      }
+      return null;
+    }
+
+    function getOtherLessonContexts(termKey) {
+      const star = getStarRecordForTerm(termKey);
+      if (!star || !star.contexts || typeof star.contexts !== 'object') return [];
+      return Object.values(star.contexts)
+        .filter(c => c && c.lessonId && c.lessonId !== lesson.id)
+        .sort((a, b) => (a.lessonNum || 0) - (b.lessonNum || 0) || String(a.lessonId).localeCompare(String(b.lessonId)));
+    }
+
     function isTermStarred(termKey) {
       if (window.RK_CLOUD && typeof window.RK_CLOUD.isGlossaryStarred === 'function') {
-        return window.RK_CLOUD.isGlossaryStarred(lesson.id, termKey);
+        return window.RK_CLOUD.isGlossaryStarred(lesson.id, termKey, glossary[termKey]);
       }
       return false;
     }
 
-    function countLessonStars() {
-      if (window.RK_CLOUD && typeof window.RK_CLOUD.getGlossaryStars === 'function') {
-        return window.RK_CLOUD.getGlossaryStars(lesson.id).length;
+    function getLessonStarRecords() {
+      if (!window.RK_CLOUD) return [];
+      const seen = new Set();
+      const out = [];
+      glossaryKeys.forEach(k => {
+        const entry = glossary[k];
+        if (!entry || !isTermStarred(k)) return;
+        const star = getStarRecordForTerm(k);
+        if (star) {
+          const cid = star.conceptId || star.id;
+          if (!seen.has(cid)) {
+            seen.add(cid);
+            out.push(star);
+          }
+        }
+      });
+      if (out.length) {
+        return out.sort((a, b) => {
+          const la = (a.abbr || a.term || a.termKey || '');
+          const lb = (b.abbr || b.term || b.termKey || '');
+          return la.localeCompare(lb, 'es', { sensitivity: 'base' });
+        });
       }
-      return 0;
+      if (typeof window.RK_CLOUD.getGlossaryStars === 'function') {
+        return window.RK_CLOUD.getGlossaryStars(lesson.id);
+      }
+      return [];
+    }
+
+    function countLessonStars() {
+      return glossaryKeys.filter(k => isTermStarred(k)).length;
     }
 
     function getGlossaryItems() {
       return glossaryKeys.map(key => {
         const entry = glossary[key] || {};
         const type = getEntryType(key, entry);
-        const abbr = entry.abbr || (type === 'sigla' ? key : '');
+        const abbr = getEntryAbbr(key, entry);
         const title = entry.term || entry.short || key;
+        const otherCtxs = getOtherLessonContexts(key);
+        const hasOtherRoles = otherCtxs.some(c => c.role && c.role.trim() && c.role.trim() !== String(entry.role || '').trim());
         return {
           key,
+          conceptId: getConceptId(key, entry),
           entry,
           type,
           abbr,
@@ -228,7 +289,8 @@
           role: entry.role || '',
           metric: entry.metric || '',
           contrast: entry.contrast || '',
-          hasExtras: Boolean(entry.metric || entry.contrast)
+          otherCtxs,
+          hasExtras: Boolean(entry.metric || entry.contrast || hasOtherRoles)
         };
       }).sort((a, b) => {
         const la = (a.abbr || a.title || a.key);
@@ -639,16 +701,20 @@
       activePopoverAnchor = anchorEl;
 
       const type = getEntryType(termKey, entry);
-      const abbr = entry.abbr || (type === 'sigla' ? termKey : '');
+      const abbr = getEntryAbbr(termKey, entry);
       const starred = isTermStarred(termKey);
-      const hasExtras = Boolean(entry.metric || entry.contrast);
+      const otherCtxs = getOtherLessonContexts(termKey);
+      const otherNotes = otherCtxs.filter(c => c.role && c.role.trim() && c.role.trim() !== String(entry.role || '').trim());
+      const otherLabel = otherCtxs.length ? otherCtxs.map(c => c.lessonId).join(', ') : '';
+      const hasExtras = Boolean(entry.metric || entry.contrast || otherNotes.length);
       const extrasOpen = Boolean(showExtras);
 
       popover.innerHTML = `
         <div class="row-between" style="margin-bottom:6px;gap:8px;">
-          <div class="row" style="gap:6px;">
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
             <span class="kicker k-active" style="margin:0;">Glosario al toque</span>
             <span class="pill ${type === 'sigla' ? 'pill-concept' : 'pill-neutral'}" style="padding:1px 7px;font-size:10.5px;">${type === 'sigla' ? 'Sigla' : 'Término'}</span>
+            ${otherLabel ? `<span class="pill pill-metric" style="padding:1px 7px;font-size:10.5px;">También en ${escHtml(otherLabel)}</span>` : ''}
           </div>
           <button type="button" class="btn btn-sm" id="rk-close-pop" style="min-height:26px;padding:2px 8px;">✕</button>
         </div>
@@ -663,6 +729,7 @@
           <div class="rk-extra-box">
             ${entry.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(entry.metric)}</div>` : ''}
             ${entry.contrast ? `<div style="${entry.metric ? 'margin-top:4px;' : ''}"><strong>No confundir con:</strong> ${escHtml(entry.contrast)}</div>` : ''}
+            ${otherNotes.map(c => `<div style="margin-top:4px;"><strong>En ${escHtml(c.lessonId)}:</strong> ${escHtml(c.role)}</div>`).join('')}
           </div>
         ` : ''}
         <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);gap:8px;">
@@ -715,6 +782,10 @@
     function openGlossaryModal() {
       if (!hasGlossary || isExamLocked()) return;
       hidePopover();
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
+        window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
+      }
+      updateHeaderGlossaryButton();
       session.glossModalOpen = true;
       gModal.classList.remove('hidden');
       renderGlossaryModalShell();
@@ -726,6 +797,9 @@
     function renderGlossaryCardHtml(item, expanded) {
       const starred = isTermStarred(item.key);
       const showExtras = session.glossShowAllExtras || expanded;
+      const otherCtxs = item.otherCtxs || [];
+      const otherLabel = otherCtxs.length ? otherCtxs.map(c => c.lessonId).join(', ') : '';
+      const otherNotes = otherCtxs.filter(c => c.role && c.role.trim() && c.role.trim() !== String(item.role || '').trim());
       return `
         <article class="rk-gloss-card ${starred ? 'is-starred' : ''}" data-gcard="${escHtml(item.key)}">
           <div class="row-between" style="gap:8px;align-items:flex-start;">
@@ -733,8 +807,9 @@
               ${item.abbr ? `<span class="rk-gloss-abbr">${escHtml(item.abbr)}</span>` : ''}
               <span style="font-weight:800;font-size:14.5px;line-height:1.3;color:var(--text, #0F172A);">${escHtml(item.title)}</span>
               <span class="pill ${item.type === 'sigla' ? 'pill-concept' : 'pill-neutral'}" style="padding:1px 7px;font-size:10.5px;">${item.type === 'sigla' ? 'Sigla' : 'Término'}</span>
+              ${otherLabel ? `<span class="pill pill-metric" style="padding:1px 7px;font-size:10.5px;" title="Concepto unificado con otras lecciones">También en ${escHtml(otherLabel)}</span>` : ''}
             </div>
-            <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" data-gstar="${escHtml(item.key)}" title="${starred ? 'Quitar de Repaso de Hoy y Anki' : 'Agregar a Repaso de Hoy (SRS) y Anki'}">
+            <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" data-gstar="${escHtml(item.key)}" title="${starred ? 'Quitar de Repaso de Hoy y Anki (global)' : 'Agregar a Repaso de Hoy (SRS) y Anki'}">
               ${starred ? '★ Me cuesta' : '☆ Me cuesta'}
             </button>
           </div>
@@ -745,11 +820,12 @@
             <div class="rk-extra-box">
               ${item.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(item.metric)}</div>` : ''}
               ${item.contrast ? `<div style="${item.metric ? 'margin-top:4px;' : ''}"><strong>No confundir con:</strong> ${escHtml(item.contrast)}</div>` : ''}
+              ${otherNotes.map(c => `<div style="margin-top:4px;"><strong>En ${escHtml(c.lessonId)}:</strong> ${escHtml(c.role)}</div>`).join('')}
               ${!session.glossShowAllExtras ? `<div style="margin-top:6px;"><button type="button" class="rk-extra-toggle" data-gextra="${escHtml(item.key)}">− Ocultar detalles</button></div>` : ''}
             </div>
           ` : `
             <div style="margin-top:2px;">
-              <button type="button" class="rk-extra-toggle" data-gextra="${escHtml(item.key)}">+ Cifra / No confundir</button>
+              <button type="button" class="rk-extra-toggle" data-gextra="${escHtml(item.key)}">${(item.metric || item.contrast) ? '+ Cifra / No confundir' : '+ Ver aportes de otras lecciones'}</button>
             </div>
           `) : ''}
         </article>
@@ -1762,11 +1838,12 @@
       const ankiText = fcs.map(f => `${f.front.replace(/;/g, ',')};${f.back.replace(/;/g, ',')}`).join('\n');
       const totalMin = Math.max(1, Math.round(getTotalActiveSec() / 60));
       const stLesson = (window.RK_CLOUD.getState().lessons || {})[lesson.id] || {};
-      const starredList = (window.RK_CLOUD && typeof window.RK_CLOUD.getGlossaryStars === 'function')
-        ? window.RK_CLOUD.getGlossaryStars(lesson.id)
-        : [];
+      if (hasGlossary && window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
+        window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
+      }
+      const starredList = getLessonStarRecords();
       const starredAnkiText = (window.RK_CLOUD && typeof window.RK_CLOUD.formatGlossaryAnkiText === 'function')
-        ? window.RK_CLOUD.formatGlossaryAnkiText(lesson.id)
+        ? window.RK_CLOUD.formatGlossaryAnkiText(starredList)
         : '';
 
       const wrap = document.createElement('div');
@@ -2016,6 +2093,24 @@
         if (sec) renderSectionBody(sec, stage);
       }
     }
+
+    // Sincronizar estrellas y estado en vivo si marcas ★ Me cuesta en otra pestaña abierta (ej. L133 <-> L135)
+    window.addEventListener('storage', (ev) => {
+      if (ev.key !== 'rk_v3_state') return;
+      if (hasGlossary && window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
+        window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
+      }
+      updateHeaderGlossaryButton();
+      if (session.glossModalOpen) renderGlossaryModalBody();
+      const curTab = tabs[session.activeTab];
+      if (curTab && curTab.type === 'glossary') {
+        const listEl = document.getElementById('rk-gtab-list');
+        if (listEl) renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+        updateGlossaryTabCounters();
+      } else if (curTab && curTab.type === 'closure') {
+        renderApp();
+      }
+    });
 
     renderApp();
     // Sincronizar con la nube en segundo plano al abrir la lección y restaurar si hubo avances en otro equipo
