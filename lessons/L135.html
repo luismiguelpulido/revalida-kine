@@ -19,112 +19,208 @@
   "duration": "45–60 min",
   "glossary": {
     "Ppl": {
+      "conceptId": "ppl__presion_intrapleural",
+      "type": "sigla",
+      "abbr": "Ppl",
       "short": "presión intrapleural (Ppl)",
       "term": "Presión Intrapleural (Ppl)",
-      "simple": "Presión subatmosférica existente dentro del espacio virtual cerrado entre la pleura visceral y parietal (~-5 cmH₂O).",
-      "role": "Mantiene el pulmón distendido contra la pared torácica y transmite los cambios de volumen del tórax."
+      "simple": "Presión subatmosférica existente dentro del espacio virtual cerrado entre la pleura visceral y parietal.",
+      "analogy": "Como el vacío de una ventosa húmeda pegada a un vidrio: permite deslizar las superficies sin que se despeguen.",
+      "role": "Mantiene el pulmón distendido contra la pared torácica y transmite los cambios de volumen del tórax.",
+      "metric": "≈ −5 cmH₂O en reposo (CRF); de pie varía de −10 cmH₂O en el vértice a −2,5 cmH₂O en la base.",
+      "contrast": "No confundir con Palv (presión dentro del alvéolo, que es 0 cmH₂O en reposo sin flujo)."
     },
     "Palv": {
+      "conceptId": "palv__presion_alveolar",
+      "type": "sigla",
+      "abbr": "Palv",
       "short": "presión alveolar (Palv)",
       "term": "Presión Alveolar (Palv)",
-      "simple": "Presión del aire contenido dentro de los alvéolos; en reposo sin flujo iguala la atmosférica (0 cmH₂O).",
-      "role": "Su diferencia respecto a la presión atmosférica genera el gradiente que impulsa la entrada o salida de aire."
+      "simple": "Presión del aire contenido dentro de los alvéolos; en reposo sin flujo iguala a la atmosférica.",
+      "analogy": "Como la presión dentro de un globo conectado a una boquilla abierta: si es menor que afuera entra aire, si es mayor sale.",
+      "role": "Su gradiente respecto a la presión atmosférica impulsa directamente la entrada y salida de aire.",
+      "metric": "0 cmH₂O en reposo sin flujo; desciende ≈ −1 cmH₂O durante la inspiración tranquila.",
+      "contrast": "No confundir con Ppl (siempre subatmosférica en reposo) ni con Ptp (diferencia Palv − Ppl)."
     },
     "Ptp": {
+      "conceptId": "ptp__presion_transpulmonar",
+      "type": "sigla",
+      "abbr": "Ptp",
       "short": "presión transpulmonar (Ptp)",
-      "term": "Presión Transpulmonar (Ptp = Palv − Ppl)",
+      "term": "Presión Transpulmonar (Ptp)",
       "simple": "Diferencia matemática entre la presión alveolar interna y la presión intrapleural que rodea al pulmón.",
-      "role": "Determina el grado de distensión pulmonar estática y supera las resistencias durante el flujo aéreo."
+      "analogy": "Es la fuerza neta que mantiene inflada una carpa frente al viento exterior: cuánto empuja desde adentro menos cuánto aprieta desde afuera.",
+      "role": "Determina el grado de distensión pulmonar estática y supera las resistencias durante el flujo aéreo.",
+      "metric": "Ptp = Palv − Ppl; en reposo (CRF) vale +5 cmH₂O [0 − (−5)].",
+      "contrast": "No confundir con Ppl: aunque Ppl es negativa, la Ptp normal siempre es positiva para mantener abiertos los alvéolos."
     },
     "Pabd": {
+      "conceptId": "pabd__presion_intraabdominal",
+      "type": "sigla",
+      "abbr": "Pabd",
       "short": "presión intraabdominal (Pabd)",
       "term": "Presión Intraabdominal (Pabd)",
       "simple": "Presión generada dentro de la cavidad abdominal por las vísceras, el tono parietal y el descenso diafragmático.",
-      "role": "A través de la zona de aposición empuja lateralmente las costillas inferiores y en espiración forzada eleva el diafragma."
+      "analogy": "Como apretar un globo de agua debajo de una caja flexible: la presión empuja las paredes laterales hacia afuera.",
+      "role": "A través de la zona de aposición empuja lateralmente las costillas inferiores y en espiración forzada eleva el diafragma.",
+      "contrast": "En inspiración sube al descender el diafragma y abre costillas bajas; en espiración activa sube por los abdominales y empuja el diafragma hacia arriba."
     },
     "CRF": {
+      "conceptId": "crf__capacidad_residual_funcional",
+      "type": "sigla",
+      "abbr": "CRF",
       "short": "Capacidad Residual Funcional (CRF)",
       "term": "Capacidad Residual Funcional (CRF)",
       "simple": "Volumen de gas que permanece en los pulmones al término de una espiración tranquila en reposo.",
-      "role": "Representa el punto de equilibrio pasivo donde las fuerzas elásticas opuestas de tórax y pulmón se igualan."
+      "analogy": "El punto de empate en una cuerda tirada por dos equipos iguales (pulmón hacia adentro vs. tórax hacia afuera) cuando nadie hace esfuerzo.",
+      "role": "Representa el punto de equilibrio pasivo donde las fuerzas elásticas opuestas de tórax y pulmón se igualan.",
+      "metric": "≈ 30% de la CV o ≈ 40% de la CPT (~3 L en adulto de 70 kg); aumenta al pasar de supino a bipedestación.",
+      "contrast": "No confundir con VR (volumen que queda tras una espiración máxima forzada, no tranquila)."
     },
     "CPT": {
+      "conceptId": "cpt__capacidad_pulmonar_total",
+      "type": "sigla",
+      "abbr": "CPT",
       "short": "Capacidad Pulmonar Total (CPT)",
       "term": "Capacidad Pulmonar Total (CPT)",
       "simple": "Volumen máximo de aire que contienen los pulmones tras realizar una inspiración máxima voluntaria.",
-      "role": "A este volumen desaparece la zona de aposición diafragmática y los músculos abdominales alcanzan su máxima elongación."
+      "analogy": "El tope de llenado de un acordeón completamente abierto: a ese límite el fuelle ya no tiene recorrido extra.",
+      "role": "A este volumen desaparece la zona de aposición diafragmática y los músculos abdominales alcanzan su máxima elongación.",
+      "metric": "Al acercarse a CPT la ZA cae a 0% y la fuerza diafragmática baja a ≈ 20% de su máximo.",
+      "contrast": "No confundir con CV: la CPT incluye el Volumen Residual (CPT = CV + VR)."
     },
     "CV": {
+      "conceptId": "cv__capacidad_vital",
+      "type": "sigla",
+      "abbr": "CV",
       "short": "Capacidad Vital (CV)",
       "term": "Capacidad Vital (CV)",
       "simple": "Volumen máximo de aire que puede exhalarse tras una inspiración máxima completa.",
-      "role": "Sirve de referencia para ubicar el punto de reposo parietal (~60% de la CV) y el de CRF (~30% de la CV)."
+      "analogy": "Toda el agua que puedes vaciar de un estanque desde el borde superior hasta la válvula de salida (sin contar el fondo fijo).",
+      "role": "Sirve de referencia para ubicar el punto de reposo de la pared torácica (~60% de la CV) y el de CRF (~30% de la CV).",
+      "metric": "Equilibrio parietal aislado ≈ 60% CV; equilibrio total en CRF ≈ 30% CV; el diafragma aporta ≈ 2/3 de la CV.",
+      "contrast": "No confundir con CPT (que además suma el VR) ni con la sigla homónima Columna Vertebral en músculo-esquelético."
     },
     "VR": {
+      "conceptId": "vr__volumen_residual",
+      "type": "sigla",
+      "abbr": "VR",
       "short": "Volumen Residual (VR)",
       "term": "Volumen Residual (VR)",
       "simple": "Volumen de aire que permanece en los pulmones después de una espiración máxima forzada.",
-      "role": "A nivel de VR el diafragma está elongado 5–10% sobre su reposo y genera su máxima tensión contráctil."
+      "analogy": "El pequeño colchón de aire que siempre queda en una bolsa de vacío bien sellada para que sus paredes no colapsen por completo.",
+      "role": "A nivel de VR el diafragma está elongado 5–10% sobre su reposo y genera su máxima tensión contráctil (Frank-Starling).",
+      "metric": "Elongación diafragmática óptima (+5–10%) con 100% de ventaja mecánica contráctil.",
+      "contrast": "No confundir con CRF: la CRF incluye además el Volumen de Reserva Espiratorio (CRF = VR + VRE)."
     },
     "VRE": {
+      "conceptId": "vre__volumen_de_reserva_espiratorio",
+      "type": "sigla",
+      "abbr": "VRE",
       "short": "Volumen de Reserva Espiratorio (VRE)",
       "term": "Volumen de Reserva Espiratorio (VRE)",
       "simple": "Volumen adicional de aire que puede exhalarse activamente después de una espiración tranquila normal.",
-      "role": "Aumenta al pasar de decúbito supino a bipedestación porque la gravedad desplaza el abdomen hacia abajo."
+      "analogy": "El aire extra que exprimes de un globo después de que ya se desinfló solo hasta su tamaño de reposo.",
+      "role": "Aumenta al pasar de decúbito supino a bipedestación porque la gravedad desplaza el abdomen hacia abajo y eleva la CRF.",
+      "contrast": "No confundir con VR: el VRE sí se puede exhalar activamente (usando abdominales e intercostales internos), el VR nunca."
     },
     "ZA": {
+      "conceptId": "za__zona_de_aposicion",
+      "type": "sigla",
+      "abbr": "ZA",
       "short": "Zona de Aposición (ZA)",
       "term": "Zona de Aposición (ZA)",
-      "simple": "Porción vertical del diafragma adosada directamente a la cara interna de las costillas inferiores (~1/3 de pie).",
-      "role": "Transmite la presión intraabdominal positiva hacia la parrilla costal inferior para expandir el tórax lateralmente."
+      "simple": "Porción vertical del diafragma adosada directamente a la cara interna de las costillas inferiores.",
+      "analogy": "La falda vertical de un pistón rozando la pared interior de un cilindro: al tirar hacia arriba levanta y abre las paredes.",
+      "role": "Transmite la presión intraabdominal positiva hacia la parrilla costal inferior para expandir el tórax lateralmente en asa de balde.",
+      "metric": "≈ 1/3 de la superficie endotorácica diafragmática en bipedestación en reposo; desaparece al acercarse a CPT."
     },
     "Distensibilidad": {
+      "conceptId": "c__distensibilidad_pulmonar",
+      "type": "sigla",
+      "abbr": "C",
       "short": "distensibilidad (C)",
-      "term": "Distensibilidad o Compliancia (C = ΔV / ΔP)",
+      "term": "Distensibilidad o Compliancia (C)",
       "simple": "Cambio de volumen pulmonar obtenido por cada unidad de cambio en la presión transpulmonar.",
-      "role": "Mide la facilidad de distensión del pulmón y el tórax; es el inverso matemático de la elastancia."
+      "analogy": "La facilidad con que cede una goma elástica al estirarla: una goma blanda tiene alta distensibilidad; una rígida, baja.",
+      "role": "Mide la facilidad de distensión del pulmón y el tórax; es el inverso matemático de la elastancia.",
+      "metric": "C = ΔV / ΔP; pulmón adulto estático ≈ 0,2 L/cmH₂O; pared torácica lactante 22–50 mL/cmH₂O vs. pulmón infantil 5,2 mL/cmH₂O.",
+      "contrast": "No confundir con Elastancia (E = 1/C): a mayor distensibilidad, menor elastancia (y viceversa)."
     },
     "Elastancia": {
+      "conceptId": "e__elastancia_pulmonar",
+      "type": "sigla",
+      "abbr": "E",
       "short": "elastancia (E)",
-      "term": "Elastancia (E = ΔP / ΔV)",
+      "term": "Elastancia (E)",
       "simple": "Tendencia de una estructura elástica a oponerse a la deformación y recuperar su forma original.",
-      "role": "Impulsa el retorno pasivo del pulmón durante la espiración tranquila tras cesar el esfuerzo inspiratorio."
+      "analogy": "La fuerza de rebote de un resorte firme que regresa solo a su tamaño inicial apenas lo sueltas.",
+      "role": "Impulsa el retorno pasivo del pulmón durante la espiración tranquila tras cesar el esfuerzo inspiratorio.",
+      "metric": "E = ΔP / ΔV (inverso de C); participa en la ecuación ΔPresión = (E × ΔVolumen) + (Resistencia × Flujo).",
+      "contrast": "No confundir con Distensibilidad (C): un pulmón muy elástico (alta elastancia) cuesta más inflarlo, pero se vacía con más fuerza."
     },
     "AsaBomba": {
+      "conceptId": "term__movimiento_en_asa_de_bomba",
+      "type": "termino",
       "short": "asa de bomba",
-      "term": "Movimiento en asa de bomba (anteroposterior)",
-      "simple": "Rotación costal alrededor del eje del cuello que eleva y proyecta el extremo esternal hacia adelante.",
-      "role": "Incrementa el diámetro anteroposterior del tórax superior (costillas 2 a 7) durante la inspiración."
+      "term": "Movimiento en asa de bomba",
+      "simple": "Rotación costal alrededor del eje del cuello que eleva y proyecta el extremo esternal hacia arriba y adelante.",
+      "analogy": "Como subir la palanca frontal de una bomba de agua antigua: el extremo delantero sube y se proyecta hacia afuera.",
+      "role": "Incrementa el diámetro anteroposterior del tórax superior (costillas 2 a 7) durante la inspiración.",
+      "contrast": "No confundir con asa de balde, que amplía el diámetro transversal (lateral) y no el anteroposterior."
     },
     "AsaBalde": {
+      "conceptId": "term__movimiento_en_asa_de_balde",
+      "type": "termino",
       "short": "asa de balde",
-      "term": "Movimiento en asa de balde (transversal)",
+      "term": "Movimiento en asa de balde",
       "simple": "Elevación de la parte lateral media de la costilla sobre su eje anteroposterior costoesternal.",
-      "role": "Incrementa el diámetro transversal del tórax medio e inferior al acercar la costilla a la horizontal."
+      "analogy": "Como levantar el asa curva de un balde apoyada en dos puntos fijos: al acercarse a la horizontal, ensancha los costados.",
+      "role": "Incrementa el diámetro transversal del tórax medio e inferior (costillas 2–7 y predominante en 8–10).",
+      "contrast": "No confundir con asa de bomba (eje anteroposterior) ni con caliper (apertura libre de costillas flotantes 11 y 12)."
     },
     "Caliper": {
+      "conceptId": "term__movimiento_costal_tipo_caliper",
+      "type": "termino",
       "short": "movimiento caliper",
       "term": "Movimiento costal tipo caliper (compás)",
-      "simple": "Desplazamiento en apertura lateral hacia afuera de las costillas flotantes (11 y 12) durante la inspiración.",
-      "role": "Amplía la base lateral inferior de la cavidad torácica acompañando la expansión diafragmática."
+      "simple": "Desplazamiento en apertura lateral hacia afuera de las costillas flotantes durante la inspiración.",
+      "analogy": "Como abrir las dos patas articuladas de un compás escolar hacia los lados.",
+      "role": "Amplía la base lateral inferior de la cavidad torácica acompañando la expansión diafragmática.",
+      "metric": "Exclusivo de las costillas flotantes (pares 11 y 12), sin unión esternal anterior."
     },
     "Histeresis": {
+      "conceptId": "term__histeresis_pulmonar",
+      "type": "termino",
       "short": "histéresis pulmonar",
-      "term": "Histéresis en la curva Presión-Volumen (P-V)",
+      "term": "Histéresis pulmonar (curva P-V)",
       "simple": "Diferencia de volumen alcanzado para una misma presión entre la curva de insuflación y la de desinsuflación.",
-      "role": "Refleja la energía disipada por la tensión superficial alveolar y el reclutamiento durante la apertura pulmonar."
+      "analogy": "Como inflar un globo nuevo: cuesta más presión abrirlo al subir que mantener ese mismo tamaño al desinflarlo.",
+      "role": "Refleja la energía disipada por la tensión superficial alveolar y el reclutamiento durante la apertura pulmonar.",
+      "contrast": "Para una misma presión transpulmonar, el volumen pulmonar siempre es mayor durante la espiración que durante la inspiración."
     },
     "ECM": {
+      "conceptId": "ecm__musculo_esternocleidomastoideo",
+      "type": "sigla",
+      "abbr": "ECM",
       "short": "esternocleidomastoideo (ECM)",
       "term": "Músculo Esternocleidomastoideo (ECM)",
-      "simple": "Músculo accesorio del cuello (nervio accesorio, par craneal XI) desde la mastoides al manubrio esternal y clavícula.",
-      "role": "Eleva el esternón y aumenta el diámetro anteroposterior torácico durante la inspiración forzada con cabeza fija."
+      "simple": "Músculo accesorio del cuello que va desde el proceso mastoides hasta el manubrio esternal y la clavícula.",
+      "analogy": "Como un cable grúa anclado desde la cabeza (fijada por el trapecio) que tira del esternón hacia arriba cuando falta aire.",
+      "role": "Eleva el esternón y aumenta el diámetro anteroposterior torácico durante la inspiración forzada con cabeza fija.",
+      "metric": "Inervación: nervio accesorio (par craneal XI); inactivo en respiración tranquila normal.",
+      "contrast": "No confundir con los escalenos: los escalenos sí se activan en respiración tranquila, el ECM solo en alta demanda."
     },
     "Intercostales": {
+      "conceptId": "term__musculos_intercostales_externos_y_paraesternales",
+      "type": "termino",
       "short": "intercostales externos y paraesternales",
       "term": "Músculos Intercostales Externos y Paraesternales",
-      "simple": "Láminas musculares entre costillas adyacentes (inervación torácica T1–T12) que actúan según el volumen pulmonar.",
-      "role": "Elevan las costillas y estabilizan los espacios intercostales impidiendo su retracción durante la contracción diafragmática."
+      "simple": "Láminas musculares oblicuas entre costillas adyacentes que elevan costillas y dan rigidez a la pared.",
+      "analogy": "Como listones tensores entre los aros de una jaula flexible: evitan que las paredes se hundan hacia adentro al succionar aire.",
+      "role": "Elevan las costillas y estabilizan los espacios intercostales impidiendo su retracción durante la contracción diafragmática.",
+      "metric": "Inervación: nervios intercostales torácicos T1–T12; los paraesternales actúan ya en reposo.",
+      "contrast": "No confundir con los intercostales internos interóseos, que deprimen las costillas en espiración activa (acción volumen-dependiente)."
     }
   },
   "sections": [
@@ -723,7 +819,7 @@
 (function() {
   window.RK_WIDGETS = window.RK_WIDGETS || {};
 
-  // Estilos dedicados para controles combinables agrupados claramente (estándar UX L135+)
+  // Estilos dedicados para controles combinables agrupados y marcos SVG con títulos/pies en HTML
   if (!document.getElementById('rk-l135-css')) {
     const st = document.createElement('style');
     st.id = 'rk-l135-css';
@@ -738,6 +834,20 @@
         text-transform: uppercase; color: var(--text-muted);
       }
       .ctrl-divider { width: 1.5px; background: var(--border); align-self: stretch; margin: 2px 0; }
+      .svg-figure {
+        background: #FAF8F5; border-radius: 14px; border: 1.5px solid #E5DFD3;
+        padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .svg-figure.bg-white { background: #FFFFFF; }
+      .svg-cap {
+        background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px;
+        padding: 5px 10px; text-align: center; font-size: 11.5px; font-weight: 800;
+        line-height: 1.35; color: #334155; word-wrap: break-word;
+      }
+      .svg-cap.tone-concept { border-color: #93C5FD; color: #1E3A8A; }
+      .svg-cap.tone-metric { border-color: #FCD34D; color: #78350F; }
+      .svg-cap.tone-intuition { border-color: #86EFAC; color: #064E3B; }
+      .svg-cap.tone-trap { border-color: #FDA4AF; color: #881337; }
       @media (max-width: 720px) { .ctrl-divider { display: none; } }
     `;
     document.head.appendChild(st);
@@ -803,15 +913,14 @@
     function draw() {
       const seg = COSTAL_SEGMENTS[st.segIdx];
       const isAdult = st.stage === 'adult';
-      const slope = isAdult ? 20 : 3; // Inclinación costal: oblicua en adulto vs horizontal en lactante
+      const slope = isAdult ? 20 : 3;
 
-      // Dibujar pares de costillas esquemáticas
       const ribs = [
-        { key: 'r1', y: 42, w: 68, label: '1.ª' },
-        { key: 'r27', y: 74, w: 96, label: '2–7' },
-        { key: 'r27', y: 102, w: 108, label: '' },
-        { key: 'r810', y: 134, w: 112, label: '8–10' },
-        { key: 'r1112', y: 164, w: 92, label: '11–12', floating: true }
+        { key: 'r1', y: 20, w: 68 },
+        { key: 'r27', y: 50, w: 96 },
+        { key: 'r27', y: 78, w: 108 },
+        { key: 'r810', y: 108, w: 112 },
+        { key: 'r1112', y: 138, w: 92, floating: true }
       ];
 
       const ribsSvg = ribs.map(r => {
@@ -871,18 +980,14 @@
           </div>
 
           <div class="grid-2" style="align-items:center;">
-            <svg viewBox="0 0 360 225" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema de cinemática costal adulto vs lactante">
-              <!-- Columna / Esternón central -->
-              <rect x="166" y="30" width="28" height="148" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
-              <!-- Costillas -->
-              ${ribsSvg}
-              <!-- Etiquetas en capa superior con píldoras de fondo -->
-              <rect x="78" y="6" width="204" height="20" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-              <text x="180" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isAdult ? '#1E3A8A' : '#78350F'}">${isAdult ? 'Tórax ovoide • Costillas inclinadas' : 'Tórax circular • Costillas a ~90°'}</text>
-
-              <rect x="26" y="194" width="308" height="22" rx="10" fill="#FFFFFF" stroke="${isAdult ? '#93C5FD' : '#FCD34D'}" stroke-width="1.2" />
-              <text x="180" y="208.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">${helpers.escHtml(seg.pattern)} • ${helpers.escHtml(seg.axis)}</text>
-            </svg>
+            <div class="svg-figure">
+              <div class="svg-cap ${isAdult ? 'tone-concept' : 'tone-metric'}">${isAdult ? 'Tórax ovoide • Costillas inclinadas' : 'Tórax circular • Costillas a ~90°'}</div>
+              <svg viewBox="0 0 360 168" width="100%" style="display:block;" role="img" aria-label="Esquema de cinemática costal adulto vs lactante">
+                <rect x="166" y="8" width="28" height="148" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+                ${ribsSvg}
+              </svg>
+              <div class="svg-cap ${isAdult ? 'tone-concept' : 'tone-metric'}">${helpers.escHtml(seg.pattern)} • ${helpers.escHtml(seg.axis)}</div>
+            </div>
 
             <div class="stack-sm">
               <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
@@ -929,6 +1034,14 @@
         ? 'CRF reducida (vísceras cefálicas)'
         : 'CRF mantenida ACTIVAMENTE';
 
+      const footerCaption = isCrfView
+        ? crfBadge
+        : (isStand
+            ? 'Gravedad → alvéolos basales en zona empinada P-V (mayor ΔV)'
+            : isSupine
+            ? 'En supino el abdomen empuja el diafragma hacia arriba'
+            : 'La estabilidad distal depende del tono muscular activo');
+
       const notes = isCrfView
         ? (isStand
             ? [
@@ -966,52 +1079,36 @@
               ]);
 
       const svgContent = isCrfView ? `
-        <!-- Vista Equilibrio CRF (dos resortes opuestos) -->
-        <rect x="26" y="34" width="308" height="148" rx="18" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="${isInfant ? '6 4' : 'none'}" />
-        <!-- Pulmón interior -->
-        <rect x="${isStand ? 68 : isSupine ? 84 : 96}" y="54" width="${isStand ? 224 : isSupine ? 192 : 168}" height="108" rx="14" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
-        <!-- Flechas de retracción pulmonar (hacia adentro) -->
-        <line x1="108" y1="108" x2="136" y2="108" stroke="#047857" stroke-width="3" />
-        <polygon points="140,108 131,103 131,113" fill="#047857" />
-        <line x1="252" y1="108" x2="224" y2="108" stroke="#047857" stroke-width="3" />
-        <polygon points="220,108 229,103 229,113" fill="#047857" />
-        <!-- Flechas de expansión torácica (hacia afuera) -->
-        <line x1="56" y1="108" x2="34" y2="108" stroke="#1D4ED8" stroke-width="3" />
-        <polygon points="30,108 39,103 39,113" fill="#1D4ED8" />
-        <line x1="304" y1="108" x2="326" y2="108" stroke="#1D4ED8" stroke-width="3" />
-        <polygon points="330,108 321,103 321,113" fill="#1D4ED8" />
-        <!-- Capa superior: píldoras de texto sin superposición -->
-        <rect x="70" y="6" width="220" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-        <text x="180" y="20.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">Pared torácica (tiende a abrirse ↔)</text>
+        <rect x="26" y="10" width="308" height="148" rx="18" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="${isInfant ? '6 4' : 'none'}" />
+        <rect x="${isStand ? 68 : isSupine ? 84 : 96}" y="30" width="${isStand ? 224 : isSupine ? 192 : 168}" height="108" rx="14" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+        <line x1="108" y1="84" x2="136" y2="84" stroke="#047857" stroke-width="3" />
+        <polygon points="140,84 131,79 131,89" fill="#047857" />
+        <line x1="252" y1="84" x2="224" y2="84" stroke="#047857" stroke-width="3" />
+        <polygon points="220,84 229,79 229,89" fill="#047857" />
+        <line x1="56" y1="84" x2="34" y2="84" stroke="#1D4ED8" stroke-width="3" />
+        <polygon points="30,84 39,79 39,89" fill="#1D4ED8" />
+        <line x1="304" y1="84" x2="326" y2="84" stroke="#1D4ED8" stroke-width="3" />
+        <polygon points="330,84 321,79 321,89" fill="#1D4ED8" />
 
-        <rect x="116" y="64" width="128" height="22" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2" />
-        <text x="180" y="78.5" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">Pulmón (se retrae →←)</text>
+        <rect x="112" y="40" width="136" height="22" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2" />
+        <text x="180" y="54.5" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">Pulmón (se retrae →←)</text>
 
-        <rect x="110" y="128" width="140" height="24" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.3" />
-        <text x="180" y="143.5" text-anchor="middle" font-size="10" font-weight="800" fill="#4C1D95">${isInfant ? 'Tono + Frenado laríngeo' : 'Palv 0 • Ppl −5 • Ptp +5'}</text>
-
-        <rect x="34" y="192" width="292" height="22" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-        <text x="180" y="206.5" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${helpers.escHtml(crfBadge)}</text>
+        <rect x="104" y="104" width="152" height="24" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.3" />
+        <text x="180" y="119.5" text-anchor="middle" font-size="10" font-weight="800" fill="#4C1D95">${isInfant ? 'Tono + Frenado laríngeo' : 'Palv 0 • Ppl −5 • Ptp +5'}</text>
       ` : `
-        <!-- Vista Gradiente Gravitacional Vértice -> Base -->
-        <path d="M 110 34 C 72 48 56 112 52 178 L 154 178 C 154 120 144 48 110 34 Z" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
-        <!-- Alvéolos apicales (grandes) vs basales (pequeños) -->
-        <circle cx="106" cy="64" r="${isStand ? 13 : 9.5}" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-        <circle cx="102" cy="108" r="9.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-        <circle cx="96" cy="150" r="${isStand ? 6.5 : 9.5}" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
-        <circle cx="120" cy="150" r="${isStand ? 6.5 : 9.5}" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
+        <path d="M 104 12 C 66 26 50 90 46 156 L 148 156 C 148 98 138 26 104 12 Z" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+        <circle cx="100" cy="42" r="${isStand ? 13 : 9.5}" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+        <circle cx="96" cy="86" r="9.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+        <circle cx="90" cy="128" r="${isStand ? 6.5 : 9.5}" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
+        <circle cx="114" cy="128" r="${isStand ? 6.5 : 9.5}" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
 
-        <!-- Etiquetas laterales limpias fuera del pulmón -->
-        <rect x="172" y="42" width="174" height="36" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
-        <text x="259" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">${isStand ? 'Vértice: Ppl ≈ −10 cmH₂O' : isSupine ? 'Vértice–Base: casi igual' : 'Gradiente vertical bajo'}</text>
-        <text x="259" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${isStand ? 'Ya distendido → menor ΔV' : isSupine ? 'Eje cambia a anterior–dorsal' : 'Menor altura pulmonar'}</text>
+        <rect x="164" y="20" width="184" height="38" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
+        <text x="256" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">${isStand ? 'Vértice: Ppl ≈ −10 cmH₂O' : isSupine ? 'Vértice–Base: casi igual' : 'Gradiente vertical bajo'}</text>
+        <text x="256" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${isStand ? 'Ya distendido → menor ΔV' : isSupine ? 'Eje anterior–dorsal' : 'Menor altura pulmonar'}</text>
 
-        <rect x="172" y="132" width="174" height="38" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6" />
-        <text x="259" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">${isStand ? 'Base: Ppl ≈ −2,5 cmH₂O' : isSupine ? 'Zona dorsal (declive)' : 'Base infantil'}</text>
-        <text x="259" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${isStand ? 'Más complaciente → ventila MÁS' : isSupine ? 'Mayor excursión diafragmática' : 'Protegida por CRF activa'}</text>
-
-        <rect x="34" y="192" width="292" height="22" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-        <text x="180" y="206.5" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${isStand ? 'Gravedad → bases en zona empinada P-V (más ΔV)' : isSupine ? 'En supino el abdomen empuja el diafragma arriba' : 'Estabilidad distal depende del tono activo'}</text>
+        <rect x="164" y="110" width="184" height="38" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6" />
+        <text x="256" y="126" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">${isStand ? 'Base: Ppl ≈ −2,5 cmH₂O' : isSupine ? 'Zona dorsal (declive)' : 'Base infantil'}</text>
+        <text x="256" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${isStand ? 'Más complaciente → más ΔV' : isSupine ? 'Mayor excursión posterior' : 'Protegida por CRF activa'}</text>
       `;
 
       mountEl.innerHTML = `
@@ -1044,9 +1141,13 @@
           </div>
 
           <div class="grid-2" style="align-items:center;">
-            <svg viewBox="0 0 360 222" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema de presiones y gradiente pleural">
-              ${svgContent}
-            </svg>
+            <div class="svg-figure">
+              ${isCrfView ? `<div class="svg-cap tone-concept">Pared torácica (tiende a abrirse ↔)</div>` : ''}
+              <svg viewBox="0 0 360 166" width="100%" style="display:block;" role="img" aria-label="Esquema de presiones y gradiente pleural">
+                ${svgContent}
+              </svg>
+              <div class="svg-cap">${helpers.escHtml(footerCaption)}</div>
+            </div>
             <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
               <ul class="text-sm" style="margin:0;padding-left:18px;">
                 ${notes.map(n => `<li style="margin-bottom:6px;">${helpers.escHtml(n)}</li>`).join('')}
@@ -1072,7 +1173,7 @@
       title: 'Volumen Residual (VR) — Máxima elongación',
       zaPct: 45,
       forcePct: 100,
-      domeY: 74,
+      domeY: 50,
       zaH: 68,
       badge: 'pill-intuition',
       badgeTxt: 'Fuerza óptima (100%)',
@@ -1084,7 +1185,7 @@
       title: 'Capacidad Residual Funcional (CRF) — Reposo de pie',
       zaPct: 33,
       forcePct: 90,
-      domeY: 90,
+      domeY: 66,
       zaH: 52,
       badge: 'pill-concept',
       badgeTxt: 'ZA ≈ 1/3 endotorácico',
@@ -1096,7 +1197,7 @@
       title: 'Fin de Inspiración Tranquila',
       zaPct: 24,
       forcePct: 75,
-      domeY: 106,
+      domeY: 82,
       zaH: 36,
       badge: 'pill-concept',
       badgeTxt: 'Descenso 1–2 cm',
@@ -1108,7 +1209,7 @@
       title: 'Inspiración Profunda (alta demanda)',
       zaPct: 10,
       forcePct: 45,
-      domeY: 126,
+      domeY: 102,
       zaH: 16,
       badge: 'pill-metric',
       badgeTxt: 'ZA reducida • Accesorios activos',
@@ -1120,7 +1221,7 @@
       title: 'Capacidad Pulmonar Total (CPT) — Límite mecánico',
       zaPct: 0,
       forcePct: 20,
-      domeY: 142,
+      domeY: 118,
       zaH: 0,
       badge: 'pill-trap',
       badgeTxt: 'ZA = 0% • Fuerza ~20%',
@@ -1134,7 +1235,7 @@
 
     function draw() {
       const cur = VOL_STAGES[st.volIdx];
-      const baseRibY = 148;
+      const baseRibY = 124;
       const zaTopY = baseRibY - cur.zaH;
       const isCpt = st.volIdx === 4;
 
@@ -1161,46 +1262,38 @@
           </div>
 
           <div class="grid-2" style="align-items:center;">
-            <svg viewBox="0 0 360 220" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema del diafragma y Zona de Aposición">
-              <!-- Paredes costales -->
-              <rect x="64" y="34" width="12" height="118" rx="5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
-              <rect x="284" y="34" width="12" height="118" rx="5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
+            <div class="svg-figure">
+              <div class="svg-cap ${isCpt ? 'tone-trap' : 'tone-intuition'}">Zona de Aposición (ZA): ${cur.zaPct}% • Fuerza contráctil: ~${cur.forcePct}%</div>
+              <svg viewBox="0 0 360 162" width="100%" style="display:block;" role="img" aria-label="Esquema del diafragma y Zona de Aposición">
+                <rect x="64" y="10" width="12" height="118" rx="5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
+                <rect x="284" y="10" width="12" height="118" rx="5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
 
-              <!-- Zona de Aposición (resaltada en verde sobre la pared costal interna) -->
-              ${cur.zaH > 0 ? `
-                <rect x="78" y="${zaTopY}" width="10" height="${cur.zaH}" rx="4" fill="#10B981" />
-                <rect x="272" y="${zaTopY}" width="10" height="${cur.zaH}" rx="4" fill="#10B981" />
-              ` : ''}
+                ${cur.zaH > 0 ? `
+                  <rect x="78" y="${zaTopY}" width="10" height="${cur.zaH}" rx="4" fill="#10B981" />
+                  <rect x="272" y="${zaTopY}" width="10" height="${cur.zaH}" rx="4" fill="#10B981" />
+                ` : ''}
 
-              <!-- Cúpula del diafragma -->
-              <path d="M 80 ${baseRibY} L 80 ${zaTopY} Q 180 ${cur.domeY - 34} 280 ${zaTopY} L 280 ${baseRibY}" fill="none" stroke="${isCpt ? '#BE123C' : '#047857'}" stroke-width="5" stroke-linecap="round" />
+                <path d="M 80 ${baseRibY} L 80 ${zaTopY} Q 180 ${cur.domeY - 34} 280 ${zaTopY} L 280 ${baseRibY}" fill="none" stroke="${isCpt ? '#BE123C' : '#047857'}" stroke-width="5" stroke-linecap="round" />
 
-              <!-- Compartimento abdominal (fulcro) -->
-              <rect x="86" y="${cur.domeY + 12}" width="188" height="${176 - (cur.domeY + 12)}" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+                <rect x="86" y="${cur.domeY + 12}" width="188" height="${154 - (cur.domeY + 12)}" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
 
-              <!-- Flechas de dirección costal inferior -->
-              ${!isCpt ? `
-                <line x1="60" y1="126" x2="36" y2="112" stroke="#1D4ED8" stroke-width="3" />
-                <polygon points="32,110 42,109 37,118" fill="#1D4ED8" />
-                <line x1="300" y1="126" x2="324" y2="112" stroke="#1D4ED8" stroke-width="3" />
-                <polygon points="328,110 318,109 323,118" fill="#1D4ED8" />
-              ` : `
-                <line x1="36" y1="142" x2="62" y2="142" stroke="#BE123C" stroke-width="3" />
-                <polygon points="66,142 57,137 57,147" fill="#BE123C" />
-                <line x1="324" y1="142" x2="298" y2="142" stroke="#BE123C" stroke-width="3" />
-                <polygon points="294,142 303,137 303,147" fill="#BE123C" />
-              `}
+                ${!isCpt ? `
+                  <line x1="60" y1="102" x2="36" y2="88" stroke="#1D4ED8" stroke-width="3" />
+                  <polygon points="32,86 42,85 37,94" fill="#1D4ED8" />
+                  <line x1="300" y1="102" x2="324" y2="88" stroke="#1D4ED8" stroke-width="3" />
+                  <polygon points="328,86 318,85 323,94" fill="#1D4ED8" />
+                ` : `
+                  <line x1="36" y1="118" x2="62" y2="118" stroke="#BE123C" stroke-width="3" />
+                  <polygon points="66,118 57,113 57,123" fill="#BE123C" />
+                  <line x1="324" y1="118" x2="298" y2="118" stroke="#BE123C" stroke-width="3" />
+                  <polygon points="294,118 303,113 303,123" fill="#BE123C" />
+                `}
 
-              <!-- Capa superior: píldoras legibles -->
-              <rect x="88" y="8" width="184" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-              <text x="180" y="22.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isCpt ? '#881337' : '#064E3B'}">ZA: ${cur.zaPct}% • Fuerza: ~${cur.forcePct}%</text>
-
-              <rect x="114" y="154" width="132" height="20" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1" />
-              <text x="180" y="167.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350F">Fulcro visceral (Pabd)</text>
-
-              <rect x="28" y="190" width="304" height="22" rx="10" fill="#FFFFFF" stroke="${isCpt ? '#FDA4AF' : '#93C5FD'}" stroke-width="1.2" />
-              <text x="180" y="204.5" text-anchor="middle" font-size="10" font-weight="800" fill="${isCpt ? '#881337' : '#1E3A8A'}">${isCpt ? 'Sin ZA: fibras planas traccionan costillas adentro' : 'Con ZA + fulcro abdominal: costillas bajas se abren'}</text>
-            </svg>
+                <rect x="114" y="132" width="132" height="20" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1" />
+                <text x="180" y="145.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350F">Fulcro visceral (Pabd)</text>
+              </svg>
+              <div class="svg-cap ${isCpt ? 'tone-trap' : 'tone-concept'}">${isCpt ? 'Sin ZA: las fibras horizontales traccionan las costillas inferiores hacia adentro' : 'Con ZA + fulcro abdominal: las costillas bajas ascienden y se abren en asa de balde'}</div>
+            </div>
 
             <div class="stack-sm">
               <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
@@ -1279,7 +1372,7 @@
         activeDia = true;
         activeRibsInsp = true;
         activeNeck = true;
-        activeAbd = true; // Tono de fulcro visceral
+        activeAbd = true;
         flowTxt = '↓↓ Flujo inspiratorio alto';
         pressTxt = 'Ppl muy negativa • Gran ΔPtp';
         bullets = [
@@ -1331,30 +1424,26 @@
           </div>
 
           <div class="grid-2" style="align-items:center;">
-            <svg viewBox="0 0 360 218" width="100%" style="background:#FFFFFF;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Activación muscular según demanda y fase del ciclo">
-              <!-- Bloque Cuello / Accesorios -->
-              <rect x="44" y="14" width="272" height="36" rx="10" fill="${activeNeck ? '#FEF3C7' : '#F8FAFC'}" stroke="${activeNeck ? '#D97706' : '#CBD5E1'}" stroke-width="${activeNeck ? 2.5 : 1.5}" />
-              <text x="180" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeNeck ? '#78350F' : '#64748B'}">Cuello y cintura: ECM + Pectorales</text>
-              <text x="180" y="43" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeNeck ? '#B45309' : '#94A3B8'}">${activeNeck ? 'ACTIVOS: elevan esternón y costillas altas' : 'Inactivos en esta combinación'}</text>
+            <div class="svg-figure bg-white">
+              <svg viewBox="0 0 360 192" width="100%" style="display:block;" role="img" aria-label="Activación muscular según demanda y fase del ciclo">
+                <rect x="24" y="6" width="312" height="38" rx="10" fill="${activeNeck ? '#FEF3C7' : '#F8FAFC'}" stroke="${activeNeck ? '#D97706' : '#CBD5E1'}" stroke-width="${activeNeck ? 2.5 : 1.5}" />
+                <text x="180" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeNeck ? '#78350F' : '#64748B'}">Cuello y cintura: ECM + Pectorales</text>
+                <text x="180" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeNeck ? '#B45309' : '#94A3B8'}">${activeNeck ? 'ACTIVOS: elevan esternón y costillas altas' : 'Inactivos en esta combinación'}</text>
 
-              <!-- Bloque Parrilla Costal -->
-              <rect x="44" y="58" width="272" height="42" rx="10" fill="${activeRibsInsp ? '#EFF6FF' : activeRibsExp ? '#FFE4E6' : '#F8FAFC'}" stroke="${activeRibsInsp ? '#1D4ED8' : activeRibsExp ? '#BE123C' : '#CBD5E1'}" stroke-width="${(activeRibsInsp || activeRibsExp) ? 2.5 : 1.5}" />
-              <text x="180" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeRibsInsp ? '#1E3A8A' : activeRibsExp ? '#881337' : '#64748B'}">${activeRibsExp ? 'Intercostales internos (interóseos)' : 'Escalenos + Intercostales ext. / paraesternales'}</text>
-              <text x="180" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeRibsInsp ? '#1D4ED8' : activeRibsExp ? '#BE123C' : '#94A3B8'}">${activeRibsInsp ? 'ACTIVOS: elevan y estabilizan la parrilla' : activeRibsExp ? 'ACTIVOS: deprimen costillas y fijan espacios' : 'Relajados (retorno elástico pasivo)'}</text>
+                <rect x="24" y="52" width="312" height="40" rx="10" fill="${activeRibsInsp ? '#EFF6FF' : activeRibsExp ? '#FFE4E6' : '#F8FAFC'}" stroke="${activeRibsInsp ? '#1D4ED8' : activeRibsExp ? '#BE123C' : '#CBD5E1'}" stroke-width="${(activeRibsInsp || activeRibsExp) ? 2.5 : 1.5}" />
+                <text x="180" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeRibsInsp ? '#1E3A8A' : activeRibsExp ? '#881337' : '#64748B'}">${activeRibsExp ? 'Intercostales internos (interóseos)' : 'Escalenos + Intercostales ext. / paraesternales'}</text>
+                <text x="180" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeRibsInsp ? '#1D4ED8' : activeRibsExp ? '#BE123C' : '#94A3B8'}">${activeRibsInsp ? 'ACTIVOS: elevan y estabilizan la parrilla' : activeRibsExp ? 'ACTIVOS: deprimen costillas y fijan espacios' : 'Relajados (retorno elástico pasivo)'}</text>
 
-              <!-- Bloque Diafragma -->
-              <rect x="44" y="108" width="272" height="36" rx="10" fill="${activeDia ? '#ECFDF5' : '#F8FAFC'}" stroke="${activeDia ? '#047857' : '#CBD5E1'}" stroke-width="${activeDia ? 2.5 : 1.5}" />
-              <text x="180" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeDia ? '#064E3B' : '#64748B'}">Diafragma (nervios frénicos C3–C5)</text>
-              <text x="180" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeDia ? '#047857' : '#94A3B8'}">${activeDia ? 'ACTIVO: desciende cúpula + abre vía ZA' : 'Relajado (ascendido por retroceso o vísceras)'}</text>
+                <rect x="24" y="100" width="312" height="38" rx="10" fill="${activeDia ? '#ECFDF5' : '#F8FAFC'}" stroke="${activeDia ? '#047857' : '#CBD5E1'}" stroke-width="${activeDia ? 2.5 : 1.5}" />
+                <text x="180" y="116" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeDia ? '#064E3B' : '#64748B'}">Diafragma (nervios frénicos C3–C5)</text>
+                <text x="180" y="130" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeDia ? '#047857' : '#94A3B8'}">${activeDia ? 'ACTIVO: desciende cúpula + abre vía ZA' : 'Relajado (ascendido por retroceso o vísceras)'}</text>
 
-              <!-- Bloque Pared Abdominal -->
-              <rect x="44" y="152" width="272" height="38" rx="10" fill="${activeAbd ? (isInsp ? '#EDE9FE' : '#FFE4E6') : '#F8FAFC'}" stroke="${activeAbd ? (isInsp ? '#6D28D9' : '#BE123C') : '#CBD5E1'}" stroke-width="${activeAbd ? 2.5 : 1.5}" />
-              <text x="180" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeAbd ? (isInsp ? '#4C1D95' : '#881337') : '#64748B'}">Pared Abdominal (recto, oblicuos, transverso)</text>
-              <text x="180" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeAbd ? (isInsp ? '#6D28D9' : '#BE123C') : '#94A3B8'}">${activeAbd ? (isInsp ? 'SINERGIA: tono de fulcro visceral' : 'ACTIVA: eleva Pabd y pre-elonga diafragma') : 'Solo tono postural de pie (sin contracción fásica)'}</text>
-
-              <!-- Pie resumen de presiones -->
-              <text x="180" y="207" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${helpers.escHtml(flowTxt)} • ${helpers.escHtml(pressTxt)}</text>
-            </svg>
+                <rect x="24" y="146" width="312" height="40" rx="10" fill="${activeAbd ? (isInsp ? '#EDE9FE' : '#FFE4E6') : '#F8FAFC'}" stroke="${activeAbd ? (isInsp ? '#6D28D9' : '#BE123C') : '#CBD5E1'}" stroke-width="${activeAbd ? 2.5 : 1.5}" />
+                <text x="180" y="162" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeAbd ? (isInsp ? '#4C1D95' : '#881337') : '#64748B'}">Pared Abdominal (recto, oblicuos, transverso)</text>
+                <text x="180" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeAbd ? (isInsp ? '#6D28D9' : '#BE123C') : '#94A3B8'}">${activeAbd ? (isInsp ? 'SINERGIA: tono de fulcro visceral' : 'ACTIVA: eleva Pabd y pre-elonga diafragma') : 'Solo tono postural de pie (sin fase activa)'}</text>
+              </svg>
+              <div class="svg-cap">${helpers.escHtml(flowTxt)} • ${helpers.escHtml(pressTxt)}</div>
+            </div>
 
             <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
               <ul class="text-sm" style="margin:0;padding-left:18px;">
