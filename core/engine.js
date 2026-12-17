@@ -1,6 +1,8 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
-// Paleta Papel Cálido + Código Semántico Cognitivo + Glosario al Toque +
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.3 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// Paleta Papel Cálido + Código Semántico Cognitivo + Glosario al Toque v3.3
+// (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
+// Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
 // Capa 0 (Fisher-Yates) + 3 Micro-juegos (Secuencia 2-toques/arrastre +
 // Emparejamiento bidireccional + V/F) + Examen Nivel B + Cronómetro Activo
 // Acumulado + Persistencia Automática de Borrador (PC <-> Tablet) +
@@ -9,7 +11,7 @@
 (function() {
   window.RK_WIDGETS = window.RK_WIDGETS || {};
 
-  // Estilos adicionales del motor v3.2 (evita tener que modificar core/styles.css)
+  // Estilos adicionales del motor v3.3 (autosuficientes sobre core/styles.css)
   function injectEngineStyles() {
     if (document.getElementById('rk-engine-extra-css')) return;
     const style = document.createElement('style');
@@ -33,6 +35,109 @@
         font-size: 12px; font-weight: 750; color: var(--c-active-dark);
         background: var(--c-active-bg); border: 1px solid var(--c-active-bd);
         border-radius: 10px; padding: 8px 12px;
+      }
+
+      /* ---- GLOSARIO v3.3 (POPOVER, MODAL RÁPIDO Y PESTAÑA) ---- */
+      .rk-gloss-locked {
+        cursor: not-allowed !important;
+        text-decoration: none !important;
+        border-bottom-color: transparent !important;
+        color: inherit !important;
+        background: transparent !important;
+        opacity: 0.92;
+      }
+      .rk-star-btn {
+        display: inline-flex; align-items: center; gap: 5px;
+        min-height: 30px; padding: 4px 10px; border-radius: 999px;
+        border: 1.5px solid var(--border, #E5DFD3);
+        background: #FFFFFF; color: var(--text-muted, #64748B);
+        font-size: 12px; font-weight: 800; cursor: pointer;
+        transition: all 0.14s ease; white-space: nowrap;
+      }
+      .rk-star-btn:hover { border-color: #D97706; color: #92400E; background: #FFFBEB; }
+      .rk-star-btn.is-starred {
+        border-color: #D97706; background: #FEF3C7; color: #92400E;
+        box-shadow: 0 1px 2px rgba(217, 119, 6, 0.16);
+      }
+      .rk-extra-toggle {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 3px 9px; border-radius: 8px;
+        border: 1px dashed var(--c-metric-bd, #FCD34D);
+        background: var(--c-metric-bg, #FFFBEB);
+        color: var(--c-metric-dark, #92400E);
+        font-size: 11.5px; font-weight: 750; cursor: pointer;
+      }
+      .rk-extra-toggle:hover { filter: brightness(0.97); }
+      .rk-extra-box {
+        margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+        background: var(--c-metric-bg, #FFFBEB);
+        border: 1px solid var(--c-metric-bd, #FCD34D);
+        font-size: 12px; color: var(--text, #1E293B);
+      }
+      .rk-analogy-box {
+        margin: 6px 0; padding: 7px 10px; border-radius: 10px;
+        background: var(--c-intuition-bg, #ECFDF5);
+        border: 1px solid var(--c-intuition-bd, #A7F3D0);
+        font-size: 12.5px;
+      }
+      .rk-gloss-card {
+        background: var(--bg-paper, #FAF8F5);
+        border: 1.5px solid var(--border, #E5DFD3);
+        border-radius: 14px; padding: 14px;
+        display: flex; flex-direction: column; gap: 6px;
+        transition: border-color 0.14s ease;
+      }
+      .rk-gloss-card.is-starred {
+        border-color: #F59E0B;
+        background: #FFFDF7;
+      }
+      .rk-gloss-abbr {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 2px 8px; border-radius: 8px;
+        background: var(--c-concept-bg, #EFF6FF);
+        border: 1px solid var(--c-concept-bd, #BFDBFE);
+        color: var(--c-concept-dark, #1E3A8A);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 850; font-size: 12.5px;
+      }
+      .rk-gloss-toolbar {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        justify-content: space-between;
+      }
+      .rk-gloss-switch {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 12px; font-weight: 750; color: var(--text-muted, #475569);
+        background: var(--bg-paper, #FAF8F5);
+        border: 1px solid var(--border, #E5DFD3);
+        border-radius: 10px; padding: 6px 10px; cursor: pointer; user-select: none;
+      }
+      .rk-gloss-switch input { accent-color: var(--c-active, #6D28D9); cursor: pointer; }
+      .rk-gmodal-backdrop {
+        position: fixed; inset: 0; z-index: 950;
+        background: rgba(15, 23, 42, 0.45);
+        display: flex; align-items: center; justify-content: center;
+        padding: 16px;
+      }
+      .rk-gmodal-backdrop.hidden { display: none !important; }
+      .rk-gmodal-panel {
+        width: min(820px, 100%); max-height: 88vh;
+        background: #FFFFFF; border: 1.5px solid var(--border, #E5DFD3);
+        border-radius: 18px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+        display: flex; flex-direction: column; overflow: hidden;
+      }
+      .rk-gmodal-head {
+        padding: 14px 18px; border-bottom: 1px solid var(--border, #E5DFD3);
+        background: var(--bg-paper, #FAF8F5);
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .rk-gmodal-body {
+        padding: 14px 18px; overflow-y: auto; flex: 1;
+      }
+      .nav-tab[disabled] {
+        opacity: 0.48; cursor: not-allowed;
+      }
+      .gloss-popover {
+        max-width: min(370px, calc(100vw - 24px));
       }
     `;
     document.head.appendChild(style);
@@ -69,6 +174,68 @@
 
     const lesson = JSON.parse(dataEl.textContent);
     const glossary = lesson.glossary || {};
+    const glossaryKeys = Object.keys(glossary);
+    const hasGlossary = glossaryKeys.length > 0;
+    const lessonMeta = {
+      id: lesson.id,
+      num: lesson.num,
+      title: lesson.title
+    };
+
+    // Sincronizar textos de fichas marcadas ★ Me cuesta si el glosario se enriqueció
+    if (hasGlossary && window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
+      window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
+    }
+
+    // Helpers de glosario retrocompatibles (funcionan incluso con cloud.js antiguo)
+    function getEntryType(termKey, entry) {
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.inferGlossaryType === 'function') {
+        return window.RK_CLOUD.inferGlossaryType(termKey, entry);
+      }
+      if (entry && (entry.type === 'sigla' || entry.type === 'termino')) return entry.type;
+      if (entry && entry.abbr) return 'sigla';
+      return /^[A-Z0-9]{1,6}$/.test(termKey) ? 'sigla' : 'termino';
+    }
+
+    function isTermStarred(termKey) {
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.isGlossaryStarred === 'function') {
+        return window.RK_CLOUD.isGlossaryStarred(lesson.id, termKey);
+      }
+      return false;
+    }
+
+    function countLessonStars() {
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.getGlossaryStars === 'function') {
+        return window.RK_CLOUD.getGlossaryStars(lesson.id).length;
+      }
+      return 0;
+    }
+
+    function getGlossaryItems() {
+      return glossaryKeys.map(key => {
+        const entry = glossary[key] || {};
+        const type = getEntryType(key, entry);
+        const abbr = entry.abbr || (type === 'sigla' ? key : '');
+        const title = entry.term || entry.short || key;
+        return {
+          key,
+          entry,
+          type,
+          abbr,
+          title,
+          simple: entry.simple || '',
+          analogy: entry.analogy || '',
+          role: entry.role || '',
+          metric: entry.metric || '',
+          contrast: entry.contrast || '',
+          hasExtras: Boolean(entry.metric || entry.contrast)
+        };
+      }).sort((a, b) => {
+        const la = (a.abbr || a.title || a.key);
+        const lb = (b.abbr || b.title || b.key);
+        return la.localeCompare(lb, 'es', { sensitivity: 'base' });
+      });
+    }
 
     // Indexar secciones y bloques determinísticamente para hidratar/persistir borradores
     const blockRegistry = {}; // { key: blockObj }
@@ -91,18 +258,20 @@
     }
     (lesson.sections || []).forEach(registerBlocks);
 
-    // Construir lista de pestañas dinámicas según las secciones de la lección
+    // Construir lista de pestañas dinámicas (Glosario y Siglas justo antes de Examen Nivel B)
     const tabs = (lesson.sections || []).map((sec, idx) => ({
       idx,
       id: sec.id || `sec_${idx}`,
       label: sec.tabLabel || sec.title || `Paso ${idx + 1}`,
       type: sec.type
     }));
+    if (hasGlossary) {
+      tabs.push({ idx: tabs.length, id: 'tab_glossary', label: 'Glosario y Siglas', type: 'glossary' });
+    }
     tabs.push({ idx: tabs.length, id: 'tab_exam', label: 'Examen Nivel B', type: 'exam' });
     tabs.push({ idx: tabs.length, id: 'tab_closure', label: 'Cierre y Feedback', type: 'closure' });
 
     // ---- CRONÓMETRO DE TIEMPO ACTIVO REAL ACUMULADO ----
-    // Se pausa automáticamente al pasar a segundo plano o tras 3 min sin interacción
     const IDLE_LIMIT_MS = 180000;
     const AUTO_FLUSH_SEC = 45;
     let activeSec = 0;
@@ -134,8 +303,20 @@
       fbDifficulty: null,
       fbGames: null,
       gameStates: {},
+      glossTabFilter: 'all',     // 'all' | 'sigla' | 'termino' | 'starred'
+      glossTabQuery: '',
+      glossShowAllExtras: false,
+      glossExpanded: {},         // { termKey: true }
+      glossModalOpen: false,
+      glossModalFilter: 'all',
+      glossModalQuery: '',
       _unsubSync: null
     };
+
+    function isExamLocked() {
+      const curTab = tabs[session.activeTab];
+      return Boolean(curTab && curTab.type === 'exam' && session.examMode === 'examen' && !session.examSubmitted);
+    }
 
     function getTotalActiveSec() {
       const rec = (window.RK_CLOUD.getState().lessons || {})[lesson.id] || {};
@@ -192,7 +373,7 @@
       };
     }
 
-    // Persiste pestaña actual, borrador y tiempo activo acumulado en la nube (localStorage + Gist)
+    // Persiste pestaña actual, borrador y tiempo activo acumulado en la nube
     function persistProgress(extraUpdater) {
       const delta = Math.max(0, activeSec - lastSavedActiveSec);
       lastSavedActiveSec = activeSec;
@@ -206,6 +387,7 @@
           status: (!prev.status || prev.status === 'unseen') ? 'in_progress' : prev.status,
           lastStudied: window.RK_CLOUD.todayISO(),
           lastTabIdx: session.activeTab,
+          lastTabId: curTab ? curTab.id : '',
           lastTabLabel: curTab ? curTab.label : '',
           timeSpentSec: (prev.timeSpentSec || 0) + delta,
           draft
@@ -298,14 +480,22 @@
       session.examResult = null;
     }
 
-    // Hidratar sesión desde el estado guardado (localStorage o Gist recién sincronizado)
+    // Hidratar sesión desde el estado guardado (retrocompatible al insertar pestaña de Glosario)
     function hydrateFromState() {
       const rec = (window.RK_CLOUD.getState().lessons || {})[lesson.id];
       if (!rec) return;
 
-      if (typeof rec.lastTabIdx === 'number' && rec.lastTabIdx >= 0 && rec.lastTabIdx < tabs.length) {
-        session.activeTab = rec.lastTabIdx;
+      let resolvedTab = -1;
+      if (rec.lastTabId) {
+        resolvedTab = tabs.findIndex(t => t.id === rec.lastTabId);
       }
+      if (resolvedTab === -1 && rec.lastTabLabel) {
+        resolvedTab = tabs.findIndex(t => t.label === rec.lastTabLabel);
+      }
+      if (resolvedTab === -1 && typeof rec.lastTabIdx === 'number' && rec.lastTabIdx >= 0 && rec.lastTabIdx < tabs.length) {
+        resolvedTab = rec.lastTabIdx;
+      }
+      if (resolvedTab >= 0) session.activeTab = resolvedTab;
 
       const draft = rec.draft;
       if (!draft) return;
@@ -375,7 +565,41 @@
     // Exponer preguntas al Simulacro Mixto si alguien abre el módulo en iframe/contexto
     window.MODULE_QUESTIONS = lesson.exam || [];
 
-    // Popover único del Glosario al Toque
+    // ---- ACCIÓN COMPARTIDA: MARCAR / DESMARCAR ★ ME CUESTA ----
+    function toggleStarForTerm(termKey) {
+      if (!termKey || !glossary[termKey]) return false;
+      if (!window.RK_CLOUD || typeof window.RK_CLOUD.toggleGlossaryStar !== 'function') return false;
+      userInteractedLocally = true;
+      const res = window.RK_CLOUD.toggleGlossaryStar(lessonMeta, termKey, glossary[termKey]);
+      updateHeaderGlossaryButton();
+      // Refrescar vista de glosario en vivo sin perder foco ni scroll
+      if (session.glossModalOpen) renderGlossaryModalBody();
+      const curTab = tabs[session.activeTab];
+      if (curTab && curTab.type === 'glossary') {
+        const listEl = document.getElementById('rk-gtab-list');
+        if (listEl) renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+        updateGlossaryTabCounters();
+      } else if (curTab && curTab.type === 'closure') {
+        renderApp();
+      }
+      return res.starred;
+    }
+
+    function updateHeaderGlossaryButton() {
+      const btn = document.getElementById('btn-open-glossary');
+      if (!btn) return;
+      const locked = isExamLocked();
+      const starCnt = countLessonStars();
+      btn.disabled = locked;
+      btn.title = locked
+        ? 'Glosario bloqueado durante Modo Examen (disponible en Modo Práctica o al corregir)'
+        : 'Abrir Glosario y Siglas del módulo sin perder tu posición';
+      btn.innerHTML = locked
+        ? '🔒 Glosario'
+        : (starCnt > 0 ? `📖 Glosario <span class="pill pill-metric" style="padding:0 6px;min-height:18px;font-size:11px;">★ ${starCnt}</span>` : '📖 Glosario');
+    }
+
+    // ---- POPOVER ÚNICO DEL GLOSARIO AL TOQUE (CON ANALOGÍA, EXTRAS OPCIONALES Y ★ ME CUESTA) ----
     let popover = document.getElementById('rk-gloss-popover');
     if (!popover) {
       popover = document.createElement('div');
@@ -384,26 +608,17 @@
       document.body.appendChild(popover);
     }
 
+    let activePopoverAnchor = null;
+
     function hidePopover() {
       popover.classList.add('hidden');
+      activePopoverAnchor = null;
     }
 
-    function showPopover(termKey, anchorEl) {
-      const entry = glossary[termKey];
-      if (!entry) return;
-      popover.innerHTML = `
-        <div class="row-between" style="margin-bottom:6px;">
-          <span class="kicker k-active" style="margin:0;">Glosario al toque</span>
-          <button type="button" class="btn btn-sm" id="rk-close-pop" style="min-height:26px;padding:2px 8px;">✕</button>
-        </div>
-        <div style="font-weight:800;font-size:15px;color:var(--c-active-dark);margin-bottom:6px;">${escHtml(entry.term || termKey)}</div>
-        <div class="text-sm" style="margin-bottom:6px;"><strong>En simple:</strong> ${escHtml(entry.simple || '')}</div>
-        ${entry.role ? `<div class="text-xs muted"><strong>Para qué sirve:</strong> ${escHtml(entry.role)}</div>` : ''}
-      `;
-      popover.classList.remove('hidden');
-
+    function positionPopover(anchorEl) {
+      if (!anchorEl) return;
       const rect = anchorEl.getBoundingClientRect();
-      const popW = Math.min(340, window.innerWidth - 24);
+      const popW = Math.min(370, window.innerWidth - 24);
       let left = rect.left + rect.width / 2 - popW / 2;
       left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
       let top = rect.bottom + 8;
@@ -415,20 +630,262 @@
         top = Math.max(12, rect.top - popRect.height - 8);
         popover.style.top = `${top}px`;
       }
+    }
+
+    function showPopover(termKey, anchorEl, showExtras) {
+      if (isExamLocked()) return;
+      const entry = glossary[termKey];
+      if (!entry) return;
+      activePopoverAnchor = anchorEl;
+
+      const type = getEntryType(termKey, entry);
+      const abbr = entry.abbr || (type === 'sigla' ? termKey : '');
+      const starred = isTermStarred(termKey);
+      const hasExtras = Boolean(entry.metric || entry.contrast);
+      const extrasOpen = Boolean(showExtras);
+
+      popover.innerHTML = `
+        <div class="row-between" style="margin-bottom:6px;gap:8px;">
+          <div class="row" style="gap:6px;">
+            <span class="kicker k-active" style="margin:0;">Glosario al toque</span>
+            <span class="pill ${type === 'sigla' ? 'pill-concept' : 'pill-neutral'}" style="padding:1px 7px;font-size:10.5px;">${type === 'sigla' ? 'Sigla' : 'Término'}</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="rk-close-pop" style="min-height:26px;padding:2px 8px;">✕</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          ${abbr ? `<span class="rk-gloss-abbr">${escHtml(abbr)}</span>` : ''}
+          <span style="font-weight:800;font-size:14.5px;color:var(--c-active-dark);">${escHtml(entry.term || termKey)}</span>
+        </div>
+        <div class="text-sm" style="margin-bottom:5px;"><strong>En simple:</strong> ${escHtml(entry.simple || '')}</div>
+        ${entry.analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(entry.analogy)}</div>` : ''}
+        ${entry.role ? `<div class="text-xs muted" style="margin-top:4px;"><strong>Para qué sirve:</strong> ${escHtml(entry.role)}</div>` : ''}
+        ${hasExtras && extrasOpen ? `
+          <div class="rk-extra-box">
+            ${entry.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(entry.metric)}</div>` : ''}
+            ${entry.contrast ? `<div style="${entry.metric ? 'margin-top:4px;' : ''}"><strong>No confundir con:</strong> ${escHtml(entry.contrast)}</div>` : ''}
+          </div>
+        ` : ''}
+        <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);gap:8px;">
+          <div>
+            ${hasExtras ? `<button type="button" class="rk-extra-toggle" id="rk-pop-extra">${extrasOpen ? '− Ocultar detalles' : '+ Cifra / No confundir'}</button>` : ''}
+          </div>
+          <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" id="rk-pop-star">
+            ${starred ? '★ Me cuesta (en Repaso)' : '☆ Me cuesta'}
+          </button>
+        </div>
+      `;
+      popover.classList.remove('hidden');
+      positionPopover(anchorEl);
+
       const closeBtn = document.getElementById('rk-close-pop');
       if (closeBtn) closeBtn.onclick = hidePopover;
+
+      const extraBtn = document.getElementById('rk-pop-extra');
+      if (extraBtn) {
+        extraBtn.onclick = (e) => {
+          e.stopPropagation();
+          showPopover(termKey, anchorEl, !extrasOpen);
+        };
+      }
+
+      const starBtn = document.getElementById('rk-pop-star');
+      if (starBtn) {
+        starBtn.onclick = (e) => {
+          e.stopPropagation();
+          toggleStarForTerm(termKey);
+          showPopover(termKey, anchorEl, extrasOpen);
+        };
+      }
+    }
+
+    // ---- MODAL RÁPIDO DE GLOSARIO (ACCESO SUPERIOR SIN PERDER POSICIÓN) ----
+    let gModal = document.getElementById('rk-gloss-modal');
+    if (!gModal) {
+      gModal = document.createElement('div');
+      gModal.id = 'rk-gloss-modal';
+      gModal.className = 'rk-gmodal-backdrop hidden';
+      document.body.appendChild(gModal);
+    }
+
+    function closeGlossaryModal() {
+      session.glossModalOpen = false;
+      gModal.classList.add('hidden');
+    }
+
+    function openGlossaryModal() {
+      if (!hasGlossary || isExamLocked()) return;
+      hidePopover();
+      session.glossModalOpen = true;
+      gModal.classList.remove('hidden');
+      renderGlossaryModalShell();
+      renderGlossaryModalBody();
+      const inp = document.getElementById('rk-gm-search');
+      if (inp) inp.focus();
+    }
+
+    function renderGlossaryCardHtml(item, expanded) {
+      const starred = isTermStarred(item.key);
+      const showExtras = session.glossShowAllExtras || expanded;
+      return `
+        <article class="rk-gloss-card ${starred ? 'is-starred' : ''}" data-gcard="${escHtml(item.key)}">
+          <div class="row-between" style="gap:8px;align-items:flex-start;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;">
+              ${item.abbr ? `<span class="rk-gloss-abbr">${escHtml(item.abbr)}</span>` : ''}
+              <span style="font-weight:800;font-size:14.5px;line-height:1.3;color:var(--text, #0F172A);">${escHtml(item.title)}</span>
+              <span class="pill ${item.type === 'sigla' ? 'pill-concept' : 'pill-neutral'}" style="padding:1px 7px;font-size:10.5px;">${item.type === 'sigla' ? 'Sigla' : 'Término'}</span>
+            </div>
+            <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" data-gstar="${escHtml(item.key)}" title="${starred ? 'Quitar de Repaso de Hoy y Anki' : 'Agregar a Repaso de Hoy (SRS) y Anki'}">
+              ${starred ? '★ Me cuesta' : '☆ Me cuesta'}
+            </button>
+          </div>
+          ${item.simple ? `<div class="text-sm"><strong>En simple:</strong> ${escHtml(item.simple)}</div>` : ''}
+          ${item.analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(item.analogy)}</div>` : ''}
+          ${item.role ? `<div class="text-xs muted"><strong>Para qué sirve:</strong> ${escHtml(item.role)}</div>` : ''}
+          ${item.hasExtras ? (showExtras ? `
+            <div class="rk-extra-box">
+              ${item.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(item.metric)}</div>` : ''}
+              ${item.contrast ? `<div style="${item.metric ? 'margin-top:4px;' : ''}"><strong>No confundir con:</strong> ${escHtml(item.contrast)}</div>` : ''}
+              ${!session.glossShowAllExtras ? `<div style="margin-top:6px;"><button type="button" class="rk-extra-toggle" data-gextra="${escHtml(item.key)}">− Ocultar detalles</button></div>` : ''}
+            </div>
+          ` : `
+            <div style="margin-top:2px;">
+              <button type="button" class="rk-extra-toggle" data-gextra="${escHtml(item.key)}">+ Cifra / No confundir</button>
+            </div>
+          `) : ''}
+        </article>
+      `;
+    }
+
+    function filterGlossaryItems(query, filterMode) {
+      const q = String(query || '').trim().toLowerCase();
+      return getGlossaryItems().filter(item => {
+        if (filterMode === 'sigla' && item.type !== 'sigla') return false;
+        if (filterMode === 'termino' && item.type !== 'termino') return false;
+        if (filterMode === 'starred' && !isTermStarred(item.key)) return false;
+        if (q) {
+          const hay = `${item.key} ${item.abbr} ${item.title} ${item.simple} ${item.analogy} ${item.role} ${item.metric} ${item.contrast}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderGlossaryCardsInto(listEl, query, filterMode, contextTag) {
+      if (!listEl) return;
+      const items = filterGlossaryItems(query, filterMode);
+      if (!items.length) {
+        listEl.innerHTML = `<div class="card-sm text-sm muted" style="text-align:center;border:1px dashed var(--border);background:var(--bg-paper);">
+          ${filterMode === 'starred'
+            ? 'Todavía no marcaste términos con ★ Me cuesta en esta lección. Pulsa ☆ Me cuesta en cualquier sigla o término para enviarlo a Repaso de Hoy.'
+            : 'No hay términos que coincidan con el filtro actual.'}
+        </div>`;
+        return;
+      }
+      listEl.innerHTML = items.map(it => renderGlossaryCardHtml(it, !!session.glossExpanded[it.key])).join('');
+
+      listEl.querySelectorAll('[data-gstar]').forEach(btn => {
+        btn.onclick = () => {
+          toggleStarForTerm(btn.dataset.gstar);
+        };
+      });
+      listEl.querySelectorAll('[data-gextra]').forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.gextra;
+          session.glossExpanded[k] = !session.glossExpanded[k];
+          if (contextTag === 'modal') renderGlossaryModalBody();
+          else renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+        };
+      });
+    }
+
+    function renderGlossaryModalShell() {
+      const items = getGlossaryItems();
+      const siglasCnt = items.filter(i => i.type === 'sigla').length;
+      const termCnt = items.length - siglasCnt;
+      const starCnt = countLessonStars();
+
+      gModal.innerHTML = `
+        <div class="rk-gmodal-panel" role="dialog" aria-modal="true" aria-label="Glosario rápido del módulo">
+          <div class="rk-gmodal-head">
+            <div class="row-between" style="gap:8px;">
+              <div>
+                <span class="kicker k-active" style="margin:0;">Consulta rápida • Lección #${lesson.num}</span>
+                <h3 style="margin:2px 0 0 0;">Glosario y Siglas del Módulo</h3>
+              </div>
+              <button type="button" class="btn btn-sm" id="rk-gm-close">✕ Cerrar</button>
+            </div>
+            <div class="rk-gloss-toolbar">
+              <input type="search" class="input" id="rk-gm-search" placeholder="Buscar sigla, término o analogía..." value="${escHtml(session.glossModalQuery)}" style="flex:1;min-width:200px;" />
+              <label class="rk-gloss-switch">
+                <input type="checkbox" id="rk-gm-extras" ${session.glossShowAllExtras ? 'checked' : ''} />
+                <span>Detalles de examen</span>
+              </label>
+            </div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;" id="rk-gm-filters">
+              <button type="button" class="btn btn-sm ${session.glossModalFilter === 'all' ? 'btn-dark' : ''}" data-gmf="all">Todos (${items.length})</button>
+              <button type="button" class="btn btn-sm ${session.glossModalFilter === 'sigla' ? 'btn-dark' : ''}" data-gmf="sigla">Siglas (${siglasCnt})</button>
+              <button type="button" class="btn btn-sm ${session.glossModalFilter === 'termino' ? 'btn-dark' : ''}" data-gmf="termino">Términos (${termCnt})</button>
+              <button type="button" class="btn btn-sm ${session.glossModalFilter === 'starred' ? 'btn-active' : ''}" data-gmf="starred" id="rk-gm-star-pill">★ Me cuesta (${starCnt})</button>
+            </div>
+          </div>
+          <div class="rk-gmodal-body">
+            <div id="rk-gm-list" class="stack-sm"></div>
+          </div>
+        </div>
+      `;
+
+      gModal.onclick = (e) => {
+        if (e.target === gModal) closeGlossaryModal();
+      };
+      document.getElementById('rk-gm-close').onclick = closeGlossaryModal;
+      document.getElementById('rk-gm-search').oninput = (e) => {
+        session.glossModalQuery = e.target.value;
+        renderGlossaryModalBody();
+      };
+      document.getElementById('rk-gm-extras').onchange = (e) => {
+        session.glossShowAllExtras = e.target.checked;
+        renderGlossaryModalBody();
+        const tabSw = document.getElementById('rk-gtab-extras');
+        if (tabSw) tabSw.checked = session.glossShowAllExtras;
+        const tabList = document.getElementById('rk-gtab-list');
+        if (tabList) renderGlossaryCardsInto(tabList, session.glossTabQuery, session.glossTabFilter, 'tab');
+      };
+      gModal.querySelectorAll('[data-gmf]').forEach(btn => {
+        btn.onclick = () => {
+          session.glossModalFilter = btn.dataset.gmf;
+          gModal.querySelectorAll('[data-gmf]').forEach(b => {
+            const active = b.dataset.gmf === session.glossModalFilter;
+            b.className = `btn btn-sm ${active ? (b.dataset.gmf === 'starred' ? 'btn-active' : 'btn-dark') : ''}`;
+          });
+          renderGlossaryModalBody();
+        };
+      });
+    }
+
+    function renderGlossaryModalBody() {
+      const listEl = document.getElementById('rk-gm-list');
+      if (!listEl) return;
+      const starPill = document.getElementById('rk-gm-star-pill');
+      if (starPill) starPill.textContent = `★ Me cuesta (${countLessonStars()})`;
+      renderGlossaryCardsInto(listEl, session.glossModalQuery, session.glossModalFilter, 'modal');
     }
 
     document.addEventListener('click', (e) => {
       const termBtn = e.target.closest('.gloss-term');
       if (termBtn) {
         e.stopPropagation();
-        showPopover(termBtn.getAttribute('data-term'), termBtn);
+        if (isExamLocked()) return;
+        showPopover(termBtn.getAttribute('data-term'), termBtn, false);
         return;
       }
       if (!e.target.closest('#rk-gloss-popover')) hidePopover();
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePopover(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hidePopover();
+        if (session.glossModalOpen) closeGlossaryModal();
+      }
+    });
 
     // Helpers compartidos para widgets personalizados
     const helpers = {
@@ -454,7 +911,6 @@
       } else if (sec.type === 'traps') {
         renderTraps(sec, container);
       } else if (sec.type === 'composite') {
-        // Permite agrupar sub-bloques (ej. teoría + micro-juego intercalado en la misma pestaña)
         const wrap = document.createElement('div');
         wrap.className = 'stack-lg';
         (sec.blocks || []).forEach((blk, bIdx) => {
@@ -465,6 +921,86 @@
         });
         container.appendChild(wrap);
       }
+    }
+
+    // ---- PESTAÑA DEDICADA: GLOSARIO Y SIGLAS DEL MÓDULO ----
+    function updateGlossaryTabCounters() {
+      const starBtn = document.getElementById('rk-gtab-star-btn');
+      if (starBtn) starBtn.textContent = `★ Me cuesta (${countLessonStars()})`;
+      const summaryEl = document.getElementById('rk-gtab-summary');
+      if (summaryEl) {
+        const starCnt = countLessonStars();
+        summaryEl.textContent = starCnt > 0
+          ? `${starCnt} término(s) marcado(s) en Repaso de Hoy (SRS) y listos para Anki`
+          : 'Marca ☆ Me cuesta en los términos difíciles para enviarlos a Repaso de Hoy (SRS)';
+      }
+    }
+
+    function renderGlossaryTab(container) {
+      const items = getGlossaryItems();
+      const siglasCnt = items.filter(i => i.type === 'sigla').length;
+      const termCnt = items.length - siglasCnt;
+      const starCnt = countLessonStars();
+
+      const card = document.createElement('div');
+      card.className = 'card stack-md';
+      card.innerHTML = `
+        <div class="row-between" style="gap:10px;align-items:flex-start;">
+          <div>
+            <span class="kicker k-active">Consolidación de Vocabulario • Antes del Examen</span>
+            <h2>Glosario y Siglas del Módulo (${items.length})</h2>
+            <p class="text-sm muted" style="margin:4px 0 0 0;">Repasa las siglas y conceptos clave con sus analogías. Marca <strong>★ Me cuesta</strong> en los que necesites memorizar para sumarlos a <strong>Repaso de Hoy (SRS)</strong> y a tu exportación <strong>Anki</strong>.</p>
+          </div>
+          <span class="pill pill-concept">${siglasCnt} siglas • ${termCnt} términos</span>
+        </div>
+
+        <div class="rk-gloss-toolbar">
+          <input type="search" class="input" id="rk-gtab-search" placeholder="Buscar sigla, significado, analogía o fórmula..." value="${escHtml(session.glossTabQuery)}" style="flex:1;min-width:220px;" />
+          <label class="rk-gloss-switch" title="Despliega automáticamente cifras, fórmulas y contrastes en todas las fichas que los incluyan">
+            <input type="checkbox" id="rk-gtab-extras" ${session.glossShowAllExtras ? 'checked' : ''} />
+            <span>Detalles de examen (cifras / contrastes)</span>
+          </label>
+        </div>
+
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <div class="row" style="gap:6px;flex-wrap:wrap;" id="rk-gtab-filters">
+            <button type="button" class="btn btn-sm ${session.glossTabFilter === 'all' ? 'btn-dark' : ''}" data-gtf="all">Todos (${items.length})</button>
+            <button type="button" class="btn btn-sm ${session.glossTabFilter === 'sigla' ? 'btn-dark' : ''}" data-gtf="sigla">Siglas (${siglasCnt})</button>
+            <button type="button" class="btn btn-sm ${session.glossTabFilter === 'termino' ? 'btn-dark' : ''}" data-gtf="termino">Términos (${termCnt})</button>
+            <button type="button" class="btn btn-sm ${session.glossTabFilter === 'starred' ? 'btn-active' : ''}" data-gtf="starred" id="rk-gtab-star-btn">★ Me cuesta (${starCnt})</button>
+          </div>
+          <span class="text-xs muted" id="rk-gtab-summary"></span>
+        </div>
+
+        <div id="rk-gtab-list" class="grid-2"></div>
+      `;
+
+      container.appendChild(card);
+
+      const listEl = card.querySelector('#rk-gtab-list');
+      renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+      updateGlossaryTabCounters();
+
+      card.querySelector('#rk-gtab-search').oninput = (e) => {
+        session.glossTabQuery = e.target.value;
+        renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+      };
+
+      card.querySelector('#rk-gtab-extras').onchange = (e) => {
+        session.glossShowAllExtras = e.target.checked;
+        renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+      };
+
+      card.querySelectorAll('[data-gtf]').forEach(btn => {
+        btn.onclick = () => {
+          session.glossTabFilter = btn.dataset.gtf;
+          card.querySelectorAll('[data-gtf]').forEach(b => {
+            const active = b.dataset.gtf === session.glossTabFilter;
+            b.className = `btn btn-sm ${active ? (b.dataset.gtf === 'starred' ? 'btn-active' : 'btn-dark') : ''}`;
+          });
+          renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
+        };
+      });
     }
 
     function renderCapa0(sec, container) {
@@ -495,7 +1031,7 @@
             ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
           </div>
           <div class="stack-md">${analogiesHtml}</div>
-          <div class="text-xs muted">💡 Toca cualquier palabra subrayada en violeta para abrir el <strong>Glosario al toque</strong> sin perder el hilo.</div>
+          <div class="text-xs muted">💡 Toca cualquier palabra subrayada en violeta para abrir el <strong>Glosario al toque</strong> (y marcar <strong>★ Me cuesta</strong> si quieres repasarla después).</div>
         </div>
       `;
 
@@ -745,7 +1281,6 @@
           </div>
         `;
 
-        // Selección directa en 2 toques (ignora clics en botones, glosario o manipulador de arrastre)
         row.addEventListener('click', (e) => {
           if (e.target.closest('button, .gloss-term, .seq-handle')) return;
           userInteractedLocally = true;
@@ -760,7 +1295,6 @@
           }
         });
 
-        // Arrastre táctil y con ratón desde el manipulador ☰ (Pointer Events)
         const handle = row.querySelector('.seq-handle');
         handle.addEventListener('pointerdown', (e) => {
           e.preventDefault();
@@ -860,7 +1394,7 @@
           selRight: null,
           paired: [],
           errors: 0,
-          flashErr: null // { side: 'left'|'right', id: number }
+          flashErr: null
         };
       }
       const gs = session.gameStates[key];
@@ -1047,10 +1581,11 @@
       container.appendChild(card);
     }
 
-    // ---- EXAMEN NIVEL B (MODO PRÁCTICA / EXAMEN + FISHER-YATES) ----
+    // ---- EXAMEN NIVEL B (MODO PRÁCTICA / EXAMEN + BLOQUEO DE GLOSARIO + FISHER-YATES) ----
     function renderExam(container) {
       const qs = session.examOrder;
       const answeredCount = Object.keys(session.examAnswers).length;
+      const locked = isExamLocked();
       const card = document.createElement('div');
       card.className = 'card stack-md';
 
@@ -1065,6 +1600,7 @@
             <button type="button" class="btn btn-sm ${session.examMode === 'examen' ? 'btn-dark' : ''}" id="mode-examen" ${session.examSubmitted ? 'disabled' : ''}>Modo Examen (sin ayudas)</button>
           </div>
         </div>
+        ${locked ? `<div class="text-xs muted" style="padding:8px 12px;border-radius:10px;background:var(--bg-paper);border:1px solid var(--border);">🔒 <strong>Modo Examen activo:</strong> el botón superior 📖 Glosario, el glosario al toque y la pestaña de Glosario permanecen bloqueados hasta corregir el intento.</div>` : ''}
         ${session.examResult ? `
           <div class="${session.examResult.pct >= 80 ? 'box-intuition' : 'box-metric'} row-between">
             <div>
@@ -1119,8 +1655,26 @@
         listEl.appendChild(qBox);
       });
 
-      card.querySelector('#mode-practica').onclick = () => { userInteractedLocally = true; session.examMode = 'practica'; persistProgress(); renderApp(); };
-      card.querySelector('#mode-examen').onclick = () => { userInteractedLocally = true; session.examMode = 'examen'; session.examHints = {}; persistProgress(); renderApp(); };
+      // Atenuar enlaces de glosario dentro del examen si está bloqueado
+      if (locked) {
+        card.querySelectorAll('.gloss-term').forEach(el => el.classList.add('rk-gloss-locked'));
+      }
+
+      card.querySelector('#mode-practica').onclick = () => {
+        userInteractedLocally = true;
+        session.examMode = 'practica';
+        persistProgress();
+        renderApp();
+      };
+      card.querySelector('#mode-examen').onclick = () => {
+        userInteractedLocally = true;
+        session.examMode = 'examen';
+        session.examHints = {};
+        hidePopover();
+        closeGlossaryModal();
+        persistProgress();
+        renderApp();
+      };
       card.querySelectorAll('[data-hint]').forEach(btn => {
         btn.onclick = () => {
           userInteractedLocally = true;
@@ -1202,17 +1756,23 @@
       container.appendChild(card);
     }
 
-    // ---- CIERRE: FLASHCARDS ANKI (Front;Back) + REPORTE DE FEEDBACK ----
+    // ---- CIERRE: FLASHCARDS ANKI + GLOSARIO ★ ME CUESTA ANKI + REPORTE DE FEEDBACK ----
     function renderClosure(container) {
       const fcs = lesson.flashcards || [];
       const ankiText = fcs.map(f => `${f.front.replace(/;/g, ',')};${f.back.replace(/;/g, ',')}`).join('\n');
       const totalMin = Math.max(1, Math.round(getTotalActiveSec() / 60));
       const stLesson = (window.RK_CLOUD.getState().lessons || {})[lesson.id] || {};
+      const starredList = (window.RK_CLOUD && typeof window.RK_CLOUD.getGlossaryStars === 'function')
+        ? window.RK_CLOUD.getGlossaryStars(lesson.id)
+        : [];
+      const starredAnkiText = (window.RK_CLOUD && typeof window.RK_CLOUD.formatGlossaryAnkiText === 'function')
+        ? window.RK_CLOUD.formatGlossaryAnkiText(lesson.id)
+        : '';
 
       const wrap = document.createElement('div');
       wrap.className = 'stack-lg';
 
-      // Bloque 1: Flashcards Front;Back
+      // Bloque 1: Flashcards Front;Back del módulo
       const fcCard = document.createElement('div');
       fcCard.className = 'card stack-md';
       fcCard.innerHTML = `
@@ -1234,7 +1794,42 @@
       };
       wrap.appendChild(fcCard);
 
-      // Bloque 2: Reporte de Feedback Post-Estudio (3 clics rápidos)
+      // Bloque 2: Glosario marcado ★ Me cuesta para Anki + SRS
+      if (hasGlossary) {
+        const glossAnkiCard = document.createElement('div');
+        glossAnkiCard.className = 'card stack-md';
+        const glossTabIdx = tabs.findIndex(t => t.type === 'glossary');
+        glossAnkiCard.innerHTML = `
+          <div class="row-between" style="gap:10px;">
+            <div>
+              <span class="kicker k-metric">Glosario Personalizado • ★ Me cuesta</span>
+              <h2>Siglas y Términos Marcados (${starredList.length})</h2>
+              <p class="text-xs muted" style="margin:4px 0 0 0;">Solo los términos que marcaste con <strong>★ Me cuesta</strong> en esta lección (ya sincronizados en <strong>Repaso de Hoy</strong>).</p>
+            </div>
+            <div class="row" style="gap:6px;">
+              ${glossTabIdx >= 0 ? `<button type="button" class="btn btn-sm" id="btn-go-gloss-tab">Editar ★ en Glosario</button>` : ''}
+              ${starredList.length ? `<button type="button" class="btn btn-active btn-sm" id="btn-copy-gloss-anki">Copiar ★ Front;Back</button>` : ''}
+            </div>
+          </div>
+          ${starredList.length
+            ? `<pre class="code-box">${escHtml(starredAnkiText)}</pre>`
+            : `<div class="box-metric text-xs">No has marcado siglas ni términos con <strong>★ Me cuesta</strong> en esta lección. Puedes marcarlos desde el glosario al toque, el botón superior <strong>📖 Glosario</strong> o la pestaña <strong>Glosario y Siglas</strong>.</div>`}
+        `;
+        const goBtn = glossAnkiCard.querySelector('#btn-go-gloss-tab');
+        if (goBtn) goBtn.onclick = () => goToTab(glossTabIdx);
+        const copyGlossBtn = glossAnkiCard.querySelector('#btn-copy-gloss-anki');
+        if (copyGlossBtn) {
+          copyGlossBtn.onclick = (e) => {
+            navigator.clipboard.writeText(starredAnkiText).then(() => {
+              e.target.textContent = '✓ ¡Copiado!';
+              setTimeout(() => e.target.textContent = 'Copiar ★ Front;Back', 1800);
+            });
+          };
+        }
+        wrap.appendChild(glossAnkiCard);
+      }
+
+      // Bloque 3: Reporte de Feedback Post-Estudio (3 clics rápidos)
       const fbCard = document.createElement('div');
       fbCard.className = 'card stack-md';
       fbCard.innerHTML = `
@@ -1290,6 +1885,7 @@
           `- Claridad desde cero: ${session.fbClarity ? session.fbClarity + '/5' : 'Sin marcar'}`,
           `- Densidad/Dificultad: ${session.fbDifficulty || 'Sin marcar'}`,
           `- Utilidad de micro-juegos: ${session.fbGames || 'Sin marcar'}`,
+          `- Términos marcados ★ Me cuesta: ${starredList.length}`,
           `- Preguntas falladas:\n${missed}`
         ].join('\n');
         navigator.clipboard.writeText(report).then(() => {
@@ -1305,9 +1901,11 @@
     // ---- RENDER PRINCIPAL DE LA MICRO-APP ----
     function goToTab(newIdx) {
       if (newIdx < 0 || newIdx >= tabs.length || newIdx === session.activeTab) return;
+      if (isExamLocked() && tabs[newIdx] && tabs[newIdx].type === 'glossary') return;
       userInteractedLocally = true;
       session.activeTab = newIdx;
       hidePopover();
+      if (isExamLocked()) closeGlossaryModal();
       persistProgress();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderApp();
@@ -1317,6 +1915,7 @@
       const curTab = tabs[session.activeTab] || tabs[0];
       const st = window.RK_CLOUD.getState();
       const lRec = st.lessons[lesson.id] || {};
+      const locked = isExamLocked();
 
       root.innerHTML = `
         <header class="topbar">
@@ -1332,7 +1931,8 @@
                 <div class="brand-title" style="margin-top:3px;">${escHtml(lesson.title)}</div>
               </div>
             </div>
-            <div class="row">
+            <div class="row" style="gap:8px;">
+              ${hasGlossary ? `<button type="button" class="btn btn-sm" id="btn-open-glossary"></button>` : ''}
               ${lRec.bestPct != null ? `<span class="pill ${lRec.bestPct >= 80 ? 'pill-intuition' : 'pill-metric'}">Mejor: ${lRec.bestPct}%</span>` : ''}
               <span class="pill pill-neutral" id="rk-sync-pill">☁️ Local</span>
             </div>
@@ -1349,7 +1949,10 @@
           </div>
 
           <nav class="nav-tabs" id="rk-tabs">
-            ${tabs.map(t => `<button type="button" class="nav-tab ${t.idx === session.activeTab ? 'active' : ''}" data-tab="${t.idx}">${escHtml(t.label)}</button>`).join('')}
+            ${tabs.map(t => {
+              const tabDisabled = locked && t.type === 'glossary';
+              return `<button type="button" class="nav-tab ${t.idx === session.activeTab ? 'active' : ''}" data-tab="${t.idx}" ${tabDisabled ? 'disabled title="Bloqueado durante Modo Examen"' : ''}>${tabDisabled ? '🔒 ' : ''}${escHtml(t.label)}</button>`;
+            }).join('')}
           </nav>
 
           <section id="rk-stage" class="fade-in"></section>
@@ -1360,6 +1963,11 @@
           </div>
         </main>
       `;
+
+      // Botón superior de Glosario rápido
+      updateHeaderGlossaryButton();
+      const glossBtn = document.getElementById('btn-open-glossary');
+      if (glossBtn) glossBtn.onclick = openGlossaryModal;
 
       // Guardar tiempo y pestaña al pulsar "← Portal"
       const backBtn = document.getElementById('btn-back-portal');
@@ -1381,15 +1989,25 @@
         b.onclick = () => goToTab(Number(b.dataset.tab));
       });
       document.getElementById('btn-prev-tab').onclick = () => {
-        if (session.activeTab > 0) goToTab(session.activeTab - 1);
+        let target = session.activeTab - 1;
+        if (locked && target >= 0 && tabs[target] && tabs[target].type === 'glossary') {
+          target--;
+        }
+        if (target >= 0) goToTab(target);
       };
       document.getElementById('btn-next-tab').onclick = () => {
-        if (session.activeTab < tabs.length - 1) goToTab(session.activeTab + 1);
+        let target = session.activeTab + 1;
+        if (locked && target < tabs.length && tabs[target] && tabs[target].type === 'glossary') {
+          target++;
+        }
+        if (target < tabs.length) goToTab(target);
       };
 
       // Render active tab body
       const stage = document.getElementById('rk-stage');
-      if (curTab.type === 'exam') {
+      if (curTab.type === 'glossary') {
+        renderGlossaryTab(stage);
+      } else if (curTab.type === 'exam') {
         renderExam(stage);
       } else if (curTab.type === 'closure') {
         renderClosure(stage);
@@ -1404,6 +2022,9 @@
     window.RK_CLOUD.pullFromGist().then(res => {
       if (res && res.direction === 'pulled') {
         if (!userInteractedLocally) hydrateFromState();
+        if (hasGlossary && window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
+          window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
+        }
         renderApp();
       }
     });
