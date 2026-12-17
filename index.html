@@ -415,17 +415,23 @@
             : '';
           lastSub = les.subgroup;
 
+          const inProgDetail = rec.lastTabLabel
+            ? `${escHtml(rec.lastTabLabel)}${rec.bestPct != null ? ` (${rec.bestPct}%)` : ''}`
+            : (rec.bestPct != null ? `${rec.bestPct}%` : 'Capa 0');
+
           const statusPill = rec.status === 'mastered'
             ? `<span class="pill pill-intuition">✓ Dominada (${rec.bestPct}%)</span>`
             : rec.status === 'in_progress'
-            ? `<span class="pill pill-metric">En proceso (${rec.bestPct != null ? rec.bestPct + '%' : 'Capa 0'})</span>`
+            ? `<span class="pill pill-metric">En proceso • ${inProgDetail}</span>`
             : isLive
             ? `<span class="pill pill-concept">Lista para estudiar</span>`
             : `<span class="pill pill-neutral">Pendiente</span>`;
 
           const actionHtml = isLive
-            ? `<a href="${les.file}" class="btn btn-primary btn-sm">Estudiar →</a>`
+            ? `<a href="${les.file}" class="btn btn-primary btn-sm">${rec.status === 'in_progress' ? 'Continuar →' : 'Estudiar →'}</a>`
             : `<button type="button" class="btn btn-sm" data-pending="${les.id}">Preparar</button>`;
+
+          const timeLabel = rec.timeSpentSec >= 60 ? `<span class="text-xs muted">• ⏱ ${Math.round(rec.timeSpentSec / 60)} min</span>` : '';
 
           return `${subHeader}
             <div class="lesson-row ${isLive ? 'is-live' : 'is-pending'}">
@@ -436,6 +442,7 @@
                   <div class="row" style="gap:6px;margin-top:4px;">
                     <span class="text-xs muted mono">${les.id}</span>
                     <span class="text-xs muted">• ${les.domain === 'basico' ? 'Ciencia básica' : 'Clínico'}</span>
+                    ${timeLabel}
                   </div>
                 </div>
               </div>
