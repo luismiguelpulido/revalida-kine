@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 135 — Anatomía funcional de la bomba respiratoria | Reválida Kine</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L135",
+  "num": 135,
+  "blockId": "3.1",
+  "title": "Anatomía funcional de la bomba respiratoria (movimiento pasivo y activo)",
+  "domain": "basico",
+  "duration": "45–60 min",
+  "glossary": {
+    "Ppl": {
+      "short": "presión intrapleural (Ppl)",
+      "term": "Presión Intrapleural (Ppl)",
+      "simple": "Presión subatmosférica existente dentro del espacio virtual cerrado entre la pleura visceral y parietal (~-5 cmH₂O).",
+      "role": "Mantiene el pulmón distendido contra la pared torácica y transmite los cambios de volumen del tórax."
+    },
+    "Palv": {
+      "short": "presión alveolar (Palv)",
+      "term": "Presión Alveolar (Palv)",
+      "simple": "Presión del aire contenido dentro de los alvéolos; en reposo sin flujo iguala la atmosférica (0 cmH₂O).",
+      "role": "Su diferencia respecto a la presión atmosférica genera el gradiente que impulsa la entrada o salida de aire."
+    },
+    "Ptp": {
+      "short": "presión transpulmonar (Ptp)",
+      "term": "Presión Transpulmonar (Ptp = Palv − Ppl)",
+      "simple": "Diferencia matemática entre la presión alveolar interna y la presión intrapleural que rodea al pulmón.",
+      "role": "Determina el grado de distensión pulmonar estática y supera las resistencias durante el flujo aéreo."
+    },
+    "Pabd": {
+      "short": "presión intraabdominal (Pabd)",
+      "term": "Presión Intraabdominal (Pabd)",
+      "simple": "Presión generada dentro de la cavidad abdominal por las vísceras, el tono parietal y el descenso diafragmático.",
+      "role": "A través de la zona de aposición empuja lateralmente las costillas inferiores y en espiración forzada eleva el diafragma."
+    },
+    "CRF": {
+      "short": "Capacidad Residual Funcional (CRF)",
+      "term": "Capacidad Residual Funcional (CRF)",
+      "simple": "Volumen de gas que permanece en los pulmones al término de una espiración tranquila en reposo.",
+      "role": "Representa el punto de equilibrio pasivo donde las fuerzas elásticas opuestas de tórax y pulmón se igualan."
+    },
+    "CPT": {
+      "short": "Capacidad Pulmonar Total (CPT)",
+      "term": "Capacidad Pulmonar Total (CPT)",
+      "simple": "Volumen máximo de aire que contienen los pulmones tras realizar una inspiración máxima voluntaria.",
+      "role": "A este volumen desaparece la zona de aposición diafragmática y los músculos abdominales alcanzan su máxima elongación."
+    },
+    "CV": {
+      "short": "Capacidad Vital (CV)",
+      "term": "Capacidad Vital (CV)",
+      "simple": "Volumen máximo de aire que puede exhalarse tras una inspiración máxima completa.",
+      "role": "Sirve de referencia para ubicar el punto de reposo parietal (~60% de la CV) y el de CRF (~30% de la CV)."
+    },
+    "VR": {
+      "short": "Volumen Residual (VR)",
+      "term": "Volumen Residual (VR)",
+      "simple": "Volumen de aire que permanece en los pulmones después de una espiración máxima forzada.",
+      "role": "A nivel de VR el diafragma está elongado 5–10% sobre su reposo y genera su máxima tensión contráctil."
+    },
+    "VRE": {
+      "short": "Volumen de Reserva Espiratorio (VRE)",
+      "term": "Volumen de Reserva Espiratorio (VRE)",
+      "simple": "Volumen adicional de aire que puede exhalarse activamente después de una espiración tranquila normal.",
+      "role": "Aumenta al pasar de decúbito supino a bipedestación porque la gravedad desplaza el abdomen hacia abajo."
+    },
+    "ZA": {
+      "short": "Zona de Aposición (ZA)",
+      "term": "Zona de Aposición (ZA)",
+      "simple": "Porción vertical del diafragma adosada directamente a la cara interna de las costillas inferiores (~1/3 de pie).",
+      "role": "Transmite la presión intraabdominal positiva hacia la parrilla costal inferior para expandir el tórax lateralmente."
+    },
+    "Distensibilidad": {
+      "short": "distensibilidad (C)",
+      "term": "Distensibilidad o Compliancia (C = ΔV / ΔP)",
+      "simple": "Cambio de volumen pulmonar obtenido por cada unidad de cambio en la presión transpulmonar.",
+      "role": "Mide la facilidad de distensión del pulmón y el tórax; es el inverso matemático de la elastancia."
+    },
+    "Elastancia": {
+      "short": "elastancia (E)",
+      "term": "Elastancia (E = ΔP / ΔV)",
+      "simple": "Tendencia de una estructura elástica a oponerse a la deformación y recuperar su forma original.",
+      "role": "Impulsa el retorno pasivo del pulmón durante la espiración tranquila tras cesar el esfuerzo inspiratorio."
+    },
+    "AsaBomba": {
+      "short": "asa de bomba",
+      "term": "Movimiento en asa de bomba (anteroposterior)",
+      "simple": "Rotación costal alrededor del eje del cuello que eleva y proyecta el extremo esternal hacia adelante.",
+      "role": "Incrementa el diámetro anteroposterior del tórax superior (costillas 2 a 7) durante la inspiración."
+    },
+    "AsaBalde": {
+      "short": "asa de balde",
+      "term": "Movimiento en asa de balde (transversal)",
+      "simple": "Elevación de la parte lateral media de la costilla sobre su eje anteroposterior costoesternal.",
+      "role": "Incrementa el diámetro transversal del tórax medio e inferior al acercar la costilla a la horizontal."
+    },
+    "Caliper": {
+      "short": "movimiento caliper",
+      "term": "Movimiento costal tipo caliper (compás)",
+      "simple": "Desplazamiento en apertura lateral hacia afuera de las costillas flotantes (11 y 12) durante la inspiración.",
+      "role": "Amplía la base lateral inferior de la cavidad torácica acompañando la expansión diafragmática."
+    },
+    "Histeresis": {
+      "short": "histéresis pulmonar",
+      "term": "Histéresis en la curva Presión-Volumen (P-V)",
+      "simple": "Diferencia de volumen alcanzado para una misma presión entre la curva de insuflación y la de desinsuflación.",
+      "role": "Refleja la energía disipada por la tensión superficial alveolar y el reclutamiento durante la apertura pulmonar."
+    },
+    "ECM": {
+      "short": "esternocleidomastoideo (ECM)",
+      "term": "Músculo Esternocleidomastoideo (ECM)",
+      "simple": "Músculo accesorio del cuello (nervio accesorio, par craneal XI) desde la mastoides al manubrio esternal y clavícula.",
+      "role": "Eleva el esternón y aumenta el diámetro anteroposterior torácico durante la inspiración forzada con cabeza fija."
+    },
+    "Intercostales": {
+      "short": "intercostales externos y paraesternales",
+      "term": "Músculos Intercostales Externos y Paraesternales",
+      "simple": "Láminas musculares entre costillas adyacentes (inervación torácica T1–T12) que actúan según el volumen pulmonar.",
+      "role": "Elevan las costillas y estabilizan los espacios intercostales impidiendo su retracción durante la contracción diafragmática."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "El mapa mental antes de los tecnicismos",
+      "intro": "La ventilación normal depende de una bomba mecánica compuesta por una jaula ósea móvil, una unión elástica al vacío y grupos musculares que alternan trabajo activo y retorno pasivo. Fija primero estas 4 ideas base.",
+      "analogies": [
+        {
+          "title": "Dos resortes en pugna unidos por una ventosa (acoplamiento tórax-pulmón)",
+          "body": "El pulmón elástico tiende siempre a encogerse hacia adentro, mientras la pared torácica tiende a abrirse hacia afuera. Entre ambos hay una película líquida sellada al vacío cuya {{Ppl}} negativa los mantiene acoplados en un punto de empate cómodo al final de una exhalación tranquila: la {{CRF}}.",
+          "analogy": "Imagina un resorte que quiere cerrarse metido dentro de una caja con bisagras que quiere abrirse, unidos por dos láminas húmedas de vidrio: pueden deslizarse entre sí, pero no despegarse, creando una succión permanente entre ambos."
+        },
+        {
+          "title": "Un pistón con falda que usa el abdomen como punto de apoyo (el diafragma)",
+          "body": "El diafragma actúa como un émbolo en cúpula cuya falda vertical se apoya contra la cara interna de las costillas bajas ({{ZA}}). Al contraerse, primero aplana su techo hacia abajo y luego usa las vísceras abdominales como fulcro para elevar y abrir las costillas inferiores.",
+          "analogy": "Es como el pistón de una jeringa apoyado sobre un cojín firme (el abdomen): al frenar su descenso libre, la fuerza se redirige hacia los costados y abre el tórax en las tres dimensiones."
+        },
+        {
+          "title": "Tres tipos de palancas en la parrilla costal",
+          "body": "Las costillas se mueven según la orientación de sus ejes articulares: las superiores proyectan el esternón adelante en {{AsaBomba}}, las medias e inferiores ascienden hacia los costados en {{AsaBalde}} y las flotantes se abren en {{Caliper}}.",
+          "analogy": "Piensa en tres herramientas cotidianas: una manilla de bomba de agua antigua (proyección frontal), el asa curva de un balde que sube hacia los lados (ensanchamiento lateral) y las patas de un compás que se abren abajo."
+        },
+        {
+          "title": "Cargar el elástico con músculo y soltarlo gratis (activo vs. pasivo)",
+          "body": "En reposo, inspirar es **activo** (gasta energía muscular para vencer la {{Elastancia}} pulmonar) y espirar es **pasivo** (los músculos se apagan y la energía elástica almacenada vacía el aire). Solo ante ejercicio o espiración forzada se encienden los músculos espiratorios.",
+          "analogy": "Respirar tranquilo es como estirar una banda de caucho y soltarla: el retorno es gratuito. Apretar el aire más allá del reposo requiere exprimir la bolsa activamente con los músculos abdominales."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Qué mantiene acoplada la superficie externa del pulmón a la cara interna de la caja torácica durante la respiración?",
+          "options": [
+            "Un conjunto de ligamentos fibrosos cortos que unen firmemente cada costilla al parénquima alveolar.",
+            "La presión subatmosférica pleural generada por las fuerzas elásticas opuestas de tórax y pulmón.",
+            "La contracción tónica continua de los músculos abdominales que empujan los alvéolos contra el esternón."
+          ],
+          "correct": 1,
+          "exp": "El pulmón tiende a retraerse y la pared torácica a expandirse, creando una presión intrapleural negativa que los mantiene adheridos mediante la película líquida pleural."
+        },
+        {
+          "q": "¿Por qué la espiración tranquila en reposo no requiere contracción muscular activa en el adulto sano?",
+          "options": [
+            "Porque la retracción elástica acumulada al inspirar devuelve el sistema al equilibrio pasivo.",
+            "Porque el diafragma empuja activamente las costillas inferiores hacia abajo mediante nervios frénicos.",
+            "Porque los músculos intercostales externos empujan el esternón hacia adentro al terminar cada inhalación."
+          ],
+          "correct": 0,
+          "exp": "Al relajarse los músculos inspiratorios, el retroceso elástico del pulmón y la tensión superficial alveolar elevan la presión alveolar y vacían el aire pasivamente."
+        },
+        {
+          "q": "¿Qué función cumple la resistencia del contenido abdominal cuando se contrae el diafragma?",
+          "options": [
+            "Impide que las costillas inferiores se eleven durante la inspiración profunda en bipedestación.",
+            "Reemplaza por completo la acción inspiratoria de los músculos intercostales externos y escalenos en reposo.",
+            "Fija el tendón central como apoyo para elevar las costillas bajas hacia afuera."
+          ],
+          "correct": 2,
+          "exp": "Al frenar el descenso ilimitado de la cúpula, el contenido y tono abdominal permiten que el diafragma costal haga palanca y expanda la parrilla costal inferior."
+        }
+      ]
+    },
+    {
+      "id": "sec_torax_presiones",
+      "tabLabel": "1. Tórax y Presiones",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Arquitectura Ósea, Cinemática Costal y Desarrollo",
+          "title": "Parrilla costal tridimensional y maduración de la bomba",
+          "intro": "La jaula torácica integra 12 vértebras torácicas, el esternón y 12 pares de costillas en dos compartimentos acoplados (parrilla costal y abdomen-diafragma) cuya geometría evoluciona desde el nacimiento hasta la adultez.",
+          "metrics": [
+            {
+              "label": "Clasificación costal",
+              "value": "7 + 3 + 2 pares",
+              "note": "Costillas 1–7 verdaderas (al esternón), 8–10 falsas (cartílago suprayacente) y 11–12 flotantes."
+            },
+            {
+              "label": "Pared del lactante",
+              "value": "22–50 mL/cmH₂O",
+              "note": "Muy complaciente frente al pulmón infantil (5,2 mL/cmH₂O); en el adulto alcanza ~200 mL/cmH₂O."
+            },
+            {
+              "label": "Maduración ósea",
+              "value": "10 y 25 años",
+              "note": "Tórax ovoide adulto hacia los 10 años por bipedestación y gravedad; osificación completa ~25 años."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Cinemática costal por altura",
+              "title": "Ejes costovertebrales y expansión en 3 dimensiones",
+              "tone": "concept",
+              "bullets": [
+                "**Organización estructural:** Limitada atrás y abajo por columna vertebral y pelvis rígidas, y adelante y a los lados por paredes móviles. Por el borde inferior de cada costilla discurre el **paquete neurovascular intercostal**.",
+                "**1.ª costilla:** Realiza un ascenso esternal anteroposterior leve; permanece inactiva en reposo y se recluta en ventilación profunda.",
+                "**Costillas 2 a 7:** Rotan sobre el eje del cuello proyectando el esternón arriba y adelante (**{{AsaBomba}}**, diámetro anteroposterior) y simultáneamente sobre su eje esternovertebral elevando su arco lateral (**{{AsaBalde}}**, diámetro transversal).",
+                "**Costillas 8 a 10 y 11–12:** Las 8 a 10 predominan en **{{AsaBalde}}** ampliando el diámetro lateral inferior; las flotantes 11 y 12 se abren lateralmente en **{{Caliper}}** (compás)."
+              ]
+            },
+            {
+              "tag": "Desarrollo normal (lactante vs. adulto)",
+              "title": "De tórax circular cartilaginoso a configuración ovoide oblicua",
+              "tone": "metric",
+              "bullets": [
+                "**Recién nacido y lactante:** Costillas mayormente cartilaginosas y **horizontales** (casi perpendiculares a la columna), formando un tórax circular con baja ventaja mecánica de elevación costal, inserción diafragmática más horizontal y gran volumen visceral abdominal.",
+                "**Transición por bipedestación:** La gravedad y el crecimiento inclinan progresivamente las costillas hacia abajo, logrando la forma ovoide adulta hacia los **10 años** y completando la osificación esternal y costal alrededor de los **25 años**."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 1",
+          "title": "Explorador de Cinemática Costal y Maduración (Adulto vs. Lactante)",
+          "intro": "Combina el segmento costal (con flechas ← / → o botones directos) con la etapa madurativa para observar los ejes de movimiento y el cambio de inclinación costal.",
+          "widgetId": "sim_cinematica_costal"
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Movimiento Pasivo, Presiones y Gradiente Gravitacional",
+          "title": "Acoplamiento pleuropulmonar, CRF, distensibilidad e histéresis",
+          "intro": "Sin contracción muscular, el sistema respiratorio responde a propiedades elásticas opuestas acopladas por el líquido pleural y al efecto gravitacional del propio peso pulmonar.",
+          "metrics": [
+            {
+              "label": "Equilibrio en CRF",
+              "value": "Ppl −5 • Ptp +5",
+              "note": "En cmH₂O (Palv = 0). Corresponde a ~30% de la {{CV}} o ~40% de la {{CPT}} (~3 L en adulto de 70 kg)."
+            },
+            {
+              "label": "Distensibilidad estática",
+              "value": "0,2 L/cmH₂O",
+              "note": "{{Distensibilidad}} pulmonar a flujo cero; la pared torácica aporta ~40% de la resistencia elástica total."
+            },
+            {
+              "label": "Gradiente de pie",
+              "value": "−10 a −2,5 cmH₂O",
+              "note": "{{Ppl}} más negativa en vértice que en base; las bases parten menos distendidas y ventilan más."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Equilibrio estático y ecuación de movimiento",
+              "title": "Fuerzas opuestas en CRF, interdependencia e histéresis",
+              "tone": "concept",
+              "bullets": [
+                "**Fuerzas del pulmón vs. tórax:** Aislado, el pulmón se retrae bajo el {{VR}} por su malla de **elastina** (extensible a bajos volúmenes), **colágeno** (resistente a altos volúmenes) y, en **>50% a volumen corriente**, la **tensión superficial alveolar** atenuada por surfactante. La pared torácica tiende a expandirse hacia **~60% de la {{CV}}**. Ambos empatan en **{{CRF}}**.",
+                "**Presiones en reposo y flujo tranquilo:** En {{CRF}}, la {{Ppl}} es **−5 cmH₂O** (−3 a −5 mmHg), la {{Palv}} es **0 cmH₂O** y la {{Ptp}} es **+5 cmH₂O**, transmitida al centro pulmonar por **interdependencia alveolar**. Para inspirar tranquilo basta que la {{Palv}} baje **~1 cmH₂O** bajo la atmosférica.",
+                "**Ecuación de movimiento e histéresis:** **ΔPresión = ({{Elastancia}} × ΔVolumen) + (Resistencia × Flujo)**. La curva **Presión-Volumen (P-V)** exhibe **{{Histeresis}}** (mayor volumen en espiración que en insuflación para una misma presión) debido al surfactante. El costo de oxígeno de la bomba en reposo es **<5%** del total."
+              ]
+            },
+            {
+              "tag": "Gravedad, postura y lactante sano",
+              "title": "Gradiente vertical de Ppl, efecto postural y CRF activa infantil",
+              "tone": "metric",
+              "bullets": [
+                "**Ventilación regional en bipedestación:** El peso pulmonar hace la {{Ppl}} más negativa en el vértice (**−10 cmH₂O**) que en la base (**−2,5 cmH₂O**). Los alvéolos apicales parten casi llenos (zona plana, menos complacientes), mientras los basales parten más comprimidos en la zona empinada de la curva Presión-Volumen y reciben **mayor cambio de volumen**.",
+                "**Postura (supino → bipedestación):** Al ponerse de pie, la gravedad tracciona el contenido abdominal hacia abajo alejándolo del diafragma, elevando la tendencia expansiva torácica, la **{{CRF}}** y el **{{VRE}}**.",
+                "**CRF activa en el lactante:** Por su pared muy complaciente y frecuencia elevada (~40 respiraciones/minuto), el lactante sano no llega al equilibrio pasivo al espirar: mantiene su volumen final **activamente** mediante tono muscular tónico intercostal/diafragmático y frenado laríngeo."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 2",
+          "title": "Simulador de Acoplamiento Pleuropulmonar, CRF y Gradiente Gravitacional",
+          "intro": "Combina la postura/etapa con la vista de análisis para comparar el punto de equilibrio en Capacidad Residual Funcional (CRF) y la distribución vertical de la Presión Intrapleural (Ppl).",
+          "widgetId": "sim_acoplamiento_presiones"
+        }
+      ]
+    },
+    {
+      "id": "sec_motor_inspiratorio",
+      "tabLabel": "2. Motor Inspiratorio",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Músculos Inspiratorios (Movimiento Activo)",
+          "title": "Diafragma, Zona de Aposición, curva longitud-tensión y parrilla costal",
+          "intro": "La inspiración normal es un proceso activo liderado por el diafragma y estabilizado simultáneamente por los músculos de la parrilla costal y del cuello.",
+          "metrics": [
+            {
+              "label": "Aporte del diafragma",
+              "value": "~75% volumen",
+              "note": "Inervado por nervios frénicos (raíces cervicales C3–C5); aporta ~2/3 de la {{CV}}."
+            },
+            {
+              "label": "Excursión cúpula",
+              "value": "1–2 cm / 10 cm",
+              "note": "Desciende 1–2 cm en respiración tranquila y hasta 10 cm en inspiración máxima."
+            },
+            {
+              "label": "Fuerza óptima",
+              "value": "En VR (+5–10%)",
+              "note": "Al acortarse al 75% de su longitud cerca de {{CPT}}, su fuerza cae a solo ~20%."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Motor primario: Diafragma",
+              "title": "Los 3 mecanismos expansivos y la ley de Frank-Starling",
+              "tone": "concept",
+              "bullets": [
+                "**Anatomía e inserciones:** Lámina musculotendinosa en cúpula originada en el apéndice xifoides, las 6 costillas inferiores y vértebras lumbares, convergiendo en el **tendón central** (inervación frénica **C3–C5**).",
+                "**1) Descenso de la cúpula:** Aplana el techo diafragmático aumentando el eje longitudinal y comprimiendo el abdomen.",
+                "**2) Elevación costal vía {{ZA}}:** En bipedestación, ~1/3 de la superficie diafragmática se adosa verticalmente a las costillas bajas. Al apoyarse el tendón central en el **fulcro visceral y el tono abdominal**, el acortamiento cráneo-caudal de la {{ZA}} eleva las costillas inferiores en **{{AsaBalde}}**.",
+                "**3) Transmisión de {{Pabd}}:** El alza de presión intraabdominal empuja lateralmente la parrilla costal inferior a través de la {{ZA}}.",
+                "**Relación longitud-tensión (Frank-Starling):** Genera máxima tensión elongado 5–10% sobre su reposo (en **{{VR}}**). Al acercarse a **{{CPT}}**, la {{ZA}} desaparece, la fuerza cae drásticamente y las fibras quedan perpendiculares a la pared, pudiendo traccionar el borde costal hacia adentro."
+              ]
+            },
+            {
+              "tag": "Parrilla costal, cuello y jerarquía de autores",
+              "title": "Intercostales, escalenos y músculos accesorios",
+              "tone": "metric",
+              "bullets": [
+                "**{{Intercostales|Intercostales externos y paraesternales}} (raíces torácicas T1–T12):** Los externos descienden oblicuamente hacia adelante, elevan costillas (mecanismo de Hamberger / {{AsaBalde}}) y **estabilizan los espacios intercostales** evitando su hundimiento ante la {{Ppl}} negativa. Los **paraesternales** (porción intercartilaginosa de los internos) también elevan costillas en reposo.",
+                "**Escalenos (raíces cervicales C5–C8):** Insertados en las 2 primeras costillas; **activos ya en respiración tranquila** para fijar y elevar la parrilla costal superior.",
+                "**Accesorios de alta demanda:** **{{ECM}}** (par craneal XI, eleva el esternón con la cabeza fijada por el trapecio), **pectorales mayor y menor** (C5–C8, elevan costillas y esternón con brazos fijos) y músculos alares/faríngeos que mantienen permeable la vía aérea alta.",
+                "**Discrepancia resuelta entre autores:** Frente al esquema clásico rígido (externos = inspiratorios, internos = espiratorios, escalenos = accesorios), la fisiología contemporánea (De Troyer, Cruz Mena, Levitzky) demuestra que **escalenos y paraesternales actúan en reposo** y que el efecto mecánico intercostal es **volumen-dependiente** (elevan a bajos volúmenes y descienden a altos volúmenes)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 3",
+          "title": "Simulador de Diafragma, Zona de Aposición (ZA) y Longitud-Tensión",
+          "intro": "Recorre paso a paso con ← / → desde Volumen Residual (VR) hasta Capacidad Pulmonar Total (CPT) para ver cómo cambia la Zona de Aposición y la ventaja mecánica diafragmática.",
+          "widgetId": "sim_diafragma_za"
+        },
+        {
+          "type": "game_sequence",
+          "id": "game_a_ciclo",
+          "title": "Cascada mecánica de un ciclo ventilatorio tranquilo normal",
+          "instruction": "Ordena los 6 pasos desde el equilibrio inicial en reposo (1) hasta el retorno pasivo a Capacidad Residual Funcional (6).",
+          "steps": [
+            {
+              "label": "Equilibrio inicial en Capacidad Residual Funcional (CRF)",
+              "detail": "Con los músculos relajados, la retracción pulmonar iguala la expansión torácica: {{Palv}} = 0 cmH₂O y {{Ppl}} = −5 cmH₂O."
+            },
+            {
+              "label": "Activación motora inspiratoria",
+              "detail": "El impulso nervioso baja por los nervios frénicos (raíces cervicales C3–C5) al diafragma y hacia {{Intercostales}} y escalenos."
+            },
+            {
+              "label": "Expansión tridimensional del tórax",
+              "detail": "El diafragma desciende 1–2 cm y eleva costillas bajas vía {{ZA}}, mientras la parrilla rota en {{AsaBomba}} y {{AsaBalde}}."
+            },
+            {
+              "label": "Caída de presiones y alza transpulmonar",
+              "detail": "La {{Ppl}} se vuelve más negativa, sube la {{Ptp}} y la {{Palv}} desciende ~1 cmH₂O bajo la atmosférica."
+            },
+            {
+              "label": "Ingreso aéreo y almacenamiento elástico",
+              "detail": "El aire ingresa a los alvéolos acumulando energía potencial elástica en elastina y tensión superficial."
+            },
+            {
+              "label": "Espiración pasiva de retorno a CRF",
+              "detail": "Al cesar la contracción inspiratoria, el retroceso elástico eleva la {{Palv}} sobre cero y expulsa el aire hasta {{CRF}}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_espiracion_sinergia",
+      "tabLabel": "3. Espiración y Sinergia",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 4 • Espiración Pasiva vs. Activa y Sinergia Abdominal",
+          "title": "Retorno elástico, reclutamiento espiratorio y rol dual abdominal",
+          "intro": "Mientras la exhalación en reposo aprovecha gratuitamente la energía elástica almacenada, el esfuerzo activa músculos espiratorios que además potencian mecánicamente la inspiración siguiente.",
+          "metrics": [
+            {
+              "label": "Espiración en reposo",
+              "value": "100% pasiva",
+              "note": "Impulsada por retroceso elástico y tensión superficial sin gasto muscular adicional."
+            },
+            {
+              "label": "Pared abdominal",
+              "value": "T7–L1 • 4 músculos",
+              "note": "Recto abdominal, oblicuo externo, oblicuo interno y transverso; fuerza máxima a nivel de {{CPT}}."
+            },
+            {
+              "label": "Costo en reposo",
+              "value": "<5% del oxígeno",
+              "note": "Eficiencia energética de la bomba ventilatoria basal antes de reclutar músculos accesorios."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Espiración pasiva vs. activa",
+              "title": "Cuándo se apagan y cuándo se reclutan los músculos espiratorios",
+              "tone": "concept",
+              "bullets": [
+                "**Espiración pasiva (reposo tranquilo):** Cesa la descarga motora inspiratoria; la energía elástica acumulada en elastina y tensión superficial alveolar eleva la {{Palv}} ligeramente sobre 0 cmH₂O y vacía el volumen corriente hasta retornar a {{CRF}}.",
+                "**Pared abdominal (espiración activa, habla, ejercicio):** Recto abdominal, oblicuos externo e interno y transverso del abdomen (nervios intercostales inferiores e iliohipogástrico, segmentos toracolumbares **T7–L1**). Elevan la {{Pabd}} empujando las vísceras contra el diafragma relajado para ascender su cúpula, mientras deprimen las costillas inferiores. Alcanzan su **máxima fuerza en {{CPT}}** (donde están más elongados).",
+                "**Intercostales internos (porción interósea, segmentos torácicos T1–T12):** Traccionan las costillas hacia abajo y adentro y rigidizan los espacios intercostales evitando su abombamiento ante presiones intratorácicas altas. En esfuerzo intenso se suman serratos posteriores y, con brazos fijos, serrato anterior y dorsal ancho."
+              ]
+            },
+            {
+              "tag": "Sinergia paradójica abdominal",
+              "title": "Cómo los músculos abdominales facilitan activamente la inspiración",
+              "tone": "intuition",
+              "bullets": [
+                "**Tono postural:** Aunque son eléctricamente silentes en reposo en decúbito supino, mantienen tono postural continuo al estar de pie.",
+                "**Mecanismo 1 (Pre-elongación diafragmática):** Al empujar hacia arriba la cúpula diafragmática al final de una espiración exigente, elongan las fibras del diafragma devolviéndolas a su zona óptima en la curva longitud-tensión.",
+                "**Mecanismo 2 (Fulcro visceral):** Mantener tonicidad abdominal durante la inspiración impide que las vísceras cedan hacia adelante, ofreciendo el punto de apoyo indispensable para que la {{ZA}} expanda la parrilla costal inferior."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 4",
+          "title": "Comparador de Bomba Activa: Demanda Ventilatoria × Fase del Ciclo",
+          "intro": "Combina la demanda ventilatoria con la fase del ciclo respiratorio para ver qué grupos musculares se activan, cómo varían las presiones y dónde actúa la sinergia abdominal.",
+          "widgetId": "sim_ciclo_demanda"
+        },
+        {
+          "type": "game_match",
+          "id": "game_b_bomba",
+          "title": "Estructura o mecanismo ↔ Rol biomecánico",
+          "pairs": [
+            {
+              "left": "Capacidad Residual Funcional (CRF)",
+              "right": "Volumen de equilibrio pasivo al final de la espiración tranquila donde fuerzas opuestas de pulmón y tórax se anulan."
+            },
+            {
+              "left": "Zona de Aposición (ZA)",
+              "right": "Porción vertical del diafragma adosada a las costillas inferiores (1/3 de pie) que transmite presión abdominal para expandirlas."
+            },
+            {
+              "left": "Movimiento en asa de bomba",
+              "right": "Rotación costal sobre el eje del cuello que proyecta el esternón hacia adelante aumentando el diámetro anteroposterior."
+            },
+            {
+              "left": "Movimiento en asa de balde",
+              "right": "Elevación del arco lateral costal que acerca la costilla a la horizontal aumentando el diámetro transversal torácico."
+            },
+            {
+              "left": "Intercostales externos y escalenos",
+              "right": "Estabilizan la parrilla costal durante la contracción diafragmática e impiden el hundimiento de los espacios intercostales."
+            },
+            {
+              "left": "Músculos de la pared abdominal",
+              "right": "Generan espiración activa aumentando la presión intraabdominal y proveen el fulcro visceral para la siguiente inspiración."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. Reto V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "game_c_vf",
+          "title": "Juzga estas 5 afirmaciones de biomecánica respiratoria",
+          "items": [
+            {
+              "statement": "La {{Ppl}} negativa normal (−3 a −5 cmH₂O) se origina porque el pulmón tiende a retraerse hacia adentro y la pared torácica tiende a expandirse hacia afuera.",
+              "isTrue": true,
+              "exp": "Las fuerzas de retroceso elástico opuestas entre el pulmón y la caja torácica generan la presión subatmosférica en el espacio pleural cerrado."
+            },
+            {
+              "statement": "Los músculos escalenos permanecen completamente silenciosos durante la respiración tranquila y solo se activan en el ejercicio máximo.",
+              "isTrue": false,
+              "exp": "Registros fisiológicos demuestran que los escalenos y los intercostales paraesternales se activan ya durante la respiración tranquila normal para elevar y fijar las costillas superiores."
+            },
+            {
+              "statement": "En el adulto sano, la espiración tranquila en reposo depende principalmente de la contracción activa de los músculos intercostales internos y abdominales.",
+              "isTrue": false,
+              "exp": "En reposo la espiración es pasiva, impulsada por la retracción elástica del parénquima pulmonar y la tensión superficial alveolar; los abdominales e intercostales internos actúan en espiración forzada."
+            },
+            {
+              "statement": "A medida que el volumen pulmonar se acerca a la {{CPT}}, la {{ZA}} diafragmática se reduce hasta desaparecer.",
+              "isTrue": true,
+              "exp": "Cerca de la Capacidad Pulmonar Total (CPT), la Zona de Aposición (ZA) desaparece y las fibras diafragmáticas quedan perpendiculares a la pared costal, perdiendo ventaja expansiva."
+            },
+            {
+              "statement": "En el lactante sano, el volumen de fin de espiración corresponde exactamente al equilibrio pasivo entre pulmón y pared torácica.",
+              "isTrue": false,
+              "exp": "Debido a una pared torácica muy complaciente y frecuencia respiratoria elevada, el lactante mantiene activamente su volumen de fin de espiración por encima del equilibrio pasivo mediante tono muscular y frenado laríngeo."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "title": "5 Trampas clásicas de examen en anatomía funcional de la bomba",
+          "items": [
+            {
+              "myth": "Los pulmones están pegados a la caja torácica por tejido fibroso o ligamentos pleuropulmonares.",
+              "reality": "El acoplamiento ocurre sin fijación rígida, gracias a la delgada película de líquido pleural y a la {{Ppl}} subatmosférica generada por el retroceso elástico opuesto de pulmón y tórax."
+            },
+            {
+              "myth": "El diafragma solo aumenta el diámetro vertical del tórax al descender su cúpula.",
+              "reality": "Al fijarse el tendón central contra el contenido y tono abdominal, las fibras de la {{ZA}} elevan las costillas inferiores en {{AsaBalde}} y la {{Pabd}} las empuja lateralmente, expandiendo los tres ejes."
+            },
+            {
+              "myth": "Los músculos abdominales son exclusivamente espiratorios y estorban la inspiración.",
+              "reality": "Aunque ejecutan la espiración activa, facilitan activamente la inspiración al elongar el diafragma al final de la espiración y aportar el fulcro visceral necesario para la expansión costal inferior."
+            },
+            {
+              "myth": "Los alvéolos del vértice pulmonar ventilan más en bipedestación porque tienen mayor volumen en reposo.",
+              "reality": "Por la {{Ppl}} más negativa en el vértice, esos alvéolos ya están muy distendidos y tienen poca reserva; los de la base parten con menor volumen, mayor {{Distensibilidad}} regional y reciben mayor ventilación."
+            },
+            {
+              "myth": "Los músculos intercostales externos son siempre inspiratorios y los internos siempre espiratorios sin importar el volumen.",
+              "reality": "Los intercostales paraesternales (porción intercartilaginosa de los internos) actúan en la inspiración tranquila, y la acción mecánica de ambos grupos depende del volumen pulmonar."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "En condiciones de reposo estático al final de una espiración tranquila, ¿qué define fisiológicamente a la Capacidad Residual Funcional (CRF)?",
+      "hint": "Considera las fuerzas elásticas opuestas que actúan simultáneamente sobre la pared torácica y el parénquima pulmonar.",
+      "options": [
+        "El volumen donde la presión alveolar supera a la atmosférica por contracción diafragmática tónica.",
+        "El volumen donde la pared torácica colapsa hacia adentro igualando la distensibilidad pulmonar.",
+        "El volumen donde la retracción elástica pulmonar iguala la expansión elástica torácica pasiva.",
+        "El volumen donde el espacio intrapleural alcanza presión positiva por acción intercostal interna."
+      ],
+      "correct": 2,
+      "exp": "Al final de la espiración tranquila, cuando los músculos respiratorios están relajados, la fuerza de retracción hacia adentro del pulmón equilibra exactamente la fuerza de expansión hacia afuera de la pared torácica, fijando la Capacidad Residual Funcional (CRF) en torno al 40% de la Capacidad Pulmonar Total (CPT) con Presión Alveolar (Palv) igual a cero."
+    },
+    {
+      "q": "Durante la inspiración en el adulto sano, ¿qué desplazamientos producen respectivamente las costillas superiores (2 a 7) y las costillas medias/inferiores (8 a 10)?",
+      "hint": "Relaciona los ejes de rotación costovertebral y esternovertebral con el aumento de los diámetros anteroposterior y transversal.",
+      "options": [
+        "Aumentan el diámetro anteroposterior en asa de bomba y el transversal en asa de balde.",
+        "Disminuyen el diámetro anteroposterior en asa de balde y elevan las costillas flotantes en caliper.",
+        "Rotan únicamente sobre el esternón aumentando el diámetro longitudinal sin modificar el eje transversal.",
+        "Comprimen el diámetro transversal superior mientras descienden el manubrio esternal durante la inspiración profunda."
+      ],
+      "correct": 0,
+      "exp": "La rotación costal alrededor del eje del cuello proyecta el esternón hacia arriba y adelante («asa de bomba») ampliando el diámetro anteroposterior, mientras la elevación de los arcos laterales hacia la horizontal («asa de balde») amplía el diámetro transversal."
+    },
+    {
+      "q": "¿De qué manera la Zona de Aposición (ZA) del diafragma contribuye a expandir la caja torácica inferior durante la inspiración?",
+      "hint": "Recuerda qué estructura actúa como punto de apoyo para el tendón central cuando las fibras costales se acortan en sentido cráneo-caudal.",
+      "options": [
+        "Empuja el tendón central hacia cefálico sin modificar las costillas inferiores ni el abdomen.",
+        "Reduce la presión intraabdominal para colapsar lateralmente la parrilla costal inferior durante el reposo.",
+        "Desplaza las costillas superiores hacia abajo al quedar el tendón central completamente libre.",
+        "Eleva las costillas inferiores en asa de balde apoyándose sobre el contenido abdominal."
+      ],
+      "correct": 3,
+      "exp": "Al fijarse el tendón central contra la resistencia de las vísceras y el tono abdominal, el acortamiento cráneo-caudal de la Zona de Aposición (ZA) eleva las costillas inferiores en asa de balde y transmite la Presión Intraabdominal (Pabd) positiva hacia afuera."
+    },
+    {
+      "q": "¿Qué ocurre con la morfología y la ventaja mecánica del diafragma cuando el pulmón se acerca a su Capacidad Pulmonar Total (CPT)?",
+      "hint": "Analiza cómo cambia la orientación espacial de las fibras musculares costales respecto a la pared torácica a volúmenes máximos.",
+      "options": [
+        "Incrementa la zona de aposición y duplica la ventaja mecánica de sus fibras costales.",
+        "Desaparece la zona de aposición y sus fibras orientadas perpendicularmente traccionan las costillas adentro.",
+        "Elongación máxima del músculo sobre su longitud de reposo aumentando su fuerza contráctil total.",
+        "Fijación completa del tendón central que amplifica la expansión lateral de la parrilla inferior."
+      ],
+      "correct": 1,
+      "exp": "A medida que aumenta el volumen pulmonar hacia la Capacidad Pulmonar Total (CPT), la Zona de Aposición (ZA) se reduce progresivamente hasta desaparecer, disponiendo las fibras perpendicularmente a la pared costal de modo que su contracción puede traccionar el borde inferior hacia adentro."
+    },
+    {
+      "q": "¿Cuál es la función conjunta de los músculos intercostales externos, intercostales paraesternales y escalenos durante la respiración tranquila normal?",
+      "hint": "Piensa qué ocurriría con los espacios intercostales y las costillas superiores si el diafragma generara presión negativa sin oposición muscular parietal.",
+      "options": [
+        "Estabilizan la parrilla costal impidiendo su retracción mientras elevan las costillas en reposo.",
+        "Permanecen completamente inactivos en reposo y solo descienden el esternón durante el esfuerzo máximo.",
+        "Reemplazan al diafragma generando tres cuartas partes del volumen corriente durante el sueño profundo.",
+        "Contraen exclusivamente las costillas flotantes disminuyendo la presión intraabdominal al final de la inspiración."
+      ],
+      "correct": 0,
+      "exp": "Los músculos escalenos y paraesternales participan activamente en la respiración tranquila elevando las costillas, mientras los intercostales externos estabilizan la pared torácica evitando el hundimiento costal ante la Presión Intrapleural (Ppl) negativa generada por el diafragma."
+    },
+    {
+      "q": "Respecto al mecanismo de la espiración y al papel funcional de los músculos de la pared abdominal en el adulto sano, es correcto afirmar que:",
+      "hint": "Contrasta el comportamiento energético en reposo tranquilo frente al reclutamiento muscular durante el esfuerzo o ejercicio.",
+      "options": [
+        "Depende de la contracción diafragmática excéntrica y del empuje caudal de los músculos escalenos.",
+        "Requiere activación obligatoria de los rectos abdominales para vaciar el pulmón en reposo tranquilo.",
+        "Retorna pasivamente por retroceso elástico en reposo y recluta abdominales ante demandas respiratorias mayores.",
+        "Ocurre por relajación de las fibras elásticas alveolares mientras la pared torácica colapsa adentro."
+      ],
+      "correct": 2,
+      "exp": "La espiración tranquila en reposo es pasiva gracias al retroceso elástico pulmonar y la tensión superficial; ante ejercicio o espiración forzada, se reclutan los músculos abdominales (recto, oblicuos y transverso) e intercostales internos."
+    },
+    {
+      "q": "En posición erguida (bipedestación), ¿cómo varía la Presión Intrapleural (Ppl) entre el vértice y la base pulmonar y qué efecto tiene sobre la ventilación regional?",
+      "hint": "Relaciona el peso del pulmón con la posición de los alvéolos apicales y basales en la curva Presión-Volumen (P-V).",
+      "options": [
+        "Es menos negativa en el vértice, generando mayor distensibilidad y menor volumen alveolar basal.",
+        "Es positiva en el vértice y negativa en la base por compresión del diafragma.",
+        "Es idéntica en vértice y base gracias al deslizamiento libre de la pleura visceral.",
+        "Es más negativa en el vértice, dejando las bases más complacientes para ventilar más."
+      ],
+      "correct": 3,
+      "exp": "El peso del pulmón hace la Presión Intrapleural (Ppl) más negativa en el vértice (~−10 cmH₂O) que en la base (~−2,5 cmH₂O); por ello los alvéolos basales parten menos distendidos, en una zona más empinada y complaciente de la curva Presión-Volumen (P-V), recibiendo mayor ventilación."
+    },
+    {
+      "q": "Durante una inspiración tranquila normal desde la Capacidad Residual Funcional (CRF), ¿cómo evolucionan la Presión Intrapleural (Ppl) y la Presión Alveolar (Palv)?",
+      "hint": "Aplica la secuencia de eventos del ciclo respiratorio normal en el sujeto sano desde el punto de flujo cero hasta el ingreso del aire.",
+      "options": [
+        "La presión alveolar sube sobre la atmosférica mientras la presión intrapleural se vuelve positiva.",
+        "La presión intrapleural se vuelve más negativa y la alveolar cae bajo cero.",
+        "La presión transpulmonar disminuye a cero para permitir la entrada pasiva de aire alveolar.",
+        "La presión intraabdominal cae bajo la atmosférica mientras el diafragma asciende hacia el tórax."
+      ],
+      "correct": 1,
+      "exp": "Al expandirse la caja torácica, la Presión Intrapleural (Ppl) se vuelve más negativa, aumenta la Presión Transpulmonar (Ptp) expandiendo los alvéolos y la Presión Alveolar (Palv) desciende alrededor de ~1 cmH₂O por debajo de la atmosférica para impulsar el flujo inspiratorio."
+    },
+    {
+      "q": "¿Qué rasgo biomecánico caracteriza a la bomba respiratoria del lactante sano en comparación con el adulto?",
+      "hint": "Considera la orientación anatómica de las costillas, la consistencia cartilaginosa de la pared y el mantenimiento del volumen de fin de espiración.",
+      "options": [
+        "Presenta costillas oblicuas osificadas que permiten mantener la capacidad residual funcional sin tono muscular.",
+        "Posee una pared torácica más rígida que el pulmón con alta ventaja mecánica costal.",
+        "Presenta costillas horizontales cartilaginosas muy complacientes y mantiene su volumen final activamente mediante tono.",
+        "Completa su configuración ovoide adulta al nacer y la osificación esternal al tercer mes."
+      ],
+      "correct": 2,
+      "exp": "El lactante posee costillas cartilaginosas horizontales y una pared torácica altamente complaciente; por su alta frecuencia respiratoria y constante de tiempo, mantiene activamente su volumen de fin de espiración por encima del equilibrio pasivo mediante tono muscular y frenado laríngeo."
+    },
+    {
+      "q": "Al pasar de decúbito supino a bipedestación en un adulto sano, ¿qué ocurre con la Capacidad Residual Funcional (CRF) y cuál es su causa mecánica?",
+      "hint": "Evalúa el efecto de la gravedad sobre el contenido abdominal y la fuerza de expansión hacia afuera de la caja torácica.",
+      "options": [
+        "Disminuye la capacidad residual funcional porque las vísceras abdominales empujan el diafragma hacia arriba.",
+        "Aumenta la capacidad residual funcional porque la gravedad tracciona el contenido abdominal hacia abajo.",
+        "Aumenta la retracción elástica pulmonar hacia adentro manteniendo invariable la capacidad residual funcional total.",
+        "Reduce el volumen de reserva espiratorio al incrementar la presión intraabdominal contra el tórax."
+      ],
+      "correct": 1,
+      "exp": "Al ponerse de pie, la gravedad tracciona el contenido abdominal hacia abajo alejándolo del diafragma, lo que incrementa la tendencia elástica de expansión hacia afuera de la pared torácica sin cambiar el retroceso pulmonar, elevando así la Capacidad Residual Funcional (CRF) y el Volumen de Reserva Espiratorio (VRE)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué fuerzas opuestas determinan el equilibrio de la Capacidad Residual Funcional?",
+      "back": "La tendencia del pulmón a retraerse hacia adentro por elastina y tensión superficial iguala la tendencia de la pared torácica a expandirse hacia afuera"
+    },
+    {
+      "front": "¿Cuáles son los valores normales de Presión Intrapleural, Presión Alveolar y Presión Transpulmonar en reposo?",
+      "back": "En reposo la Presión Intrapleural es menos 5 cmH2O, la Presión Alveolar es 0 cmH2O y la Presión Transpulmonar es más 5 cmH2O"
+    },
+    {
+      "front": "¿Qué movimientos costales generan la expansión anteroposterior, transversal e inferior lateral del tórax?",
+      "back": "Asa de bomba en costillas 2 a 7 para diámetro anteroposterior, asa de balde en costillas medias e inferiores para diámetro transversal y caliper en costillas 11 y 12"
+    },
+    {
+      "front": "¿Por qué tres mecanismos expande el tórax la contracción del diafragma?",
+      "back": "Descenso y aplanamiento de la cúpula aumentando el eje longitudinal, elevación de costillas inferiores vía zona de aposición sobre fulcro abdominal y empuje lateral por presión abdominal"
+    },
+    {
+      "front": "¿Qué ocurre con la Zona de Aposición diafragmática al acercarse a la Capacidad Pulmonar Total?",
+      "back": "La Zona de Aposición disminuye progresivamente hasta desaparecer y las fibras quedan perpendiculares a la pared costal traccionando el borde inferior hacia adentro"
+    },
+    {
+      "front": "¿Qué músculos inspiratorios participan en la respiración tranquila y cuáles son accesorios de alta demanda?",
+      "back": "En reposo actúan diafragma, escalenos, paraesternales e intercostales externos fijadores y en esfuerzo se suman esternocleidomastoideo, trapecio y pectorales"
+    },
+    {
+      "front": "¿Por qué los músculos abdominales cumplen un rol dual espiratorio e inspiratorio?",
+      "back": "Ejecutan la espiración activa empujando vísceras hacia arriba y deprimen costillas, pero también elongan el diafragma y aportan fulcro visceral para la siguiente inspiración"
+    },
+    {
+      "front": "¿Cómo varía la Presión Intrapleural en bipedestación entre vértice y base y cómo afecta la ventilación?",
+      "back": "Es más negativa en el vértice que en la base por el peso pulmonar, dejando los alvéolos basales menos distendidos, más complacientes y con mayor ventilación"
+    },
+    {
+      "front": "¿Cómo se define la distensibilidad pulmonar estática y cuál es su valor normal en adultos?",
+      "back": "Es el cambio de volumen por unidad de presión transpulmonar a flujo cero y su valor normal es aproximadamente 0,2 litros por centímetro de agua"
+    },
+    {
+      "front": "¿Por qué la caja torácica del lactante tiene menor eficiencia mecánica y cómo mantiene su volumen de fin de espiración?",
+      "back": "Sus costillas son horizontales y cartilaginosas con pared muy complaciente y mantiene activamente su volumen final mediante tono muscular tónico y frenado laríngeo"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script>
+
+(function() {
+  window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+  // Estilos dedicados para controles combinables agrupados claramente (estándar UX L135+)
+  if (!document.getElementById('rk-l135-css')) {
+    const st = document.createElement('style');
+    st.id = 'rk-l135-css';
+    st.textContent = `
+      .ctrl-matrix {
+        display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: stretch;
+        background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      }
+      .ctrl-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; }
+      .ctrl-group-label {
+        font-size: 11px; font-weight: 850; letter-spacing: 0.04em;
+        text-transform: uppercase; color: var(--text-muted);
+      }
+      .ctrl-divider { width: 1.5px; background: var(--border); align-self: stretch; margin: 2px 0; }
+      @media (max-width: 720px) { .ctrl-divider { display: none; } }
+    `;
+    document.head.appendChild(st);
+  }
+
+  // Estado persistente entre re-renders de la misma pestaña
+  const W_STATE = {
+    costal: { segIdx: 1, stage: 'adult' },
+    presiones: { posture: 'standing', view: 'crf' },
+    diafragma: { volIdx: 1 },
+    ciclo: { demand: 'rest', phase: 'insp' }
+  };
+
+  // ==========================================================================
+  // WIDGET 1: CINEMÁTICA COSTAL 3D + MADURACIÓN (ADULTO vs LACTANTE)
+  // ==========================================================================
+  const COSTAL_SEGMENTS = [
+    {
+      short: '1.ª costilla',
+      title: '1.ª Costilla (tórax apical)',
+      pattern: 'Ascenso anteroposterior leve',
+      axis: 'Eje costovertebral superior',
+      badge: 'pill-neutral',
+      adultNote: 'Permanece prácticamente inactiva en reposo tranquilo; se recluta en ventilación profunda ayudada por los músculos escalenos.',
+      infantNote: 'Al nacer es cartilaginosa y horizontal, ofreciendo muy baja ventaja de elevación para generar cambios de volumen.',
+      hiKey: 'r1'
+    },
+    {
+      short: 'Costillas 2–7',
+      title: 'Costillas 2 a 7 (verdaderas)',
+      pattern: 'Asa de bomba + Asa de balde',
+      axis: 'Doble rotación (cuello + eje esternovertebral)',
+      badge: 'pill-concept',
+      adultNote: 'Proyectan el esternón hacia arriba y adelante (diámetro anteroposterior) y simultáneamente elevan sus arcos laterales (diámetro transversal).',
+      infantNote: 'Su orientación casi perpendicular a la columna (90°) impide aprovechar la palanca de ascenso hacia la horizontal típica del adulto.',
+      hiKey: 'r27'
+    },
+    {
+      short: 'Costillas 8–10',
+      title: 'Costillas 8 a 10 (falsas)',
+      pattern: 'Predominio en Asa de balde',
+      axis: 'Eje anteroposterior costoesternal',
+      badge: 'pill-intuition',
+      adultNote: 'Giran hacia afuera y arriba acercándose a la horizontal, ampliando principalmente el diámetro transversal inferior junto a la Zona de Aposición.',
+      infantNote: 'La pared muy complaciente (22–50 mL/cmH₂O) y el tórax circular limitan su expansión lateral, dependiendo mucho del diafragma.',
+      hiKey: 'r810'
+    },
+    {
+      short: 'Costillas 11–12',
+      title: 'Costillas 11 y 12 (flotantes)',
+      pattern: 'Movimiento tipo Caliper (compás)',
+      axis: 'Apertura lateral libre posterior',
+      badge: 'pill-metric',
+      adultNote: 'Sin unión esternal anterior, se abren lateralmente hacia afuera acompañando el descenso y la expansión basal del diafragma.',
+      infantNote: 'El gran volumen visceral abdominal y la inserción horizontal del diafragma restringen la excursión basal libre.',
+      hiKey: 'r1112'
+    }
+  ];
+
+  window.RK_WIDGETS.sim_cinematica_costal = function(mountEl, lesson, helpers) {
+    const st = W_STATE.costal;
+
+    function draw() {
+      const seg = COSTAL_SEGMENTS[st.segIdx];
+      const isAdult = st.stage === 'adult';
+      const slope = isAdult ? 20 : 3; // Inclinación costal: oblicua en adulto vs horizontal en lactante
+
+      // Dibujar pares de costillas esquemáticas
+      const ribs = [
+        { key: 'r1', y: 42, w: 68, label: '1.ª' },
+        { key: 'r27', y: 74, w: 96, label: '2–7' },
+        { key: 'r27', y: 102, w: 108, label: '' },
+        { key: 'r810', y: 134, w: 112, label: '8–10' },
+        { key: 'r1112', y: 164, w: 92, label: '11–12', floating: true }
+      ];
+
+      const ribsSvg = ribs.map(r => {
+        const active = r.key === seg.hiKey;
+        const stroke = active ? (isAdult ? '#1D4ED8' : '#B45309') : '#94A3B8';
+        const sw = active ? 5.5 : 3;
+        const yOuter = r.y + slope;
+        const xEnd = r.floating ? (180 - r.w + 18) : (180 - r.w);
+        const xEndR = r.floating ? (180 + r.w - 18) : (180 + r.w);
+        return `
+          <path d="M 164 ${r.y} Q ${180 - r.w - 14} ${r.y + slope/2} ${xEnd} ${yOuter}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" />
+          <path d="M 196 ${r.y} Q ${180 + r.w + 14} ${r.y + slope/2} ${xEndR} ${yOuter}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" />
+          ${active && !r.floating ? `
+            <line x1="${xEnd - 6}" y1="${yOuter}" x2="${xEnd - 22}" y2="${yOuter - 10}" stroke="#047857" stroke-width="2.5" />
+            <polygon points="${xEnd - 25},${yOuter - 12} ${xEnd - 16},${yOuter - 13} ${xEnd - 21},${yOuter - 4}" fill="#047857" />
+            <line x1="${xEndR + 6}" y1="${yOuter}" x2="${xEndR + 22}" y2="${yOuter - 10}" stroke="#047857" stroke-width="2.5" />
+            <polygon points="${xEndR + 25},${yOuter - 12} ${xEndR + 16},${yOuter - 13} ${xEndR + 21},${yOuter - 4}" fill="#047857" />
+          ` : ''}
+          ${active && r.floating ? `
+            <line x1="${xEnd - 4}" y1="${yOuter}" x2="${xEnd - 22}" y2="${yOuter}" stroke="#047857" stroke-width="2.5" />
+            <polygon points="${xEnd - 26},${yOuter} ${xEnd - 17},${yOuter - 5} ${xEnd - 17},${yOuter + 5}" fill="#047857" />
+            <line x1="${xEndR + 4}" y1="${yOuter}" x2="${xEndR + 22}" y2="${yOuter}" stroke="#047857" stroke-width="2.5" />
+            <polygon points="${xEndR + 26},${yOuter} ${xEndR + 17},${yOuter - 5} ${xEndR + 17},${yOuter + 5}" fill="#047857" />
+          ` : ''}
+        `;
+      }).join('');
+
+      mountEl.innerHTML = `
+        <div class="box-concept stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-concept">Cinemática Costal • ${isAdult ? 'Adulto sano' : 'Lactante sano'}</div>
+              <h3 style="margin:0;">${helpers.escHtml(seg.title)}</h3>
+            </div>
+            <span class="pill ${seg.badge}">${helpers.escHtml(seg.pattern)}</span>
+          </div>
+
+          <div class="ctrl-matrix">
+            <div class="ctrl-group" style="flex:1.5;">
+              <div class="ctrl-group-label">Segmento costal (paso a paso)</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm" id="c-prev" ${st.segIdx === 0 ? 'disabled' : ''}>←</button>
+                ${COSTAL_SEGMENTS.map((s, i) => `
+                  <button type="button" class="btn btn-sm ${i === st.segIdx ? 'btn-primary' : ''}" data-cseg="${i}" style="font-size:12px;">${helpers.escHtml(s.short)}</button>
+                `).join('')}
+                <button type="button" class="btn btn-sm" id="c-next" ${st.segIdx === COSTAL_SEGMENTS.length - 1 ? 'disabled' : ''}>→</button>
+              </div>
+            </div>
+            <div class="ctrl-divider"></div>
+            <div class="ctrl-group" style="flex:1;">
+              <div class="ctrl-group-label">Etapa madurativa</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isAdult ? 'btn-success' : ''}" data-cstage="adult">Adulto (oblicuas)</button>
+                <button type="button" class="btn btn-sm ${!isAdult ? 'btn-dark' : ''}" data-cstage="infant">Lactante (horizontales)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 360 225" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema de cinemática costal adulto vs lactante">
+              <!-- Columna / Esternón central -->
+              <rect x="166" y="30" width="28" height="148" rx="10" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+              <!-- Costillas -->
+              ${ribsSvg}
+              <!-- Etiquetas en capa superior con píldoras de fondo -->
+              <rect x="78" y="6" width="204" height="20" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+              <text x="180" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isAdult ? '#1E3A8A' : '#78350F'}">${isAdult ? 'Tórax ovoide • Costillas inclinadas' : 'Tórax circular • Costillas a ~90°'}</text>
+
+              <rect x="26" y="194" width="308" height="22" rx="10" fill="#FFFFFF" stroke="${isAdult ? '#93C5FD' : '#FCD34D'}" stroke-width="1.2" />
+              <text x="180" y="208.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">${helpers.escHtml(seg.pattern)} • ${helpers.escHtml(seg.axis)}</text>
+            </svg>
+
+            <div class="stack-sm">
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                <div><strong>Mecánica en ${isAdult ? 'el adulto' : 'el lactante'}:</strong> ${helpers.escHtml(isAdult ? seg.adultNote : seg.infantNote)}</div>
+                <div style="margin-top:8px;"><strong>Referencia madurativa:</strong> ${isAdult
+                  ? 'Hacia los 10 años el tórax adquiere forma ovoide adulta por efecto gravitacional de la bipedestación; la osificación completa finaliza ~25 años.'
+                  : 'Pared torácica muy complaciente (22–50 mL/cmH₂O vs. pulmón infantil 5,2 mL/cmH₂O) con predominio cartilaginoso.'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelector('#c-prev').onclick = () => { if (st.segIdx > 0) { st.segIdx--; draw(); } };
+      mountEl.querySelector('#c-next').onclick = () => { if (st.segIdx < COSTAL_SEGMENTS.length - 1) { st.segIdx++; draw(); } };
+      mountEl.querySelectorAll('[data-cseg]').forEach(b => b.onclick = () => { st.segIdx = Number(b.dataset.cseg); draw(); });
+      mountEl.querySelectorAll('[data-cstage]').forEach(b => b.onclick = () => { st.stage = b.dataset.cstage; draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 2: ACOPLAMIENTO PLEUROPULMONAR, CRF Y GRADIENTE GRAVITACIONAL
+  // ==========================================================================
+  window.RK_WIDGETS.sim_acoplamiento_presiones = function(mountEl, lesson, helpers) {
+    const st = W_STATE.presiones;
+
+    function draw() {
+      const isStand = st.posture === 'standing';
+      const isSupine = st.posture === 'supine';
+      const isInfant = st.posture === 'infant';
+      const isCrfView = st.view === 'crf';
+
+      const scenarioTitle = isStand
+        ? 'Adulto en Bipedestación'
+        : isSupine
+        ? 'Adulto en Decúbito Supino'
+        : 'Lactante Sano';
+
+      const crfBadge = isStand
+        ? 'CRF aumentada (~40% CPT)'
+        : isSupine
+        ? 'CRF reducida (vísceras cefálicas)'
+        : 'CRF mantenida ACTIVAMENTE';
+
+      const notes = isCrfView
+        ? (isStand
+            ? [
+                'La gravedad tracciona el abdomen hacia abajo, aumentando la fuerza expansiva torácica, la Capacidad Residual Funcional (CRF) y el Volumen de Reserva Espiratorio (VRE).',
+                'En reposo sin flujo: Presión Intrapleural (Ppl) = −5 cmH₂O, Presión Alveolar (Palv) = 0 cmH₂O y Presión Transpulmonar (Ptp) = +5 cmH₂O.',
+                'La retracción pulmonar (>50% por tensión superficial + elastina) empata exactamente con la expansión parietal.'
+              ]
+            : isSupine
+            ? [
+                'Al acostarse boca arriba, el peso de las vísceras abdominales empuja el diafragma hacia el tórax, reduciendo la fuerza expansiva parietal.',
+                'Como resultado disminuye la Capacidad Residual Funcional (CRF) y el Volumen de Reserva Espiratorio (VRE) sin cambiar la elastancia pulmonar.',
+                'Los músculos abdominales permanecen eléctricamente silentes durante el reposo en supino.'
+              ]
+            : [
+                'La pared torácica cartilaginosa es muy complaciente y ejerce poca tracción hacia afuera frente al pulmón.',
+                'Si el lactante esperara el equilibrio pasivo, su volumen final caería demasiado cerca del cierre alveolar.',
+                'Mantiene activamente su volumen de fin de espiración por encima del equilibrio pasivo con tono muscular tónico y frenado laríngeo (~40 rpm).'
+              ])
+        : (isStand
+            ? [
+                'El peso del pulmón genera un gradiente vertical: Ppl apical ≈ −10 cmH₂O vs. Ppl basal ≈ −2,5 cmH₂O.',
+                'Los alvéolos del vértice parten ya muy distendidos (zona plana de la curva Presión-Volumen, menor distensibilidad regional).',
+                'Los alvéolos de la base parten más comprimidos (zona empinada) y reciben el mayor cambio de volumen en cada inspiración.'
+              ]
+            : isSupine
+            ? [
+                'El eje gravitacional cambia de vértice–base a anterior (esternal) – posterior (dorsal).',
+                'Desaparece casi por completo el gradiente vertical clásico entre vértices y bases pulmonares.',
+                'Las regiones dorsales declives quedan relativamente más comprimidas en reposo y reciben mayor excursión diafragmática posterior.'
+              ]
+            : [
+                'La menor talla pulmonar vertical reduce el gradiente hidrostático respecto al adulto.',
+                'Al predominar la posición en decúbito y tener menor soporte elástico parietal, la estabilidad basal depende del mantenimiento activo de la CRF.',
+                'La interdependencia alveolar transmite las presiones pleurales hacia el centro del parénquima.'
+              ]);
+
+      const svgContent = isCrfView ? `
+        <!-- Vista Equilibrio CRF (dos resortes opuestos) -->
+        <rect x="26" y="34" width="308" height="148" rx="18" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="${isInfant ? '6 4' : 'none'}" />
+        <!-- Pulmón interior -->
+        <rect x="${isStand ? 68 : isSupine ? 84 : 96}" y="54" width="${isStand ? 224 : isSupine ? 192 : 168}" height="108" rx="14" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+        <!-- Flechas de retracción pulmonar (hacia adentro) -->
+        <line x1="108" y1="108" x2="136" y2="108" stroke="#047857" stroke-width="3" />
+        <polygon points="140,108 131,103 131,113" fill="#047857" />
+        <line x1="252" y1="108" x2="224" y2="108" stroke="#047857" stroke-width="3" />
+        <polygon points="220,108 229,103 229,113" fill="#047857" />
+        <!-- Flechas de expansión torácica (hacia afuera) -->
+        <line x1="56" y1="108" x2="34" y2="108" stroke="#1D4ED8" stroke-width="3" />
+        <polygon points="30,108 39,103 39,113" fill="#1D4ED8" />
+        <line x1="304" y1="108" x2="326" y2="108" stroke="#1D4ED8" stroke-width="3" />
+        <polygon points="330,108 321,103 321,113" fill="#1D4ED8" />
+        <!-- Capa superior: píldoras de texto sin superposición -->
+        <rect x="70" y="6" width="220" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+        <text x="180" y="20.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">Pared torácica (tiende a abrirse ↔)</text>
+
+        <rect x="116" y="64" width="128" height="22" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2" />
+        <text x="180" y="78.5" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">Pulmón (se retrae →←)</text>
+
+        <rect x="110" y="128" width="140" height="24" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.3" />
+        <text x="180" y="143.5" text-anchor="middle" font-size="10" font-weight="800" fill="#4C1D95">${isInfant ? 'Tono + Frenado laríngeo' : 'Palv 0 • Ppl −5 • Ptp +5'}</text>
+
+        <rect x="34" y="192" width="292" height="22" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+        <text x="180" y="206.5" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${helpers.escHtml(crfBadge)}</text>
+      ` : `
+        <!-- Vista Gradiente Gravitacional Vértice -> Base -->
+        <path d="M 110 34 C 72 48 56 112 52 178 L 154 178 C 154 120 144 48 110 34 Z" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+        <!-- Alvéolos apicales (grandes) vs basales (pequeños) -->
+        <circle cx="106" cy="64" r="${isStand ? 13 : 9.5}" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+        <circle cx="102" cy="108" r="9.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+        <circle cx="96" cy="150" r="${isStand ? 6.5 : 9.5}" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
+        <circle cx="120" cy="150" r="${isStand ? 6.5 : 9.5}" fill="#FFFFFF" stroke="#047857" stroke-width="2.2" />
+
+        <!-- Etiquetas laterales limpias fuera del pulmón -->
+        <rect x="172" y="42" width="174" height="36" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
+        <text x="259" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">${isStand ? 'Vértice: Ppl ≈ −10 cmH₂O' : isSupine ? 'Vértice–Base: casi igual' : 'Gradiente vertical bajo'}</text>
+        <text x="259" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${isStand ? 'Ya distendido → menor ΔV' : isSupine ? 'Eje cambia a anterior–dorsal' : 'Menor altura pulmonar'}</text>
+
+        <rect x="172" y="132" width="174" height="38" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6" />
+        <text x="259" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">${isStand ? 'Base: Ppl ≈ −2,5 cmH₂O' : isSupine ? 'Zona dorsal (declive)' : 'Base infantil'}</text>
+        <text x="259" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${isStand ? 'Más complaciente → ventila MÁS' : isSupine ? 'Mayor excursión diafragmática' : 'Protegida por CRF activa'}</text>
+
+        <rect x="34" y="192" width="292" height="22" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+        <text x="180" y="206.5" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${isStand ? 'Gravedad → bases en zona empinada P-V (más ΔV)' : isSupine ? 'En supino el abdomen empuja el diafragma arriba' : 'Estabilidad distal depende del tono activo'}</text>
+      `;
+
+      mountEl.innerHTML = `
+        <div class="box-active stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-active">Dinámica Pasiva y Gravedad</div>
+              <h3 style="margin:0;">${helpers.escHtml(scenarioTitle)} • ${isCrfView ? 'Equilibrio en CRF' : 'Gradiente Regional de Ppl'}</h3>
+            </div>
+            <span class="pill ${isStand ? 'pill-intuition' : isSupine ? 'pill-metric' : 'pill-active'}">${helpers.escHtml(crfBadge)}</span>
+          </div>
+
+          <div class="ctrl-matrix">
+            <div class="ctrl-group" style="flex:1.4;">
+              <div class="ctrl-group-label">Postura / Etapa</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isStand ? 'btn-primary' : ''}" data-ppost="standing">Adulto de pie</button>
+                <button type="button" class="btn btn-sm ${isSupine ? 'btn-primary' : ''}" data-ppost="supine">Adulto supino</button>
+                <button type="button" class="btn btn-sm ${isInfant ? 'btn-primary' : ''}" data-ppost="infant">Lactante sano</button>
+              </div>
+            </div>
+            <div class="ctrl-divider"></div>
+            <div class="ctrl-group" style="flex:1;">
+              <div class="ctrl-group-label">Vista de análisis</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isCrfView ? 'btn-dark' : ''}" data-pview="crf">Equilibrio CRF</button>
+                <button type="button" class="btn btn-sm ${!isCrfView ? 'btn-dark' : ''}" data-pview="grad">Gradiente Vértice–Base</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 360 222" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema de presiones y gradiente pleural">
+              ${svgContent}
+            </svg>
+            <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+              <ul class="text-sm" style="margin:0;padding-left:18px;">
+                ${notes.map(n => `<li style="margin-bottom:6px;">${helpers.escHtml(n)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelectorAll('[data-ppost]').forEach(b => b.onclick = () => { st.posture = b.dataset.ppost; draw(); });
+      mountEl.querySelectorAll('[data-pview]').forEach(b => b.onclick = () => { st.view = b.dataset.pview; draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 3: DIAFRAGMA, ZONA DE APOSICIÓN (ZA) Y RELACIÓN LONGITUD-TENSIÓN
+  // ==========================================================================
+  const VOL_STAGES = [
+    {
+      short: 'VR (mín.)',
+      title: 'Volumen Residual (VR) — Máxima elongación',
+      zaPct: 45,
+      forcePct: 100,
+      domeY: 74,
+      zaH: 68,
+      badge: 'pill-intuition',
+      badgeTxt: 'Fuerza óptima (100%)',
+      action: 'Elongado +5–10% sobre su reposo: máxima ventaja en la curva longitud-tensión (Frank-Starling).',
+      costal: 'Zona de Aposición (ZA) máxima: al contraerse, las fibras verticales traccionan potentemente hacia arriba las costillas inferiores.'
+    },
+    {
+      short: 'CRF (reposo)',
+      title: 'Capacidad Residual Funcional (CRF) — Reposo de pie',
+      zaPct: 33,
+      forcePct: 90,
+      domeY: 90,
+      zaH: 52,
+      badge: 'pill-concept',
+      badgeTxt: 'ZA ≈ 1/3 endotorácico',
+      action: 'Cúpula bien arqueada lista para descender 1–2 cm en respiración tranquila aportando ~75% del volumen corriente.',
+      costal: 'El tendón central se apoya en el fulcro visceral abdominal y la ZA transmite la presión abdominal para abrir las costillas bajas.'
+    },
+    {
+      short: 'Insp. tranquila',
+      title: 'Fin de Inspiración Tranquila',
+      zaPct: 24,
+      forcePct: 75,
+      domeY: 106,
+      zaH: 36,
+      badge: 'pill-concept',
+      badgeTxt: 'Descenso 1–2 cm',
+      action: 'La cúpula se aplana moderadamente comprimiendo el abdomen; escalenos e intercostales externos estabilizan las costillas.',
+      costal: 'La ZA sigue activa empujando las costillas inferiores en asa de balde mientras aumenta el diámetro longitudinal.'
+    },
+    {
+      short: 'Insp. profunda',
+      title: 'Inspiración Profunda (alta demanda)',
+      zaPct: 10,
+      forcePct: 45,
+      domeY: 126,
+      zaH: 16,
+      badge: 'pill-metric',
+      badgeTxt: 'ZA reducida • Accesorios activos',
+      action: 'El diafragma se acerca a un descenso máximo (hasta 10 cm) y pierde eficiencia; se reclutan ECM y pectorales.',
+      costal: 'Al reducirse la ZA, disminuye la capacidad del diafragma para expandir lateralmente la parrilla costal inferior.'
+    },
+    {
+      short: 'CPT (máx.)',
+      title: 'Capacidad Pulmonar Total (CPT) — Límite mecánico',
+      zaPct: 0,
+      forcePct: 20,
+      domeY: 142,
+      zaH: 0,
+      badge: 'pill-trap',
+      badgeTxt: 'ZA = 0% • Fuerza ~20%',
+      action: 'Acortado al ~75% de su longitud basal, su fuerza contráctil cae a solo ~20% del máximo.',
+      costal: 'La Zona de Aposición desaparece: las fibras quedan perpendiculares a la pared costal y pueden traccionar el borde inferior hacia adentro.'
+    }
+  ];
+
+  window.RK_WIDGETS.sim_diafragma_za = function(mountEl, lesson, helpers) {
+    const st = W_STATE.diafragma;
+
+    function draw() {
+      const cur = VOL_STAGES[st.volIdx];
+      const baseRibY = 148;
+      const zaTopY = baseRibY - cur.zaH;
+      const isCpt = st.volIdx === 4;
+
+      mountEl.innerHTML = `
+        <div class="box-intuition stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-intuition">Paso ${st.volIdx + 1} de ${VOL_STAGES.length} • Volumen Pulmonar</div>
+              <h3 style="margin:0;">${helpers.escHtml(cur.title)}</h3>
+            </div>
+            <span class="pill ${cur.badge}">${helpers.escHtml(cur.badgeTxt)}</span>
+          </div>
+
+          <div class="row" style="gap:8px;align-items:center;">
+            <button type="button" class="btn btn-sm" id="d-prev" ${st.volIdx === 0 ? 'disabled' : ''}>← Menor volumen</button>
+            <input type="range" id="d-slider" min="0" max="${VOL_STAGES.length - 1}" step="1" value="${st.volIdx}" style="flex:1;min-width:130px;accent-color:#047857;cursor:pointer;" />
+            <button type="button" class="btn btn-sm" id="d-next" ${st.volIdx === VOL_STAGES.length - 1 ? 'disabled' : ''}>Mayor volumen →</button>
+          </div>
+
+          <div class="row" style="gap:6px;">
+            ${VOL_STAGES.map((v, i) => `
+              <button type="button" class="btn btn-sm ${i === st.volIdx ? 'btn-success' : ''}" data-didx="${i}" style="font-size:11.5px;min-height:30px;padding:4px 9px;">${helpers.escHtml(v.short)}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 360 220" width="100%" style="background:#FAF8F5;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Esquema del diafragma y Zona de Aposición">
+              <!-- Paredes costales -->
+              <rect x="64" y="34" width="12" height="118" rx="5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
+              <rect x="284" y="34" width="12" height="118" rx="5" fill="#CBD5E1" stroke="#475569" stroke-width="1.5" />
+
+              <!-- Zona de Aposición (resaltada en verde sobre la pared costal interna) -->
+              ${cur.zaH > 0 ? `
+                <rect x="78" y="${zaTopY}" width="10" height="${cur.zaH}" rx="4" fill="#10B981" />
+                <rect x="272" y="${zaTopY}" width="10" height="${cur.zaH}" rx="4" fill="#10B981" />
+              ` : ''}
+
+              <!-- Cúpula del diafragma -->
+              <path d="M 80 ${baseRibY} L 80 ${zaTopY} Q 180 ${cur.domeY - 34} 280 ${zaTopY} L 280 ${baseRibY}" fill="none" stroke="${isCpt ? '#BE123C' : '#047857'}" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Compartimento abdominal (fulcro) -->
+              <rect x="86" y="${cur.domeY + 12}" width="188" height="${176 - (cur.domeY + 12)}" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+
+              <!-- Flechas de dirección costal inferior -->
+              ${!isCpt ? `
+                <line x1="60" y1="126" x2="36" y2="112" stroke="#1D4ED8" stroke-width="3" />
+                <polygon points="32,110 42,109 37,118" fill="#1D4ED8" />
+                <line x1="300" y1="126" x2="324" y2="112" stroke="#1D4ED8" stroke-width="3" />
+                <polygon points="328,110 318,109 323,118" fill="#1D4ED8" />
+              ` : `
+                <line x1="36" y1="142" x2="62" y2="142" stroke="#BE123C" stroke-width="3" />
+                <polygon points="66,142 57,137 57,147" fill="#BE123C" />
+                <line x1="324" y1="142" x2="298" y2="142" stroke="#BE123C" stroke-width="3" />
+                <polygon points="294,142 303,137 303,147" fill="#BE123C" />
+              `}
+
+              <!-- Capa superior: píldoras legibles -->
+              <rect x="88" y="8" width="184" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+              <text x="180" y="22.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isCpt ? '#881337' : '#064E3B'}">ZA: ${cur.zaPct}% • Fuerza: ~${cur.forcePct}%</text>
+
+              <rect x="114" y="154" width="132" height="20" rx="9" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1" />
+              <text x="180" y="167.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350F">Fulcro visceral (Pabd)</text>
+
+              <rect x="28" y="190" width="304" height="22" rx="10" fill="#FFFFFF" stroke="${isCpt ? '#FDA4AF' : '#93C5FD'}" stroke-width="1.2" />
+              <text x="180" y="204.5" text-anchor="middle" font-size="10" font-weight="800" fill="${isCpt ? '#881337' : '#1E3A8A'}">${isCpt ? 'Sin ZA: fibras planas traccionan costillas adentro' : 'Con ZA + fulcro abdominal: costillas bajas se abren'}</text>
+            </svg>
+
+            <div class="stack-sm">
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                <div><strong>Curva longitud-tensión:</strong> ${helpers.escHtml(cur.action)}</div>
+                <div style="margin-top:8px;"><strong>Acción sobre parrilla costal:</strong> ${helpers.escHtml(cur.costal)}</div>
+              </div>
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+                <div class="row-between text-xs" style="margin-bottom:5px;">
+                  <strong>Ventaja mecánica diafragmática</strong>
+                  <span class="mono" style="font-weight:800;">${cur.forcePct}%</span>
+                </div>
+                <div style="height:10px;border-radius:999px;background:#E5E7EB;overflow:hidden;">
+                  <div style="height:100%;width:${cur.forcePct}%;background:${isCpt ? '#BE123C' : '#047857'};transition:width 0.2s;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelector('#d-prev').onclick = () => { if (st.volIdx > 0) { st.volIdx--; draw(); } };
+      mountEl.querySelector('#d-next').onclick = () => { if (st.volIdx < VOL_STAGES.length - 1) { st.volIdx++; draw(); } };
+      mountEl.querySelector('#d-slider').oninput = (e) => { st.volIdx = Number(e.target.value); draw(); };
+      mountEl.querySelectorAll('[data-didx]').forEach(b => b.onclick = () => { st.volIdx = Number(b.dataset.didx); draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 4: COMPARADOR DE BOMBA ACTIVA (DEMANDA × FASE DEL CICLO)
+  // ==========================================================================
+  window.RK_WIDGETS.sim_ciclo_demanda = function(mountEl, lesson, helpers) {
+    const st = W_STATE.ciclo;
+
+    function draw() {
+      const isRest = st.demand === 'rest';
+      const isInsp = st.phase === 'insp';
+
+      let headline = '';
+      let badge = '';
+      let badgeCls = '';
+      let activeNeck = false, activeRibsInsp = false, activeDia = false, activeRibsExp = false, activeAbd = false;
+      let flowTxt = '';
+      let pressTxt = '';
+      let bullets = [];
+
+      if (isRest && isInsp) {
+        headline = 'Inspiración Tranquila (Reposo)';
+        badge = 'Proceso ACTIVO basal';
+        badgeCls = 'pill-concept';
+        activeDia = true;
+        activeRibsInsp = true;
+        flowTxt = '↓ Ingreso de aire (Palv ≈ −1 cmH₂O)';
+        pressTxt = 'Ppl más negativa • Ptp aumenta';
+        bullets = [
+          'Diafragma (C3–C5) desciende 1–2 cm aportando ~75% del volumen corriente.',
+          'Escalenos (C5–C8), intercostales paraesternales y externos elevan y estabilizan la parrilla costal.',
+          'Se almacena energía potencial elástica en elastina y tensión superficial para la exhalación.'
+        ];
+      } else if (isRest && !isInsp) {
+        headline = 'Espiración Tranquila (Reposo)';
+        badge = 'Proceso 100% PASIVO';
+        badgeCls = 'pill-intuition';
+        flowTxt = '↑ Salida pasiva de aire hasta CRF';
+        pressTxt = 'Palv > 0 cmH₂O por retroceso elástico';
+        bullets = [
+          'Se apagan los músculos inspiratorios; ningún músculo espiratorio se contrae en el adulto sano en reposo.',
+          'La retracción elástica pulmonar y la tensión superficial devuelven el sistema a la Capacidad Residual Funcional (CRF).',
+          'Mantiene el costo energético basal de la bomba respiratoria por debajo del 5% del consumo total de oxígeno.'
+        ];
+      } else if (!isRest && isInsp) {
+        headline = 'Inspiración en Esfuerzo / Ejercicio';
+        badge = 'Reclutamiento de ACCESORIOS';
+        badgeCls = 'pill-metric';
+        activeDia = true;
+        activeRibsInsp = true;
+        activeNeck = true;
+        activeAbd = true; // Tono de fulcro visceral
+        flowTxt = '↓↓ Flujo inspiratorio alto';
+        pressTxt = 'Ppl muy negativa • Gran ΔPtp';
+        bullets = [
+          'Se suman accesorios: Esternocleidomastoideo (ECM, par XI, con cabeza fija por trapecio) y pectorales mayor/menor (con brazos fijos).',
+          'El diafragma desciende hasta 10 cm partiendo pre-elongado por la espiración activa previa.',
+          'Sinergia abdominal: la tonicidad de la pared abdominal sostiene el fulcro visceral para maximizar la expansión costal inferior.'
+        ];
+      } else {
+        headline = 'Espiración Activa (Esfuerzo / Forzada)';
+        badge = 'Proceso ACTIVO espiratorio';
+        badgeCls = 'pill-trap';
+        activeRibsExp = true;
+        activeAbd = true;
+        flowTxt = '↑↑ Salida rápida bajo CRF';
+        pressTxt = 'Pabd alta ↑ • Presión intratorácica alta';
+        bullets = [
+          'Pared abdominal (recto, oblicuos, transverso; T7–L1) eleva la Presión Intraabdominal (Pabd) empujando las vísceras y ascendiendo la cúpula diafragmática.',
+          'Intercostales internos interóseos (T1–T12) deprimen las costillas y rigidizan los espacios intercostales.',
+          'Sinergia preparatoria: al empujar el diafragma hacia arriba, lo elonga devolviéndolo a su longitud óptima para la siguiente inspiración.'
+        ];
+      }
+
+      mountEl.innerHTML = `
+        <div class="box-metric stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-metric">Integración Neuromecánica del Ciclo</div>
+              <h3 style="margin:0;">${helpers.escHtml(headline)}</h3>
+            </div>
+            <span class="pill ${badgeCls}">${helpers.escHtml(badge)}</span>
+          </div>
+
+          <div class="ctrl-matrix">
+            <div class="ctrl-group">
+              <div class="ctrl-group-label">Demanda ventilatoria</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isRest ? 'btn-primary' : ''}" data-cdem="rest">Reposo tranquilo</button>
+                <button type="button" class="btn btn-sm ${!isRest ? 'btn-primary' : ''}" data-cdem="effort">Esfuerzo / Ejercicio</button>
+              </div>
+            </div>
+            <div class="ctrl-divider"></div>
+            <div class="ctrl-group">
+              <div class="ctrl-group-label">Fase del ciclo</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isInsp ? 'btn-success' : ''}" data-cph="insp">Inspiración</button>
+                <button type="button" class="btn btn-sm ${!isInsp ? 'btn-danger' : ''}" data-cph="exp">Espiración</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <svg viewBox="0 0 360 218" width="100%" style="background:#FFFFFF;border-radius:14px;border:1.5px solid #E5DFD3;" role="img" aria-label="Activación muscular según demanda y fase del ciclo">
+              <!-- Bloque Cuello / Accesorios -->
+              <rect x="44" y="14" width="272" height="36" rx="10" fill="${activeNeck ? '#FEF3C7' : '#F8FAFC'}" stroke="${activeNeck ? '#D97706' : '#CBD5E1'}" stroke-width="${activeNeck ? 2.5 : 1.5}" />
+              <text x="180" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeNeck ? '#78350F' : '#64748B'}">Cuello y cintura: ECM + Pectorales</text>
+              <text x="180" y="43" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeNeck ? '#B45309' : '#94A3B8'}">${activeNeck ? 'ACTIVOS: elevan esternón y costillas altas' : 'Inactivos en esta combinación'}</text>
+
+              <!-- Bloque Parrilla Costal -->
+              <rect x="44" y="58" width="272" height="42" rx="10" fill="${activeRibsInsp ? '#EFF6FF' : activeRibsExp ? '#FFE4E6' : '#F8FAFC'}" stroke="${activeRibsInsp ? '#1D4ED8' : activeRibsExp ? '#BE123C' : '#CBD5E1'}" stroke-width="${(activeRibsInsp || activeRibsExp) ? 2.5 : 1.5}" />
+              <text x="180" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeRibsInsp ? '#1E3A8A' : activeRibsExp ? '#881337' : '#64748B'}">${activeRibsExp ? 'Intercostales internos (interóseos)' : 'Escalenos + Intercostales ext. / paraesternales'}</text>
+              <text x="180" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeRibsInsp ? '#1D4ED8' : activeRibsExp ? '#BE123C' : '#94A3B8'}">${activeRibsInsp ? 'ACTIVOS: elevan y estabilizan la parrilla' : activeRibsExp ? 'ACTIVOS: deprimen costillas y fijan espacios' : 'Relajados (retorno elástico pasivo)'}</text>
+
+              <!-- Bloque Diafragma -->
+              <rect x="44" y="108" width="272" height="36" rx="10" fill="${activeDia ? '#ECFDF5' : '#F8FAFC'}" stroke="${activeDia ? '#047857' : '#CBD5E1'}" stroke-width="${activeDia ? 2.5 : 1.5}" />
+              <text x="180" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeDia ? '#064E3B' : '#64748B'}">Diafragma (nervios frénicos C3–C5)</text>
+              <text x="180" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeDia ? '#047857' : '#94A3B8'}">${activeDia ? 'ACTIVO: desciende cúpula + abre vía ZA' : 'Relajado (ascendido por retroceso o vísceras)'}</text>
+
+              <!-- Bloque Pared Abdominal -->
+              <rect x="44" y="152" width="272" height="38" rx="10" fill="${activeAbd ? (isInsp ? '#EDE9FE' : '#FFE4E6') : '#F8FAFC'}" stroke="${activeAbd ? (isInsp ? '#6D28D9' : '#BE123C') : '#CBD5E1'}" stroke-width="${activeAbd ? 2.5 : 1.5}" />
+              <text x="180" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="${activeAbd ? (isInsp ? '#4C1D95' : '#881337') : '#64748B'}">Pared Abdominal (recto, oblicuos, transverso)</text>
+              <text x="180" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="${activeAbd ? (isInsp ? '#6D28D9' : '#BE123C') : '#94A3B8'}">${activeAbd ? (isInsp ? 'SINERGIA: tono de fulcro visceral' : 'ACTIVA: eleva Pabd y pre-elonga diafragma') : 'Solo tono postural de pie (sin contracción fásica)'}</text>
+
+              <!-- Pie resumen de presiones -->
+              <text x="180" y="207" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">${helpers.escHtml(flowTxt)} • ${helpers.escHtml(pressTxt)}</text>
+            </svg>
+
+            <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+              <ul class="text-sm" style="margin:0;padding-left:18px;">
+                ${bullets.map(b => `<li style="margin-bottom:6px;">${helpers.escHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelectorAll('[data-cdem]').forEach(b => b.onclick = () => { st.demand = b.dataset.cdem; draw(); });
+      mountEl.querySelectorAll('[data-cph]').forEach(b => b.onclick = () => { st.phase = b.dataset.cph; draw(); });
+    }
+
+    draw();
+  };
+})();
+
+  </script>
+  <script src="../core/engine.js"></script>
+</body>
+</html>
