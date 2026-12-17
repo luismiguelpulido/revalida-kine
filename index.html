@@ -5,6 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Reválida Kinesiología — U. de Chile (226 Lecciones)</title>
   <link rel="stylesheet" href="core/styles.css" />
+  <style>
+    /* ---- GLOSARIO GLOBAL v3.4 Y FILTROS SRS ---- */
+    .rk-star-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 30px; padding: 4px 10px; border-radius: 999px;
+      border: 1.5px solid var(--border, #E5DFD3);
+      background: #FFFFFF; color: var(--text-muted, #64748B);
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .rk-star-btn:hover { border-color: #D97706; color: #92400E; background: #FFFBEB; }
+    .rk-star-btn.is-starred {
+      border-color: #D97706; background: #FEF3C7; color: #92400E;
+      box-shadow: 0 1px 2px rgba(217, 119, 6, 0.16);
+    }
+    .rk-extra-toggle {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 8px;
+      border: 1px dashed var(--c-metric-bd, #FCD34D);
+      background: var(--c-metric-bg, #FFFBEB);
+      color: var(--c-metric-dark, #92400E);
+      font-size: 11.5px; font-weight: 750; cursor: pointer;
+    }
+    .rk-extra-toggle:hover { filter: brightness(0.97); }
+    .rk-extra-box {
+      margin-top: 4px; padding: 8px 10px; border-radius: 10px;
+      background: var(--c-metric-bg, #FFFBEB);
+      border: 1px solid var(--c-metric-bd, #FCD34D);
+      font-size: 12px; color: var(--text, #1E293B);
+    }
+    .rk-analogy-box {
+      margin: 2px 0; padding: 7px 10px; border-radius: 10px;
+      background: var(--c-intuition-bg, #ECFDF5);
+      border: 1px solid var(--c-intuition-bd, #A7F3D0);
+      font-size: 12.5px;
+    }
+    .rk-ctx-box {
+      margin-top: 2px; padding: 7px 10px; border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border, #E5DFD3);
+      font-size: 12px;
+    }
+    .rk-gloss-card {
+      background: var(--bg-paper, #FAF8F5);
+      border: 1.5px solid var(--border, #E5DFD3);
+      border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 6px;
+      transition: border-color 0.14s ease;
+    }
+    .rk-gloss-card.is-starred {
+      border-color: #F59E0B;
+      background: #FFFDF7;
+    }
+    .rk-gloss-abbr {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 8px; border-radius: 8px;
+      background: var(--c-concept-bg, #EFF6FF);
+      border: 1px solid var(--c-concept-bd, #BFDBFE);
+      color: var(--c-concept-dark, #1E3A8A);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 850; font-size: 12.5px;
+    }
+    .rk-gloss-switch {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 750; color: var(--text-muted, #475569);
+      background: var(--bg-paper, #FAF8F5);
+      border: 1px solid var(--border, #E5DFD3);
+      border-radius: 10px; padding: 6px 10px; cursor: pointer; user-select: none;
+    }
+    .rk-gloss-switch input { accent-color: var(--c-active, #6D28D9); cursor: pointer; }
+    .rk-lesson-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1px 7px; border-radius: 999px;
+      background: #FFFFFF; border: 1px solid var(--border, #E5DFD3);
+      color: var(--c-concept-dark, #1E3A8A);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-weight: 800; text-decoration: none;
+    }
+    .rk-lesson-chip:hover {
+      border-color: var(--c-concept, #1D4ED8);
+      background: var(--c-concept-bg, #EFF6FF);
+    }
+  </style>
 </head>
 <body>
 
@@ -32,6 +115,7 @@
     <button type="button" class="nav-tab active" data-view="temario">📚 Temario (226)</button>
     <button type="button" class="nav-tab" data-view="srs">🧠 Repaso de Hoy <span class="pill pill-active" id="nav-srs-badge" style="padding:1px 7px;">0</span></button>
     <button type="button" class="nav-tab" data-view="simulacro">🎯 Simulacro Mixto</button>
+    <button type="button" class="nav-tab" data-view="glosario">📖 Glosario Global <span class="pill pill-metric" id="nav-gloss-badge" style="padding:1px 7px;">★ 0</span></button>
   </nav>
 
   <!-- VISTA 1: TEMARIO -->
@@ -88,13 +172,17 @@
         <div>
           <span class="kicker k-active">Repetición Espaciada Integrada (Algoritmo SM-2)</span>
           <h2>Repaso de Hoy</h2>
-          <p class="text-sm muted" style="margin:4px 0 0 0;">Cada lección que completes alimenta automáticamente este mazo con sus conceptos clave según cuánto te costaron (1 d, 3 d, 7 d, 15 d+).</p>
+          <p class="text-sm muted" style="margin:4px 0 0 0;">Combina tus tarjetas clave de lecciones completadas y las siglas o términos que marcaste con <strong>★ Me cuesta</strong> según el algoritmo SM-2 (1 d, 3 d, 7 d, 15 d+).</p>
         </div>
         <div class="row">
           <span class="pill pill-active" id="srs-due-pill">Pendientes hoy: 0</span>
           <span class="pill pill-neutral" id="srs-total-pill">Total en mazo: 0</span>
         </div>
       </div>
+
+      <!-- Filtro de origen en Repaso de Hoy -->
+      <div class="row" id="srs-source-filters" style="gap:6px;flex-wrap:wrap;"></div>
+
       <div id="srs-stage"></div>
     </div>
 
@@ -159,6 +247,57 @@
     </div>
 
     <div id="sim-stage" class="hidden"></div>
+  </section>
+
+  <!-- VISTA 4: GLOSARIO GLOBAL CONSOLIDADO (ESCALABLE A 226 LECCIONES) -->
+  <section id="view-glosario" class="stack-lg hidden fade-in">
+    <div class="card stack-md">
+      <div class="row-between" style="gap:10px;align-items:flex-start;">
+        <div>
+          <span class="kicker k-active">Diccionario Maestro Unificado • Cero Duplicados</span>
+          <h2>Glosario Global de Siglas y Conceptos</h2>
+          <p class="text-sm muted" style="margin:4px 0 0 0;">Agrupa en una sola ficha los conceptos repetidos entre lecciones y apila sus aportes por módulo. Marca <strong>★ Me cuesta</strong> para entrenarlos en <strong>Repaso de Hoy</strong> o exportarlos a <strong>Anki</strong>.</p>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <span class="pill pill-concept" id="gloss-stat-total">0 conceptos</span>
+          <span class="pill pill-metric" id="gloss-stat-stars">★ 0 marcados</span>
+          <button type="button" class="btn btn-sm" id="btn-refresh-gloss" title="Actualizar índice desde las lecciones publicadas">↻ Actualizar</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <input type="search" class="input" id="gloss-search" placeholder="Buscar sigla, significado, analogía o fórmula..." />
+        <select class="select" id="gloss-area-filter">
+          <option value="all">Todas las áreas</option>
+        </select>
+        <select class="select" id="gloss-lesson-filter">
+          <option value="all">Todas las lecciones publicadas</option>
+        </select>
+      </div>
+
+      <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+        <div class="row" style="gap:6px;flex-wrap:wrap;" id="gloss-type-filters">
+          <button type="button" class="btn btn-sm btn-dark" data-gtf="all">Todos (0)</button>
+          <button type="button" class="btn btn-sm" data-gtf="sigla">Siglas (0)</button>
+          <button type="button" class="btn btn-sm" data-gtf="termino">Términos (0)</button>
+          <button type="button" class="btn btn-sm" data-gtf="starred">★ Me cuesta (0)</button>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;">
+          <label class="rk-gloss-switch" title="Despliega cifras, fórmulas y contrastes en todas las fichas visibles">
+            <input type="checkbox" id="gloss-show-extras" />
+            <span>Detalles de examen</span>
+          </label>
+          <button type="button" class="btn btn-active btn-sm" id="btn-copy-gloss-visible" disabled title="Copia en formato Front;Back las fichas marcadas ★ Me cuesta del filtro actual">Copiar ★ visibles (Front;Back)</button>
+        </div>
+      </div>
+
+      <div class="row-between text-xs muted">
+        <span id="gloss-status-msg">Listo para cargar glosario...</span>
+        <span id="gloss-visible-count"></span>
+      </div>
+    </div>
+
+    <div id="gloss-list" class="grid-2"></div>
   </section>
 </main>
 
@@ -240,7 +379,11 @@
 <script>
 (function() {
   const allLessons = window.RK_getAllLessons();
+  const GLOSS_CACHE_KEY = 'rk_v3_glossary_cache_v1';
+  const PUBLISHED_CACHE_KEY = 'rk_v3_published_cache_v2';
+
   let publishedIds = new Set();
+  let publishedShas = {}; // { L133: 'git-blob-sha', ... }
   let currentView = 'temario';
   let activeArea = 'all';
   let searchQuery = '';
@@ -250,6 +393,7 @@
   let srsQueue = [];
   let srsIndex = 0;
   let srsFlipped = false;
+  let srsSourceFilter = 'all'; // 'all' | 'lessons' | 'glossary'
 
   // Estado Simulacro en memoria
   let simQuestions = [];
@@ -258,22 +402,53 @@
   let simTimerHandle = null;
   let simRemainingSec = 0;
 
+  // Estado Glosario Global en memoria
+  let globalMasterEntries = [];
+  let glossLoadedOnce = false;
+  let glossLoading = false;
+  let glossSearch = '';
+  let glossAreaFilter = 'all';
+  let glossLessonFilter = 'all';
+  let glossTypeFilter = 'all'; // 'all' | 'sigla' | 'termino' | 'starred'
+  let glossShowAllExtras = false;
+  let glossExpanded = {}; // { conceptId: true }
+
   function escHtml(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // ---- DETECCIÓN AUTOMÁTICA DE LECCIONES PUBLICADAS EN lessons/ ----
+  function normalizeCompare(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function pickRicher(a, b) {
+    const s1 = String(a || '').trim();
+    const s2 = String(b || '').trim();
+    if (!s1) return s2;
+    if (!s2) return s1;
+    return s2.length > s1.length ? s2 : s1;
+  }
+
+  function countAllGlossaryStars() {
+    if (window.RK_CLOUD && typeof window.RK_CLOUD.getGlossaryStars === 'function') {
+      return window.RK_CLOUD.getGlossaryStars().length;
+    }
+    return Object.keys((window.RK_CLOUD.getState().glossaryStars) || {}).length;
+  }
+
+  // ---- DETECCIÓN AUTOMÁTICA DE LECCIONES PUBLICADAS EN lessons/ (CON SHA PARA CACHÉ) ----
   async function detectPublishedLessons(forceRefresh) {
-    const cacheKey = 'rk_v3_published_cache';
     const msgEl = document.getElementById('repo-detect-msg');
     if (!forceRefresh) {
       try {
-        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+        const cached = JSON.parse(sessionStorage.getItem(PUBLISHED_CACHE_KEY) || 'null');
         if (cached && (Date.now() - cached.ts) < 120000) {
-          publishedIds = new Set(cached.ids);
+          publishedIds = new Set(cached.ids || []);
+          publishedShas = cached.shas || {};
           msgEl.textContent = `${publishedIds.size} micro-apps detectadas en lessons/`;
           renderAll();
+          if (currentView === 'glosario') loadGlobalGlossary(false);
           return;
         }
       } catch(e) {}
@@ -281,8 +456,9 @@
 
     msgEl.textContent = 'Escaneando carpeta lessons/...';
     const found = new Set();
+    const shas = {};
 
-    // 1) Si corre en GitHub Pages (*.github.io/repo/), consulta directa a GitHub Contents API (1 sola petición!)
+    // 1) En GitHub Pages (*.github.io/repo/), consulta única a GitHub Contents API (incluye sha de cada archivo)
     const host = window.location.hostname;
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     if (host.endsWith('.github.io') && pathParts.length >= 1) {
@@ -295,14 +471,18 @@
           if (Array.isArray(items)) {
             items.forEach(it => {
               const m = /^L(\d{3})\.html$/i.exec(it.name);
-              if (m) found.add(`L${m[1]}`);
+              if (m) {
+                const lid = `L${m[1]}`;
+                found.add(lid);
+                if (it.sha) shas[lid] = it.sha;
+              }
             });
           }
         }
       } catch(e) {}
     }
 
-    // 2) Fallback por manifest opcional lessons/manifest.json (si existe en servidor local o Pages)
+    // 2) Fallback por manifest opcional lessons/manifest.json
     if (found.size === 0) {
       try {
         const res = await fetch(`lessons/manifest.json?t=${Date.now()}`);
@@ -314,11 +494,19 @@
     }
 
     publishedIds = found;
-    try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), ids: Array.from(found) })); } catch(e) {}
+    publishedShas = shas;
+    try {
+      sessionStorage.setItem(PUBLISHED_CACHE_KEY, JSON.stringify({
+        ts: Date.now(),
+        ids: Array.from(found),
+        shas
+      }));
+    } catch(e) {}
     msgEl.textContent = publishedIds.size > 0
       ? `${publishedIds.size} micro-apps detectadas automáticamente en lessons/`
       : 'Aún no hay micro-apps publicadas en lessons/ (listo para subir L133.html)';
     renderAll();
+    if (currentView === 'glosario') loadGlobalGlossary(forceRefresh);
   }
 
   // ---- HEADER (RACHA, CONTADOR Y SYNC) ----
@@ -332,8 +520,12 @@
     const cdBtn = document.getElementById('hdr-countdown');
     cdBtn.textContent = daysLeft >= 0 ? `⏳ ${daysLeft} d (${Math.max(1, Math.round(daysLeft / 7))} sem)` : '⏳ Fecha alcanzada';
 
-    const dueCount = window.RK_CLOUD.getDueSrsCards().length;
+    const dueCount = window.RK_CLOUD.getDueSrsCards('all').length;
     document.getElementById('nav-srs-badge').textContent = dueCount;
+
+    const starCount = countAllGlossaryStars();
+    const glossBadge = document.getElementById('nav-gloss-badge');
+    if (glossBadge) glossBadge.textContent = `★ ${starCount}`;
 
     let mastered = 0, inProg = 0;
     allLessons.forEach(l => {
@@ -510,41 +702,98 @@
     };
   }
 
-  // ---- VISTA 2: REPASO DE HOY (SRS SM-2 + BANCO DE ERRORES) ----
+  // ---- VISTA 2: REPASO DE HOY (SRS SM-2 + FILTRO POR ORIGEN + BANCO DE ERRORES) ----
   function renderSRSView() {
     const st = window.RK_CLOUD.getState();
-    const totalCards = Object.keys(st.srs || {}).length;
-    srsQueue = window.RK_CLOUD.getDueSrsCards();
-    document.getElementById('srs-due-pill').textContent = `Pendientes hoy: ${srsQueue.length}`;
+    const allSrsCards = Object.values(st.srs || {});
+    const totalCards = allSrsCards.length;
+    const dueAll = window.RK_CLOUD.getDueSrsCards('all');
+    const dueLessons = window.RK_CLOUD.getDueSrsCards('lessons');
+    const dueGlossary = window.RK_CLOUD.getDueSrsCards('glossary');
+
+    srsQueue = srsSourceFilter === 'glossary'
+      ? dueGlossary
+      : srsSourceFilter === 'lessons'
+      ? dueLessons
+      : dueAll;
+
+    document.getElementById('srs-due-pill').textContent = `Pendientes hoy: ${dueAll.length}`;
     document.getElementById('srs-total-pill').textContent = `Total en mazo: ${totalCards}`;
+
+    const filterWrap = document.getElementById('srs-source-filters');
+    if (filterWrap) {
+      const opts = [
+        { id: 'all', label: `Todo (${dueAll.length})` },
+        { id: 'lessons', label: `📚 Solo Lecciones (${dueLessons.length})` },
+        { id: 'glossary', label: `📖 Solo Glosario ★ (${dueGlossary.length})` }
+      ];
+      filterWrap.innerHTML = opts.map(o =>
+        `<button type="button" class="btn btn-sm ${srsSourceFilter === o.id ? (o.id === 'glossary' ? 'btn-active' : 'btn-dark') : ''}" data-srs-src="${o.id}">${escHtml(o.label)}</button>`
+      ).join('');
+      filterWrap.querySelectorAll('[data-srs-src]').forEach(btn => {
+        btn.onclick = () => {
+          srsSourceFilter = btn.dataset.srsSrc;
+          srsIndex = 0;
+          srsFlipped = false;
+          renderSRSView();
+        };
+      });
+    }
 
     const stage = document.getElementById('srs-stage');
     if (totalCards === 0) {
-      stage.innerHTML = `<div class="box-intuition text-sm">Todavía no hay tarjetas en tu mazo SRS. En cuanto completes el examen de tu primera micro-app (ej. Lección 133), sus tarjetas de alto rendimiento se programarán aquí automáticamente.</div>`;
+      stage.innerHTML = `<div class="box-intuition text-sm">Todavía no hay tarjetas en tu mazo SRS. En cuanto completes el examen de una micro-app o marques siglas con <strong>★ Me cuesta</strong>, se programarán aquí automáticamente.</div>`;
     } else if (srsQueue.length === 0) {
-      const nextDue = Object.values(st.srs).map(c => c.dueDate).sort()[0];
-      stage.innerHTML = `<div class="box-intuition text-sm"><strong>✓ ¡Al día!</strong> No te quedan tarjetas pendientes para hoy. Próximo repaso programado: <strong>${escHtml(nextDue || '—')}</strong>.</div>`;
+      if (srsSourceFilter !== 'all' && dueAll.length > 0) {
+        stage.innerHTML = `
+          <div class="box-intuition text-sm row-between" style="gap:10px;">
+            <span><strong>✓ ¡Sin pendientes en este filtro!</strong> Tienes <strong>${dueAll.length}</strong> tarjeta(s) pendiente(s) en el otro origen.</span>
+            <button type="button" class="btn btn-sm btn-dark" id="btn-srs-show-all">Ver todas las pendientes</button>
+          </div>`;
+        const showAllBtn = document.getElementById('btn-srs-show-all');
+        if (showAllBtn) showAllBtn.onclick = () => { srsSourceFilter = 'all'; srsIndex = 0; srsFlipped = false; renderSRSView(); };
+      } else {
+        const filteredPool = allSrsCards.filter(c =>
+          srsSourceFilter === 'glossary' ? c.source === 'glossary'
+            : srsSourceFilter === 'lessons' ? c.source !== 'glossary'
+            : true
+        );
+        const nextDue = filteredPool.map(c => c.dueDate).sort()[0];
+        stage.innerHTML = `<div class="box-intuition text-sm"><strong>✓ ¡Al día!</strong> No te quedan tarjetas pendientes para hoy${srsSourceFilter === 'glossary' ? ' en Glosario ★' : srsSourceFilter === 'lessons' ? ' en Lecciones' : ''}. Próximo repaso programado: <strong>${escHtml(nextDue || '—')}</strong>.</div>`;
+      }
     } else {
       if (srsIndex >= srsQueue.length) srsIndex = 0;
       const card = srsQueue[srsIndex];
+      const isGlossCard = card.source === 'glossary';
+      const glossLessonsLabel = (Array.isArray(card.lessonIds) && card.lessonIds.length)
+        ? card.lessonIds.join(', ')
+        : (card.lessonId || (card.lessonNum ? `L${card.lessonNum}` : 'Glosario'));
+
       const p1 = window.RK_CLOUD.previewNextInterval(card, 1);
       const p2 = window.RK_CLOUD.previewNextInterval(card, 2);
       const p3 = window.RK_CLOUD.previewNextInterval(card, 3);
       const p4 = window.RK_CLOUD.previewNextInterval(card, 4);
 
+      const headerBadgeHtml = isGlossCard
+        ? `<div class="row" style="gap:6px;flex-wrap:wrap;">
+             <span class="pill pill-active">📖 Glosario ★</span>
+             <span class="pill pill-metric mono">${escHtml(glossLessonsLabel)}</span>
+           </div>`
+        : `<span class="pill pill-concept">📚 Lección #${card.lessonNum} • ${escHtml(card.lessonTitle)}</span>`;
+
       stage.innerHTML = `
         <div class="box-active stack-md">
-          <div class="row-between">
-            <span class="pill pill-concept">Lección #${card.lessonNum} • ${escHtml(card.lessonTitle)}</span>
+          <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+            ${headerBadgeHtml}
             <span class="text-xs muted">Tarjeta ${srsIndex + 1} de ${srsQueue.length}</span>
           </div>
           <div style="background:#fff;border:1.5px solid var(--c-active-bd);border-radius:14px;padding:20px;">
-            <div class="kicker k-concept">Pregunta / Estímulo</div>
+            <div class="kicker ${isGlossCard ? 'k-active' : 'k-concept'}">${isGlossCard ? 'Sigla / Término marcado ★ Me cuesta' : 'Pregunta / Estímulo'}</div>
             <div style="font-size:1.05rem;font-weight:800;margin-top:4px;">${escHtml(card.front)}</div>
             ${srsFlipped ? `
               <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
               <div class="kicker k-intuition">Respuesta</div>
-              <div class="text-sm" style="margin-top:4px;">${escHtml(card.back)}</div>
+              <div class="text-sm" style="margin-top:4px;line-height:1.55;">${escHtml(card.back)}</div>
             ` : ''}
           </div>
           ${!srsFlipped ? `
@@ -815,6 +1064,441 @@
     };
   }
 
+  // ---- VISTA 4: GLOSARIO GLOBAL CONSOLIDADO (CACHÉ INCREMENTAL POR SHA + FICHA MAESTRA) ----
+  function readGlossaryCache() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(GLOSS_CACHE_KEY) || 'null');
+      if (parsed && parsed.version === 1 && parsed.lessons && typeof parsed.lessons === 'object') {
+        return parsed;
+      }
+    } catch(e) {}
+    return { version: 1, lessons: {} };
+  }
+
+  function writeGlossaryCache(cacheObj) {
+    try {
+      localStorage.setItem(GLOSS_CACHE_KEY, JSON.stringify(cacheObj));
+    } catch(e) {}
+  }
+
+  function buildGlobalMasterEntries(cacheObj) {
+    const map = {};
+    const targets = allLessons.filter(l => publishedIds.has(l.id));
+
+    targets.forEach(les => {
+      const cached = cacheObj.lessons[les.id];
+      const gloss = (cached && cached.glossary) || {};
+      Object.keys(gloss).forEach(termKey => {
+        const entry = gloss[termKey];
+        if (!entry) return;
+        const cid = window.RK_CLOUD.makeGlossaryConceptId(termKey, entry);
+        const type = window.RK_CLOUD.inferGlossaryType(termKey, entry);
+        const abbr = window.RK_CLOUD.extractGlossaryAbbr(termKey, entry);
+
+        if (!map[cid]) {
+          map[cid] = {
+            conceptId: cid,
+            type,
+            abbr,
+            title: entry.term || entry.short || termKey,
+            simple: entry.simple || '',
+            analogy: entry.analogy || '',
+            baseRole: entry.role || '',
+            metric: entry.metric || '',
+            contrast: entry.contrast || '',
+            occurrences: [],
+            areaIds: new Set(),
+            lessonIds: new Set()
+          };
+        } else {
+          const m = map[cid];
+          if (type === 'sigla') m.type = 'sigla';
+          if (!m.abbr && abbr) m.abbr = abbr;
+          m.title = pickRicher(m.title, entry.term || entry.short || termKey);
+          m.simple = pickRicher(m.simple, entry.simple);
+          m.analogy = pickRicher(m.analogy, entry.analogy);
+          if (!m.baseRole && entry.role) m.baseRole = entry.role;
+          m.metric = pickRicher(m.metric, entry.metric);
+          m.contrast = pickRicher(m.contrast, entry.contrast);
+        }
+
+        const item = map[cid];
+        item.areaIds.add(les.areaId);
+        item.lessonIds.add(les.id);
+        item.occurrences.push({
+          lesson: les,
+          lessonMeta: { id: les.id, num: les.num, title: les.title },
+          termKey,
+          entry
+        });
+      });
+    });
+
+    // Garantizar que toda estrella guardada en nube aparezca aunque su lección aún no esté en caché
+    const savedStars = window.RK_CLOUD.getGlossaryStars();
+    savedStars.forEach(star => {
+      const cid = star.conceptId || star.id;
+      if (!cid || map[cid]) return;
+      const ctxs = star.contexts ? Object.values(star.contexts) : [];
+      const occs = [];
+      const areaIds = new Set();
+      const lessonIds = new Set();
+      ctxs.forEach(c => {
+        const les = window.RK_findLesson(c.lessonId) || {
+          id: c.lessonId, num: c.lessonNum || 0, title: c.lessonTitle || '', file: `lessons/${c.lessonId}.html`, areaId: 'a3'
+        };
+        if (les.areaId) areaIds.add(les.areaId);
+        if (les.id) lessonIds.add(les.id);
+        occs.push({
+          lesson: les,
+          lessonMeta: { id: les.id, num: les.num, title: les.title },
+          termKey: c.termKey || star.termKey || cid,
+          entry: {
+            type: star.type, abbr: star.abbr, short: star.short, term: star.term,
+            simple: star.simple, analogy: star.analogy,
+            role: c.role || star.role, metric: c.metric || star.metric, contrast: c.contrast || star.contrast
+          }
+        });
+      });
+      map[cid] = {
+        conceptId: cid,
+        type: star.type || 'termino',
+        abbr: star.abbr || '',
+        title: star.term || star.termKey || cid,
+        simple: star.simple || '',
+        analogy: star.analogy || '',
+        baseRole: star.role || '',
+        metric: star.metric || '',
+        contrast: star.contrast || '',
+        occurrences: occs,
+        areaIds,
+        lessonIds
+      };
+    });
+
+    // Consolidar aportes por lección deduplicados y métricas/contrastes opcionales
+    return Object.values(map).map(item => {
+      item.occurrences.sort((a, b) => (a.lesson.num || 0) - (b.lesson.num || 0));
+      const baseNorm = normalizeCompare(item.baseRole);
+      const seenRoles = new Set(baseNorm ? [baseNorm] : []);
+      const extraRoles = [];
+      const extraMetrics = [];
+      const extraContrasts = [];
+      const seenM = new Set(item.metric ? [normalizeCompare(item.metric)] : []);
+      const seenC = new Set(item.contrast ? [normalizeCompare(item.contrast)] : []);
+
+      item.occurrences.forEach(occ => {
+        const r = String((occ.entry && occ.entry.role) || '').trim();
+        const rn = normalizeCompare(r);
+        if (r && rn && !seenRoles.has(rn)) {
+          seenRoles.add(rn);
+          extraRoles.push({ lessonId: occ.lesson.id, lessonNum: occ.lesson.num, text: r });
+        }
+        const m = String((occ.entry && occ.entry.metric) || '').trim();
+        const mn = normalizeCompare(m);
+        if (m && mn && !seenM.has(mn)) {
+          seenM.add(mn);
+          extraMetrics.push({ lessonId: occ.lesson.id, text: m });
+        }
+        const c = String((occ.entry && occ.entry.contrast) || '').trim();
+        const cn = normalizeCompare(c);
+        if (c && cn && !seenC.has(cn)) {
+          seenC.add(cn);
+          extraContrasts.push({ lessonId: occ.lesson.id, text: c });
+        }
+      });
+
+      item.extraRoles = extraRoles;
+      item.extraMetrics = extraMetrics;
+      item.extraContrasts = extraContrasts;
+      item.hasExtras = Boolean(item.metric || item.contrast || extraMetrics.length || extraContrasts.length);
+      return item;
+    }).sort((a, b) => {
+      const la = a.abbr || a.title || a.conceptId;
+      const lb = b.abbr || b.title || b.conceptId;
+      return la.localeCompare(lb, 'es', { sensitivity: 'base' });
+    });
+  }
+
+  async function loadGlobalGlossary(forceRefresh) {
+    if (glossLoading) return;
+    glossLoading = true;
+    const statusEl = document.getElementById('gloss-status-msg');
+    const cache = readGlossaryCache();
+    const targets = allLessons.filter(l => publishedIds.has(l.id));
+
+    // Limpiar entradas obsoletas de lecciones eliminadas
+    Object.keys(cache.lessons).forEach(lid => {
+      if (!publishedIds.has(lid)) delete cache.lessons[lid];
+    });
+
+    // Determinar únicamente lecciones nuevas o cuyo sha cambió
+    const now = Date.now();
+    const toFetch = targets.filter(les => {
+      if (forceRefresh) return true;
+      const rec = cache.lessons[les.id];
+      if (!rec || !rec.glossary) return true;
+      const remoteSha = publishedShas[les.id];
+      if (remoteSha) return rec.sha !== remoteSha;
+      return (now - (rec.fetchedAt || 0)) > 600000;
+    });
+
+    if (toFetch.length > 0) {
+      if (statusEl) statusEl.textContent = `Actualizando glosario (${toFetch.length} lección/es nueva/s o modificada/s)...`;
+      const BATCH_SIZE = 6;
+      let done = 0;
+      for (let i = 0; i < toFetch.length; i += BATCH_SIZE) {
+        const batch = toFetch.slice(i, i + BATCH_SIZE);
+        await Promise.all(batch.map(async les => {
+          try {
+            const res = await fetch(`${les.file}?t=${Date.now()}`);
+            if (!res.ok) return;
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const scriptEl = doc.getElementById('lesson-data');
+            if (!scriptEl) return;
+            const data = JSON.parse(scriptEl.textContent);
+            cache.lessons[les.id] = {
+              sha: publishedShas[les.id] || '',
+              fetchedAt: Date.now(),
+              glossary: data.glossary || {}
+            };
+          } catch(e) {}
+          done++;
+          if (statusEl) statusEl.textContent = `Indexando glosario: ${done}/${toFetch.length} lecciones...`;
+        }));
+      }
+      writeGlossaryCache(cache);
+    }
+
+    // Enriquecer estrellas canónicas ya marcadas con cualquier lección nueva recién indexada
+    targets.forEach(les => {
+      const rec = cache.lessons[les.id];
+      if (rec && rec.glossary && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
+        window.RK_CLOUD.syncGlossaryStarMetadata({ id: les.id, num: les.num, title: les.title }, rec.glossary);
+      }
+    });
+
+    globalMasterEntries = buildGlobalMasterEntries(cache);
+    glossLoadedOnce = true;
+    glossLoading = false;
+
+    populateGlossaryFilterDropdowns();
+    if (statusEl) {
+      statusEl.textContent = toFetch.length > 0
+        ? `Índice actualizado (${targets.length} lecciones publicadas • ${toFetch.length} descargada/s).`
+        : `Cargado al instante desde caché local (${targets.length} lecciones publicadas • 0 descargas).`;
+    }
+    renderHeaderStats();
+    renderGlobalGlossaryView();
+  }
+
+  function populateGlossaryFilterDropdowns() {
+    const areaSel = document.getElementById('gloss-area-filter');
+    const lesSel = document.getElementById('gloss-lesson-filter');
+    if (!areaSel || !lesSel) return;
+
+    const prevArea = glossAreaFilter;
+    const prevLes = glossLessonFilter;
+
+    areaSel.innerHTML = `<option value="all">Todas las áreas</option>` +
+      window.RK_SYLLABUS.map(a => `<option value="${a.id}">${a.icon} Área ${a.code}: ${escHtml(a.shortTitle)}</option>`).join('');
+    areaSel.value = Array.from(areaSel.options).some(o => o.value === prevArea) ? prevArea : 'all';
+    glossAreaFilter = areaSel.value;
+
+    const pubLessons = allLessons.filter(l => publishedIds.has(l.id));
+    lesSel.innerHTML = `<option value="all">Todas las lecciones publicadas (${pubLessons.length})</option>` +
+      pubLessons.map(l => `<option value="${l.id}">#${l.num} (${l.id}) — ${escHtml(l.title)}</option>`).join('');
+    lesSel.value = Array.from(lesSel.options).some(o => o.value === prevLes) ? prevLes : 'all';
+    glossLessonFilter = lesSel.value;
+  }
+
+  function getFilteredGlobalGlossary(ignoreTypeFilter) {
+    const q = glossSearch.trim().toLowerCase();
+    return globalMasterEntries.filter(item => {
+      if (glossAreaFilter !== 'all' && !item.areaIds.has(glossAreaFilter)) return false;
+      if (glossLessonFilter !== 'all' && !item.lessonIds.has(glossLessonFilter)) return false;
+      if (!ignoreTypeFilter) {
+        if (glossTypeFilter === 'sigla' && item.type !== 'sigla') return false;
+        if (glossTypeFilter === 'termino' && item.type !== 'termino') return false;
+        if (glossTypeFilter === 'starred' && !window.RK_CLOUD.isGlossaryStarred(item.conceptId)) return false;
+      }
+      if (q) {
+        const extraTxt = [
+          ...item.extraRoles.map(r => `${r.lessonId} ${r.text}`),
+          ...item.extraMetrics.map(m => m.text),
+          ...item.extraContrasts.map(c => c.text),
+          ...Array.from(item.lessonIds)
+        ].join(' ');
+        const hay = `${item.abbr} ${item.title} ${item.simple} ${item.analogy} ${item.baseRole} ${item.metric} ${item.contrast} ${extraTxt}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function toggleGlobalStar(conceptId) {
+    const item = globalMasterEntries.find(e => e.conceptId === conceptId);
+    if (!item) return;
+    const firstOcc = item.occurrences[0] || {
+      lessonMeta: { id: '', num: null, title: '' },
+      termKey: item.abbr || item.conceptId,
+      entry: {}
+    };
+    const mergedEntry = {
+      conceptId: item.conceptId,
+      type: item.type,
+      abbr: item.abbr,
+      term: item.title,
+      short: (firstOcc.entry && firstOcc.entry.short) || item.title,
+      simple: item.simple,
+      analogy: item.analogy,
+      role: item.baseRole,
+      metric: item.metric,
+      contrast: item.contrast
+    };
+    const extraContexts = item.occurrences.slice(1).map(occ => ({
+      lessonMeta: occ.lessonMeta,
+      termKey: occ.termKey,
+      entry: occ.entry
+    }));
+    window.RK_CLOUD.toggleGlossaryStar(firstOcc.lessonMeta, firstOcc.termKey, mergedEntry, extraContexts);
+    renderHeaderStats();
+    renderGlobalGlossaryView();
+  }
+
+  function renderGlobalGlossaryView() {
+    const listEl = document.getElementById('gloss-list');
+    const visEl = document.getElementById('gloss-visible-count');
+    const copyBtn = document.getElementById('btn-copy-gloss-visible');
+    if (!listEl) return;
+
+    const basePool = getFilteredGlobalGlossary(true);
+    const siglasCnt = basePool.filter(i => i.type === 'sigla').length;
+    const termCnt = basePool.length - siglasCnt;
+    const starredInBase = basePool.filter(i => window.RK_CLOUD.isGlossaryStarred(i.conceptId)).length;
+
+    const totalPill = document.getElementById('gloss-stat-total');
+    if (totalPill) totalPill.textContent = `${globalMasterEntries.length} conceptos únicos`;
+    const starsPill = document.getElementById('gloss-stat-stars');
+    if (starsPill) starsPill.textContent = `★ ${countAllGlossaryStars()} marcados`;
+
+    // Actualizar contadores de botones de filtro
+    const filterWrap = document.getElementById('gloss-type-filters');
+    if (filterWrap) {
+      const labels = {
+        all: `Todos (${basePool.length})`,
+        sigla: `Siglas (${siglasCnt})`,
+        termino: `Términos (${termCnt})`,
+        starred: `★ Me cuesta (${starredInBase})`
+      };
+      filterWrap.querySelectorAll('[data-gtf]').forEach(btn => {
+        const mode = btn.dataset.gtf;
+        btn.textContent = labels[mode];
+        const active = glossTypeFilter === mode;
+        btn.className = `btn btn-sm ${active ? (mode === 'starred' ? 'btn-active' : 'btn-dark') : ''}`;
+      });
+    }
+
+    const visible = getFilteredGlobalGlossary(false);
+    const visibleStarIds = visible
+      .filter(i => window.RK_CLOUD.isGlossaryStarred(i.conceptId))
+      .map(i => i.conceptId);
+
+    if (visEl) {
+      visEl.textContent = `Mostrando ${visible.length} de ${globalMasterEntries.length} conceptos`;
+    }
+    if (copyBtn) {
+      copyBtn.disabled = visibleStarIds.length === 0;
+      copyBtn.textContent = visibleStarIds.length > 0
+        ? `Copiar ★ visibles (${visibleStarIds.length})`
+        : 'Copiar ★ visibles (Front;Back)';
+      copyBtn.onclick = () => {
+        const txt = window.RK_CLOUD.formatGlossaryAnkiText(visibleStarIds);
+        if (!txt) return;
+        navigator.clipboard.writeText(txt).then(() => {
+          copyBtn.textContent = `✓ ¡${visibleStarIds.length} copiadas!`;
+          setTimeout(() => renderGlobalGlossaryView(), 1800);
+        });
+      };
+    }
+
+    if (!visible.length) {
+      listEl.innerHTML = `<div class="card text-sm muted" style="grid-column:1 / -1;text-align:center;">
+        ${glossLoading
+          ? 'Indexando términos desde tus lecciones publicadas...'
+          : glossTypeFilter === 'starred'
+          ? 'No tienes siglas o términos marcados con ★ Me cuesta para este filtro. Pulsa ☆ Me cuesta en cualquier ficha para sumarla a Repaso de Hoy y Anki.'
+          : 'No hay conceptos que coincidan con los filtros actuales.'}
+      </div>`;
+      return;
+    }
+
+    listEl.innerHTML = visible.map(item => {
+      const starred = window.RK_CLOUD.isGlossaryStarred(item.conceptId);
+      const showExtras = glossShowAllExtras || !!glossExpanded[item.conceptId];
+      const lessonChips = item.occurrences.map(occ =>
+        `<a href="${escHtml(occ.lesson.file)}" class="rk-lesson-chip" title="Abrir ${escHtml(occ.lesson.title)}">${escHtml(occ.lesson.id)}</a>`
+      ).join('');
+
+      return `
+        <article class="rk-gloss-card ${starred ? 'is-starred' : ''}">
+          <div class="row-between" style="gap:8px;align-items:flex-start;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;">
+              ${item.abbr ? `<span class="rk-gloss-abbr">${escHtml(item.abbr)}</span>` : ''}
+              <span style="font-weight:800;font-size:14.5px;line-height:1.3;">${escHtml(item.title)}</span>
+              <span class="pill ${item.type === 'sigla' ? 'pill-concept' : 'pill-neutral'}" style="padding:1px 7px;font-size:10.5px;">${item.type === 'sigla' ? 'Sigla' : 'Término'}</span>
+            </div>
+            <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" data-global-star="${escHtml(item.conceptId)}" title="${starred ? 'Quitar de Repaso de Hoy y Anki (global)' : 'Agregar a Repaso de Hoy (SRS) y Anki'}">
+              ${starred ? '★ Me cuesta' : '☆ Me cuesta'}
+            </button>
+          </div>
+
+          <div class="row" style="gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="text-xs muted" style="font-weight:700;">Aparece en:</span>
+            ${lessonChips}
+          </div>
+
+          ${item.simple ? `<div class="text-sm"><strong>En simple:</strong> ${escHtml(item.simple)}</div>` : ''}
+          ${item.analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(item.analogy)}</div>` : ''}
+          ${item.baseRole ? `<div class="text-xs muted"><strong>Para qué sirve:</strong> ${escHtml(item.baseRole)}</div>` : ''}
+
+          ${item.extraRoles.length ? `
+            <div class="rk-ctx-box">
+              <div class="text-xs" style="font-weight:800;color:var(--c-concept-dark);margin-bottom:3px;">Aportes por lección:</div>
+              ${item.extraRoles.map(er => `<div style="margin-top:2px;"><strong>${escHtml(er.lessonId)}:</strong> ${escHtml(er.text)}</div>`).join('')}
+            </div>
+          ` : ''}
+
+          ${item.hasExtras ? (showExtras ? `
+            <div class="rk-extra-box">
+              ${item.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(item.metric)}</div>` : ''}
+              ${item.extraMetrics.map(em => `<div style="margin-top:3px;"><strong>Cifra (${escHtml(em.lessonId)}):</strong> ${escHtml(em.text)}</div>`).join('')}
+              ${item.contrast ? `<div style="margin-top:4px;"><strong>No confundir con:</strong> ${escHtml(item.contrast)}</div>` : ''}
+              ${item.extraContrasts.map(ec => `<div style="margin-top:3px;"><strong>Contraste (${escHtml(ec.lessonId)}):</strong> ${escHtml(ec.text)}</div>`).join('')}
+              ${!glossShowAllExtras ? `<div style="margin-top:6px;"><button type="button" class="rk-extra-toggle" data-global-extra="${escHtml(item.conceptId)}">− Ocultar detalles</button></div>` : ''}
+            </div>
+          ` : `
+            <div style="margin-top:2px;">
+              <button type="button" class="rk-extra-toggle" data-global-extra="${escHtml(item.conceptId)}">+ Cifra / No confundir</button>
+            </div>
+          `) : ''}
+        </article>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-global-star]').forEach(btn => {
+      btn.onclick = () => toggleGlobalStar(btn.dataset.globalStar);
+    });
+    listEl.querySelectorAll('[data-global-extra]').forEach(btn => {
+      btn.onclick = () => {
+        const cid = btn.dataset.globalExtra;
+        glossExpanded[cid] = !glossExpanded[cid];
+        renderGlobalGlossaryView();
+      };
+    });
+  }
+
   // ---- NAVEGACIÓN Y MODALES ----
   function switchView(v) {
     currentView = v;
@@ -822,9 +1506,18 @@
     document.getElementById('view-temario').classList.toggle('hidden', v !== 'temario');
     document.getElementById('view-srs').classList.toggle('hidden', v !== 'srs');
     document.getElementById('view-simulacro').classList.toggle('hidden', v !== 'simulacro');
+    document.getElementById('view-glosario').classList.toggle('hidden', v !== 'glosario');
+
     if (v === 'srs') renderSRSView();
     if (v === 'simulacro') {
       document.getElementById('sim-pool-info').textContent = `Micro-apps publicadas listas: ${publishedIds.size} • Errores en banco: ${Object.keys(window.RK_CLOUD.getState().wrongBank || {}).length}`;
+    }
+    if (v === 'glosario') {
+      if (!glossLoadedOnce) {
+        loadGlobalGlossary(false);
+      } else {
+        renderGlobalGlossaryView();
+      }
     }
   }
 
@@ -833,6 +1526,7 @@
     renderAreaPills();
     renderSyllabus();
     if (currentView === 'srs') renderSRSView();
+    if (currentView === 'glosario' && glossLoadedOnce) renderGlobalGlossaryView();
   }
 
   // Sync Modal
@@ -939,6 +1633,21 @@
   document.getElementById('status-filter').onchange = (e) => { statusFilter = e.target.value; renderSyllabus(); };
   document.getElementById('btn-refresh-files').onclick = () => detectPublishedLessons(true);
   document.getElementById('btn-start-sim').onclick = startSimulacro;
+
+  // Listeners Glosario Global
+  document.getElementById('gloss-search').oninput = (e) => { glossSearch = e.target.value; renderGlobalGlossaryView(); };
+  document.getElementById('gloss-area-filter').onchange = (e) => { glossAreaFilter = e.target.value; renderGlobalGlossaryView(); };
+  document.getElementById('gloss-lesson-filter').onchange = (e) => { glossLessonFilter = e.target.value; renderGlobalGlossaryView(); };
+  document.getElementById('gloss-show-extras').onchange = (e) => { glossShowAllExtras = e.target.checked; renderGlobalGlossaryView(); };
+  document.getElementById('btn-refresh-gloss').onclick = () => loadGlobalGlossary(true);
+  document.querySelectorAll('#gloss-type-filters [data-gtf]').forEach(btn => {
+    btn.onclick = () => { glossTypeFilter = btn.dataset.gtf; renderGlobalGlossaryView(); };
+  });
+
+  // Sincronización en vivo entre pestañas del navegador (ej. marcar ★ en L135 actualiza el Portal)
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'rk_v3_state') renderAll();
+  });
 
   window.RK_CLOUD.onSyncChange(s => {
     const el = document.getElementById('hdr-sync-txt');
