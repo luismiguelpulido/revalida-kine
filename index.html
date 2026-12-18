@@ -87,6 +87,92 @@
       border-color: var(--c-concept, #1D4ED8);
       background: var(--c-concept-bg, #EFF6FF);
     }
+
+    /* ---- SRS v3.5 (ANKI CLÁSICO + CUPO PARAMETRIZABLE + FILTRO MULTI-ALCANCE) ---- */
+    .srs-anki-counters {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .srs-cnt-new {
+      background: #EFF6FF; border: 1.5px solid #93C5FD; color: #1E40AF;
+      font-weight: 850;
+    }
+    .srs-cnt-learn {
+      background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E;
+      font-weight: 850;
+    }
+    .srs-cnt-rev {
+      background: #ECFDF5; border: 1.5px solid #6EE7B7; color: #065F46;
+      font-weight: 850;
+    }
+    .srs-toolbar-bar {
+      display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px;
+      background: var(--bg-paper, #FAF8F5);
+      border: 1px solid var(--border, #E5DFD3);
+    }
+    .srs-limit-box {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 750; color: var(--text-muted, #475569);
+    }
+    .srs-limit-input {
+      width: 68px; min-height: 30px; padding: 3px 8px;
+      border: 1.5px solid var(--border, #E5DFD3); border-radius: 8px;
+      background: #FFFFFF; font-size: 12.5px; font-weight: 800;
+      text-align: center; color: var(--text, #0F172A);
+    }
+    .srs-scope-panel {
+      background: #FFFFFF; border: 1.5px solid var(--border, #E5DFD3);
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .srs-scope-section-title {
+      font-size: 11px; font-weight: 850; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted, #64748B);
+      margin-bottom: 5px;
+    }
+    .srs-scope-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1.5px solid var(--border, #E5DFD3);
+      background: var(--bg-paper, #FAF8F5); color: var(--text, #1E293B);
+      font-size: 12px; font-weight: 750; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .srs-scope-btn:hover { border-color: var(--c-active, #6D28D9); background: #F5F3FF; }
+    .srs-scope-btn.is-selected {
+      border-color: var(--c-active, #6D28D9);
+      background: var(--c-active-bg, #EDE9FE);
+      color: var(--c-active-dark, #4C1D95);
+    }
+    .srs-active-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--c-active-bg, #EDE9FE);
+      border: 1px solid var(--c-active-bd, #C4B5FD);
+      color: var(--c-active-dark, #4C1D95);
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .srs-active-chip:hover { filter: brightness(0.95); }
+    .srs-outside-alert {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 12px; border-radius: 10px;
+      background: #FFFBEB; border: 1px solid #FCD34D;
+      font-size: 12px; color: #78350F;
+    }
+    .srs-leech-pill {
+      background: #FFE4E6; border: 1px solid #FDA4AF; color: #9F1239;
+      font-weight: 850;
+    }
+    .srs-kbd {
+      display: inline-block; padding: 1px 5px; border-radius: 5px;
+      background: #FFFFFF; border: 1px solid var(--border, #CBD5E1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px; font-weight: 800; color: #475569;
+    }
+    @media (max-width: 720px) {
+      .srs-kbd-hint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -165,23 +251,44 @@
     <div id="syllabus-container" class="stack-lg"></div>
   </section>
 
-  <!-- VISTA 2: REPASO DE HOY (SRS SM-2 + BANCO DE ERRORES) -->
+  <!-- VISTA 2: REPASO DE HOY (MOTOR ANKI CLÁSICO v3.5 + FILTRO MULTI-ALCANCE + BANCO DE ERRORES) -->
   <section id="view-srs" class="stack-lg hidden fade-in">
     <div class="card stack-md">
-      <div class="row-between">
+      <div class="row-between" style="gap:10px;align-items:flex-start;">
         <div>
-          <span class="kicker k-active">Repetición Espaciada Integrada (Algoritmo SM-2)</span>
+          <span class="kicker k-active">Repetición Espaciada Integrada • Motor Anki Clásico (1m · 10m · SM-2)</span>
           <h2>Repaso de Hoy</h2>
-          <p class="text-sm muted" style="margin:4px 0 0 0;">Combina tus tarjetas clave de lecciones completadas y las siglas o términos que marcaste con <strong>★ Me cuesta</strong> según el algoritmo SM-2 (1 d, 3 d, 7 d, 15 d+).</p>
+          <p class="text-sm muted" style="margin:4px 0 0 0;">Pasos intrasesión en minutos, práctica intercalada entre lecciones, dispersión automática y filtro combinable por Área, Bloque o Lección.</p>
         </div>
-        <div class="row">
-          <span class="pill pill-active" id="srs-due-pill">Pendientes hoy: 0</span>
-          <span class="pill pill-neutral" id="srs-total-pill">Total en mazo: 0</span>
+        <div class="srs-anki-counters" id="srs-anki-counters">
+          <span class="pill srs-cnt-new" id="srs-cnt-new" title="Tarjetas nuevas disponibles hoy dentro de tu cupo">Nuevas: 0</span>
+          <span class="pill srs-cnt-learn" id="srs-cnt-learn" title="Tarjetas en pasos de aprendizaje/reaprendizaje (minutos)">Aprendiendo: 0</span>
+          <span class="pill srs-cnt-rev" id="srs-cnt-rev" title="Repasos programados vencidos hoy">Repaso: 0</span>
+          <span class="pill pill-neutral" id="srs-total-pill">Mazo: 0</span>
         </div>
       </div>
 
-      <!-- Filtro de origen en Repaso de Hoy -->
-      <div class="row" id="srs-source-filters" style="gap:6px;flex-wrap:wrap;"></div>
+      <!-- Barra de origen, filtro combinable de alcance y cupo parametrizable -->
+      <div class="srs-toolbar-bar">
+        <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+          <div class="row" id="srs-source-filters" style="gap:6px;flex-wrap:wrap;"></div>
+          <button type="button" class="btn btn-sm" id="btn-srs-toggle-scope" title="Combinar Áreas, Bloques y Lecciones específicas">🎯 Filtrar alcance</button>
+        </div>
+
+        <div class="srs-limit-box">
+          <label for="srs-new-limit-inp" title="0 = sin límite diario de tarjetas nuevas">Nuevas/día:</label>
+          <input type="number" id="srs-new-limit-inp" class="srs-limit-input" min="0" max="999" step="1" value="20" title="0 = sin límite" />
+          <button type="button" class="btn btn-sm" id="btn-srs-save-limit" style="min-height:30px;padding:3px 9px;">Aplicar</button>
+          <button type="button" class="btn btn-sm" id="btn-srs-bonus-new" style="min-height:30px;padding:3px 9px;" title="Aumentar el cupo solo por hoy">+10 hoy</button>
+          <span class="text-xs muted" id="srs-daily-progress"></span>
+        </div>
+      </div>
+
+      <!-- Chips de alcance activo + alerta de deuda fuera del filtro -->
+      <div id="srs-active-scope-bar" class="hidden stack-sm"></div>
+
+      <!-- Panel colapsable de selección combinable (Área / Bloque / Lección) -->
+      <div id="srs-scope-panel" class="srs-scope-panel hidden"></div>
 
       <div id="srs-stage"></div>
     </div>
@@ -389,11 +496,13 @@
   let searchQuery = '';
   let statusFilter = 'all';
 
-  // Estado SRS en memoria
-  let srsQueue = [];
-  let srsIndex = 0;
+  // Estado SRS en memoria (v3.5)
   let srsFlipped = false;
   let srsSourceFilter = 'all'; // 'all' | 'lessons' | 'glossary'
+  let srsScopeOpen = false;
+  let srsScope = { areas: [], blocks: [], lessons: [] }; // Selección combinable (OR / unión)
+  let srsCurrentCardId = null;
+  let srsLastFeedback = '';
 
   // Estado Simulacro en memoria
   let simQuestions = [];
@@ -520,7 +629,10 @@
     const cdBtn = document.getElementById('hdr-countdown');
     cdBtn.textContent = daysLeft >= 0 ? `⏳ ${daysLeft} d (${Math.max(1, Math.round(daysLeft / 7))} sem)` : '⏳ Fecha alcanzada';
 
-    const dueCount = window.RK_CLOUD.getDueSrsCards('all').length;
+    const srsGlobal = typeof window.RK_CLOUD.getSrsSessionData === 'function'
+      ? window.RK_CLOUD.getSrsSessionData({ source: 'all' })
+      : null;
+    const dueCount = srsGlobal ? srsGlobal.counts.totalDue : window.RK_CLOUD.getDueSrsCards('all').length;
     document.getElementById('nav-srs-badge').textContent = dueCount;
 
     const starCount = countAllGlossaryStars();
@@ -702,30 +814,257 @@
     };
   }
 
-  // ---- VISTA 2: REPASO DE HOY (SRS SM-2 + FILTRO POR ORIGEN + BANCO DE ERRORES) ----
+  // ---- VISTA 2: REPASO DE HOY (ANKI CLÁSICO v3.5 + MULTI-ALCANCE + UNDO + LEECHES) ----
+  function getActiveScopeCount() {
+    return (srsScope.areas.length + srsScope.blocks.length + srsScope.lessons.length);
+  }
+
+  function clearSrsScope() {
+    srsScope = { areas: [], blocks: [], lessons: [] };
+    srsFlipped = false;
+    srsCurrentCardId = null;
+    renderSRSView();
+  }
+
+  function toggleScopeItem(kind, value) {
+    const arr = srsScope[kind];
+    if (!Array.isArray(arr)) return;
+    const idx = arr.indexOf(value);
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(value);
+    srsFlipped = false;
+    srsCurrentCardId = null;
+    renderSRSView();
+  }
+
+  function formatWaitMinutes(targetMs) {
+    const diffMs = Math.max(0, (targetMs || 0) - Date.now());
+    const mins = Math.max(1, Math.ceil(diffMs / 60000));
+    return mins === 1 ? '1 min' : `${mins} min`;
+  }
+
+  function getCardStateMeta(card) {
+    const stName = card.state || ((card.reps || 0) === 0 ? 'new' : 'review');
+    if (stName === 'new') return { label: 'Nueva', cls: 'srs-cnt-new' };
+    if (stName === 'learning') return { label: `Aprendiendo (paso ${(card.step || 0) + 1}/2)`, cls: 'srs-cnt-learn' };
+    if (stName === 'relearning') return { label: 'Reaprendiendo', cls: 'srs-cnt-learn' };
+    return { label: `Repaso (${window.RK_CLOUD.formatSrsDays(card.interval || 1)})`, cls: 'srs-cnt-rev' };
+  }
+
+  function renderSrsScopePanel() {
+    const panel = document.getElementById('srs-scope-panel');
+    const toggleBtn = document.getElementById('btn-srs-toggle-scope');
+    const activeCount = getActiveScopeCount();
+
+    if (toggleBtn) {
+      toggleBtn.className = `btn btn-sm ${activeCount > 0 ? 'btn-active' : (srsScopeOpen ? 'btn-dark' : '')}`;
+      toggleBtn.textContent = activeCount > 0
+        ? `🎯 Alcance (${activeCount})`
+        : (srsScopeOpen ? '🎯 Ocultar alcance' : '🎯 Filtrar alcance');
+    }
+
+    if (!panel) return;
+    panel.classList.toggle('hidden', !srsScopeOpen);
+    if (!srsScopeOpen) return;
+
+    const avail = window.RK_CLOUD.getSrsAvailableScopes(srsSourceFilter);
+    const hasAny = avail.areas.length || avail.blocks.length || avail.lessons.length;
+
+    if (!hasAny) {
+      panel.innerHTML = `<div class="text-xs muted">Aún no hay tarjetas en este origen para filtrar por Área, Bloque o Lección.</div>`;
+      return;
+    }
+
+    panel.innerHTML = `
+      <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+        <div class="text-xs muted">
+          Selecciona una o varias opciones para <strong>combinarlas</strong> (unión). Solo se muestran Áreas, Bloques y Lecciones que ya tienen tarjetas en tu mazo.
+        </div>
+        <div class="row" style="gap:6px;">
+          ${activeCount > 0 ? `<button type="button" class="btn btn-sm" id="btn-srs-scope-clear">Limpiar filtros</button>` : ''}
+          <button type="button" class="btn btn-sm btn-dark" id="btn-srs-scope-done">Listo</button>
+        </div>
+      </div>
+
+      ${avail.areas.length ? `
+        <div>
+          <div class="srs-scope-section-title">Áreas con tarjetas</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            ${avail.areas.map(a => {
+              const sel = srsScope.areas.includes(a.id);
+              return `<button type="button" class="srs-scope-btn ${sel ? 'is-selected' : ''}" data-scope-kind="areas" data-scope-val="${escHtml(a.id)}">${sel ? '✓ ' : ''}${a.icon ? a.icon + ' ' : ''}Área ${escHtml(a.code)}: ${escHtml(a.title)} <span class="muted">(${a.count})</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      ${avail.blocks.length ? `
+        <div>
+          <div class="srs-scope-section-title">Bloques con tarjetas</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            ${avail.blocks.map(b => {
+              const sel = srsScope.blocks.includes(b.id);
+              return `<button type="button" class="srs-scope-btn ${sel ? 'is-selected' : ''}" data-scope-kind="blocks" data-scope-val="${escHtml(b.id)}">${sel ? '✓ ' : ''}Bloque ${escHtml(b.id)} — ${escHtml(b.title)} <span class="muted">(${b.count})</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      ${avail.lessons.length ? `
+        <div>
+          <div class="srs-scope-section-title">Lecciones con tarjetas</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            ${avail.lessons.map(l => {
+              const sel = srsScope.lessons.includes(l.id);
+              return `<button type="button" class="srs-scope-btn ${sel ? 'is-selected' : ''}" data-scope-kind="lessons" data-scope-val="${escHtml(l.id)}">${sel ? '✓ ' : ''}<span class="mono">${escHtml(l.id)}</span> ${escHtml(l.title)} <span class="muted">(${l.count})</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
+    `;
+
+    panel.querySelectorAll('[data-scope-kind]').forEach(btn => {
+      btn.onclick = () => toggleScopeItem(btn.dataset.scopeKind, btn.dataset.scopeVal);
+    });
+    const clrBtn = document.getElementById('btn-srs-scope-clear');
+    if (clrBtn) clrBtn.onclick = clearSrsScope;
+    const doneBtn = document.getElementById('btn-srs-scope-done');
+    if (doneBtn) doneBtn.onclick = () => { srsScopeOpen = false; renderSrsScopePanel(); };
+  }
+
+  function renderSrsActiveScopeBar(session) {
+    const bar = document.getElementById('srs-active-scope-bar');
+    if (!bar) return;
+    const activeCount = getActiveScopeCount();
+    if (activeCount === 0) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+
+    const chips = [];
+    srsScope.areas.forEach(aid => {
+      const a = window.RK_SYLLABUS.find(x => x.id === aid);
+      const label = a ? `Área ${a.code}: ${a.shortTitle}` : aid;
+      chips.push(`<button type="button" class="srs-active-chip" data-rm-kind="areas" data-rm-val="${escHtml(aid)}" title="Quitar filtro">${escHtml(label)} ✕</button>`);
+    });
+    srsScope.blocks.forEach(bid => {
+      chips.push(`<button type="button" class="srs-active-chip" data-rm-kind="blocks" data-rm-val="${escHtml(bid)}" title="Quitar filtro">Bloque ${escHtml(bid)} ✕</button>`);
+    });
+    srsScope.lessons.forEach(lid => {
+      const les = window.RK_findLesson(lid);
+      const label = les ? `${lid} • ${les.title.slice(0, 34)}${les.title.length > 34 ? '…' : ''}` : lid;
+      chips.push(`<button type="button" class="srs-active-chip" data-rm-kind="lessons" data-rm-val="${escHtml(lid)}" title="Quitar filtro">${escHtml(label)} ✕</button>`);
+    });
+
+    const outUrgent = (session.counts.outsideReviewDue || 0) + (session.counts.outsideLearningDue || 0);
+    const outAlert = outUrgent > 0
+      ? `<div class="srs-outside-alert">
+           <span>⚠️ <strong>Filtro de alcance activo:</strong> tienes <strong>${outUrgent}</strong> tarjeta(s) de repaso/aprendiendo vencida(s) fuera de este filtro.</span>
+           <button type="button" class="btn btn-sm btn-dark" id="btn-srs-reset-scope-alert">Estudiar todo el mazo</button>
+         </div>`
+      : '';
+
+    bar.classList.remove('hidden');
+    bar.innerHTML = `
+      <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="text-xs muted" style="font-weight:800;">Estudiando:</span>
+        ${chips.join('')}
+        <button type="button" class="btn btn-sm" id="btn-srs-clear-chips" style="min-height:26px;padding:2px 8px;font-size:11.5px;">Ver todo</button>
+      </div>
+      ${outAlert}
+    `;
+
+    bar.querySelectorAll('[data-rm-kind]').forEach(btn => {
+      btn.onclick = () => toggleScopeItem(btn.dataset.rmKind, btn.dataset.rmVal);
+    });
+    const clr = document.getElementById('btn-srs-clear-chips');
+    if (clr) clr.onclick = clearSrsScope;
+    const rstAlert = document.getElementById('btn-srs-reset-scope-alert');
+    if (rstAlert) rstAlert.onclick = clearSrsScope;
+  }
+
+  function handleRateActiveSrsCard(cardId, quality) {
+    const res = window.RK_CLOUD.rateSrsCard(cardId, quality);
+    srsFlipped = false;
+    srsCurrentCardId = null;
+    if (res && res.ok) {
+      if (res.becameLeech) {
+        srsLastFeedback = '🩸 Tarjeta marcada como "Revisar base" (4+ fallos). Conviene repasar su explicación o analogía.';
+      } else if (res.action) {
+        srsLastFeedback = `Programada en ${res.action.label}.`;
+      }
+    }
+    renderAll();
+  }
+
+  function handleUndoSrs() {
+    if (!window.RK_CLOUD.canUndoSrs()) return;
+    const res = window.RK_CLOUD.undoLastSrsRating();
+    if (res && res.ok) {
+      srsFlipped = false;
+      srsCurrentCardId = res.cardId || null;
+      srsLastFeedback = '↶ Última calificación deshecha.';
+      renderAll();
+    }
+  }
+
   function renderSRSView() {
     const st = window.RK_CLOUD.getState();
-    const allSrsCards = Object.values(st.srs || {});
-    const totalCards = allSrsCards.length;
-    const dueAll = window.RK_CLOUD.getDueSrsCards('all');
-    const dueLessons = window.RK_CLOUD.getDueSrsCards('lessons');
-    const dueGlossary = window.RK_CLOUD.getDueSrsCards('glossary');
+    const activeScope = getActiveScopeCount() > 0 ? srsScope : null;
 
-    srsQueue = srsSourceFilter === 'glossary'
-      ? dueGlossary
+    const sessAll = window.RK_CLOUD.getSrsSessionData({ source: 'all', scope: activeScope });
+    const sessLessons = window.RK_CLOUD.getSrsSessionData({ source: 'lessons', scope: activeScope });
+    const sessGlossary = window.RK_CLOUD.getSrsSessionData({ source: 'glossary', scope: activeScope });
+    const session = srsSourceFilter === 'glossary'
+      ? sessGlossary
       : srsSourceFilter === 'lessons'
-      ? dueLessons
-      : dueAll;
+      ? sessLessons
+      : sessAll;
 
-    document.getElementById('srs-due-pill').textContent = `Pendientes hoy: ${dueAll.length}`;
-    document.getElementById('srs-total-pill').textContent = `Total en mazo: ${totalCards}`;
+    const counts = session.counts;
+    const daily = session.dailyStats;
 
+    // 1. Contadores clásicos de Anki en encabezado
+    const cntNewEl = document.getElementById('srs-cnt-new');
+    const cntLearnEl = document.getElementById('srs-cnt-learn');
+    const cntRevEl = document.getElementById('srs-cnt-rev');
+    const totalPillEl = document.getElementById('srs-total-pill');
+    if (cntNewEl) cntNewEl.textContent = `Nuevas: ${counts.new}`;
+    if (cntLearnEl) cntLearnEl.textContent = `Aprendiendo: ${counts.learning}`;
+    if (cntRevEl) cntRevEl.textContent = `Repaso: ${counts.review}`;
+    if (totalPillEl) {
+      totalPillEl.textContent = activeScope
+        ? `En filtro: ${counts.totalInScope} / ${counts.totalAllDeck}`
+        : `Mazo: ${counts.totalAllDeck}`;
+    }
+
+    // 2. Controles de cupo parametrizable de tarjetas nuevas/día
+    const limitInp = document.getElementById('srs-new-limit-inp');
+    if (limitInp && document.activeElement !== limitInp) {
+      limitInp.value = String(daily.dailyNewLimit);
+    }
+    const bonusBtn = document.getElementById('btn-srs-bonus-new');
+    if (bonusBtn) {
+      bonusBtn.classList.toggle('hidden', daily.unlimited);
+    }
+    const progEl = document.getElementById('srs-daily-progress');
+    if (progEl) {
+      if (daily.unlimited) {
+        progEl.textContent = `Sin límite • Hoy: ${daily.newIntroduced} nuevas, ${daily.reviewedCount} calif.`;
+      } else {
+        const bonusTxt = daily.bonusNew > 0 ? ` (+${daily.bonusNew} hoy)` : '';
+        progEl.textContent = `Nuevas hoy: ${daily.newIntroduced}/${daily.effectiveNewLimit}${bonusTxt}`;
+      }
+    }
+
+    // 3. Filtros de origen (respetando el alcance activo)
     const filterWrap = document.getElementById('srs-source-filters');
     if (filterWrap) {
       const opts = [
-        { id: 'all', label: `Todo (${dueAll.length})` },
-        { id: 'lessons', label: `📚 Solo Lecciones (${dueLessons.length})` },
-        { id: 'glossary', label: `📖 Solo Glosario ★ (${dueGlossary.length})` }
+        { id: 'all', label: `Todo (${sessAll.counts.totalDue})` },
+        { id: 'lessons', label: `📚 Solo Lecciones (${sessLessons.counts.totalDue})` },
+        { id: 'glossary', label: `📖 Solo Glosario ★ (${sessGlossary.counts.totalDue})` }
       ];
       filterWrap.innerHTML = opts.map(o =>
         `<button type="button" class="btn btn-sm ${srsSourceFilter === o.id ? (o.id === 'glossary' ? 'btn-active' : 'btn-dark') : ''}" data-srs-src="${o.id}">${escHtml(o.label)}</button>`
@@ -733,46 +1072,105 @@
       filterWrap.querySelectorAll('[data-srs-src]').forEach(btn => {
         btn.onclick = () => {
           srsSourceFilter = btn.dataset.srsSrc;
-          srsIndex = 0;
           srsFlipped = false;
+          srsCurrentCardId = null;
           renderSRSView();
         };
       });
     }
 
+    // 4. Panel de alcance combinable y chips activos
+    renderSrsScopePanel();
+    renderSrsActiveScopeBar(session);
+
+    // 5. Escenario principal de la tarjeta
     const stage = document.getElementById('srs-stage');
-    if (totalCards === 0) {
+    const canUndo = window.RK_CLOUD.canUndoSrs();
+
+    // Si hay una tarjeta ya mostrada/volteada que sigue en cola, mantenerla estable
+    let card = session.nextCard;
+    if (srsCurrentCardId && session.queue.length) {
+      const stillThere = session.queue.find(c => c.id === srsCurrentCardId);
+      if (stillThere) card = stillThere;
+    }
+    srsCurrentCardId = card ? card.id : null;
+
+    if (counts.totalAllDeck === 0) {
       stage.innerHTML = `<div class="box-intuition text-sm">Todavía no hay tarjetas en tu mazo SRS. En cuanto completes el examen de una micro-app o marques siglas con <strong>★ Me cuesta</strong>, se programarán aquí automáticamente.</div>`;
-    } else if (srsQueue.length === 0) {
-      if (srsSourceFilter !== 'all' && dueAll.length > 0) {
+    } else if (!card) {
+      const undoBtnHtml = canUndo ? `<button type="button" class="btn btn-sm" id="btn-srs-undo">↶ Deshacer última</button>` : '';
+      if (counts.totalInScope === 0 && activeScope) {
         stage.innerHTML = `
-          <div class="box-intuition text-sm row-between" style="gap:10px;">
-            <span><strong>✓ ¡Sin pendientes en este filtro!</strong> Tienes <strong>${dueAll.length}</strong> tarjeta(s) pendiente(s) en el otro origen.</span>
-            <button type="button" class="btn btn-sm btn-dark" id="btn-srs-show-all">Ver todas las pendientes</button>
+          <div class="box-concept text-sm row-between" style="gap:10px;flex-wrap:wrap;">
+            <span>No hay tarjetas en el filtro de alcance/origen actual.</span>
+            <div class="row" style="gap:6px;">
+              ${undoBtnHtml}
+              <button type="button" class="btn btn-sm btn-dark" id="btn-srs-clear-empty">Ver todo el mazo</button>
+            </div>
+          </div>`;
+        const clrEmpty = document.getElementById('btn-srs-clear-empty');
+        if (clrEmpty) clrEmpty.onclick = clearSrsScope;
+      } else if (counts.newHiddenByLimit > 0) {
+        stage.innerHTML = `
+          <div class="box-intuition text-sm stack-sm">
+            <div class="row-between" style="gap:10px;flex-wrap:wrap;">
+              <span><strong>✓ ¡Meta diaria completada!</strong> Terminaste todos tus repasos y tu cupo de tarjetas nuevas de hoy (${daily.newIntroduced}/${daily.effectiveNewLimit}).</span>
+              <div class="row" style="gap:6px;">
+                ${undoBtnHtml}
+                <button type="button" class="btn btn-sm btn-active" id="btn-srs-more-new">+10 nuevas hoy</button>
+              </div>
+            </div>
+            <div class="text-xs muted">Te quedan <strong>${counts.newHiddenByLimit}</strong> tarjeta(s) nueva(s) en reserva para mañana (puedes ajustar tu tope diario arriba o sumar +10 solo por hoy).</div>
+          </div>`;
+        const moreBtn = document.getElementById('btn-srs-more-new');
+        if (moreBtn) moreBtn.onclick = () => {
+          window.RK_CLOUD.addDailyNewBonus(10);
+          srsLastFeedback = '+10 tarjetas nuevas habilitadas solo por hoy.';
+          renderAll();
+        };
+      } else if (counts.learning > 0 && session.nextLearningAt > Date.now()) {
+        stage.innerHTML = `
+          <div class="box-metric text-sm row-between" style="gap:10px;flex-wrap:wrap;">
+            <span>⏳ Tienes <strong>${counts.learning}</strong> tarjeta(s) en aprendizaje programada(s) en aprox. <strong>${formatWaitMinutes(session.nextLearningAt)}</strong>.</span>
+            <div class="row" style="gap:6px;">
+              ${undoBtnHtml}
+              <button type="button" class="btn btn-sm" id="btn-srs-recheck">↻ Comprobar ahora</button>
+            </div>
+          </div>`;
+        const rech = document.getElementById('btn-srs-recheck');
+        if (rech) rech.onclick = () => renderSRSView();
+      } else if (srsSourceFilter !== 'all' && sessAll.counts.totalDue > 0) {
+        stage.innerHTML = `
+          <div class="box-intuition text-sm row-between" style="gap:10px;flex-wrap:wrap;">
+            <span><strong>✓ ¡Sin pendientes en este origen!</strong> Tienes <strong>${sessAll.counts.totalDue}</strong> tarjeta(s) pendiente(s) en el otro origen.</span>
+            <div class="row" style="gap:6px;">
+              ${undoBtnHtml}
+              <button type="button" class="btn btn-sm btn-dark" id="btn-srs-show-all">Ver todas las pendientes</button>
+            </div>
           </div>`;
         const showAllBtn = document.getElementById('btn-srs-show-all');
-        if (showAllBtn) showAllBtn.onclick = () => { srsSourceFilter = 'all'; srsIndex = 0; srsFlipped = false; renderSRSView(); };
+        if (showAllBtn) showAllBtn.onclick = () => { srsSourceFilter = 'all'; srsFlipped = false; srsCurrentCardId = null; renderSRSView(); };
       } else {
-        const filteredPool = allSrsCards.filter(c =>
-          srsSourceFilter === 'glossary' ? c.source === 'glossary'
-            : srsSourceFilter === 'lessons' ? c.source !== 'glossary'
-            : true
-        );
-        const nextDue = filteredPool.map(c => c.dueDate).sort()[0];
-        stage.innerHTML = `<div class="box-intuition text-sm"><strong>✓ ¡Al día!</strong> No te quedan tarjetas pendientes para hoy${srsSourceFilter === 'glossary' ? ' en Glosario ★' : srsSourceFilter === 'lessons' ? ' en Lecciones' : ''}. Próximo repaso programado: <strong>${escHtml(nextDue || '—')}</strong>.</div>`;
+        stage.innerHTML = `
+          <div class="box-intuition text-sm row-between" style="gap:10px;flex-wrap:wrap;">
+            <span><strong>✓ ¡Al día!</strong> No te quedan tarjetas pendientes para hoy${srsSourceFilter === 'glossary' ? ' en Glosario ★' : srsSourceFilter === 'lessons' ? ' en Lecciones' : ''}. Próximo repaso programado: <strong>${escHtml(session.nextScheduledDate || '—')}</strong>.</span>
+            ${undoBtnHtml}
+          </div>`;
       }
+      const undoEmpty = document.getElementById('btn-srs-undo');
+      if (undoEmpty) undoEmpty.onclick = handleUndoSrs;
     } else {
-      if (srsIndex >= srsQueue.length) srsIndex = 0;
-      const card = srsQueue[srsIndex];
       const isGlossCard = card.source === 'glossary';
       const glossLessonsLabel = (Array.isArray(card.lessonIds) && card.lessonIds.length)
         ? card.lessonIds.join(', ')
         : (card.lessonId || (card.lessonNum ? `L${card.lessonNum}` : 'Glosario'));
+      const primaryLessonObj = window.RK_findLesson(card.lessonId || (Array.isArray(card.lessonIds) && card.lessonIds[0]));
+      const stateMeta = getCardStateMeta(card);
 
-      const p1 = window.RK_CLOUD.previewNextInterval(card, 1);
-      const p2 = window.RK_CLOUD.previewNextInterval(card, 2);
-      const p3 = window.RK_CLOUD.previewNextInterval(card, 3);
-      const p4 = window.RK_CLOUD.previewNextInterval(card, 4);
+      const a1 = window.RK_CLOUD.previewSrsAction(card, 1);
+      const a2 = window.RK_CLOUD.previewSrsAction(card, 2);
+      const a3 = window.RK_CLOUD.previewSrsAction(card, 3);
+      const a4 = window.RK_CLOUD.previewSrsAction(card, 4);
 
       const headerBadgeHtml = isGlossCard
         ? `<div class="row" style="gap:6px;flex-wrap:wrap;">
@@ -781,31 +1179,55 @@
            </div>`
         : `<span class="pill pill-concept">📚 Lección #${card.lessonNum} • ${escHtml(card.lessonTitle)}</span>`;
 
+      const leechHtml = card.isLeech
+        ? (primaryLessonObj && publishedIds.has(primaryLessonObj.id)
+            ? `<a href="${escHtml(primaryLessonObj.file)}" class="pill srs-leech-pill" style="text-decoration:none;" title="Fallada ${card.lapses} veces — clic para repasar la lección">🩸 Revisar base (${card.lapses} fallos) ↗</a>`
+            : `<span class="pill srs-leech-pill" title="Fallada ${card.lapses} veces — conviene revisar el concepto o la analogía">🩸 Revisar base (${card.lapses} fallos)</span>`)
+        : '';
+
+      const aheadHtml = session.isLearnAheadCard
+        ? `<span class="pill pill-neutral" title="Mostrada por Learn Ahead (≤ 20 min) para que puedas cerrar tu sesión sin esperar">⏩ Adelanto</span>`
+        : '';
+
       stage.innerHTML = `
         <div class="box-active stack-md">
           <div class="row-between" style="gap:8px;flex-wrap:wrap;">
-            ${headerBadgeHtml}
-            <span class="text-xs muted">Tarjeta ${srsIndex + 1} de ${srsQueue.length}</span>
+            <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+              ${headerBadgeHtml}
+              <span class="pill ${stateMeta.cls}">${escHtml(stateMeta.label)}</span>
+              ${aheadHtml}
+              ${leechHtml}
+            </div>
+            <div class="row" style="gap:8px;align-items:center;">
+              <button type="button" class="btn btn-sm" id="btn-srs-undo" ${canUndo ? '' : 'disabled'} title="Deshacer última calificación (tecla Z)">↶ Deshacer</button>
+              <span class="text-xs muted">Restantes: <strong>${counts.totalDue}</strong></span>
+            </div>
           </div>
+
           <div style="background:#fff;border:1.5px solid var(--c-active-bd);border-radius:14px;padding:20px;">
             <div class="kicker ${isGlossCard ? 'k-active' : 'k-concept'}">${isGlossCard ? 'Sigla / Término marcado ★ Me cuesta' : 'Pregunta / Estímulo'}</div>
-            <div style="font-size:1.05rem;font-weight:800;margin-top:4px;">${escHtml(card.front)}</div>
+            <div style="font-size:1.05rem;font-weight:800;margin-top:4px;line-height:1.45;">${escHtml(card.front)}</div>
             ${srsFlipped ? `
               <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
               <div class="kicker k-intuition">Respuesta</div>
-              <div class="text-sm" style="margin-top:4px;line-height:1.55;">${escHtml(card.back)}</div>
+              <div class="text-sm" style="margin-top:4px;line-height:1.58;">${escHtml(card.back)}</div>
             ` : ''}
           </div>
+
           ${!srsFlipped ? `
-            <div style="display:flex;justify-content:center;">
-              <button type="button" class="btn btn-active" id="btn-srs-flip">Mostrar respuesta</button>
+            <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+              <span class="text-xs muted">${srsLastFeedback ? escHtml(srsLastFeedback) : 'Intenta recordar la respuesta 5 segundos antes de voltear.'}</span>
+              <button type="button" class="btn btn-active" id="btn-srs-flip">Mostrar respuesta <span class="srs-kbd-hint"><span class="srs-kbd">Espacio</span></span></button>
             </div>
           ` : `
             <div class="grid-4">
-              <button type="button" class="btn btn-danger btn-sm" data-srs-q="1">Otra vez (${p1} d)</button>
-              <button type="button" class="btn btn-sm" style="border-color:var(--c-metric);color:var(--c-metric-dark);" data-srs-q="2">Difícil (${p2} d)</button>
-              <button type="button" class="btn btn-success btn-sm" data-srs-q="3">Bien (${p3} d)</button>
-              <button type="button" class="btn btn-primary btn-sm" data-srs-q="4">Fácil (${p4} d)</button>
+              <button type="button" class="btn btn-danger btn-sm" data-srs-q="1">Otra vez (${escHtml(a1.label)})</button>
+              <button type="button" class="btn btn-sm" style="border-color:var(--c-metric);color:var(--c-metric-dark);" data-srs-q="2">Difícil (${escHtml(a2.label)})</button>
+              <button type="button" class="btn btn-success btn-sm" data-srs-q="3">Bien (${escHtml(a3.label)})</button>
+              <button type="button" class="btn btn-primary btn-sm" data-srs-q="4">Fácil (${escHtml(a4.label)})</button>
+            </div>
+            <div class="text-xs muted srs-kbd-hint" style="text-align:center;">
+              Atajos PC: <span class="srs-kbd">1</span> Otra vez · <span class="srs-kbd">2</span> Difícil · <span class="srs-kbd">3</span> Bien · <span class="srs-kbd">4</span> Fácil · <span class="srs-kbd">Z</span> Deshacer
             </div>
           `}
         </div>
@@ -813,12 +1235,10 @@
 
       const flipBtn = document.getElementById('btn-srs-flip');
       if (flipBtn) flipBtn.onclick = () => { srsFlipped = true; renderSRSView(); };
+      const undoBtn = document.getElementById('btn-srs-undo');
+      if (undoBtn) undoBtn.onclick = handleUndoSrs;
       stage.querySelectorAll('[data-srs-q]').forEach(btn => {
-        btn.onclick = () => {
-          window.RK_CLOUD.rateSrsCard(card.id, Number(btn.dataset.srsQ));
-          srsFlipped = false;
-          renderAll();
-        };
+        btn.onclick = () => handleRateActiveSrsCard(card.id, Number(btn.dataset.srsQ));
       });
     }
 
@@ -1633,6 +2053,72 @@
   document.getElementById('status-filter').onchange = (e) => { statusFilter = e.target.value; renderSyllabus(); };
   document.getElementById('btn-refresh-files').onclick = () => detectPublishedLessons(true);
   document.getElementById('btn-start-sim').onclick = startSimulacro;
+
+  // Listeners SRS v3.5 (cupo diario parametrizable, +10 hoy, filtro combinable de alcance y atajos PC)
+  function applyDailyNewLimitFromInput() {
+    const inp = document.getElementById('srs-new-limit-inp');
+    if (!inp) return;
+    const raw = inp.value.trim();
+    const val = raw === '' ? 0 : Math.max(0, Math.min(999, Math.floor(Number(raw) || 0)));
+    window.RK_CLOUD.setDailyNewLimit(val);
+    srsLastFeedback = val === 0 ? 'Cupo diario: sin límite de nuevas.' : `Cupo diario actualizado a ${val} nuevas/día.`;
+    renderAll();
+  }
+  document.getElementById('btn-srs-save-limit').onclick = applyDailyNewLimitFromInput;
+  document.getElementById('srs-new-limit-inp').onkeydown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyDailyNewLimitFromInput();
+    }
+  };
+  document.getElementById('btn-srs-bonus-new').onclick = () => {
+    window.RK_CLOUD.addDailyNewBonus(10);
+    srsLastFeedback = '+10 tarjetas nuevas habilitadas solo por hoy.';
+    renderAll();
+  };
+  document.getElementById('btn-srs-toggle-scope').onclick = () => {
+    srsScopeOpen = !srsScopeOpen;
+    renderSrsScopePanel();
+  };
+
+  // Atajos de teclado en Repaso de Hoy (Espacio voltea, 1–4 califica, Z deshace)
+  document.addEventListener('keydown', (e) => {
+    if (currentView !== 'srs') return;
+    const syncOpen = !document.getElementById('modal-sync').classList.contains('hidden');
+    const pendOpen = !document.getElementById('modal-pending').classList.contains('hidden');
+    if (syncOpen || pendOpen) return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+
+    if ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (window.RK_CLOUD.canUndoSrs()) {
+        e.preventDefault();
+        handleUndoSrs();
+      }
+      return;
+    }
+
+    if (!srsCurrentCardId) return;
+
+    if ((e.code === 'Space' || e.key === ' ') && !srsFlipped) {
+      e.preventDefault();
+      srsFlipped = true;
+      renderSRSView();
+      return;
+    }
+
+    if (srsFlipped && ['1', '2', '3', '4'].includes(e.key)) {
+      e.preventDefault();
+      handleRateActiveSrsCard(srsCurrentCardId, Number(e.key));
+    }
+  });
+
+  // Revisión suave cada 15s para tarjetas en aprendizaje que alcancen su plazo mientras esperas
+  setInterval(() => {
+    if (currentView === 'srs' && !srsFlipped && !srsCurrentCardId) {
+      renderSRSView();
+    }
+  }, 15000);
 
   // Listeners Glosario Global
   document.getElementById('gloss-search').oninput = (e) => { glossSearch = e.target.value; renderGlobalGlossaryView(); };
