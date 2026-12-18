@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.4 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.4.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -153,8 +153,10 @@
 
   function renderRichText(text, glossary) {
     if (!text) return '';
-    // Soporta **negrita** y {{clave}} o {{clave|Texto visible}}
-    let html = escHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    // Soporta **negrita**, *cursiva* (blindada contra multiplicaciones) y {{clave}} o {{clave|Texto visible}}
+    let html = escHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1<em>$2</em>');
     html = html.replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, rawKey, rawLabel) => {
       const key = rawKey.trim();
       const entry = glossary && glossary[key];
@@ -372,6 +374,7 @@
       glossModalOpen: false,
       glossModalFilter: 'all',
       glossModalQuery: '',
+      legendOpen: false,
       _unsubSync: null
     };
 
@@ -1124,7 +1127,7 @@
             <span class="pill pill-active">${qs.length} preguntas relámpago</span>
           </div>
           <div id="rk-capa0-qs" class="stack-md"></div>
-          <div id="rk-capa0-actions" class="row-between"></div>
+          <div id="rk-capa0-actions" class="row-between" aria-live="polite"></div>
         `;
         card.appendChild(filterBox);
 
@@ -1327,9 +1330,9 @@
           </div>
           <span class="pill pill-active">${gs.items.length} pasos</span>
         </div>
-        ${gs.selectedIdx !== null ? `<div class="seq-banner">Paso #${gs.selectedIdx + 1} seleccionado — Toca la posición donde deseas colocarlo (o tócalo de nuevo para cancelar).</div>` : ''}
+        ${gs.selectedIdx !== null ? `<div class="seq-banner" aria-live="polite">Paso #${gs.selectedIdx + 1} seleccionado — Toca la posición donde deseas colocarlo (o tócalo de nuevo para cancelar).</div>` : ''}
         <div class="stack-sm" id="seq-list"></div>
-        <div class="row-between" id="seq-footer"></div>
+        <div class="row-between" id="seq-footer" aria-live="polite"></div>
       `;
 
       const listEl = card.querySelector('#seq-list');
@@ -1498,7 +1501,7 @@
           <div class="stack-sm" id="m-right"></div>
         </div>
         <div class="row-between">
-          <span class="text-xs ${done ? 'k-intuition' : 'muted'}" style="font-weight:${done ? 750 : 400};">
+          <span class="text-xs ${done ? 'k-intuition' : 'muted'}" style="font-weight:${done ? 750 : 400};" aria-live="polite">
             ${statusMsg}
           </span>
           <button type="button" class="btn btn-sm" id="m-reset">Reiniciar parejas</button>
@@ -1618,7 +1621,7 @@
             <button type="button" class="btn btn-sm ${hasAns && ans === false ? (ok ? 'btn-success' : 'btn-danger') : ''}" data-vf="${idx}" data-val="false" ${hasAns ? 'disabled' : ''}>Falso</button>
             ${hasAns ? `<span class="text-xs" style="font-weight:800;color:${ok ? 'var(--c-intuition-dark)' : 'var(--c-trap-dark)'};">${ok ? '✓ Correcto' : `✕ Era ${it.isTrue ? 'Verdadero' : 'Falso'}`}</span>` : ''}
           </div>
-          ${hasAns ? `<div class="text-xs" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--border);">${renderRichText(it.exp, glossary)}</div>` : ''}
+          ${hasAns ? `<div class="text-xs" aria-live="polite" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--border);">${renderRichText(it.exp, glossary)}</div>` : ''}
         `;
         listEl.appendChild(row);
       });
@@ -1678,7 +1681,7 @@
         </div>
         ${locked ? `<div class="text-xs muted" style="padding:8px 12px;border-radius:10px;background:var(--bg-paper);border:1px solid var(--border);">🔒 <strong>Modo Examen activo:</strong> el botón superior 📖 Glosario, el glosario al toque y la pestaña de Glosario permanecen bloqueados hasta corregir el intento.</div>` : ''}
         ${session.examResult ? `
-          <div class="${session.examResult.pct >= 80 ? 'box-intuition' : 'box-metric'} row-between">
+          <div class="${session.examResult.pct >= 80 ? 'box-intuition' : 'box-metric'} row-between" aria-live="polite">
             <div>
               <div class="kicker ${session.examResult.pct >= 80 ? 'k-intuition' : 'k-metric'}">${session.examResult.pct >= 80 ? '¡Módulo dominado!' : 'En consolidación'}</div>
               <div style="font-size:1.25rem;font-weight:900;">Nota: ${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)</div>
@@ -2009,6 +2012,7 @@
               </div>
             </div>
             <div class="row" style="gap:8px;">
+              <button type="button" class="btn btn-sm ${session.legendOpen ? 'btn-dark' : ''}" id="btn-toggle-legend" title="Mostrar u ocultar código de colores" aria-expanded="${session.legendOpen ? 'true' : 'false'}" aria-controls="rk-legend-strip" aria-label="Código de colores">🎨</button>
               ${hasGlossary ? `<button type="button" class="btn btn-sm" id="btn-open-glossary"></button>` : ''}
               ${lRec.bestPct != null ? `<span class="pill ${lRec.bestPct >= 80 ? 'pill-intuition' : 'pill-metric'}">Mejor: ${lRec.bestPct}%</span>` : ''}
               <span class="pill pill-neutral" id="rk-sync-pill">☁️ Local</span>
@@ -2017,7 +2021,7 @@
         </header>
 
         <main class="container stack-md" style="margin-top:18px;">
-          <div class="legend-strip">
+          <div id="rk-legend-strip" class="legend-strip ${session.legendOpen ? '' : 'hidden'}">
             <span><span class="dot" style="background:var(--c-intuition);"></span> Intuición / Base</span>
             <span><span class="dot" style="background:var(--c-concept);"></span> Conceptos</span>
             <span><span class="dot" style="background:var(--c-metric);"></span> Cifras / Reglas</span>
@@ -2040,6 +2044,18 @@
           </div>
         </main>
       `;
+
+      // Botón discreto de Código de Colores (despliega/oculta .legend-strip)
+      const legendBtn = document.getElementById('btn-toggle-legend');
+      const legendStrip = document.getElementById('rk-legend-strip');
+      if (legendBtn && legendStrip) {
+        legendBtn.onclick = () => {
+          session.legendOpen = !session.legendOpen;
+          legendStrip.classList.toggle('hidden', !session.legendOpen);
+          legendBtn.setAttribute('aria-expanded', session.legendOpen ? 'true' : 'false');
+          legendBtn.classList.toggle('btn-dark', session.legendOpen);
+        };
+      }
 
       // Botón superior de Glosario rápido
       updateHeaderGlossaryButton();
