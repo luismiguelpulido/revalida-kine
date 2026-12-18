@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Reválida Kinesiología — U. de Chile (226 Lecciones)</title>
   <link rel="stylesheet" href="core/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('rk_v3_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
   <style>
     /* ---- GLOSARIO GLOBAL v3.4 Y FILTROS SRS ---- */
     .rk-star-btn {
@@ -93,15 +100,15 @@
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
     }
     .srs-cnt-new {
-      background: #EFF6FF; border: 1.5px solid #93C5FD; color: #1E40AF;
+      background: var(--c-concept-bg, #EFF6FF); border: 1.5px solid var(--c-concept-bd, #93C5FD); color: var(--c-concept-dark, #1E40AF);
       font-weight: 850;
     }
     .srs-cnt-learn {
-      background: #FEF3C7; border: 1.5px solid #F59E0B; color: #92400E;
+      background: var(--c-metric-bg, #FEF3C7); border: 1.5px solid var(--c-metric-bd, #F59E0B); color: var(--c-metric-dark, #92400E);
       font-weight: 850;
     }
     .srs-cnt-rev {
-      background: #ECFDF5; border: 1.5px solid #6EE7B7; color: #065F46;
+      background: var(--c-intuition-bg, #ECFDF5); border: 1.5px solid var(--c-intuition-bd, #6EE7B7); color: var(--c-intuition-dark, #065F46);
       font-weight: 850;
     }
     .srs-toolbar-bar {
@@ -163,11 +170,11 @@
     .srs-outside-alert {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; padding: 9px 12px; border-radius: 10px;
-      background: #FFFBEB; border: 1px solid #FCD34D;
-      font-size: 12px; color: #78350F;
+      background: var(--c-metric-bg, #FFFBEB); border: 1px solid var(--c-metric-bd, #FCD34D);
+      font-size: 12px; color: var(--c-metric-dark, #78350F);
     }
     .srs-leech-pill {
-      background: #FFE4E6; border: 1px solid #FDA4AF; color: #9F1239;
+      background: var(--c-trap-bg, #FFE4E6); border: 1px solid var(--c-trap-bd, #FDA4AF); color: var(--c-trap-dark, #9F1239);
       font-weight: 850;
     }
     .srs-kbd {
@@ -178,6 +185,49 @@
     }
     @media (max-width: 720px) {
       .srs-kbd-hint { display: none; }
+    }
+
+    /* ---- MODO NOCHE SUAVE Y ERGONOMÍA TÁCTIL (PORTAL) ---- */
+    [data-theme="dark"] .rk-star-btn,
+    [data-theme="dark"] .rk-ctx-box,
+    [data-theme="dark"] .rk-lesson-chip,
+    [data-theme="dark"] .srs-limit-input,
+    [data-theme="dark"] .srs-scope-panel,
+    [data-theme="dark"] .srs-kbd {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .rk-star-btn:hover {
+      border-color: var(--c-metric);
+      color: var(--c-metric-dark);
+      background: var(--c-metric-bg);
+    }
+    [data-theme="dark"] .rk-star-btn.is-starred {
+      border-color: var(--c-metric);
+      background: var(--c-metric-bg);
+      color: var(--c-metric-dark);
+    }
+    [data-theme="dark"] .rk-gloss-card.is-starred {
+      border-color: var(--c-metric);
+      background: var(--c-metric-bg);
+    }
+    [data-theme="dark"] .rk-lesson-chip {
+      color: var(--c-concept-dark);
+    }
+    [data-theme="dark"] .srs-scope-btn:hover,
+    [data-theme="dark"] .srs-scope-btn.is-partial {
+      background: var(--c-active-bg);
+      color: var(--c-active-dark);
+    }
+
+    @media (pointer: coarse), (max-width: 900px) {
+      .rk-star-btn,
+      .srs-scope-btn,
+      .srs-active-chip {
+        min-height: 40px;
+        padding: 7px 12px;
+      }
     }
   </style>
 </head>
@@ -196,6 +246,7 @@
     <div class="row" style="gap:8px;">
       <span class="pill pill-metric" id="hdr-streak" title="Racha de días estudiados">🔥 0 días</span>
       <button type="button" class="pill pill-concept" id="hdr-countdown" style="cursor:pointer;" title="Editar fecha objetivo">⏳ -- días</button>
+      <button type="button" class="btn btn-sm" id="btn-toggle-theme" title="Cambiar tema claro / noche suave" aria-label="Cambiar tema">🌙</button>
       <button type="button" class="btn btn-sm" id="btn-open-sync">☁️ <span id="hdr-sync-txt">Local</span></button>
     </div>
   </div>
@@ -1282,7 +1333,7 @@
             </div>
           </div>
 
-          <div style="background:#fff;border:1.5px solid var(--c-active-bd);border-radius:14px;padding:20px;">
+          <div style="background:var(--bg-card);border:1.5px solid var(--c-active-bd);border-radius:14px;padding:20px;">
             <div class="kicker ${isGlossCard ? 'k-active' : 'k-concept'}">${isGlossCard ? 'Sigla / Término marcado ★ Me cuesta' : 'Pregunta / Estímulo'}</div>
             <div style="font-size:1.05rem;font-weight:800;margin-top:4px;line-height:1.45;">${escHtml(card.front)}</div>
             ${srsFlipped ? `
@@ -1529,7 +1580,7 @@
                     </button>`;
                   }).join('')}
                 </div>
-                ${simSubmitted ? `<div class="text-xs" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--border);"><strong>Fundamento:</strong> ${escHtml(q.exp)}</div>` : ''}
+                ${simSubmitted ? `<div class="text-xs" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Fundamento:</strong> ${escHtml(q.exp)}</div>` : ''}
               </div>
             `;
           }).join('')}
@@ -2228,9 +2279,39 @@
     btn.onclick = () => { glossTypeFilter = btn.dataset.gtf; renderGlobalGlossaryView(); };
   });
 
-  // Sincronización en vivo entre pestañas del navegador (ej. marcar ★ en L135 actualiza el Portal)
+  // ---- MODO NOCHE SUAVE (rk_v3_theme en localStorage, sincronizado entre pestañas) ----
+  const THEME_KEY = 'rk_v3_theme';
+  function applyTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const btn = document.getElementById('btn-toggle-theme');
+    if (btn) {
+      btn.textContent = next === 'dark' ? '☀️' : '🌙';
+      btn.title = next === 'dark' ? 'Cambiar a modo claro (papel cálido)' : 'Cambiar a modo noche suave';
+      btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    }
+  }
+  function getStoredTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  const themeBtn = document.getElementById('btn-toggle-theme');
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const next = getStoredTheme() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    };
+  }
+  applyTheme(getStoredTheme());
+
+  // Sincronización en vivo entre pestañas del navegador (progreso + tema claro/noche)
   window.addEventListener('storage', (ev) => {
     if (ev.key === 'rk_v3_state') renderAll();
+    if (ev.key === THEME_KEY) applyTheme(getStoredTheme());
   });
 
   window.RK_CLOUD.onSyncChange(s => {
