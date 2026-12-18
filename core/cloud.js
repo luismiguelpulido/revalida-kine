@@ -1,15 +1,27 @@
 // ============================================================================
-// CORE/CLOUD.JS — ESTADO UNIFICADO v3.4.1, SYNC GITHUB GIST PRIVADO, RACHA,
-// SRS SM-2 Y GLOSARIO CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS)
+// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5, SYNC GITHUB GIST PRIVADO, RACHA,
+// MOTOR SRS ANKI CLÁSICO (1m/10m + LEARN AHEAD + FUZZ + INTERLEAVING +
+// LEECHES + UNDO + CUPO PARAMETRIZABLE + FILTRO MULTI-ALCANCE) Y GLOSARIO
+// CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS)
 // ============================================================================
 (function() {
   const STATE_KEY = 'rk_v3_state';
   const GIST_CFG_KEY = 'rk_v3_gist_cfg';
   const GIST_FILENAME = 'revalida_kine_v3_progress.json';
 
+  // ---- PARÁMETROS ANKI CLÁSICO (v3.5) ----
+  const LEARN_STEPS_MIN = [1, 10];         // Nuevas / Aprendiendo: <1m -> 10m -> 1d
+  const RELEARN_STEPS_MIN = [10];          // Reaprendiendo tras fallo en Repaso: 10m -> Repaso
+  const LEARN_AHEAD_MS = 20 * 60 * 1000;   // Ventana Learn Ahead: 20 minutos
+  const GRADUATING_INTERVAL_DAYS = 1;
+  const EASY_INTERVAL_DAYS = 4;
+  const LEECH_THRESHOLD = 4;               // 4+ fallos (lapses) => 🩸 Revisar base
+  const DEFAULT_DAILY_NEW_LIMIT = 20;      // Parametrizable por el usuario (0 = sin límite)
+
   let syncTimer = null;
   let syncStatus = { state: 'idle', text: 'Local' };
   const listeners = new Set();
+  let lastSrsUndo = null;                  // Snapshot de 1 paso para ↶ Deshacer
 
   function todayISO() {
     const d = new Date();
@@ -306,11 +318,15 @@
         lessonNums,
         front: content.front,
         back: content.back,
+        state: 'new',
+        step: 0,
         ease: 2.5,
-        interval: 1,
+        interval: 0,
         reps: 0,
         lapses: 0,
-        dueDate: todayISO()
+        dueDate: todayISO(),
+        dueAt: 0,
+        isLeech: false
       };
       return true;
     }
@@ -354,7 +370,7 @@
     return (b.interval || 0) > (a.interval || 0) ? b : a;
   }
 
-  // Migración automática y no destructiva de estrellas/SRS v3.3 -> esquema canónico v3.4
+  // Migración automática y no destructiva de estrellas/SRS v3.3/v3.4 -> esquema canónico
   function migrateGlossaryData(st) {
     const rawStars = st.glossaryStars || {};
     const newStars = {};
@@ -403,7 +419,6 @@
         };
       }
 
-      // Copiar contextos ya existentes si el registro ya era v3.4
       if (rec.contexts && typeof rec.contexts === 'object') {
         Object.keys(rec.contexts).forEach(clId => {
           const ctx = rec.contexts[clId];
@@ -462,7 +477,6 @@
         cid = newStars[stripped] ? stripped : (legacyStarToConcept[stripped] || null);
       }
 
-      // Si existe estrella canónica correspondiente, fusionar en gl_{cid}
       if (cid && newStars[cid]) {
         const targetId = makeGlossarySrsId(cid);
         const winner = pickMoreAdvancedSrs(newSrs[targetId], card);
@@ -472,22 +486,95 @@
 
     st.srs = newSrs;
 
-    // Asegurar sincronía de front/back y lessonIds para cada estrella canónica
     Object.values(st.glossaryStars).forEach(starRec => {
       updateSrsCardFromStar(st, starRec, true);
     });
+  }
+
+  // Migración no destructiva de tarjetas SRS v3.4 -> estados Anki clásico v3.5
+  function normalizeSrsCard(card) {
+    if (!card || typeof card !== 'object') return;
+    const validStates = ['new', 'learning', 'review', 'relearning'];
+    if (!validStates.includes(card.state)) {
+      if ((card.reps || 0) === 0) {
+        card.state = 'new';
+        card.step = 0;
+        card.dueAt = 0;
+        card.interval = 0;
+      } else {
+        card.state = 'review';
+        card.step = 0;
+        card.dueAt = 0;
+        card.interval = Math.max(1, card.interval || 1);
+      }
+    }
+    if (typeof card.step !== 'number' || Number.isNaN(card.step)) card.step = 0;
+    if (typeof card.ease !== 'number' || Number.isNaN(card.ease)) card.ease = 2.5;
+    if (typeof card.reps !== 'number' || Number.isNaN(card.reps)) card.reps = 0;
+    if (typeof card.lapses !== 'number' || Number.isNaN(card.lapses)) card.lapses = 0;
+    if (typeof card.dueAt !== 'number' || Number.isNaN(card.dueAt)) card.dueAt = 0;
+    if (typeof card.interval !== 'number' || Number.isNaN(card.interval)) {
+      card.interval = card.state === 'review' ? 1 : 0;
+    }
+    if (!card.dueDate) card.dueDate = todayISO();
+    card.isLeech = (card.lapses || 0) >= LEECH_THRESHOLD;
+  }
+
+  function migrateSrsCards(st) {
+    const srs = st.srs || {};
+    Object.keys(srs).forEach(id => {
+      const card = srs[id];
+      if (!card || typeof card !== 'object') {
+        delete srs[id];
+        return;
+      }
+      if (!card.id) card.id = id;
+      normalizeSrsCard(card);
+    });
+
+    // Normalizar configuración de cupo diario y contador de hoy
+    const today = todayISO();
+    st.settings = st.settings || {};
+    if (typeof st.settings.dailyNewLimit !== 'number' || Number.isNaN(st.settings.dailyNewLimit) || st.settings.dailyNewLimit < 0) {
+      st.settings.dailyNewLimit = DEFAULT_DAILY_NEW_LIMIT;
+    } else {
+      st.settings.dailyNewLimit = Math.floor(st.settings.dailyNewLimit);
+    }
+
+    const daily = st.settings.srsDaily;
+    if (!daily || typeof daily !== 'object' || daily.date !== today) {
+      st.settings.srsDaily = {
+        date: today,
+        newIntroduced: 0,
+        bonusNew: 0,
+        reviewedCount: 0
+      };
+    } else {
+      daily.newIntroduced = Math.max(0, Number(daily.newIntroduced) || 0);
+      daily.bonusNew = Math.max(0, Number(daily.bonusNew) || 0);
+      daily.reviewedCount = Math.max(0, Number(daily.reviewedCount) || 0);
+    }
   }
 
   function defaultState() {
     return {
       version: 3,
       updatedAt: new Date(0).toISOString(),
-      lessons: {},       // { L133: { status, bestPct, bestScore, lastStudied, timeSpentSec, capa0Passed, examAttempts, draft } }
-      srs: {},           // { 'L133_fc_0' | 'gl_<conceptId>': { id, lessonId, lessonNum, lessonTitle, front, back, ease, interval, reps, dueDate, lapses, source? } }
-      wrongBank: {},     // { 'L133_q0': { lessonId, lessonNum, lessonTitle, q, options, correct, exp, misses, lastMissed } }
-      glossaryStars: {}, // { '<conceptId>': { id, conceptId, type, abbr, term, simple, analogy, role, metric, contrast, contexts: { L133: {...} }, starredAt } }
+      lessons: {},
+      srs: {},
+      wrongBank: {},
+      glossaryStars: {},
       streak: { current: 0, best: 0, activeDates: [] },
-      settings: { targetDate: '2027-05-15' }
+      settings: {
+        targetDate: '2027-05-15',
+        dailyNewLimit: DEFAULT_DAILY_NEW_LIMIT,
+        srsDaily: {
+          date: todayISO(),
+          newIntroduced: 0,
+          bonusNew: 0,
+          reviewedCount: 0
+        }
+      }
     };
   }
 
@@ -501,9 +588,14 @@
       wrongBank: parsed.wrongBank || {},
       glossaryStars: parsed.glossaryStars || {},
       streak: { current: 0, best: 0, activeDates: [], ...(parsed.streak || {}) },
-      settings: { targetDate: '2027-05-15', ...(parsed.settings || {}) }
+      settings: {
+        targetDate: '2027-05-15',
+        dailyNewLimit: DEFAULT_DAILY_NEW_LIMIT,
+        ...(parsed.settings || {})
+      }
     };
     migrateGlossaryData(st);
+    migrateSrsCards(st);
     return st;
   }
 
@@ -597,52 +689,331 @@
     });
   }
 
-  // ---- SRS SM-2 ----
+  // ---- MOTOR SRS ANKI CLÁSICO (1m, 10m + LEARN AHEAD + FUZZ + INTERLEAVING + UNDO) ----
+  function formatSrsDays(days) {
+    const d = Math.max(1, Math.round(days));
+    if (d < 30) return `${d} d`;
+    if (d < 365) {
+      const m = Math.round((d / 30) * 10) / 10;
+      const str = String(m).replace('.', ',');
+      return m === 1 ? '1 mes' : `${str} meses`;
+    }
+    const y = Math.round((d / 365) * 10) / 10;
+    const str = String(y).replace('.', ',');
+    return y === 1 ? '1 año' : `${str} años`;
+  }
+
+  function applyFuzzDays(days, minAllowed) {
+    const base = Math.max(minAllowed || 1, Math.round(days));
+    if (base < 4) return base;
+    const spread = Math.max(1, Math.round(base * 0.1));
+    const delta = Math.floor(Math.random() * (2 * spread + 1)) - spread;
+    return Math.max(minAllowed || 1, base + delta);
+  }
+
+  // Calcula la acción exacta para cualquier estado (sin mutar la tarjeta)
   // quality: 1 (Otra vez), 2 (Difícil), 3 (Bien), 4 (Fácil)
-  function previewNextInterval(card, quality) {
-    const reps = card.reps || 0;
-    const interval = card.interval || 0;
-    let ease = card.ease || 2.5;
-    if (quality === 1) return 1;
-    if (quality === 2) return reps === 0 ? 1 : Math.max(1, Math.round(interval * 1.2));
+  function computeSrsAction(card, quality, withFuzz) {
+    const c = card || {};
+    const state = c.state || ((c.reps || 0) === 0 ? 'new' : 'review');
+    const step = c.step || 0;
+    const ease = Math.max(1.3, c.ease || 2.5);
+    const curInt = Math.max(1, c.interval || 1);
+
+    // 1. NUEVA o APRENDIENDO (pasos Anki clásico: 1m, 10m)
+    if (state === 'new' || state === 'learning') {
+      const atSecondStep = (state === 'learning' && step >= 1);
+      if (quality === 1) {
+        return {
+          unit: 'min',
+          amount: LEARN_STEPS_MIN[0],
+          label: '< 1 m',
+          nextState: 'learning',
+          nextStep: 0,
+          nextEase: ease,
+          nextInterval: 0
+        };
+      }
+      if (quality === 2) {
+        const mins = atSecondStep ? LEARN_STEPS_MIN[1] : 6;
+        return {
+          unit: 'min',
+          amount: mins,
+          label: `${mins} m`,
+          nextState: 'learning',
+          nextStep: atSecondStep ? 1 : 0,
+          nextEase: ease,
+          nextInterval: 0
+        };
+      }
+      if (quality === 3) {
+        if (!atSecondStep) {
+          return {
+            unit: 'min',
+            amount: LEARN_STEPS_MIN[1],
+            label: `${LEARN_STEPS_MIN[1]} m`,
+            nextState: 'learning',
+            nextStep: 1,
+            nextEase: ease,
+            nextInterval: 0
+          };
+        }
+        return {
+          unit: 'day',
+          amount: GRADUATING_INTERVAL_DAYS,
+          label: formatSrsDays(GRADUATING_INTERVAL_DAYS),
+          nextState: 'review',
+          nextStep: 0,
+          nextEase: ease,
+          nextInterval: GRADUATING_INTERVAL_DAYS
+        };
+      }
+      // quality === 4 (Fácil -> gradúa directo)
+      const easyDays = withFuzz ? applyFuzzDays(EASY_INTERVAL_DAYS, EASY_INTERVAL_DAYS) : EASY_INTERVAL_DAYS;
+      return {
+        unit: 'day',
+        amount: easyDays,
+        label: formatSrsDays(easyDays),
+        nextState: 'review',
+        nextStep: 0,
+        nextEase: Math.min(3.0, ease + 0.15),
+        nextInterval: easyDays
+      };
+    }
+
+    // 2. REAPRENDIENDO (cayó desde Repaso, paso único: 10m)
+    if (state === 'relearning') {
+      const relearnGood = Math.max(1, Math.round(curInt * 0.5));
+      const relearnEasyBase = Math.max(relearnGood + 1, Math.round(curInt * 0.75) + 1);
+      if (quality === 1) {
+        return {
+          unit: 'min',
+          amount: 1,
+          label: '< 1 m',
+          nextState: 'relearning',
+          nextStep: 0,
+          nextEase: ease,
+          nextInterval: curInt
+        };
+      }
+      if (quality === 2) {
+        return {
+          unit: 'min',
+          amount: RELEARN_STEPS_MIN[0],
+          label: `${RELEARN_STEPS_MIN[0]} m`,
+          nextState: 'relearning',
+          nextStep: 0,
+          nextEase: ease,
+          nextInterval: curInt
+        };
+      }
+      if (quality === 3) {
+        const d = withFuzz ? applyFuzzDays(relearnGood, 1) : relearnGood;
+        return {
+          unit: 'day',
+          amount: d,
+          label: formatSrsDays(d),
+          nextState: 'review',
+          nextStep: 0,
+          nextEase: ease,
+          nextInterval: d
+        };
+      }
+      const d = withFuzz ? applyFuzzDays(relearnEasyBase, relearnGood + 1) : relearnEasyBase;
+      return {
+        unit: 'day',
+        amount: d,
+        label: formatSrsDays(d),
+        nextState: 'review',
+        nextStep: 0,
+        nextEase: Math.min(3.0, ease + 0.1),
+        nextInterval: d
+      };
+    }
+
+    // 3. REPASO (garantía estricta: Otra vez [10 m] < Difícil < Bien < Fácil)
+    if (quality === 1) {
+      return {
+        unit: 'min',
+        amount: RELEARN_STEPS_MIN[0],
+        label: `${RELEARN_STEPS_MIN[0]} m`,
+        nextState: 'relearning',
+        nextStep: 0,
+        nextEase: Math.max(1.3, ease - 0.2),
+        nextInterval: curInt,
+        isLapse: true
+      };
+    }
+
+    const hardRaw = Math.max(1, Math.round(curInt * 1.2));
+    const goodRaw = curInt === 1
+      ? Math.max(hardRaw + 1, 3)
+      : Math.max(hardRaw + 1, Math.round(curInt * ease));
+    const easyRaw = Math.max(goodRaw + 1, Math.round(curInt * ease * 1.3));
+
+    if (quality === 2) {
+      const d = withFuzz ? applyFuzzDays(hardRaw, 1) : hardRaw;
+      return {
+        unit: 'day',
+        amount: d,
+        label: formatSrsDays(d),
+        nextState: 'review',
+        nextStep: 0,
+        nextEase: Math.max(1.3, ease - 0.15),
+        nextInterval: d
+      };
+    }
     if (quality === 3) {
-      if (reps === 0) return 1;
-      if (reps === 1) return 3;
-      if (reps === 2) return 7;
-      return Math.max(1, Math.round(interval * ease));
+      const d = withFuzz ? applyFuzzDays(goodRaw, hardRaw + 1) : goodRaw;
+      return {
+        unit: 'day',
+        amount: d,
+        label: formatSrsDays(d),
+        nextState: 'review',
+        nextStep: 0,
+        nextEase: ease,
+        nextInterval: d
+      };
     }
-    if (quality === 4) {
-      if (reps === 0) return 4;
-      if (reps === 1) return 7;
-      return Math.max(1, Math.round(interval * ease * 1.3));
-    }
-    return 1;
+    const d = withFuzz ? applyFuzzDays(easyRaw, goodRaw + 1) : easyRaw;
+    return {
+      unit: 'day',
+      amount: d,
+      label: formatSrsDays(d),
+      nextState: 'review',
+      nextStep: 0,
+      nextEase: Math.min(3.0, ease + 0.15),
+      nextInterval: d
+    };
+  }
+
+  function previewSrsAction(card, quality) {
+    return computeSrsAction(card, quality, false);
+  }
+
+  // Retrocompatible con index.html v3.4 (devuelve días o 0 si es intrasesión en minutos)
+  function previewNextInterval(card, quality) {
+    const act = computeSrsAction(card, quality, false);
+    return act.unit === 'day' ? act.amount : 0;
   }
 
   function rateSrsCard(cardId, quality) {
     const today = todayISO();
+    const nowMs = Date.now();
+    let result = { ok: false };
+
     mutate(st => {
       const card = st.srs[cardId];
       if (!card) return;
-      const nextInt = previewNextInterval(card, quality);
-      if (quality === 1) {
-        card.reps = 0;
-        card.lapses = (card.lapses || 0) + 1;
-        card.ease = Math.max(1.3, (card.ease || 2.5) - 0.2);
-      } else if (quality === 2) {
-        card.reps = (card.reps || 0) + 1;
-        card.ease = Math.max(1.3, (card.ease || 2.5) - 0.15);
-      } else if (quality === 3) {
-        card.reps = (card.reps || 0) + 1;
-      } else if (quality === 4) {
-        card.reps = (card.reps || 0) + 1;
-        card.ease = Math.min(3.0, (card.ease || 2.5) + 0.15);
+      normalizeSrsCard(card);
+
+      // Guardar snapshot para Undo de 1 paso
+      lastSrsUndo = {
+        cardId,
+        prevCard: JSON.parse(JSON.stringify(card)),
+        prevDaily: JSON.parse(JSON.stringify(st.settings.srsDaily)),
+        prevActiveDates: (st.streak.activeDates || []).slice()
+      };
+
+      const prevState = card.state;
+      const prevLeech = Boolean(card.isLeech);
+      const act = computeSrsAction(card, quality, true);
+
+      if (prevState === 'new') {
+        st.settings.srsDaily.newIntroduced = (st.settings.srsDaily.newIntroduced || 0) + 1;
       }
-      card.interval = nextInt;
-      card.dueDate = addDaysISO(today, nextInt);
+      st.settings.srsDaily.reviewedCount = (st.settings.srsDaily.reviewedCount || 0) + 1;
+
+      card.state = act.nextState;
+      card.step = act.nextStep;
+      card.ease = Math.round(act.nextEase * 100) / 100;
+      card.interval = act.nextInterval;
+
+      if (act.isLapse) {
+        card.lapses = (card.lapses || 0) + 1;
+      } else if (act.unit === 'day') {
+        card.reps = (card.reps || 0) + 1;
+      }
+
+      if (act.unit === 'min') {
+        card.dueDate = today;
+        card.dueAt = nowMs + act.amount * 60 * 1000;
+      } else {
+        card.dueDate = addDaysISO(today, act.amount);
+        card.dueAt = 0;
+      }
+
       card.lastReviewed = today;
+      card.isLeech = (card.lapses || 0) >= LEECH_THRESHOLD;
+
       if (!st.streak.activeDates.includes(today)) st.streak.activeDates.push(today);
+
+      result = {
+        ok: true,
+        card: { ...card },
+        action: act,
+        becameLeech: !prevLeech && card.isLeech
+      };
     });
+
+    return result;
+  }
+
+  function canUndoSrs() {
+    return Boolean(lastSrsUndo && lastSrsUndo.cardId);
+  }
+
+  function undoLastSrsRating() {
+    if (!lastSrsUndo || !lastSrsUndo.cardId) return { ok: false };
+    const snap = lastSrsUndo;
+    lastSrsUndo = null;
+    mutate(st => {
+      if (snap.prevCard) {
+        st.srs[snap.cardId] = snap.prevCard;
+      }
+      if (snap.prevDaily) {
+        st.settings.srsDaily = snap.prevDaily;
+      }
+      if (Array.isArray(snap.prevActiveDates)) {
+        st.streak.activeDates = snap.prevActiveDates;
+      }
+    });
+    return { ok: true, cardId: snap.cardId };
+  }
+
+  function getDailySrsStats() {
+    const st = getState();
+    const limit = st.settings.dailyNewLimit;
+    const daily = st.settings.srsDaily || { date: todayISO(), newIntroduced: 0, bonusNew: 0, reviewedCount: 0 };
+    const effective = limit === 0 ? Infinity : (limit + (daily.bonusNew || 0));
+    const remaining = limit === 0 ? Infinity : Math.max(0, effective - (daily.newIntroduced || 0));
+    return {
+      date: daily.date,
+      dailyNewLimit: limit,
+      unlimited: limit === 0,
+      bonusNew: daily.bonusNew || 0,
+      effectiveNewLimit: effective,
+      newIntroduced: daily.newIntroduced || 0,
+      newRemaining: remaining,
+      reviewedCount: daily.reviewedCount || 0
+    };
+  }
+
+  function setDailyNewLimit(limit) {
+    const parsed = Number(limit);
+    const clean = (Number.isFinite(parsed) && parsed >= 0) ? Math.floor(parsed) : DEFAULT_DAILY_NEW_LIMIT;
+    mutate(st => {
+      st.settings.dailyNewLimit = clean;
+    });
+    return getDailySrsStats();
+  }
+
+  function addDailyNewBonus(extra) {
+    const inc = Math.max(1, Math.floor(Number(extra) || 10));
+    mutate(st => {
+      st.settings.srsDaily.bonusNew = (st.settings.srsDaily.bonusNew || 0) + inc;
+    });
+    return getDailySrsStats();
   }
 
   function seedLessonSrs(lessonMeta, flashcards) {
@@ -660,14 +1031,18 @@
             lessonTitle: lessonMeta.title,
             front: fc.front,
             back: fc.back,
+            state: 'new',
+            step: 0,
             ease: 2.5,
-            interval: 1,
+            interval: 0,
             reps: 0,
             lapses: 0,
-            dueDate: tomorrow
+            dueDate: tomorrow,
+            dueAt: 0,
+            isLeech: false
           };
         } else {
-          // Actualiza texto si la lección se editó, conservando el calendario SM-2
+          // Actualiza texto si la lección se editó, conservando el calendario SM-2 / Anki
           st.srs[cid].front = fc.front;
           st.srs[cid].back = fc.back;
         }
@@ -675,18 +1050,267 @@
     });
   }
 
-  // filterSource opcional: 'all' (default) | 'lessons' | 'glossary'
-  function getDueSrsCards(filterSource) {
+  // ---- TAXONOMÍA MULTI-ALCANCE (ÁREA / BLOQUE / LECCIÓN) E INTERLEAVING ----
+  function getCardLessonIds(card) {
+    if (Array.isArray(card.lessonIds) && card.lessonIds.length) {
+      return card.lessonIds.filter(Boolean);
+    }
+    return card.lessonId ? [card.lessonId] : [];
+  }
+
+  function getLessonTaxonomy(lessonId) {
+    if (!lessonId) return null;
+    if (typeof window.RK_findLesson === 'function') {
+      const les = window.RK_findLesson(lessonId);
+      if (les) {
+        return {
+          lessonId: les.id,
+          lessonNum: les.num,
+          lessonTitle: les.title,
+          areaId: les.areaId,
+          areaCode: les.areaCode,
+          areaTitle: les.areaTitle,
+          areaIcon: les.areaIcon || '',
+          blockId: les.blockId,
+          blockTitle: les.blockTitle
+        };
+      }
+    }
+    return { lessonId, areaId: '', blockId: '' };
+  }
+
+  function hasActiveScope(scope) {
+    if (!scope || typeof scope !== 'object') return false;
+    return Boolean(
+      (Array.isArray(scope.areas) && scope.areas.length) ||
+      (Array.isArray(scope.blocks) && scope.blocks.length) ||
+      (Array.isArray(scope.lessons) && scope.lessons.length)
+    );
+  }
+
+  // Lógica OR/unión: la tarjeta entra si alguna de sus lecciones pertenece a un Área, Bloque o Lección elegida
+  function cardMatchesScope(card, scope) {
+    if (!hasActiveScope(scope)) return true;
+    const areas = new Set(scope.areas || []);
+    const blocks = new Set(scope.blocks || []);
+    const lessons = new Set(scope.lessons || []);
+    const lids = getCardLessonIds(card);
+    for (let i = 0; i < lids.length; i++) {
+      const lid = lids[i];
+      if (lessons.has(lid)) return true;
+      const tax = getLessonTaxonomy(lid);
+      if (tax) {
+        if (tax.areaId && areas.has(tax.areaId)) return true;
+        if (tax.blockId && blocks.has(tax.blockId)) return true;
+      }
+    }
+    return false;
+  }
+
+  // Práctica intercalada determinística (round-robin entre lecciones distintas)
+  function interleaveCardsByLesson(cards) {
+    if (!cards.length) return [];
+    const groups = new Map();
+    cards.forEach(c => {
+      const gk = c.lessonId || (Array.isArray(c.lessonIds) && c.lessonIds[0]) || 'general';
+      if (!groups.has(gk)) groups.set(gk, []);
+      groups.get(gk).push(c);
+    });
+    const keys = Array.from(groups.keys()).sort();
+    const out = [];
+    let remaining = true;
+    let idx = 0;
+    while (remaining) {
+      remaining = false;
+      for (let i = 0; i < keys.length; i++) {
+        const arr = groups.get(keys[i]);
+        if (idx < arr.length) {
+          out.push(arr[idx]);
+          remaining = true;
+        }
+      }
+      idx++;
+    }
+    return out;
+  }
+
+  function cardMatchesSource(card, source) {
+    if (source === 'glossary') return card.source === 'glossary';
+    if (source === 'lessons') return card.source !== 'glossary';
+    return true;
+  }
+
+  // Devuelve solo Áreas, Bloques y Lecciones que actualmente tienen tarjetas en el mazo SRS
+  function getSrsAvailableScopes(sourceFilter) {
     const st = getState();
+    const cards = Object.values(st.srs || {}).filter(c => cardMatchesSource(c, sourceFilter || 'all'));
+    const areaMap = new Map();
+    const blockMap = new Map();
+    const lessonMap = new Map();
+
+    cards.forEach(c => {
+      const lids = getCardLessonIds(c);
+      const seenA = new Set();
+      const seenB = new Set();
+      const seenL = new Set();
+      lids.forEach(lid => {
+        const tax = getLessonTaxonomy(lid);
+        if (!tax) return;
+        if (tax.areaId && !seenA.has(tax.areaId)) {
+          seenA.add(tax.areaId);
+          const prev = areaMap.get(tax.areaId) || {
+            id: tax.areaId,
+            code: tax.areaCode,
+            title: tax.areaTitle,
+            icon: tax.areaIcon,
+            count: 0
+          };
+          prev.count++;
+          areaMap.set(tax.areaId, prev);
+        }
+        if (tax.blockId && !seenB.has(tax.blockId)) {
+          seenB.add(tax.blockId);
+          const prev = blockMap.get(tax.blockId) || {
+            id: tax.blockId,
+            title: tax.blockTitle,
+            areaId: tax.areaId,
+            areaCode: tax.areaCode,
+            count: 0
+          };
+          prev.count++;
+          blockMap.set(tax.blockId, prev);
+        }
+        if (lid && !seenL.has(lid)) {
+          seenL.add(lid);
+          const prev = lessonMap.get(lid) || {
+            id: lid,
+            num: tax.lessonNum || c.lessonNum || 0,
+            title: tax.lessonTitle || c.lessonTitle || lid,
+            areaId: tax.areaId,
+            blockId: tax.blockId,
+            count: 0
+          };
+          prev.count++;
+          lessonMap.set(lid, prev);
+        }
+      });
+    });
+
+    return {
+      areas: Array.from(areaMap.values()).sort((a, b) => Number(a.code || 0) - Number(b.code || 0)),
+      blocks: Array.from(blockMap.values()).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true })),
+      lessons: Array.from(lessonMap.values()).sort((a, b) => (a.num || 0) - (b.num || 0))
+    };
+  }
+
+  // Motor de sesión completo para index.html v3.5
+  function getSrsSessionData(opts) {
+    const cfg = opts && typeof opts === 'object' ? opts : {};
+    const source = cfg.source || 'all';
+    const scope = cfg.scope || null;
+    const nowMs = cfg.nowMs || Date.now();
     const today = todayISO();
-    return Object.values(st.srs)
-      .filter(c => {
-        if (c.dueDate > today) return false;
-        if (filterSource === 'glossary') return c.source === 'glossary';
-        if (filterSource === 'lessons') return c.source !== 'glossary';
-        return true;
-      })
-      .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || (b.lapses - a.lapses));
+    const st = getState();
+    const dailyStats = getDailySrsStats();
+    const scopeActive = hasActiveScope(scope);
+
+    const allCards = Object.values(st.srs || {});
+    const sourceCards = allCards.filter(c => cardMatchesSource(c, source));
+
+    const learningDueNow = [];
+    const learningAhead = [];
+    const learningLater = [];
+    const reviewsDue = [];
+    const newPool = [];
+    let leechesInScope = 0;
+
+    let outsideReviewDue = 0;
+    let outsideLearningDue = 0;
+    let outsideNewPool = 0;
+
+    sourceCards.forEach(c => {
+      const inScope = cardMatchesScope(c, scope);
+      const isLearn = c.state === 'learning' || c.state === 'relearning';
+      const isDueDay = c.dueDate <= today;
+
+      if (!inScope) {
+        if (isLearn) outsideLearningDue++;
+        else if (c.state === 'review' && isDueDay) outsideReviewDue++;
+        else if (c.state === 'new' && isDueDay) outsideNewPool++;
+        return;
+      }
+
+      if (c.isLeech) leechesInScope++;
+
+      if (isLearn) {
+        const dueAt = c.dueAt || 0;
+        if (dueAt <= nowMs) learningDueNow.push(c);
+        else if (dueAt <= nowMs + LEARN_AHEAD_MS) learningAhead.push(c);
+        else learningLater.push(c);
+      } else if (c.state === 'review') {
+        if (isDueDay) reviewsDue.push(c);
+      } else if (c.state === 'new') {
+        if (isDueDay) newPool.push(c);
+      }
+    });
+
+    learningDueNow.sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+    learningAhead.sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+    learningLater.sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+
+    reviewsDue.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || ((b.lapses || 0) - (a.lapses || 0)));
+    newPool.sort((a, b) => (a.lessonNum || 0) - (b.lessonNum || 0) || String(a.id).localeCompare(String(b.id)));
+
+    const reviewsInterleaved = interleaveCardsByLesson(reviewsDue);
+    const newInterleavedAll = interleaveCardsByLesson(newPool);
+    const newAllowed = dailyStats.unlimited
+      ? newInterleavedAll
+      : newInterleavedAll.slice(0, dailyStats.newRemaining);
+    const newHiddenByLimit = Math.max(0, newInterleavedAll.length - newAllowed.length);
+
+    // Prioridad estilo Anki: Aprendiendo vencidas -> Repasos intercalados -> Nuevas intercaladas -> Learn Ahead (20m)
+    const primaryQueue = [...learningDueNow, ...reviewsInterleaved, ...newAllowed];
+    const queue = primaryQueue.length > 0 ? primaryQueue : [...learningAhead];
+    const nextCard = queue.length > 0 ? queue[0] : null;
+    const isLearnAheadCard = Boolean(primaryQueue.length === 0 && nextCard && learningAhead.length > 0);
+    const nextLearningAt = learningLater.length > 0 ? learningLater[0].dueAt : (learningAhead.length > 0 ? learningAhead[0].dueAt : 0);
+
+    const nextScheduledDate = sourceCards
+      .filter(c => cardMatchesScope(c, scope) && c.dueDate > today)
+      .map(c => c.dueDate)
+      .sort()[0] || null;
+
+    return {
+      queue,
+      nextCard,
+      isLearnAheadCard,
+      nextLearningAt,
+      nextScheduledDate,
+      scopeActive,
+      dailyStats,
+      counts: {
+        new: newAllowed.length,
+        learning: learningDueNow.length + learningAhead.length + learningLater.length,
+        review: reviewsInterleaved.length,
+        totalDue: newAllowed.length + learningDueNow.length + learningAhead.length + learningLater.length + reviewsInterleaved.length,
+        totalInScope: sourceCards.filter(c => cardMatchesScope(c, scope)).length,
+        totalAllDeck: allCards.length,
+        newTotalPool: newInterleavedAll.length,
+        newHiddenByLimit,
+        leechesInScope,
+        outsideReviewDue,
+        outsideLearningDue,
+        outsideNewPool
+      }
+    };
+  }
+
+  // Retrocompatible con index.html v3.4 (acepta string 'all'|'lessons'|'glossary' o objeto opts)
+  function getDueSrsCards(filterSourceOrOpts) {
+    if (filterSourceOrOpts && typeof filterSourceOrOpts === 'object') {
+      return getSrsSessionData(filterSourceOrOpts).queue;
+    }
+    return getSrsSessionData({ source: filterSourceOrOpts || 'all' }).queue;
   }
 
   // ---- API DE GLOSARIO CANÓNICO ★ ME CUESTA ----
@@ -696,10 +1320,6 @@
     return (st.glossaryStars && st.glossaryStars[conceptId]) || null;
   }
 
-  // Retrocompatible:
-  // - isGlossaryStarred(conceptId)
-  // - isGlossaryStarred(lessonId, termKey)              [engine.js v3.3]
-  // - isGlossaryStarred(lessonId, termKey, entry)       [engine.js v3.4]
   function isGlossaryStarred(lessonIdOrConceptId, termKey, entry) {
     const st = getState();
     const stars = st.glossaryStars || {};
@@ -740,8 +1360,6 @@
     });
   }
 
-  // Marca o desmarca globalmente (Opción 2A) por concepto canónico.
-  // extraContexts (opcional): array de { lessonMeta, termKey, entry } al marcar desde Glosario Global.
   function toggleGlossaryStar(lessonMeta, termKey, entry, extraContexts) {
     if (!termKey && !entry) return { starred: false };
     const e = entry || {};
@@ -798,8 +1416,6 @@
     return { starred, conceptId: cid, starId: cid, srsId };
   }
 
-  // Enlaza y enriquece automáticamente estrellas canónicas ya marcadas al abrir una lección,
-  // conservando intacto el calendario SM-2 y sin disparar push si nada cambió.
   function syncGlossaryStarMetadata(lessonMeta, glossary) {
     if (!lessonMeta || !lessonMeta.id || !glossary) return false;
     const st = getState();
@@ -822,7 +1438,6 @@
     return changed;
   }
 
-  // Acepta: sin argumentos (todas), string lessonId (de esa lección), o array de registros/conceptIds (visibles filtrados).
   function formatGlossaryAnkiText(lessonIdOrItems) {
     let list;
     if (Array.isArray(lessonIdOrItems)) {
@@ -992,9 +1607,18 @@
     saveState,
     mutate,
     recordStudyActivity,
+    formatSrsDays,
+    previewSrsAction,
     previewNextInterval,
     rateSrsCard,
+    canUndoSrs,
+    undoLastSrsRating,
+    getDailySrsStats,
+    setDailyNewLimit,
+    addDailyNewBonus,
     seedLessonSrs,
+    getSrsAvailableScopes,
+    getSrsSessionData,
     getDueSrsCards,
     inferGlossaryType,
     extractGlossaryAbbr,
