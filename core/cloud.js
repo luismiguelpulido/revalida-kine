@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5, SYNC GITHUB GIST PRIVADO, RACHA,
+// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5.1, SYNC GITHUB GIST PRIVADO, RACHA,
 // MOTOR SRS ANKI CLÁSICO (1m/10m + LEARN AHEAD + FUZZ + INTERLEAVING +
 // LEECHES + UNDO + CUPO PARAMETRIZABLE + FILTRO MULTI-ALCANCE) Y GLOSARIO
 // CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS)
@@ -16,7 +16,7 @@
   const GRADUATING_INTERVAL_DAYS = 1;
   const EASY_INTERVAL_DAYS = 4;
   const LEECH_THRESHOLD = 4;               // 4+ fallos (lapses) => 🩸 Revisar base
-  const DEFAULT_DAILY_NEW_LIMIT = 20;      // Parametrizable por el usuario (0 = sin límite)
+  const DEFAULT_DAILY_NEW_LIMIT = 20;      // Parametrizable (0 = 0 nuevas/día; -1 = sin límite)
 
   let syncTimer = null;
   let syncStatus = { state: 'idle', text: 'Local' };
@@ -535,8 +535,10 @@
     // Normalizar configuración de cupo diario y contador de hoy
     const today = todayISO();
     st.settings = st.settings || {};
-    if (typeof st.settings.dailyNewLimit !== 'number' || Number.isNaN(st.settings.dailyNewLimit) || st.settings.dailyNewLimit < 0) {
+    if (typeof st.settings.dailyNewLimit !== 'number' || Number.isNaN(st.settings.dailyNewLimit)) {
       st.settings.dailyNewLimit = DEFAULT_DAILY_NEW_LIMIT;
+    } else if (st.settings.dailyNewLimit < 0) {
+      st.settings.dailyNewLimit = -1;
     } else {
       st.settings.dailyNewLimit = Math.floor(st.settings.dailyNewLimit);
     }
@@ -984,13 +986,14 @@
   function getDailySrsStats() {
     const st = getState();
     const limit = st.settings.dailyNewLimit;
+    const isUnlimited = limit < 0;
     const daily = st.settings.srsDaily || { date: todayISO(), newIntroduced: 0, bonusNew: 0, reviewedCount: 0 };
-    const effective = limit === 0 ? Infinity : (limit + (daily.bonusNew || 0));
-    const remaining = limit === 0 ? Infinity : Math.max(0, effective - (daily.newIntroduced || 0));
+    const effective = isUnlimited ? Infinity : (limit + (daily.bonusNew || 0));
+    const remaining = isUnlimited ? Infinity : Math.max(0, effective - (daily.newIntroduced || 0));
     return {
       date: daily.date,
       dailyNewLimit: limit,
-      unlimited: limit === 0,
+      unlimited: isUnlimited,
       bonusNew: daily.bonusNew || 0,
       effectiveNewLimit: effective,
       newIntroduced: daily.newIntroduced || 0,
@@ -1001,9 +1004,15 @@
 
   function setDailyNewLimit(limit) {
     const parsed = Number(limit);
-    const clean = (Number.isFinite(parsed) && parsed >= 0) ? Math.floor(parsed) : DEFAULT_DAILY_NEW_LIMIT;
+    let clean = DEFAULT_DAILY_NEW_LIMIT;
+    if (limit === null || limit === 'unlimited' || (Number.isFinite(parsed) && parsed < 0)) {
+      clean = -1;
+    } else if (Number.isFinite(parsed) && parsed >= 0) {
+      clean = Math.floor(parsed);
+    }
     mutate(st => {
       st.settings.dailyNewLimit = clean;
+      if (st.settings.srsDaily) st.settings.srsDaily.bonusNew = 0;
     });
     return getDailySrsStats();
   }
