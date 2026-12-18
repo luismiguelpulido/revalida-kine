@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 136 — Mecánica ventilatoria normal | Reválida Kine</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L136",
+  "num": 136,
+  "blockId": "3.1",
+  "title": "Mecánica ventilatoria normal",
+  "domain": "basico",
+  "duration": "45–60 min",
+  "glossary": {
+    "Palv": {
+      "conceptId": "palv__presion_alveolar",
+      "type": "sigla",
+      "abbr": "Palv",
+      "short": "presión alveolar (Palv)",
+      "term": "Presión Alveolar (Palv)",
+      "simple": "Presión del aire contenido dentro de los alvéolos pulmonares respecto a la presión atmosférica de referencia.",
+      "analogy": "Es la presión dentro de un globo antes y después de soltar su boquilla al aire libre.",
+      "role": "Genera el gradiente directo que impulsa el flujo inspiratorio y espiratorio hacia la boca.",
+      "metric": "0 cmH₂O en reposo sin flujo; ~−1 cmH₂O al inspirar tranquilo y +0,5 a +1 cmH₂O al espirar pasivamente.",
+      "contrast": "No confundir con Ppl (presión negativa del espacio pleural fuera del alvéolo)."
+    },
+    "Ppl": {
+      "conceptId": "ppl__presion_intrapleural",
+      "type": "sigla",
+      "abbr": "Ppl",
+      "short": "presión intrapleural (Ppl)",
+      "term": "Presión Intrapleural (Ppl)",
+      "simple": "Presión subatmosférica existente dentro del espacio virtual cerrado entre la pleura visceral y parietal.",
+      "analogy": "Funciona como la succión negativa que mantiene pegadas dos láminas de vidrio húmedas entre sí.",
+      "role": "Transmite la expansión torácica al pulmón y comprime vías aéreas cuando se vuelve positiva en espiración forzada.",
+      "metric": "−5 cmH₂O en reposo; −7 a −8 cmH₂O al inspirar tranquilo; +12 a +25 cmH₂O en espiración forzada.",
+      "contrast": "No confundir con Palv (presión del gas dentro de los alvéolos)."
+    },
+    "Ptp": {
+      "conceptId": "ptp__presion_transpulmonar",
+      "type": "sigla",
+      "abbr": "Ptp",
+      "short": "presión transpulmonar (Ptp)",
+      "term": "Presión Transpulmonar (Ptp)",
+      "simple": "Diferencia entre la presión en la vía aérea (o alveolar en estática) y la presión intrapleural.",
+      "analogy": "Es la diferencia de presión entre el interior y el exterior de la pared de una carpa inflable.",
+      "role": "Mide la fuerza neta que distiende el pulmón y vence las resistencias del sistema respiratorio.",
+      "metric": "Ptp = Palv − Ppl (+5 cmH₂O en reposo estático en CRF).",
+      "contrast": "No confundir con Ptm (presión transmural a través de la pared de una vía aérea específica)."
+    },
+    "Ptm": {
+      "conceptId": "ptm__presion_transmural",
+      "type": "sigla",
+      "abbr": "Ptm",
+      "short": "presión transmural (Ptm)",
+      "term": "Presión Transmural (Ptm)",
+      "simple": "Diferencia de presión entre la luz interna de una vía aérea y la presión externa que la rodea.",
+      "analogy": "Es la fuerza neta que empuja hacia afuera o aplasta las paredes de una manguera sumergida bajo presión.",
+      "role": "Determina si un bronquio permanece abierto (Ptm > 0) o sufre compresión dinámica durante la espiración forzada (Ptm < 0).",
+      "metric": "Ptm = Pintraluminal − Pexterna (en el Punto de Igual Presión, Ptm = 0).",
+      "contrast": "No confundir con Ptp (gradiente global que distiende al parénquima pulmonar)."
+    },
+    "Pel": {
+      "conceptId": "pel__presion_de_retroceso_elastico",
+      "type": "sigla",
+      "abbr": "Pel",
+      "short": "presión de retroceso elástico (Pel)",
+      "term": "Presión de Retroceso Elástico Pulmonar (Pel)",
+      "simple": "Presión generada por la tendencia natural del tejido pulmonar y la tensión superficial a retraerse hacia adentro.",
+      "analogy": "Como la fuerza hacia adentro de las paredes estiradas de un globo inflado que empuja el aire hacia la salida.",
+      "role": "Se suma a la presión intrapleural para generar la presión alveolar (Palv = Pel + Ppl) e impulsa la espiración pasiva.",
+      "metric": "A mayor volumen pulmonar, mayor Pel; gobierna el flujo espiratorio máximo bajo 70–75% de la CV.",
+      "contrast": "No confundir con Ppl: en espiración forzada ambas se suman (Palv = Pel + Ppl), pero solo Pel aporta la ventaja sobre la compresión externa."
+    },
+    "CRF": {
+      "conceptId": "crf__capacidad_residual_funcional",
+      "type": "sigla",
+      "abbr": "CRF",
+      "short": "Capacidad Residual Funcional (CRF)",
+      "term": "Capacidad Residual Funcional (CRF)",
+      "simple": "Volumen de aire que permanece en los pulmones al término de una espiración tranquila en reposo.",
+      "analogy": "Es el nivel de agua que queda siempre en el estanque cuando se equilibra con la llave sin esfuerzo.",
+      "role": "Marca el volumen basal donde se igualan el retroceso pulmonar y la expansión torácica, y sirve de denominador para la distensibilidad específica.",
+      "metric": "≈ 30–40% de la CPT (~34 mL/kg); Palv = 0 cmH₂O y Ppl = −5 cmH₂O.",
+      "contrast": "No confundir con CPT (volumen máximo tras inspiración forzada)."
+    },
+    "CPT": {
+      "conceptId": "cpt__capacidad_pulmonar_total",
+      "type": "sigla",
+      "abbr": "CPT",
+      "short": "Capacidad Pulmonar Total (CPT)",
+      "term": "Capacidad Pulmonar Total (CPT)",
+      "simple": "Volumen máximo de gas que contienen los pulmones tras una inspiración máxima voluntaria.",
+      "analogy": "Es el llenado máximo absoluto de una mochila antes de que las costuras impidan meter algo más.",
+      "role": "Define el límite superior donde el colágeno reduce drásticamente la distensibilidad pulmonar y los flujos dependen del esfuerzo.",
+      "metric": "≈ 86 mL/kg (~6.000 mL en el adulto sano).",
+      "contrast": "No confundir con CRF (volumen de equilibrio pasivo al final de una espiración tranquila)."
+    },
+    "CV": {
+      "conceptId": "cv__capacidad_vital",
+      "type": "sigla",
+      "abbr": "CV",
+      "short": "Capacidad Vital (CV)",
+      "term": "Capacidad Vital (CV)",
+      "simple": "Volumen máximo de aire que puede exhalarse tras una inspiración máxima voluntaria.",
+      "analogy": "Toda el agua que puedes vaciar de un estanque desde el borde superior hasta la válvula de salida (sin el fondo fijo).",
+      "role": "Marca el umbral del 70–75% que separa el flujo espiratorio dependiente del esfuerzo del independiente del esfuerzo.",
+      "metric": "Sobre 70–75% de la CV el flujo depende del esfuerzo; bajo 70–75% de la CV queda limitado por el PIP.",
+      "contrast": "No confundir con CPT (que incluye además el Volumen Residual)."
+    },
+    "C": {
+      "conceptId": "c__distensibilidad_pulmonar",
+      "type": "sigla",
+      "abbr": "C",
+      "short": "distensibilidad (C)",
+      "term": "Distensibilidad o Compliancia (C)",
+      "simple": "Cambio de volumen pulmonar obtenido por cada unidad de cambio en la presión aplicada.",
+      "analogy": "Un globo delgado y blando tiene alta distensibilidad porque se infla grande con muy poco soplido.",
+      "role": "Cuantifica la facilidad de expansión del pulmón, pared torácica o sistema respiratorio completo en la curva P-V.",
+      "metric": "C = ΔV / ΔP; pulmón aislado ≈ 200 mL/cmH₂O (0,2 L/cmH₂O); sistema total ≈ 60–100 mL/cmH₂O (1/Ctotal = 1/Cpulmón + 1/Ctórax).",
+      "contrast": "No confundir con Elastancia (E = 1/C), que mide la tendencia opuesta a resistir la deformación y retraerse."
+    },
+    "Cesp": {
+      "conceptId": "cesp__distensibilidad_especifica",
+      "type": "sigla",
+      "abbr": "Cesp",
+      "short": "distensibilidad específica (Cesp)",
+      "term": "Distensibilidad Específica (Cesp)",
+      "simple": "Distensibilidad pulmonar dividida por el volumen pulmonar inicial en el cual se realiza la medición.",
+      "analogy": "Es como comparar cuánto se estira una banda elástica respecto a su largo inicial original, sin importar si era corta o larga.",
+      "role": "Permite comparar las propiedades elásticas intrínsecas entre pulmones de distinto tamaño corporal, como recién nacidos y adultos.",
+      "metric": "Cesp = C / CRF (varía muy poco con la edad pese a que C absoluta sube de ~5,2 a ~200 mL/cmH₂O).",
+      "contrast": "No confundir con la distensibilidad absoluta (C), que sí depende directamente del tamaño del pulmón."
+    },
+    "E": {
+      "conceptId": "e__elastancia_pulmonar",
+      "type": "sigla",
+      "abbr": "E",
+      "short": "elastancia (E)",
+      "term": "Elastancia (E)",
+      "simple": "Tendencia de una estructura elástica a oponerse a la deformación y recuperar su forma original.",
+      "analogy": "Es la fuerza con que un resorte estirado tira hacia atrás para volver a su tamaño inicial apenas lo sueltas.",
+      "role": "Cuantifica el retroceso elástico que vacía el pulmón pasivamente y constituye la carga elástica en la ecuación de movimiento.",
+      "metric": "E = ΔP / ΔV = 1 / C; las elastancias de pulmón y tórax en serie se suman.",
+      "contrast": "No confundir con Distensibilidad (C): a mayor elastancia, menor distensibilidad."
+    },
+    "Histeresis": {
+      "conceptId": "term__histeresis_pulmonar",
+      "type": "termino",
+      "short": "histéresis pulmonar",
+      "term": "Histéresis pulmonar (curva P-V)",
+      "simple": "Diferencia en la trayectoria presión-volumen entre la fase de insuflación y la de desinsuflación pulmonar.",
+      "analogy": "Es la diferencia entre la fuerza necesaria para despegar un velcro y la menor fuerza requerida para mantenerlo abierto al cerrarlo.",
+      "role": "Refleja la energía disipada por la tensión superficial del surfactante y el reclutamiento alveolar al inspirar.",
+      "metric": "En el bucle Presión-Volumen (P-V), a una misma presión el volumen siempre es mayor al desinflar que al inflar.",
+      "contrast": "No confundir con la pendiente de distensibilidad (C): la histéresis es la separación entre las dos ramas del bucle."
+    },
+    "Laplace": {
+      "conceptId": "term__ley_de_laplace",
+      "type": "termino",
+      "short": "Ley de Laplace",
+      "term": "Ley de Laplace",
+      "simple": "Relación física donde la presión interna de una esfera es proporcional a su tensión superficial e inversa al radio.",
+      "analogy": "Explica por qué una burbuja pequeña tiende a vaciarse dentro de una grande conectada si ambas tienen igual tensión.",
+      "role": "Explica la tendencia al colapso alveolar y cómo el surfactante estabiliza alvéolos de distinto radio al espirar.",
+      "metric": "P = 2T / r (esfera con una interfase líquido-aire); al bajar r, el surfactante se concentra y reduce T.",
+      "contrast": "No confundir con la Ley de Poiseuille (que rige la resistencia al flujo laminar dentro de un tubo)."
+    },
+    "Raw": {
+      "conceptId": "raw__resistencia_de_la_via_aerea",
+      "type": "sigla",
+      "abbr": "Raw",
+      "short": "resistencia de la vía aérea (Raw)",
+      "term": "Resistencia de la Vía Aérea (Raw)",
+      "simple": "Oposición friccional que ejerce el árbol traqueobronquial al paso del flujo de aire respiratorio.",
+      "analogy": "Es el roce que frena el agua al atravesar una cañería estrecha o llena de bifurcaciones.",
+      "role": "Determina la caída de presión necesaria entre la boca y el alvéolo para generar flujo aéreo (~80% de la Rpt).",
+      "metric": "Raw = (Pboca − Palv) / Flujo; adulto sano 0,5–2,5 cmH₂O/L/s (~42 cmH₂O/L/s en recién nacido); reparto 50% superior / 30% medianas / 20% <2 mm.",
+      "contrast": "No confundir con Rtis (fricción interna de tejidos) ni con Rpt (suma de Raw + Rtis)."
+    },
+    "Rtis": {
+      "conceptId": "rtis__resistencia_viscosa_tisular",
+      "type": "sigla",
+      "abbr": "Rtis",
+      "short": "resistencia viscosa tisular (Rtis)",
+      "term": "Resistencia Viscosa Tisular (Rtis)",
+      "simple": "Oposición por fricción interna entre tejidos pulmonares y torácicos al deslizarse durante la ventilación.",
+      "analogy": "Es el roce interno de las capas de una esponja húmeda al estirarse y encogerse rápidamente.",
+      "role": "Aporta cerca del 20% de la resistencia pulmonar total junto con la resistencia friccional de la vía aérea.",
+      "metric": "Rtis = Rpt − Raw (~20% de la resistencia no elástica total).",
+      "contrast": "No confundir con Raw (~80%), que corresponde exclusivamente al roce del aire dentro de los conductos."
+    },
+    "Rpt": {
+      "conceptId": "rpt__resistencia_pulmonar_total",
+      "type": "sigla",
+      "abbr": "Rpt",
+      "short": "resistencia pulmonar total (Rpt)",
+      "term": "Resistencia Pulmonar Total (Rpt)",
+      "simple": "Suma de la resistencia friccional de las vías aéreas y la resistencia viscosa de los tejidos.",
+      "analogy": "Es el freno total de una jeringa al sumar el roce del líquido en la aguja y el roce del émbolo contra el cilindro.",
+      "role": "Evalúa la carga resistiva global entre el espacio pleural y la boca durante el movimiento aéreo.",
+      "metric": "Rpt = Raw + Rtis (~4,5 cmH₂O/L/s según referencia de resistencia pulmonar total).",
+      "contrast": "No confundir con Raw aislada, que excluye el ~20% de fricción viscosa tisular."
+    },
+    "Poiseuille": {
+      "conceptId": "term__ley_de_poiseuille",
+      "type": "termino",
+      "short": "Ley de Poiseuille",
+      "term": "Ley de Poiseuille",
+      "simple": "Ecuación física que describe la resistencia de un flujo laminar según viscosidad del gas, longitud y radio del tubo.",
+      "analogy": "Estrechar una bombilla a la mitad vuelve dieciséis veces más difícil tomar líquido por ella.",
+      "role": "Explica el impacto exponencial del calibre bronquial sobre la resistencia aérea, el flujo y el trabajo respiratorio.",
+      "metric": "R = 8ηL / (πr⁴); reducir el radio 50% multiplica la resistencia ×16; perder 0,5 mm impacta ×3,2 en lactante vs. ×1,7 en adulto.",
+      "contrast": "No confundir con la Ley de Laplace (presión superficial en esferas alveolares)."
+    },
+    "Re": {
+      "conceptId": "re__numero_de_reynolds",
+      "type": "sigla",
+      "abbr": "Re",
+      "short": "Número de Reynolds (Re)",
+      "term": "Número de Reynolds (Re)",
+      "simple": "Índice adimensional que predice si el flujo aéreo en un conducto será laminar, transicional o turbulento.",
+      "analogy": "Como el medidor que indica si el agua de un río baja en láminas suaves o rompe en remolinos caóticos al acelerarse.",
+      "role": "Explica por qué las vías proximales rápidas son turbulentas (presión proporcional a Flujo²) y las vías <2 mm son laminares.",
+      "metric": "Re = 2rvd / η; Re > 2.000 indica flujo turbulento (vía alta/tráquea) y Re ~1 indica flujo laminar (vías <2 mm).",
+      "contrast": "En flujo turbulento (Re > 2.000) influye la densidad del gas; en flujo laminar (Poiseuille) influye su viscosidad."
+    },
+    "PIP": {
+      "conceptId": "pip__punto_de_igual_presion",
+      "type": "sigla",
+      "abbr": "PIP",
+      "short": "Punto de Igual Presión (PIP)",
+      "term": "Punto de Igual Presión (PIP)",
+      "simple": "Sitio anatómico de la vía aérea espiratoria donde la presión intraluminal iguala a la presión intrapleural externa.",
+      "analogy": "Es el punto de una manguera blanda sumergida donde la presión exterior empata la interior y empieza a aplastarla.",
+      "role": "Explica la compresión dinámica proximal y la limitación del flujo espiratorio independiente del esfuerzo bajo 70–75% de la CV.",
+      "metric": "Pintraluminal = Ppl (Ptm = 0); proximal hacia la boca la Ptm se vuelve negativa.",
+      "contrast": "No confundir con Ptp: el PIP es una ubicación móvil dentro del árbol bronquial durante la espiración forzada."
+    },
+    "Tau": {
+      "conceptId": "tau__constante_de_tiempo_pulmonar",
+      "type": "sigla",
+      "abbr": "τ",
+      "short": "constante de tiempo pulmonar (τ)",
+      "term": "Constante de Tiempo Pulmonar (τ)",
+      "simple": "Tiempo necesario para llenar o vaciar pasivamente el 63,2% del volumen de equilibrio de una unidad alveolar.",
+      "analogy": "Es el tiempo que tarda un estanque en llenarse según qué tan ancha sea su llave y qué tan grande sea el depósito.",
+      "role": "Predice la velocidad de llenado o vaciado alveolar pasivo y el riesgo de vaciado incompleto a frecuencias altas.",
+      "metric": "τ = R × C (en segundos); 1τ = 63,2%, 2τ = 86,5%, 3τ = 95,0%, 4τ ≈ 98%, 5τ = 99,3%.",
+      "contrast": "No confundir con distensibilidad aislada (C): tanto una R alta como una C alta alargan τ y vuelven más lenta la unidad."
+    },
+    "WOB": {
+      "conceptId": "wob__trabajo_respiratorio",
+      "type": "sigla",
+      "abbr": "WOB",
+      "short": "Trabajo Respiratorio (WOB)",
+      "term": "Trabajo Respiratorio (WOB)",
+      "simple": "Energía mecánica consumida por los músculos respiratorios para vencer cargas elásticas y resistivas al ventilar.",
+      "analogy": "Es el esfuerzo muscular total necesario para inflar un colchón venciendo tanto la goma elástica como el roce de su válvula.",
+      "role": "Cuantifica el costo mecánico y de oxígeno de la bomba ventilatoria en reposo y ante cambios de patrón respiratorio.",
+      "metric": "WOB = ∫ P · dV; en reposo ~2/3 elástico y ~1/3 resistivo; <1 cal/min, 0,5 mL O₂/L ventilado y 2% a <5% del consumo de oxígeno total.",
+      "contrast": "Solo el trabajo resistivo (~1/3) se disipa como calor; el trabajo elástico (~2/3) se almacena para financiar gratis la espiración pasiva."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "El mapa mental antes de las siglas y fórmulas",
+      "intro": "Antes de introducir abreviaturas o ecuaciones, construye estas 4 intuiciones físicas sobre cómo entra el aire, por qué los pulmones ceden o rebotan, qué frena el flujo y por qué cada zona se llena a distinto ritmo.",
+      "analogies": [
+        {
+          "title": "El aire solo viaja si hay una diferencia de presión",
+          "body": "El aire no tiene voluntad ni motores propios: siempre corre desde donde hay mayor presión hacia donde hay menor presión. Para que entre aire a tu pecho en reposo, los pulmones solo necesitan generar una caída de presión diminuta respecto al aire exterior; al soltar los músculos, el aire acumulado queda ligeramente comprimido y sale solo.",
+          "analogy": "Ocurre exactamente igual que con el agua bajando por una cañería inclinada o con el aire dentro de un globo apenas sueltas la boquilla."
+        },
+        {
+          "title": "Estirar un globo blando frente a uno grueso (ceder vs. rebotar)",
+          "body": "En el pulmón sano, la facilidad para expandirse depende tanto de sus fibras elásticas como de la tensión superficial del agua que recubre por dentro los diminutos sacos de aire. Una película jabonosa natural se concentra cuando los sacos se achican al exhalar, igualando sus presiones para evitar que los pequeños colapsen dentro de los grandes.",
+          "analogy": "Imagina inflar un globo de goma delgada frente a uno de goma gruesa: el delgado cede con poco soplido, mientras el grueso cuesta más inflarlo pero rebota con gran fuerza apenas lo sueltas."
+        },
+        {
+          "title": "Un embudo de mangueras donde el ancho manda por cuatro",
+          "body": "Aunque los conductos finales del pulmón son microscópicos, hay millones dispuestos en paralelo formando una autopista anchísima donde el aire casi se detiene y apenas hay roce. La mayor parte del freno al paso del aire ocurre en la nariz, la garganta y los conductos gruesos.",
+          "analogy": "Soplar por un sorbete ancho cuesta casi nada, pero estrechar el radio de una bombilla a la mitad multiplica dieciséis veces la dificultad para mover el mismo aire."
+        },
+        {
+          "title": "Dos globos con distinto ritmo de llenado y vaciado",
+          "body": "Cada región pulmonar tiene su propia demora natural para llenarse o vaciarse de forma pasiva, que resulta de multiplicar qué tan estrecho es el conducto por qué tan fácil se estira el saco final. Si respiras demasiado rápido, las zonas más lentas no alcanzan a llenarse ni vaciarse por completo.",
+          "analogy": "Es como llenar de aire dos globos desde la misma llave: uno conectado a una manguera ancha se llena casi al instante, mientras otro grande con manguera angosta necesita bastante más tiempo."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Qué determina físicamente que el aire entre o salga de los pulmones durante el ciclo respiratorio?",
+          "options": [
+            "Porque el tejido pulmonar se contrae activamente para succionar aire.",
+            "Porque el aire fluye desde mayor presión hacia menor presión.",
+            "Porque los bronquios grandes empujan el aire hacia los alvéolos."
+          ],
+          "correct": 1,
+          "exp": "Todo movimiento gaseoso obedece a un gradiente de presión entre el exterior y el interior de los sacos pulmonares."
+        },
+        {
+          "q": "¿Cómo protege la película tensioactiva natural a los sacos de aire más pequeños frente al colapso?",
+          "options": [
+            "Estabiliza los sacos pequeños reduciendo la tensión superficial interna.",
+            "Endurece las paredes bronquiales para impedir cualquier cambio de volumen.",
+            "Aumenta la atracción entre moléculas de agua durante la exhalación."
+          ],
+          "correct": 0,
+          "exp": "Al concentrarse en los sacos más pequeños, reduce la tensión superficial interna e iguala las presiones evitando que se vacíen en los mayores."
+        },
+        {
+          "q": "¿Por qué un pequeño estrechamiento en un conducto aéreo aumenta tanto el esfuerzo necesario para mover el aire?",
+          "options": [
+            "La velocidad del aire acelera exponencialmente en los conductos terminales.",
+            "La longitud total del tubo elimina toda fricción al paso.",
+            "El radio del conducto multiplica drásticamente la resistencia aérea."
+          ],
+          "correct": 2,
+          "exp": "La resistencia varía de forma inversa a la cuarta potencia del radio, haciendo que cambios pequeños de calibre disparen la fricción."
+        }
+      ]
+    },
+    {
+      "id": "sec_presiones_elasticidad",
+      "tabLabel": "1. Presiones y Elasticidad",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Puente de Vocabulario • Conecta la Capa 0 con las siglas nuevas",
+          "title": "6 siglas nuevas clave que vas a usar en esta lección",
+          "intro": "Ya conoces de lecciones previas {{Palv}}, {{Ppl}}, {{Ptp}}, {{CRF}}, {{CPT}}, {{C}} y {{E}} (siempre disponibles al toque o en 📖 Glosario). Antes de leer los fundamentos, aterriza estas 6 etiquetas nuevas conectadas directo a lo que acabas de entender:",
+          "columns": 2,
+          "items": [
+            {
+              "tag": "Gradientes y elasticidad",
+              "title": "Ptm, Cesp y Pel",
+              "tone": "intuition",
+              "bullets": [
+                "**{{Ptm|Presión Transmural (Ptm)}}:** Diferencia entre la presión dentro del bronquio y la presión externa que lo rodea (*como una manguera sumergida que resiste o se aplasta*).",
+                "**{{Cesp|Distensibilidad Específica (Cesp)}}:** Distensibilidad dividida por la {{CRF}} (*estiramiento relativo al tamaño inicial del elástico, para comparar niños y adultos*).",
+                "**{{Pel|Retroceso Elástico (Pel)}}:** Fuerza elástica interna del pulmón hacia adentro (*paredes del globo estirado empujando el aire hacia afuera*)."
+              ]
+            },
+            {
+              "tag": "Resistencia, tiempo y energía",
+              "title": "Raw / Rtis / Rpt, τ y WOB",
+              "tone": "metric",
+              "bullets": [
+                "**{{Raw}} + {{Rtis}} = {{Rpt}}:** Roce del aire en los tubos (~80%) más roce interno de tejidos (~20%) = freno total (*aguja + émbolo de una jeringa*).",
+                "**{{Tau|Constante de tiempo (τ = R × C)}}:** Demora natural en segundos para llenar o vaciar 63,2% de un saco (*tiempo de llenado de un estanque según llave y tamaño*).",
+                "**{{WOB|Trabajo Respiratorio (WOB)}}:** Energía muscular total para vencer el elástico y el roce (*esfuerzo al inflar un colchón venciendo goma y válvula*)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Gradientes de Presión y Ecuación de Movimiento",
+          "title": "Presiones cíclicas normales y cargas del sistema respiratorio",
+          "intro": "El flujo de aire obedece estrictamente a diferencias de presión entre la atmósfera y los alvéolos, integrando cargas elásticas y resistivas en una única relación mecánica.",
+          "metrics": [
+            {
+              "label": "Reposo en CRF",
+              "value": "Palv 0 • Ppl −5",
+              "note": "En cmH₂O (flujo cero, glotis abierta); genera {{Ptp}} = +5 cmH₂O que sostiene los alvéolos."
+            },
+            {
+              "label": "Inspiración tranquila",
+              "value": "Palv ≈ −1 cmH₂O",
+              "note": "La {{Ppl}} cae a −7 a −8 cmH₂O; al espirar pasivamente la {{Palv}} sube a +0,5 a +1 cmH₂O."
+            },
+            {
+              "label": "Relación temporal I:E",
+              "value": "1:2 a 1:4",
+              "note": "La espiración pasiva normal dura entre 2 y 4 veces más que la inspiración tranquila."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Ciclo de presiones en reposo",
+              "title": "Cómo entra y sale el aire con cambios mínimos de presión",
+              "tone": "concept",
+              "bullets": [
+                "**Estado estático en {{CRF}}:** Sin flujo y con la glotis abierta, la {{Palv}} iguala la atmosférica (**0 cmH₂O**) y la {{Ppl}} es **−5 cmH₂O**, fijando una {{Ptp}} (**Palv − Ppl**) de **+5 cmH₂O**.",
+                "**Inspiración tranquila:** La expansión torácica torna la {{Ppl}} más negativa (**−7 a −8 cmH₂O**), aumenta la {{Ptp}} y hace caer la {{Palv}} apenas **−0,5 a −1 cmH₂O** bajo cero, impulsando el aire hasta equilibrar presiones al final de la inhalación.",
+                "**Espiración pasiva:** Los músculos se relajan, el retroceso elástico eleva la {{Palv}} a **+0,5 a +1 cmH₂O** y expulsa el aire de forma gratuita hasta retornar a {{CRF}}."
+              ]
+            },
+            {
+              "tag": "Gradientes y ecuación de movimiento",
+              "title": "Los 4 gradientes respiratorios y el balance elástico + resistivo",
+              "tone": "metric",
+              "bullets": [
+                "**Familia de gradientes:** Presión **transrespiratoria** (Pboca − Psuperficie corporal), **transvía aérea** (Pboca − Palv), **transpulmonar** (Pboca − Ppl, o transalveolar Palv − Ppl a flujo cero) y **transtorácica de pared** (Ppl − Psuperficie corporal).",
+                "**Ecuación de movimiento (despreciando la inercia):** **ΔPresión = ({{E|Elastancia}} × ΔVolumen) + (Resistencia × Flujo)**, equivalente a **(ΔVolumen / {{C|Distensibilidad}}) + (Resistencia × Flujo)**. La presión muscular debe vencer simultáneamente el estiramiento elástico y la fricción al paso del aire."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Distensibilidad, Elastancia, Tensión Superficial y Ley de Laplace",
+          "title": "Curva Presión-Volumen, histéresis y estabilidad alveolar",
+          "intro": "Las propiedades elásticas determinan cuánto volumen se gana por cada unidad de presión y dependen tanto del tejido fibrilar como de la interfase líquido-aire alveolar.",
+          "metrics": [
+            {
+              "label": "Pulmón aislado adulto",
+              "value": "≈ 200 mL/cmH₂O",
+              "note": "{{C}} = 0,2 L/cmH₂O; la pared torácica aislada también ronda 200 mL/cmH₂O."
+            },
+            {
+              "label": "Sistema total adulto",
+              "value": "60–100 mL/cmH₂O",
+              "note": "≈ 0,1 L/cmH₂O porque pulmón y tórax acoplan en serie: 1/Ctotal = 1/Cpulmón + 1/Ctórax."
+            },
+            {
+              "label": "Tensión superficial",
+              "value": ">50% del retroceso",
+              "note": "A volumen corriente; regulada por surfactante según la {{Laplace}} (P = 2T / r)."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Estática, dinámica, específica y jerarquía de cifras",
+              "title": "Cómo se mide la distensibilidad y cómo comparar edades",
+              "tone": "concept",
+              "bullets": [
+                "**Curva Presión-Volumen (P-V) no lineal (ley de Hooke):** La {{C}} (**ΔV / ΔP**, inverso de {{E}}) es máxima a volúmenes bajos y medios (predomina la **elastina**) y cae bruscamente al acercarse a la {{CPT}} (limitan las fibras de **colágeno**).",
+                "**Estática vs. dinámica vs. específica:** La **estática** se mide en pausa de flujo cero (ΔV / ΔPtp, sin roce aéreo); la **dinámica** se mide en respiración continua e incluye impedancia friccional (en pulmón sano es menor o igual a la estática). La **{{Cesp}}** (**C / CRF**) normaliza por el tamaño pulmonar (comparando ~5,2 mL/cmH₂O del recién nacido con ~200 mL/cmH₂O del adulto).",
+                "**Discrepancias resueltas entre autores:** Cruz Mena y Levitzky reportan 200 mL/cmH₂O pulmonar y 100 mL/cmH₂O total (0,1 L/cmH₂O); Egan's señala 60–100 mL/cmH₂O para el sistema total; Gases Sanguíneos distingue 100 mL/cmH₂O estática sentado frente a 50 mL/cmH₂O dinámica en supino. **Criterio adoptado:** ~200 mL/cmH₂O pulmón aislado y 60–100 mL/cmH₂O (~0,1 L/cmH₂O) sistema total adulto."
+              ]
+            },
+            {
+              "tag": "Interfase aire-líquido e histéresis",
+              "title": "Ley de Laplace, surfactante e histéresis del bucle P-V",
+              "tone": "intuition",
+              "bullets": [
+                "**Tensión superficial y {{Laplace}}:** Al inflar un pulmón con suero fisiológico desaparece la interfase aire-líquido y se vuelve mucho más distensible. Según **P = 2T / r**, a igual tensión superficial (T), un alvéolo pequeño generaría mayor presión interna y se vaciaría dentro de uno grande.",
+                "**Acción estabilizadora del surfactante:** Al reducirse el radio alveolar en espiración, las moléculas de surfactante (de neumocitos tipo II) se concentran en menor superficie, disminuyendo drásticamente la tensión superficial (T), igualando presiones y previniendo el colapso.",
+                "**{{Histeresis}}:** Para una misma presión transpulmonar, el volumen pulmonar siempre es mayor durante la desinsuflación que durante la insuflación, reflejando el reordenamiento superficial del surfactante y el reclutamiento alveolar inspiratorio."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtemas 1 y 2",
+          "title": "Simulador de Curva Presión-Volumen (Histéresis) y Ley de Laplace",
+          "intro": "Alterna entre el bucle Presión-Volumen (recorriendo volúmenes de reposo a CPT) y la Ley de Laplace entre dos alvéolos conectados con o sin surfactante.",
+          "widgetId": "sim_curva_pv_laplace"
+        }
+      ]
+    },
+    {
+      "id": "sec_resistencia_pip",
+      "tabLabel": "2. Resistencia y PIP",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Resistencia de Vías Aéreas, Flujo y Compresión Dinámica",
+          "title": "Ley de Poiseuille, regímenes de flujo y Punto de Igual Presión (PIP)",
+          "intro": "El calibre de los tubos, el tipo de flujo y el equilibrio de presiones a través de la pared bronquial definen cuánta presión se gasta por fricción y por qué el flujo espiratorio máximo tiene un techo físico.",
+          "metrics": [
+            {
+              "label": "Raw normal adulto",
+              "value": "0,5–2,5 cmH₂O/L/s",
+              "note": "{{Raw}} aporta ~80% de la {{Rpt}} (~20% es {{Rtis}}); en el recién nacido ronda ~42 cmH₂O/L/s."
+            },
+            {
+              "label": "Reparto anatómico",
+              "value": "50% • 30% • 20%",
+              "note": "Vía superior 50%, tráquea/bronquios medianos 30% y vías <2 mm («zona silenciosa») 20%."
+            },
+            {
+              "label": "Umbral de esfuerzo",
+              "value": "70–75% de la CV",
+              "note": "Sobre 70–75% {{CV}} depende del esfuerzo; bajo ese nivel queda limitado por el {{PIP}}."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Resistencia, Poiseuille y regímenes de flujo",
+              "title": "Por qué r⁴ domina en un tubo, pero las vías <2 mm oponen poca resistencia",
+              "tone": "concept",
+              "bullets": [
+                "**Componentes ({{Rpt}} = {{Raw}} + {{Rtis}}):** La {{Raw}} (**[Pboca − Palv] / Flujo**) representa ~80% de la carga no elástica y la {{Rtis}} (fricción entre tejidos) el ~20% restante.",
+                "**{{Poiseuille}} (R = 8ηL / πr⁴):** En flujo laminar, reducir el radio a la mitad multiplica la resistencia **16 veces**. Por eso, perder 0,5 mm de radio impacta mucho más en un lactante (**×3,2**) que en un adulto (**×1,7**).",
+                "**Regímenes de flujo y {{Re}} (Re = 2rvd / η):** **Turbulento** en vía superior y tráquea cuando Re > 2.000 (caída de presión proporcional al cuadrado del flujo, P = K₂V²); **transicional** en bronquios medianos (P = K₁V + K₂V²); y **laminar** en vías <2 mm (Re ~1).",
+                "**Zona silenciosa (<2 mm) y efecto del volumen:** Millones de bronquiolos en paralelo suman un área transversal gigantesca (~10⁴ cm²), desplomando la velocidad y aportando solo **~20%** de la resistencia total. Además, al aumentar el volumen pulmonar crece la tracción radial elástica y disminuye la {{Raw}}."
+              ]
+            },
+            {
+              "tag": "Compresión dinámica espiratoria",
+              "title": "Punto de Igual Presión (PIP) y flujo independiente del esfuerzo",
+              "tone": "metric",
+              "bullets": [
+                "**Respiración tranquila vs. forzada:** En reposo, la presión dentro de la vía aérea siempre supera a la {{Ppl}} negativa ({{Ptm}} > 0), manteniendo los bronquios abiertos. Al espirar con fuerza, la {{Ppl}} se vuelve muy positiva (**+12 a +25 cmH₂O**) y se suma al retroceso elástico (**Palv = {{Pel}} + Ppl**).",
+                "**Aparición del {{PIP}}:** Mientras el aire viaja hacia la boca pierde presión por fricción hasta alcanzar el punto exacto donde la presión intraluminal iguala a la {{Ppl}} externa (**{{Ptm}} = 0**).",
+                "**Limitación independiente del esfuerzo:** Proximal al {{PIP}} (hacia la boca), la {{Ppl}} supera la presión interna (**{{Ptm}} < 0**) y comprime dinámicamente los segmentos no cartilaginosos. Por ello, bajo **70–75% de la {{CV}}**, soplar más fuerte eleva igual la presión impulsora y la compresora, dejando el flujo máximo gobernado únicamente por {{Pel}} y la resistencia distal al {{PIP}}."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 3",
+          "title": "Simulador de Poiseuille (r⁴), Regímenes de Flujo y Compresión Dinámica (PIP)",
+          "intro": "Explora en la Vista 1 cómo el radio (r⁴) y el paralelismo cambian la resistencia y el Número de Reynolds; cambia a la Vista 2 para ver el desplazamiento del Punto de Igual Presión (PIP) en espiración forzada.",
+          "widgetId": "sim_resistencia_pip"
+        },
+        {
+          "type": "game_sequence",
+          "id": "game_a_mecanica",
+          "title": "Cascada mecánica desde el reposo hasta la compresión dinámica espiratoria",
+          "instruction": "Ordena los 6 pasos desde el equilibrio en Capacidad Residual Funcional (1) hasta la limitación independiente del esfuerzo (6).",
+          "steps": [
+            {
+              "label": "Equilibrio en Capacidad Residual Funcional (CRF)",
+              "detail": "Con flujo cero: {{Palv}} = 0 cmH₂O, {{Ppl}} = −5 cmH₂O y {{Ptp}} = +5 cmH₂O manteniendo abiertos los alvéolos."
+            },
+            {
+              "label": "Caída inspiratoria y flujo de entrada",
+              "detail": "La {{Ppl}} baja a −7 a −8 cmH₂O, sube la {{Ptp}} y la {{Palv}} cae a ~−1 cmH₂O ingresando aire hasta equilibrarse."
+            },
+            {
+              "label": "Almacenamiento de energía potencial elástica",
+              "detail": "Al distenderse elastina y surfactante se almacena ~2/3 del {{WOB}} basal para la espiración."
+            },
+            {
+              "label": "Presurización positiva en espiración forzada",
+              "detail": "Los músculos espiratorios vuelven positiva la {{Ppl}} (+12 a +25 cmH₂O), sumándose a {{Pel}} para elevar intensamente la {{Palv}}."
+            },
+            {
+              "label": "Desgaste friccional y Punto de Igual Presión (PIP)",
+              "detail": "La presión intraluminal cae venciendo la {{Raw}} hasta igualar a la {{Ppl}} externa ({{Ptm}} = 0 en el {{PIP}})."
+            },
+            {
+              "label": "Compresión dinámica y limitación del flujo",
+              "detail": "Proximal al {{PIP}}, la {{Ptm}} negativa comprime vías sin cartílago y vuelve el flujo independiente del esfuerzo bajo 70–75% de la {{CV}}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_tau_wob",
+      "tabLabel": "3. Tiempo (τ) y Trabajo",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 4 • Constante de Tiempo Pulmonar (τ) y Trabajo Respiratorio (WOB)",
+          "title": "Velocidad de llenado/vaciado pasivo y costo energético basal",
+          "intro": "Multiplicar resistencia por distensibilidad predice qué tan rápido responde cada unidad pulmonar al paso del tiempo, mientras el patrón ventilatorio se ajusta para minimizar el gasto energético total.",
+          "metrics": [
+            {
+              "label": "Regla exponencial de τ",
+              "value": "1τ 63,2% • 3τ 95%",
+              "note": "{{Tau|τ = R × C}}: 2τ completa 86,5%, 4τ ≈ 98% y 5τ alcanza 99,3% del cambio pasivo."
+            },
+            {
+              "label": "Reparto del WOB basal",
+              "value": "2/3 elástico • 1/3 resistivo",
+              "note": "El 2/3 elástico impulsa gratis la espiración pasiva; el 1/3 resistivo se disipa como calor."
+            },
+            {
+              "label": "Costo de O₂ en reposo",
+              "value": "2% a <5% VO₂",
+              "note": "<1 cal/min y ~0,5 mL O₂ por litro ventilado (hasta 30% en hiperventilación voluntaria máxima)."
+            }
+          ],
+          "items": [
+            {
+              "tag": "Constante de tiempo pulmonar (τ = R × C)",
+              "title": "Unidades rápidas vs. lentas y efecto de la frecuencia respiratoria",
+              "tone": "concept",
+              "bullets": [
+                "**Progresión exponencial:** Ante un escalón de presión, cada unidad pulmonar completa **63,2%** del cambio de volumen en **1 τ**, **86,5%** en **2 τ**, **95,0%** en **3 τ**, **~98%** en **4 τ** y **99,3%** en **5 τ**.",
+                "**Vaciado pasivo completo:** En un pulmón sano con unidades homogéneas, **3 constantes de tiempo (3 τ)** bastan para vaciar prácticamente todo el volumen corriente durante la espiración pasiva.",
+                "**Unidades lentas y frecuencia alta:** Si una unidad posee alta resistencia o alta distensibilidad (τ prolongada) y la frecuencia respiratoria sube acortando el tiempo disponible, la unidad no alcanza a llenarse ni vaciarse por completo, reduciendo la distensibilidad dinámica y reteniendo volumen al fin de la espiración."
+              ]
+            },
+            {
+              "tag": "Trabajo respiratorio normal (WOB = ∫ P · dV)",
+              "title": "Balance óptimo entre volumen corriente y frecuencia respiratoria",
+              "tone": "intuition",
+              "bullets": [
+                "**Trabajo elástico (~2/3 en reposo):** Energía invertida en distender elastina, tensión superficial alveolar y caja torácica; se almacena como energía potencial que paga gratis la espiración pasiva.",
+                "**Trabajo resistivo (~1/3 en reposo):** Energía usada para vencer la fricción aérea ({{Raw}}) y tisular ({{Rtis}}); se disipa irreversiblemente como calor.",
+                "**Optimización automática:** El organismo selecciona espontáneamente el volumen corriente y la frecuencia respiratoria donde la suma de ambos trabajos es mínima: volúmenes demasiado grandes disparan el **trabajo elástico**, mientras frecuencias y flujos muy altos disparan el **trabajo resistivo**."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "kicker": "Diagrama Interactivo • Subtema 4",
+          "title": "Simulador de Constante de Tiempo (τ = R × C) y Trabajo Respiratorio (WOB)",
+          "intro": "Combina las propiedades mecánicas de la unidad pulmonar con el patrón respiratorio para observar la curva exponencial (1τ a 5τ) y el balance entre trabajo elástico y resistivo.",
+          "widgetId": "sim_tau_wob"
+        },
+        {
+          "type": "game_match",
+          "id": "game_b_mecanica",
+          "title": "Ley o parámetro mecánico ↔ Significado fisiológico",
+          "pairs": [
+            {
+              "left": "Ley de Laplace (P = 2T / r)",
+              "right": "Explica la tendencia al colapso de alvéolos pequeños y cómo el surfactante estabiliza radios distintos."
+            },
+            {
+              "left": "Ley de Poiseuille (R = 8ηL / πr⁴)",
+              "right": "Dicta que reducir a la mitad el radio bronquial multiplica dieciséis veces la resistencia laminar."
+            },
+            {
+              "left": "Distensibilidad específica (Cesp)",
+              "right": "Cociente entre distensibilidad absoluta (C) y Capacidad Residual Funcional (CRF) para comparar pulmones de distinto tamaño."
+            },
+            {
+              "left": "Zona silenciosa (<2 mm)",
+              "right": "Vías aéreas periféricas en paralelo que aportan solo ~20% de la Resistencia de la Vía Aérea (Raw)."
+            },
+            {
+              "left": "Constante de tiempo pulmonar (τ = R × C)",
+              "right": "Tiempo necesario para completar 63,2% del llenado o vaciado pasivo (95% en 3 constantes)."
+            },
+            {
+              "left": "Histéresis pulmonar",
+              "right": "Diferencia entre curvas de insuflación y desinsuflación atribuida al surfactante y al reclutamiento alveolar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. Reto V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "game_c_vf",
+          "title": "Juzga estas 5 afirmaciones de mecánica ventilatoria normal",
+          "items": [
+            {
+              "statement": "La {{C}} del sistema respiratorio total (~100 mL/cmH₂O) es menor que la {{C}} del pulmón aislado (~200 mL/cmH₂O) porque pulmón y pared torácica actúan elásticamente en serie.",
+              "isTrue": true,
+              "exp": "La suma de elastancias determina que 1/Ctotal = 1/Cpulmón + 1/Ctórax, por lo que acoplar la pared torácica reduce la distensibilidad conjunta a la mitad de la pulmonar aislada."
+            },
+            {
+              "statement": "En el adulto sano, la mayor parte de la {{Raw}} intratorácica se concentra en los bronquiolos menores de 2 mm debido a su calibre microscópico.",
+              "isTrue": false,
+              "exp": "Millones de bronquiolos dispuestos en paralelo generan un área transversal total gigantesca (~10⁴ cm²), aportando solo ~20% de la resistencia total frente a 50% en vía aérea superior y 30% en tráquea y grandes bronquios."
+            },
+            {
+              "statement": "El flujo turbulento ocurre en la vía aérea superior y tráquea cuando el {{Re}} supera 2.000, dependiendo su caída de presión del cuadrado del flujo.",
+              "isTrue": true,
+              "exp": "Las altas velocidades y bifurcaciones proximales generan turbulencia (Re > 2.000), donde la presión motriz crece cuadráticamente con el flujo (P = K₂V²)."
+            },
+            {
+              "statement": "Durante una espiración forzada, el flujo máximo por encima del 70–75% de la {{CV}} es independiente del esfuerzo muscular.",
+              "isTrue": false,
+              "exp": "Sobre 70–75% de la Capacidad Vital (CV) el flujo es dependiente del esfuerzo; la independencia del esfuerzo por compresión dinámica proximal al {{PIP}} ocurre por debajo de 70–75% de la CV."
+            },
+            {
+              "statement": "En reposo normal, aproximadamente dos tercios del {{WOB}} se disipan irreversiblemente como calor al vencer la fricción aérea.",
+              "isTrue": false,
+              "exp": "En reposo, cerca de 2/3 del Trabajo Respiratorio (WOB) corresponden al componente elástico (almacenado como energía potencial para la espiración pasiva) y solo ~1/3 al trabajo resistivo disipado como calor."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "title": "5 Trampas clásicas de examen en mecánica ventilatoria normal",
+          "items": [
+            {
+              "myth": "La Presión Transpulmonar (Ptp) es igual a la Presión Alveolar (Palv) porque la pleura siempre está en cero.",
+              "reality": "En reposo en {{CRF}}, la {{Palv}} es 0 cmH₂O, pero la {{Ppl}} es −5 cmH₂O, generando una {{Ptp}} (Palv − Ppl) de +5 cmH₂O indispensable para mantener distendidos los alvéolos."
+            },
+            {
+              "myth": "La Distensibilidad (C) es constante a lo largo de toda la curva Presión-Volumen (P-V).",
+              "reality": "La curva Presión-Volumen (P-V) es no lineal (sigmoidea): la {{C}} es máxima a volúmenes bajos-medios (elastina) y cae fuertemente al acercarse a la {{CPT}} por la rigidez de las fibras de colágeno."
+            },
+            {
+              "myth": "Cada bronquiolo terminal es tan estrecho que las vías menores de 2 mm generan la mayor parte de la resistencia pulmonar.",
+              "reality": "Aunque un solo bronquiolo tiene radio diminuto, millones de conductos en paralelo suman un área transversal enorme, aportando solo ~20% de la {{Raw}}, frente al 50% en vía superior y 30% en tráquea y bronquios medianos."
+            },
+            {
+              "myth": "En una espiración forzada, soplar con más fuerza siempre aumenta indefinidamente el flujo espiratorio en cualquier volumen.",
+              "reality": "Bajo 70–75% de la {{CV}}, mayor esfuerzo eleva la {{Ppl}} y comprime dinámicamente la vía aérea proximal al {{PIP}} ({{Ptm}} < 0), limitando el flujo de forma independiente del esfuerzo."
+            },
+            {
+              "myth": "El 100% del Trabajo Respiratorio (WOB) se pierde en forma de calor corporal.",
+              "reality": "Solo el trabajo resistivo (~1/3 en reposo) se disipa como calor; los ~2/3 elásticos quedan almacenados como energía potencial que financia gratuitamente la espiración pasiva."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Durante una inspiración tranquila normal desde la Capacidad Residual Funcional (CRF), ¿cómo varían la Presión Intrapleural (Ppl) y la Presión Alveolar (Palv) para generar el flujo de entrada?",
+      "hint": "Recuerda la relación matemática de la Presión Transpulmonar (Ptp) y el pequeño gradiente respecto a la presión atmosférica que basta en reposo.",
+      "options": [
+        "La presión intrapleural aumenta sobre cero y la presión alveolar supera la atmosférica.",
+        "La presión intrapleural se vuelve más negativa y la presión alveolar cae levemente.",
+        "La presión transpulmonar disminuye a cero y la presión alveolar permanece invariable siempre.",
+        "La presión alveolar iguala a la intrapleural durante todo el flujo inspiratorio tranquilo."
+      ],
+      "correct": 1,
+      "exp": "Al expandirse la caja torácica en reposo, la Presión Intrapleural (Ppl) desciende de −5 a unos −7 u −8 cmH₂O, elevando la Presión Transpulmonar (Ptp) y haciendo caer la Presión Alveolar (Palv) apenas ~1 cmH₂O bajo cero para impulsar el aire hacia los alvéolos."
+    },
+    {
+      "q": "Respecto a las mediciones de Distensibilidad (C) pulmonar normal y su comparación entre individuos de distinto tamaño corporal, señale la afirmación correcta:",
+      "hint": "Considera cómo se normaliza la propiedad elástica intrínseca del tejido pulmonar frente al volumen de reposo del sujeto.",
+      "options": [
+        "La distensibilidad dinámica supera siempre a la estática al incluir la fricción aérea.",
+        "La distensibilidad específica aumenta diez veces entre el nacimiento y la edad adulta.",
+        "La distensibilidad pulmonar aislada del adulto equivale a la mitad de la torácica.",
+        "La distensibilidad específica divide la distensibilidad absoluta entre la capacidad residual funcional inicial."
+      ],
+      "correct": 3,
+      "exp": "La Distensibilidad específica (Cesp = C / CRF) normaliza la distensibilidad por el volumen pulmonar de reposo, permitiendo comparar la elasticidad intrínseca entre niños y adultos sin sesgo de tamaño corporal."
+    },
+    {
+      "q": "Aplicando la Ley de Laplace (P = 2T / r) a dos alvéolos sanos de distinto tamaño conectados entre sí, ¿cómo evita el surfactante pulmonar que el alvéolo pequeño colapse dentro del grande?",
+      "hint": "Analiza qué sucede con la concentración superficial de moléculas tensioactivas cuando disminuye el radio alveolar en espiración.",
+      "options": [
+        "El surfactante se concentra al disminuir el radio reduciendo la tensión superficial.",
+        "El surfactante aumenta la tensión superficial interna para vaciar los alvéolos pequeños.",
+        "El radio alveolar menor genera menor presión interna a igual tensión superficial.",
+        "La interfase aire-líquido aporta menos de un décimo del retroceso elástico pulmonar."
+      ],
+      "correct": 0,
+      "exp": "Al reducirse el radio alveolar en la espiración, la misma cantidad de surfactante se concentra en menor área, bajando la tensión superficial (T) proporcionalmente más en el alvéolo pequeño y evitando su vaciamiento hacia el grande."
+    },
+    {
+      "q": "En la curva Presión-Volumen (P-V) del pulmón sano desde el volumen residual hasta la Capacidad Pulmonar Total (CPT), ¿qué explica su forma no lineal y la presencia de histéresis?",
+      "hint": "Distingue el rol secuencial de las dos proteínas fibrilares del parénquima y el comportamiento de la interfase líquida alveolar entre inflación y deflación.",
+      "options": [
+        "El colágeno domina a volúmenes bajos y la elastina limita la expansión máxima.",
+        "La curva de insuflación alcanza mayor volumen que la desinsuflación a igual presión.",
+        "La elastina actúa a volúmenes bajos y el colágeno frena cerca del máximo.",
+        "La histéresis desaparece por completo cuando los alvéolos contienen aire y surfactante normal."
+      ],
+      "correct": 2,
+      "exp": "Las fibras de elastina permiten fácil distensión a volúmenes bajos y medios, mientras las fibras de colágeno limitan la sobredistensión al acercarse a la Capacidad Pulmonar Total (CPT); la histéresis refleja el mayor volumen retenido al desinflar por acción del surfactante y reclutamiento."
+    },
+    {
+      "q": "De acuerdo con la Ley de Poiseuille (R = 8ηL / πr⁴) aplicada al flujo laminar en las vías respiratorias, ¿cuál de las siguientes relaciones físicas es correcta?",
+      "hint": "Evalúa qué variable geométrica posee el mayor exponente determinando la caída de presión frente al roce aéreo.",
+      "options": [
+        "La resistencia aérea disminuye dieciséis veces cuando el radio bronquial cae a mitad.",
+        "La resistencia varía en proporción inversa a la cuarta potencia del radio luminal.",
+        "La resistencia viscosa tisular aporta ochenta por ciento de la resistencia pulmonar total.",
+        "La longitud del conducto influye exponencialmente más que el calibre sobre el flujo."
+      ],
+      "correct": 1,
+      "exp": "En flujo laminar, la resistencia es inversamente proporcional a la cuarta potencia del radio (r⁴), por lo que reducir el radio a la mitad multiplica la resistencia 16 veces; además, la Resistencia de la Vía Aérea (Raw) aporta ~80% y la Resistencia Viscosa Tisular (Rtis) ~20% de la Resistencia Pulmonar Total (Rpt)."
+    },
+    {
+      "q": "En el adulto sano, ¿cómo se distribuye porcentualmente la Resistencia de la Vía Aérea (Raw) a lo largo del árbol respiratorio?",
+      "hint": "Contrasta el aporte de la vía aérea superior y los grandes bronquios frente a la llamada «zona silenciosa» periférica.",
+      "options": [
+        "Las vías menores de dos milímetros aportan ochenta por ciento de la resistencia.",
+        "El flujo laminar predomina en la tráquea cuando el número de Reynolds crece.",
+        "La resistencia de las vías pequeñas aumenta al incrementar el volumen pulmonar total.",
+        "Las vías menores de dos milímetros aportan veinte por ciento por su paralelismo."
+      ],
+      "correct": 3,
+      "exp": "En adultos sanos, ~50% de la resistencia reside en la vía aérea superior, ~30% en tráquea y bronquios medianos y solo ~20% en las vías <2 mm, debido a su enorme área transversal en paralelo y al flujo laminar (Número de Reynolds [Re] ~1)."
+    },
+    {
+      "q": "Durante una espiración forzada normal, ¿qué ocurre exactamente en el Punto de Igual Presión (PIP) y en el segmento situado hacia la boca respecto a él?",
+      "hint": "Compara la presión dentro de la luz bronquial con la Presión Intrapleural (Ppl) positiva que rodea externamente la vía aérea intratorácica.",
+      "options": [
+        "La presión intraluminal iguala a la intrapleural iniciando compresión dinámica hacia la boca.",
+        "La presión intrapleural permanece negativa evitando cualquier compresión de las vías no cartilaginosas.",
+        "El flujo espiratorio bajo setenta por ciento vital depende totalmente del esfuerzo muscular.",
+        "La presión alveolar cae bajo cero permitiendo que los bronquiolos aumenten su calibre."
+      ],
+      "correct": 0,
+      "exp": "En el Punto de Igual Presión (PIP), la presión intraluminal iguala a la Presión Intrapleural (Ppl) positiva (Presión Transmural [Ptm] = 0); hacia la boca, Ptm se torna negativa causando compresión dinámica y limitando el flujo bajo 70–75% de la Capacidad Vital (CV) de forma independiente del esfuerzo."
+    },
+    {
+      "q": "Respecto a la Constante de Tiempo Pulmonar (τ = R × C) en el llenado y vaciado pasivo de las unidades alveolares, señale la afirmación correcta:",
+      "hint": "Recuerda la progresión exponencial del cambio de volumen por cada múltiplo de la constante de tiempo.",
+      "options": [
+        "Una constante de tiempo vacía noventa y cinco por ciento del volumen alveolar.",
+        "Se calcula dividiendo la resistencia de vía aérea entre la distensibilidad pulmonar estática.",
+        "Tres constantes de tiempo completan noventa y cinco por ciento del cambio pasivo.",
+        "Una unidad con resistencia alta y distensibilidad alta se vacía mucho más rápido."
+      ],
+      "correct": 2,
+      "exp": "La Constante de Tiempo Pulmonar (τ = R × C) completa 63,2% del cambio en 1τ, 86,5% en 2τ, 95,0% en 3τ y 99,3% en 5τ; unidades con mayor resistencia o mayor distensibilidad poseen una constante de tiempo más larga (son más lentas)."
+    },
+    {
+      "q": "En condiciones de reposo normal en el adulto sano, ¿cómo se reparte el Trabajo Respiratorio (WOB) mecánico y cuál es su destino energético?",
+      "hint": "Diferencia la energía recuperable almacenada en el tejido elástico frente a la energía disipada por fricción.",
+      "options": [
+        "Dos tercios del trabajo basal se disipan como calor por fricción aérea interna.",
+        "El trabajo resistivo queda almacenado como energía potencial para impulsar la espiración pasiva.",
+        "El consumo de oxígeno respiratorio en reposo supera treinta por ciento del total.",
+        "Dos tercios del trabajo basal vencen cargas elásticas impulsando luego la espiración pasiva."
+      ],
+      "correct": 3,
+      "exp": "En reposo, cerca de 2/3 del Trabajo Respiratorio (WOB) corresponden al componente elástico (almacenado como energía potencial para la espiración pasiva) y ~1/3 al trabajo resistivo disipado como calor, representando en conjunto <5% del consumo total de oxígeno corporal."
+    },
+    {
+      "q": "Según la ecuación de movimiento del sistema respiratorio durante una inspiración normal, ¿qué cargas debe vencer simultáneamente la presión generada por los músculos inspiratorios?",
+      "hint": "Identifica los dos términos principales de la ecuación simplificada (despreciando la inercia) y su relación con volumen y flujo.",
+      "options": [
+        "La inercia del aire representa la mayor fracción de la presión muscular inspiratoria.",
+        "La presión generada vence simultáneamente la carga elástica y la resistencia al flujo.",
+        "La distensibilidad total del sistema respiratorio duplica a la del pulmón aislado sano.",
+        "El trabajo respiratorio normal en reposo requiere diez mililitros de oxígeno por litro."
+      ],
+      "correct": 1,
+      "exp": "La ecuación de movimiento establece que ΔPresión = (Elastancia × ΔVolumen) + (Resistencia × Flujo), integrando la carga elástica dependiente del cambio de volumen y la carga resistiva dependiente del flujo aéreo."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Cuáles son los valores normales de Presión Alveolar, Presión Intrapleural y Presión Transpulmonar en reposo y al inspirar tranquilo?",
+      "back": "En reposo en Capacidad Residual Funcional la Presión Alveolar es 0 cmH2O, la Intrapleural menos 5 y la Transpulmonar más 5, y al inspirar la Alveolar cae a menos 1 cmH2O"
+    },
+    {
+      "front": "¿Qué establece la ecuación de movimiento del sistema respiratorio?",
+      "back": "La presión aplicada equivale al producto de elastancia por cambio de volumen más el producto de resistencia por flujo aéreo"
+    },
+    {
+      "front": "¿Cuál es la distensibilidad estática normal del pulmón aislado, de la pared torácica y del sistema respiratorio total en adultos?",
+      "back": "Pulmón aislado 200 mL por cmH2O, pared torácica 200 mL por cmH2O y sistema respiratorio completo 60 a 100 mL por cmH2O"
+    },
+    {
+      "front": "¿Qué es la distensibilidad específica y para qué se utiliza?",
+      "back": "Es el cociente entre la distensibilidad absoluta y la Capacidad Residual Funcional, permitiendo comparar elasticidad intrínseca entre pulmones de distinto tamaño"
+    },
+    {
+      "front": "¿Qué rol cumplen la elastina, el colágeno y la tensión superficial en las propiedades elásticas pulmonares?",
+      "back": "La tensión superficial aporta más de 50 por ciento del retroceso en volumen corriente, la elastina actúa a volúmenes bajos y medios y el colágeno limita el estiramiento máximo"
+    },
+    {
+      "front": "¿Cómo explica la Ley de Laplace la acción estabilizadora del surfactante pulmonar?",
+      "back": "Al disminuir el radio alveolar en espiración el surfactante se concentra reduciendo la tensión superficial e igualando presiones entre alvéolos grandes y pequeños"
+    },
+    {
+      "front": "¿Qué dicta la Ley de Poiseuille en flujo laminar y cuál es la Resistencia de la Vía Aérea normal en adultos?",
+      "back": "La resistencia es inversamente proporcional a la cuarta potencia del radio, con valores normales en adultos de 0,5 a 2,5 cmH2O por litro por segundo"
+    },
+    {
+      "front": "¿Cómo se distribuye la Resistencia de la Vía Aérea por regiones en el adulto sano?",
+      "back": "Cincuenta por ciento en vía aérea superior, treinta por ciento en tráquea y bronquios medianos y veinte por ciento en vías menores de dos milímetros"
+    },
+    {
+      "front": "¿Qué es el Punto de Igual Presión y qué determina en la espiración forzada?",
+      "back": "Es el sitio donde la presión intraluminal iguala a la presión intrapleural externa, generando compresión dinámica proximal y flujo independiente del esfuerzo bajo 70 a 75 por ciento vital"
+    },
+    {
+      "front": "¿Cómo se calcula la Constante de Tiempo Pulmonar y qué porcentaje cambia en 1 y 3 constantes?",
+      "back": "Es el producto de resistencia por distensibilidad, completando 63,2 por ciento del cambio pasivo en una constante y 95 por ciento en tres constantes"
+    },
+    {
+      "front": "¿Cómo se distribuye el Trabajo Respiratorio normal en reposo y cuánto oxígeno consume?",
+      "back": "Dos tercios corresponden a trabajo elástico almacenado para la espiración pasiva y un tercio a trabajo resistivo disipado como calor, consumiendo menos de 5 por ciento del oxígeno total"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script>
+
+(function() {
+  window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+  if (!document.getElementById('rk-l136-css')) {
+    const st = document.createElement('style');
+    st.id = 'rk-l136-css';
+    st.textContent = `
+      .ctrl-matrix {
+        display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: stretch;
+        background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      }
+      .ctrl-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; }
+      .ctrl-group-label {
+        font-size: 11px; font-weight: 850; letter-spacing: 0.04em;
+        text-transform: uppercase; color: var(--text-muted);
+      }
+      .ctrl-divider { width: 1.5px; background: var(--border); align-self: stretch; margin: 2px 0; }
+      .svg-figure {
+        background: #FAF8F5; border-radius: 14px; border: 1.5px solid #E5DFD3;
+        padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .svg-figure.bg-white { background: #FFFFFF; }
+      .svg-cap {
+        background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px;
+        padding: 5px 10px; text-align: center; font-size: 11.5px; font-weight: 800;
+        line-height: 1.35; color: #334155; word-wrap: break-word;
+      }
+      .svg-cap.tone-concept { border-color: #93C5FD; color: #1E3A8A; }
+      .svg-cap.tone-metric { border-color: #FCD34D; color: #78350F; }
+      .svg-cap.tone-intuition { border-color: #86EFAC; color: #064E3B; }
+      .svg-cap.tone-trap { border-color: #FDA4AF; color: #881337; }
+      @media (max-width: 720px) { .ctrl-divider { display: none; } }
+    `;
+    document.head.appendChild(st);
+  }
+
+  const W_STATE = {
+    pv: { view: 'pv', volIdx: 1, surf: 'on' },
+    res: { view: 'poiseuille', radIdx: 0, region: 'upper', effort: 'forced_low' },
+    tau: { unit: 'normal', pattern: 'optimal' }
+  };
+
+  // ==========================================================================
+  // WIDGET 1: CURVA PRESIÓN-VOLUMEN (HISTÉRESIS) + LEY DE LAPLACE (SURFACTANTE)
+  // ==========================================================================
+  const PV_STAGES = [
+    {
+      short: 'Bajo (VR)',
+      title: 'Volumen bajo (cerca del Volumen Residual)',
+      ptp: '+2 cmH₂O',
+      cLabel: 'Alta distensibilidad inicial',
+      fiber: 'Predominio de fibras de elastina',
+      dotX: 82, dotY: 132,
+      note: 'Al iniciar la insuflación desde volúmenes bajos, cuesta abrir las unidades pequeñas por tensión superficial, luego la elastina cede con facilidad.'
+    },
+    {
+      short: 'Reposo (CRF)',
+      title: 'Zona óptima en Capacidad Residual Funcional (CRF)',
+      ptp: '+5 cmH₂O',
+      cLabel: 'Pendiente máxima (≈ 200 mL/cmH₂O)',
+      fiber: 'Elastina en zona lineal óptima',
+      dotX: 136, dotY: 96,
+      note: 'A volumen corriente normal el pulmón opera en la parte más empinada y eficiente de la curva P-V: pequeñas variaciones de presión mueven gran volumen.'
+    },
+    {
+      short: 'Alto (75% CPT)',
+      title: 'Volumen alto (acercándose al techo elástico)',
+      ptp: '+15 cmH₂O',
+      cLabel: 'Distensibilidad en descenso',
+      fiber: 'Reclutamiento progresivo de colágeno',
+      dotX: 215, dotY: 46,
+      note: 'A medida que las fibras de elastina llegan a su límite, las fibras de colágeno tensas frenan la expansión y exigen mayor presión por cada litro.'
+    },
+    {
+      short: 'Máximo (CPT)',
+      title: 'Capacidad Pulmonar Total (CPT) — Meseta rígida',
+      ptp: '+30 cmH₂O',
+      cLabel: 'Distensibilidad mínima (zona plana)',
+      fiber: 'Límite rígido por fibras de colágeno',
+      dotX: 288, dotY: 28,
+      note: 'En la zona plana superior de la curva P-V, aumentos grandes de presión transpulmonar producen cambios mínimos de volumen.'
+    }
+  ];
+
+  window.RK_WIDGETS.sim_curva_pv_laplace = function(mountEl, lesson, helpers) {
+    const st = W_STATE.pv;
+
+    function draw() {
+      const isPv = st.view === 'pv';
+      const hasSurf = st.surf === 'on';
+      const cur = PV_STAGES[st.volIdx];
+
+      const headerTxt = isPv
+        ? (hasSurf ? 'Curva P-V normal con histéresis (surfactante activo)' : 'Curva P-V sin surfactante (mayor tensión superficial)')
+        : (hasSurf ? 'Ley de Laplace (P = 2T / r) CON surfactante' : 'Ley de Laplace (P = 2T / r) SIN surfactante');
+
+      const footerTxt = isPv
+        ? `${cur.fiber} • ${cur.cLabel}`
+        : (hasSurf
+            ? 'Al reducirse el radio, el surfactante se concentra, baja T e iguala la presión entre ambos alvéolos'
+            : 'A igual tensión superficial (T), el alvéolo pequeño genera el doble de presión y se vacía dentro del grande');
+
+      const svgHtml = isPv ? `
+        <svg viewBox="0 0 340 175" width="100%" style="display:block;" role="img" aria-label="Curva Presión Volumen con histéresis">
+          <!-- Ejes -->
+          <line x1="44" y1="150" x2="318" y2="150" stroke="#475569" stroke-width="2" />
+          <line x1="44" y1="14" x2="44" y2="150" stroke="#475569" stroke-width="2" />
+          <text x="180" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">Presión Transpulmonar (Ptp)</text>
+          <text x="20" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#475569" transform="rotate(-90 20 84)">Volumen</text>
+
+          <!-- Rama Inspiratoria (abajo/derecha) y Espiratoria (arriba/izquierda) -->
+          ${hasSurf ? `
+            <path d="M 52 146 C 125 144, 175 72, 294 26" fill="none" stroke="#1D4ED8" stroke-width="3" />
+            <path d="M 294 26 C 180 28, 108 72, 52 146" fill="none" stroke="#047857" stroke-width="3" stroke-dasharray="5 3" />
+            <text x="122" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">Espiración</text>
+            <text x="228" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">Inspiración</text>
+            <text x="172" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#6D28D9">Histéresis</text>
+            <circle cx="${cur.dotX}" cy="${cur.dotY}" r="6.5" fill="#BE123C" stroke="#FFFFFF" stroke-width="2" />
+          ` : `
+            <path d="M 52 146 C 175 145, 240 112, 306 58" fill="none" stroke="#BE123C" stroke-width="3" />
+            <path d="M 306 58 C 215 74, 150 118, 52 146" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="5 3" />
+            <text x="215" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#BE123C">Alta tensión (menor C)</text>
+          `}
+        </svg>
+      ` : `
+        <svg viewBox="0 0 340 165" width="100%" style="display:block;" role="img" aria-label="Ley de Laplace entre dos alvéolos conectados">
+          <!-- Conducto conector -->
+          <rect x="122" y="72" width="96" height="16" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5" />
+          <!-- Alvéolo pequeño (r = 1) -->
+          <circle cx="88" cy="80" r="34" fill="${hasSurf ? '#ECFDF5' : '#FFE4E6'}" stroke="${hasSurf ? '#047857' : '#BE123C'}" stroke-width="${hasSurf ? 3.5 : 3}" />
+          <text x="88" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="${hasSurf ? '#064E3B' : '#881337'}">Radio: 1r</text>
+          <text x="88" y="89" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">${hasSurf ? 'T baja → P = 4' : 'T igual → P = 8'}</text>
+
+          <!-- Alvéolo grande (r = 2) -->
+          <circle cx="246" cy="80" r="52" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" />
+          <text x="246" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E3A8A">Radio: 2r</text>
+          <text x="246" y="89" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">${hasSurf ? 'T mayor → P = 4' : 'T igual → P = 4'}</text>
+
+          <!-- Flecha de flujo o equilibrio -->
+          ${hasSurf ? `
+            <text x="170" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Equilibrio (P = P)</text>
+          ` : `
+            <line x1="138" y1="80" x2="188" y2="80" stroke="#BE123C" stroke-width="3.5" />
+            <polygon points="196,80 185,74 185,86" fill="#BE123C" />
+            <text x="170" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#BE123C">Se vacía →</text>
+          `}
+        </svg>
+      `;
+
+      mountEl.innerHTML = `
+        <div class="box-concept stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-concept">Propiedades Elásticas y Tensión Superficial</div>
+              <h3 style="margin:0;">${helpers.escHtml(isPv ? cur.title : (hasSurf ? 'Estabilidad alveolar con surfactante' : 'Inestabilidad teórica sin surfactante'))}</h3>
+            </div>
+            <span class="pill ${hasSurf ? 'pill-intuition' : 'pill-trap'}">${hasSurf ? 'Surfactante normal' : 'Sin surfactante'}</span>
+          </div>
+
+          <div class="ctrl-matrix">
+            <div class="ctrl-group">
+              <div class="ctrl-group-label">Vista de simulación</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isPv ? 'btn-primary' : ''}" data-pvview="pv">Curva P-V e Histéresis</button>
+                <button type="button" class="btn btn-sm ${!isPv ? 'btn-primary' : ''}" data-pvview="laplace">Ley de Laplace (2 alvéolos)</button>
+              </div>
+            </div>
+            <div class="ctrl-divider"></div>
+            <div class="ctrl-group">
+              <div class="ctrl-group-label">Interfase aire-líquido</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${hasSurf ? 'btn-success' : ''}" data-pvsurf="on">Con surfactante</button>
+                <button type="button" class="btn btn-sm ${!hasSurf ? 'btn-danger' : ''}" data-pvsurf="off">Sin surfactante</button>
+              </div>
+            </div>
+          </div>
+
+          ${isPv && hasSurf ? `
+            <div class="row" style="gap:6px;align-items:center;">
+              <button type="button" class="btn btn-sm" id="pv-prev" ${st.volIdx === 0 ? 'disabled' : ''}>←</button>
+              ${PV_STAGES.map((v, i) => `
+                <button type="button" class="btn btn-sm ${i === st.volIdx ? 'btn-dark' : ''}" data-pvidx="${i}" style="font-size:11.5px;">${helpers.escHtml(v.short)}</button>
+              `).join('')}
+              <button type="button" class="btn btn-sm" id="pv-next" ${st.volIdx === PV_STAGES.length - 1 ? 'disabled' : ''}>→</button>
+            </div>
+          ` : ''}
+
+          <div class="grid-2" style="align-items:center;">
+            <div class="svg-figure">
+              <div class="svg-cap ${hasSurf ? 'tone-concept' : 'tone-trap'}">${helpers.escHtml(headerTxt)}</div>
+              ${svgHtml}
+              <div class="svg-cap ${hasSurf ? 'tone-intuition' : 'tone-trap'}">${helpers.escHtml(footerTxt)}</div>
+            </div>
+
+            <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+              ${isPv ? `
+                <div><strong>Punto seleccionado (${helpers.escHtml(cur.ptp)}):</strong> ${helpers.escHtml(hasSurf ? cur.note : 'Sin surfactante la tensión superficial dispara la presión requerida para inflar el pulmón, desplazando la curva hacia la derecha y reduciendo drásticamente la distensibilidad.')}</div>
+                <div style="margin-top:8px;"><strong>Histéresis:</strong> A una misma presión transpulmonar, el volumen pulmonar es mayor en la rama espiratoria que en la inspiratoria por el reordenamiento del surfactante y el reclutamiento de unidades.</div>
+              ` : `
+                <div><strong>Fórmula (P = 2T / r):</strong> La presión que tiende a colapsar un alvéolo aumenta cuando sube la tensión superficial (T) o disminuye el radio (r).</div>
+                <div style="margin-top:8px;"><strong>Efecto real:</strong> ${hasSurf
+                  ? 'Al achicarse el alvéolo pequeño en la espiración, la misma cantidad de surfactante se empaqueta más cerca y baja T proporcionalmente, logrando igual presión que en el alvéolo grande.'
+                  : 'Si T fuera constante (como agua pura), el alvéolo de radio 1r tendría el doble de presión interna que el de 2r y se colapsaría vaciándose dentro del grande.'}</div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelectorAll('[data-pvview]').forEach(b => b.onclick = () => { st.view = b.dataset.pvview; draw(); });
+      mountEl.querySelectorAll('[data-pvsurf]').forEach(b => b.onclick = () => { st.surf = b.dataset.pvsurf; draw(); });
+      const prevBtn = mountEl.querySelector('#pv-prev');
+      if (prevBtn) prevBtn.onclick = () => { if (st.volIdx > 0) { st.volIdx--; draw(); } };
+      const nextBtn = mountEl.querySelector('#pv-next');
+      if (nextBtn) nextBtn.onclick = () => { if (st.volIdx < PV_STAGES.length - 1) { st.volIdx++; draw(); } };
+      mountEl.querySelectorAll('[data-pvidx]').forEach(b => b.onclick = () => { st.volIdx = Number(b.dataset.pvidx); draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 2: POISEUILLE (r⁴) + REGÍMENES DE FLUJO + PUNTO DE IGUAL PRESIÓN (PIP)
+  // ==========================================================================
+  const RAD_STEPS = [
+    { pct: 100, mult: 1.0, label: '100% (normal)', rPx: 34 },
+    { pct: 80, mult: 2.4, label: '80% (−20%)', rPx: 27 },
+    { pct: 65, mult: 5.6, label: '65% (−35%)', rPx: 22 },
+    { pct: 50, mult: 16.0, label: '50% (mitad)', rPx: 17 }
+  ];
+
+  const REGIONS = {
+    upper: {
+      name: 'Vía aérea superior (nariz, faringe, laringe)',
+      share: '50% de la Raw total',
+      regime: 'Flujo turbulento (Re > 2.000)',
+      law: 'Presión proporcional al cuadrado del flujo (P = K₂V²).',
+      badge: 'pill-trap'
+    },
+    mid: {
+      name: 'Tráquea y bronquios medianos',
+      share: '30% de la Raw (mayor resistencia intratorácica)',
+      regime: 'Flujo transicional / mixto',
+      law: 'Combina componente laminar y turbulento en bifurcaciones (P = K₁V + K₂V²).',
+      badge: 'pill-metric'
+    },
+    small: {
+      name: 'Pequeñas vías aéreas (<2 mm — Zona silenciosa)',
+      share: 'Solo 20% de la Raw total',
+      regime: 'Flujo laminar puro (Re ~1)',
+      law: 'Millones de conductos en paralelo suman ~10⁴ cm², frenando el aire y desplomando la resistencia.',
+      badge: 'pill-intuition'
+    }
+  };
+
+  const PIP_MODES = {
+    quiet: {
+      title: 'Espiración tranquila (reposo pasivo)',
+      ppl: '−5 cmH₂O',
+      pel: '+5 cmH₂O',
+      palv: '+0,5 a +1 cmH₂O',
+      pMid: '+0,3',
+      pProx: '0',
+      compressed: false,
+      badge: 'pill-intuition',
+      badgeTxt: 'Ptm > 0 en toda la vía',
+      footer: 'La Ppl permanece negativa: no existe Punto de Igual Presión ni compresión dinámica.',
+      bullets: [
+        'Presión intraluminal siempre mayor que la Presión Intrapleural (Ppl) negativa externa.',
+        'La Presión Transmural (Ptm) positiva mantiene abiertas todas las vías aéreas durante toda la exhalación pasiva.',
+        'El aire sale impulsado únicamente por el retroceso elástico (Pel) almacenado en inspiración.'
+      ]
+    },
+    forced_high: {
+      title: 'Espiración forzada a volumen alto (>75% CV)',
+      ppl: '+15 cmH₂O',
+      pel: '+25 cmH₂O',
+      palv: '+40 cmH₂O',
+      pMid: '+24',
+      pProx: '+15 (PIP proximal)',
+      compressed: false,
+      badge: 'pill-metric',
+      badgeTxt: 'Flujo DEPENDIENTE del esfuerzo',
+      footer: 'El PIP queda en tráquea/grandes bronquios con cartílago: soplar más fuerte aún aumenta el flujo.',
+      bullets: [
+        'Al partir con gran volumen, el retroceso elástico (Pel) es alto y se suma a la Ppl positiva (Palv = Pel + Ppl).',
+        'El Punto de Igual Presión (PIP) se ubica en segmentos proximales protegidos por anillos cartilaginosos rígidos.',
+        'Por encima del 70–75% de la Capacidad Vital (CV), mayor esfuerzo muscular sí incrementa el flujo pico.'
+      ]
+    },
+    forced_low: {
+      title: 'Espiración forzada bajo 70–75% de la CV',
+      ppl: '+20 cmH₂O',
+      pel: '+10 cmH₂O',
+      palv: '+30 cmH₂O',
+      pMid: '+20 (PIP)',
+      pProx: '+8 (Ptm < 0)',
+      compressed: true,
+      badge: 'pill-trap',
+      badgeTxt: 'Compresión dinámica • Independiente del esfuerzo',
+      footer: 'Proximal al PIP (hacia la boca), Ppl (+20) supera la presión interna (+8) → Ptm negativa y compresión.',
+      bullets: [
+        'Al vaciarse el pulmón cae Pel; el Punto de Igual Presión (PIP) migra hacia vías más distales sin cartílago.',
+        'Entre el PIP y la boca, Ppl supera la presión intraluminal (Ptm < 0), comprimiendo dinámicamente la vía aérea.',
+        'Soplar más fuerte eleva igual la presión impulsora y la compresora: el flujo máximo queda fijado solo por Pel y la resistencia distal al PIP.'
+      ]
+    }
+  };
+
+  window.RK_WIDGETS.sim_resistencia_pip = function(mountEl, lesson, helpers) {
+    const st = W_STATE.res;
+
+    function draw() {
+      const isPois = st.view === 'poiseuille';
+      const rStep = RAD_STEPS[st.radIdx];
+      const reg = REGIONS[st.region];
+      const pm = PIP_MODES[st.effort];
+
+      mountEl.innerHTML = `
+        <div class="box-active stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-active">${isPois ? 'Ley de Poiseuille (r⁴) y Regímenes de Flujo' : 'Compresión Dinámica y Punto de Igual Presión (PIP)'}</div>
+              <h3 style="margin:0;">${helpers.escHtml(isPois ? `Radio ${rStep.label} → Resistencia ×${rStep.mult}` : pm.title)}</h3>
+            </div>
+            <span class="pill ${isPois ? reg.badge : pm.badge}">${helpers.escHtml(isPois ? reg.share : pm.badgeTxt)}</span>
+          </div>
+
+          <div class="ctrl-matrix">
+            <div class="ctrl-group">
+              <div class="ctrl-group-label">Simulador activo</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${isPois ? 'btn-primary' : ''}" data-rview="poiseuille">1. Poiseuille y Regiones</button>
+                <button type="button" class="btn btn-sm ${!isPois ? 'btn-primary' : ''}" data-rview="pip">2. Espiración Forzada (PIP)</button>
+              </div>
+            </div>
+            <div class="ctrl-divider"></div>
+            ${isPois ? `
+              <div class="ctrl-group" style="flex:1.4;">
+                <div class="ctrl-group-label">Región del árbol respiratorio</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${st.region === 'upper' ? 'btn-dark' : ''}" data-rreg="upper">Vía sup. (50%)</button>
+                  <button type="button" class="btn btn-sm ${st.region === 'mid' ? 'btn-dark' : ''}" data-rreg="mid">Tráquea/Med. (30%)</button>
+                  <button type="button" class="btn btn-sm ${st.region === 'small' ? 'btn-dark' : ''}" data-rreg="small">Vías &lt;2 mm (20%)</button>
+                </div>
+              </div>
+            ` : `
+              <div class="ctrl-group" style="flex:1.5;">
+                <div class="ctrl-group-label">Escenario espiratorio</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${st.effort === 'quiet' ? 'btn-success' : ''}" data-reff="quiet">Reposo</button>
+                  <button type="button" class="btn btn-sm ${st.effort === 'forced_high' ? 'btn-dark' : ''}" data-reff="forced_high">Forzada &gt;75% CV</button>
+                  <button type="button" class="btn btn-sm ${st.effort === 'forced_low' ? 'btn-danger' : ''}" data-reff="forced_low">Forzada &lt;70% CV</button>
+                </div>
+              </div>
+            `}
+          </div>
+
+          ${isPois ? `
+            <div class="row" style="gap:6px;align-items:center;">
+              <span class="text-xs muted" style="font-weight:800;">Calibre del conducto (r):</span>
+              <button type="button" class="btn btn-sm" id="r-prev" ${st.radIdx === 0 ? 'disabled' : ''}>←</button>
+              ${RAD_STEPS.map((s, i) => `
+                <button type="button" class="btn btn-sm ${i === st.radIdx ? 'btn-active' : ''}" data-ridx="${i}" style="font-size:11.5px;">${helpers.escHtml(s.label)}</button>
+              `).join('')}
+              <button type="button" class="btn btn-sm" id="r-next" ${st.radIdx === RAD_STEPS.length - 1 ? 'disabled' : ''}>→</button>
+            </div>
+          ` : ''}
+
+          <div class="grid-2" style="align-items:center;">
+            ${isPois ? `
+              <div class="svg-figure">
+                <div class="svg-cap tone-concept">Impacto de r⁴ (R = 8ηL / πr⁴) • ${helpers.escHtml(reg.regime)}</div>
+                <svg viewBox="0 0 340 146" width="100%" style="display:block;" role="img" aria-label="Comparación de calibre bronquial según Ley de Poiseuille">
+                  <!-- Tubo comparativo -->
+                  <circle cx="88" cy="74" r="44" fill="#E2E8F0" stroke="#475569" stroke-width="2" />
+                  <circle cx="88" cy="74" r="${rStep.rPx}" fill="#FFFFFF" stroke="${rStep.mult >= 5 ? '#BE123C' : '#1D4ED8'}" stroke-width="3.5" />
+                  <text x="88" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">r = ${rStep.pct}%</text>
+
+                  <!-- Barra multiplicadora de resistencia -->
+                  <text x="234" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Resistencia relativa</text>
+                  <rect x="164" y="48" width="144" height="22" rx="8" fill="#E5E7EB" />
+                  <rect x="164" y="48" width="${Math.min(144, Math.round((rStep.mult / 16) * 144))}" height="22" rx="8" fill="${rStep.mult >= 16 ? '#BE123C' : rStep.mult >= 5 ? '#D97706' : '#1D4ED8'}" />
+                  <text x="236" y="92" text-anchor="middle" font-size="16" font-weight="900" fill="${rStep.mult >= 16 ? '#BE123C' : '#1E3A8A'}">×${rStep.mult} Raw</text>
+                  <text x="236" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${rStep.pct === 50 ? 'Mitad de radio = ×16' : 'Flujo laminar ~ r⁴'}</text>
+                </svg>
+                <div class="svg-cap">${helpers.escHtml(reg.name)} • ${helpers.escHtml(reg.share)}</div>
+              </div>
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                <div><strong>Régimen en esta zona:</strong> ${helpers.escHtml(reg.regime)}. ${helpers.escHtml(reg.law)}</div>
+                <div style="margin-top:8px;"><strong>Comparación pediátrica:</strong> Perder solo 0,5 mm de radio multiplica la resistencia <strong>×3,2</strong> en el lactante frente a <strong>×1,7</strong> en el adulto.</div>
+              </div>
+            ` : `
+              <div class="svg-figure">
+                <div class="svg-cap ${pm.compressed ? 'tone-trap' : 'tone-concept'}">Espacio pleural: Ppl = ${helpers.escHtml(pm.ppl)} • Alvéolo: Palv = ${helpers.escHtml(pm.palv)}</div>
+                <svg viewBox="0 0 340 154" width="100%" style="display:block;" role="img" aria-label="Esquema del Punto de Igual Presión y compresión dinámica">
+                  <!-- Caja pleural envolvente -->
+                  <rect x="12" y="10" width="270" height="134" rx="16" fill="${pm.compressed ? '#FFF1F2' : '#EFF6FF'}" stroke="${pm.compressed ? '#BE123C' : '#1D4ED8'}" stroke-width="2" stroke-dasharray="5 3" />
+                  <!-- Alvéolo -->
+                  <circle cx="64" cy="77" r="36" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" />
+                  <text x="64" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#064E3B">Alvéolo</text>
+                  <text x="64" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">${helpers.escHtml(pm.palv)}</text>
+
+                  <!-- Vía aérea hacia la boca (con estrechamiento si compressed) -->
+                  <path d="${pm.compressed
+                    ? 'M 98 62 L 172 62 Q 218 71 258 68 L 324 62 L 324 92 L 258 86 Q 218 83 172 92 L 98 92 Z'
+                    : 'M 98 62 L 324 62 L 324 92 L 98 92 Z'}"
+                    fill="#FFFFFF" stroke="${pm.compressed ? '#BE123C' : '#1D4ED8'}" stroke-width="2.5" />
+
+                  <!-- Punto PIP -->
+                  ${st.effort !== 'quiet' ? `
+                    <line x1="${pm.compressed ? 174 : 244}" y1="54" x2="${pm.compressed ? 174 : 244}" y2="100" stroke="#D97706" stroke-width="2.5" stroke-dasharray="3 2" />
+                    <text x="${pm.compressed ? 174 : 244}" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">PIP</text>
+                  ` : ''}
+
+                  <!-- Presiones intraluminales -->
+                  <text x="140" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">${helpers.escHtml(pm.pMid)}</text>
+                  <text x="234" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="${pm.compressed ? '#BE123C' : '#1E293B'}">${pm.compressed ? '+8' : '0'}</text>
+                  <text x="308" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">Boca</text>
+
+                  <!-- Flechas compresivas externas si hay compresión -->
+                  ${pm.compressed ? `
+                    <line x1="224" y1="32" x2="224" y2="58" stroke="#BE123C" stroke-width="2.5" />
+                    <polygon points="224,64 219,55 229,55" fill="#BE123C" />
+                    <line x1="224" y1="122" x2="224" y2="96" stroke="#BE123C" stroke-width="2.5" />
+                    <polygon points="224,90 219,99 229,99" fill="#BE123C" />
+                  ` : ''}
+                </svg>
+                <div class="svg-cap ${pm.compressed ? 'tone-trap' : 'tone-intuition'}">${helpers.escHtml(pm.footer)}</div>
+              </div>
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+                <ul class="text-sm" style="margin:0;padding-left:18px;">
+                  ${pm.bullets.map(b => `<li style="margin-bottom:6px;">${helpers.escHtml(b)}</li>`).join('')}
+                </ul>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelectorAll('[data-rview]').forEach(b => b.onclick = () => { st.view = b.dataset.rview; draw(); });
+      mountEl.querySelectorAll('[data-rreg]').forEach(b => b.onclick = () => { st.region = b.dataset.rreg; draw(); });
+      mountEl.querySelectorAll('[data-reff]').forEach(b => b.onclick = () => { st.effort = b.dataset.reff; draw(); });
+      const prevBtn = mountEl.querySelector('#r-prev');
+      if (prevBtn) prevBtn.onclick = () => { if (st.radIdx > 0) { st.radIdx--; draw(); } };
+      const nextBtn = mountEl.querySelector('#r-next');
+      if (nextBtn) nextBtn.onclick = () => { if (st.radIdx < RAD_STEPS.length - 1) { st.radIdx++; draw(); } };
+      mountEl.querySelectorAll('[data-ridx]').forEach(b => b.onclick = () => { st.radIdx = Number(b.dataset.ridx); draw(); });
+    }
+
+    draw();
+  };
+
+  // ==========================================================================
+  // WIDGET 3: CONSTANTE DE TIEMPO (τ = R × C) Y TRABAJO RESPIRATORIO (WOB)
+  // ==========================================================================
+  const TAU_UNITS = {
+    normal: {
+      name: 'Unidad normal homogénea',
+      r: 1.5, c: 0.2, tau: 0.30,
+      badge: 'pill-intuition',
+      desc: 'Con τ ≈ 0,30 s, 3τ equivalen a ~0,9 s: sobra tiempo durante la espiración pasiva normal (I:E 1:2 a 1:4) para vaciar >95% del volumen.'
+    },
+    highR: {
+      name: 'Unidad lenta (alta resistencia R)',
+      r: 4.5, c: 0.2, tau: 0.90,
+      badge: 'pill-trap',
+      desc: 'Al triplicarse la resistencia, 3τ suben a 2,7 s: si aumenta la frecuencia respiratoria, la unidad no alcanza a vaciarse por completo.'
+    },
+    highC: {
+      name: 'Unidad lenta (alta distensibilidad C)',
+      r: 1.5, c: 0.5, tau: 0.75,
+      badge: 'pill-metric',
+      desc: 'Un saco muy distensible con menor retroceso elástico también prolonga τ (3τ ≈ 2,25 s), retrasando el vaciado pasivo.'
+    }
+  };
+
+  const WOB_PATTERNS = {
+    optimal: {
+      name: 'Patrón óptimo en reposo',
+      tAvail: 2.2,
+      elPct: 67, resPct: 33,
+      vo2: '2% a <5% del O₂ total (<1 cal/min)',
+      note: 'Equilibra volumen corriente y frecuencia respiratoria logrando el mínimo Trabajo Respiratorio (WOB) total: ~2/3 elástico recuperable y ~1/3 resistivo.'
+    },
+    fast: {
+      name: 'Frecuencia alta (flujos rápidos)',
+      tAvail: 0.85,
+      elPct: 38, resPct: 62,
+      vo2: 'Sube el costo por roce (flujo turbulento)',
+      note: 'Aumentar mucho la frecuencia y el flujo dispara el trabajo resistivo (calor) y reduce el tiempo espiratorio disponible frente a 3τ.'
+    },
+    deep: {
+      name: 'Volumen grande y lento',
+      tAvail: 3.4,
+      elPct: 82, resPct: 18,
+      vo2: 'Sube el costo elástico (cerca del techo P-V)',
+      note: 'Mover volúmenes corrientes muy grandes sobredistiende el parénquima y dispara el componente elástico, aunque deja tiempo de sobra (>3τ) para vaciar.'
+    }
+  };
+
+  window.RK_WIDGETS.sim_tau_wob = function(mountEl, lesson, helpers) {
+    const st = W_STATE.tau;
+
+    function draw() {
+      const u = TAU_UNITS[st.unit];
+      const pat = WOB_PATTERNS[st.pattern];
+      const nTau = pat.tAvail / u.tau;
+      const pctDone = Math.min(99.8, Math.round((1 - Math.exp(-nTau)) * 1000) / 10);
+      const incomplete = nTau < 3.0;
+
+      // Coordenadas SVG de los hitos exponenciales 1τ..5τ (x: 46..306, y: 140..22)
+      const pts = [0, 1, 2, 3, 4, 5].map(k => {
+        const x = 46 + k * 52;
+        const frac = 1 - Math.exp(-k);
+        const y = 140 - frac * 116;
+        return { k, x, y, pct: Math.round(frac * 1000) / 10 };
+      });
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const curX = Math.min(306, 46 + nTau * 52);
+      const curY = 140 - (1 - Math.exp(-nTau)) * 116;
+
+      mountEl.innerHTML = `
+        <div class="box-metric stack-md">
+          <div class="row-between">
+            <div>
+              <div class="kicker k-metric">Constante de Tiempo (τ = R × C) y Trabajo (WOB)</div>
+              <h3 style="margin:0;">τ = ${u.tau.toFixed(2)} s • 3τ = ${(u.tau * 3).toFixed(2)} s • Vaciado alcanzado: ${pctDone}%</h3>
+            </div>
+            <span class="pill ${incomplete ? 'pill-trap' : 'pill-intuition'}">${incomplete ? 'Vaciado incompleto (<3τ)' : 'Vaciado completo (≥3τ)'}</span>
+          </div>
+
+          <div class="ctrl-matrix">
+            <div class="ctrl-group" style="flex:1.2;">
+              <div class="ctrl-group-label">Propiedad de la unidad pulmonar</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${st.unit === 'normal' ? 'btn-success' : ''}" data-tunit="normal">Normal (τ 0,30 s)</button>
+                <button type="button" class="btn btn-sm ${st.unit === 'highR' ? 'btn-danger' : ''}" data-tunit="highR">Alta R (τ 0,90 s)</button>
+                <button type="button" class="btn btn-sm ${st.unit === 'highC' ? 'btn-dark' : ''}" data-tunit="highC">Alta C (τ 0,75 s)</button>
+              </div>
+            </div>
+            <div class="ctrl-divider"></div>
+            <div class="ctrl-group" style="flex:1.2;">
+              <div class="ctrl-group-label">Patrón ventilatorio (tiempo y WOB)</div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${st.pattern === 'optimal' ? 'btn-primary' : ''}" data-tpat="optimal">Reposo óptimo</button>
+                <button type="button" class="btn btn-sm ${st.pattern === 'fast' ? 'btn-primary' : ''}" data-tpat="fast">Rápido (alta FR)</button>
+                <button type="button" class="btn btn-sm ${st.pattern === 'deep' ? 'btn-primary' : ''}" data-tpat="deep">Lento y profundo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <div class="svg-figure bg-white">
+              <div class="svg-cap ${incomplete ? 'tone-trap' : 'tone-intuition'}">Tiempo disponible: ${pat.tAvail.toFixed(2)} s (${nTau.toFixed(1)} τ) → ${pctDone}% completado</div>
+              <svg viewBox="0 0 340 166" width="100%" style="display:block;" role="img" aria-label="Curva exponencial de constante de tiempo pulmonar">
+                <line x1="46" y1="140" x2="316" y2="140" stroke="#475569" stroke-width="2" />
+                <line x1="46" y1="16" x2="46" y2="140" stroke="#475569" stroke-width="2" />
+                <!-- Línea referencia 95% (3τ) -->
+                <line x1="46" y1="30" x2="312" y2="30" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 3" />
+                <text x="310" y="25" text-anchor="end" font-size="9" font-weight="800" fill="#047857">3τ = 95%</text>
+
+                <!-- Curva exponencial -->
+                <path d="${pathD}" fill="none" stroke="#1D4ED8" stroke-width="3" />
+                ${pts.slice(1).map(p => `
+                  <circle cx="${p.x}" cy="${p.y.toFixed(1)}" r="3.5" fill="#1D4ED8" />
+                  <text x="${p.x}" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">${p.k}τ</text>
+                `).join('')}
+
+                <!-- Punto alcanzado según tiempo disponible -->
+                <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="140" stroke="${incomplete ? '#BE123C' : '#047857'}" stroke-width="2" stroke-dasharray="3 2" />
+                <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="${incomplete ? '#BE123C' : '#047857'}" stroke="#FFFFFF" stroke-width="2" />
+                <text x="20" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569" transform="rotate(-90 20 82)">% Volumen</text>
+              </svg>
+              <div class="svg-cap">1τ = 63,2% • 2τ = 86,5% • 3τ = 95,0% • 5τ = 99,3%</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);font-size:13px;">
+                <div><strong>Unidad:</strong> ${helpers.escHtml(u.desc)}</div>
+                <div style="margin-top:7px;"><strong>Patrón (${helpers.escHtml(pat.name)}):</strong> ${helpers.escHtml(pat.note)}</div>
+              </div>
+
+              <div class="card-sm" style="background:#fff;border:1px solid var(--border);">
+                <div class="row-between text-xs" style="margin-bottom:6px;">
+                  <strong>Reparto del Trabajo Respiratorio (WOB)</strong>
+                  <span class="muted">${helpers.escHtml(pat.vo2)}</span>
+                </div>
+                <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;background:#E5E7EB;">
+                  <div style="width:${pat.elPct}%;background:#047857;" title="Trabajo elástico"></div>
+                  <div style="width:${pat.resPct}%;background:#D97706;" title="Trabajo resistivo"></div>
+                </div>
+                <div class="row-between text-xs" style="margin-top:5px;">
+                  <span style="color:#064E3B;font-weight:800;">Elástico (almacenado): ${pat.elPct}%</span>
+                  <span style="color:#92400E;font-weight:800;">Resistivo (calor): ${pat.resPct}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mountEl.querySelectorAll('[data-tunit]').forEach(b => b.onclick = () => { st.unit = b.dataset.tunit; draw(); });
+      mountEl.querySelectorAll('[data-tpat]').forEach(b => b.onclick = () => { st.pattern = b.dataset.tpat; draw(); });
+    }
+
+    draw();
+  };
+})();
+
+  </script>
+  <script src="../core/engine.js"></script>
+</body>
+</html>
