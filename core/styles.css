@@ -309,21 +309,26 @@ h3 { margin: 0; font-size: 1rem; font-weight: 750; line-height: 1.35; }
 /* Glosario al Toque */
 .gloss-term {
   display: inline;
-  padding: 1px 4px;
-  margin: 0 1px;
+  padding: 0 1px;
+  margin: 0;
   border: none;
   border-bottom: 2px dotted var(--c-active);
-  background: rgba(109, 40, 217, 0.07);
+  background: transparent;
   color: var(--c-active-dark);
   font-weight: 700;
-  border-radius: 5px;
+  border-radius: 4px;
   cursor: pointer;
   font-size: inherit;
   line-height: inherit;
+  transition: background 0.14s ease;
 }
-.gloss-term:hover, .gloss-term:focus {
+.gloss-term:hover {
   background: var(--c-active-bg);
-  outline: none;
+}
+.gloss-term:focus-visible {
+  background: var(--c-active-bg);
+  outline: 2px solid var(--c-active);
+  outline-offset: 2px;
 }
 .gloss-popover {
   position: fixed;
@@ -480,3 +485,24 @@ h3 { margin: 0; font-size: 1rem; font-weight: 750; line-height: 1.35; }
   font-weight: 700;
 }
 .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+
+/* Accesibilidad base: foco visible por teclado (sin doble anillo en .input/.select/.textarea) */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible,
+input:not(.input):focus-visible,
+select:not(.select):focus-visible,
+textarea:not(.textarea):focus-visible {
+  outline: 2.5px solid var(--c-concept);
+  outline-offset: 2px;
+}
+
+/* Respeto a sensibilidad al movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
