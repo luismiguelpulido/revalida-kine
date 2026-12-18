@@ -282,9 +282,10 @@
         </div>
 
         <div class="srs-limit-box">
-          <label for="srs-new-limit-inp" title="0 = sin límite diario de tarjetas nuevas">Nuevas/día:</label>
-          <input type="number" id="srs-new-limit-inp" class="srs-limit-input" min="0" max="999" step="1" value="20" title="0 = sin límite" />
+          <label for="srs-new-limit-inp" title="Cantidad máxima de tarjetas nuevas por día (0 = solo repasos y aprendiendo)">Nuevas/día:</label>
+          <input type="number" id="srs-new-limit-inp" class="srs-limit-input" min="0" max="999" step="1" value="20" placeholder="∞" title="0 = solo repasos y aprendiendo" />
           <button type="button" class="btn btn-sm" id="btn-srs-save-limit" style="min-height:30px;padding:3px 9px;">Aplicar</button>
+          <button type="button" class="btn btn-sm" id="btn-srs-unlimited" style="min-height:30px;padding:3px 9px;" title="Mostrar todas las tarjetas nuevas sin tope diario">∞ Sin límite</button>
           <button type="button" class="btn btn-sm" id="btn-srs-bonus-new" style="min-height:30px;padding:3px 9px;" title="Aumentar el cupo solo por hoy">+10 hoy</button>
           <span class="text-xs muted" id="srs-daily-progress"></span>
         </div>
@@ -502,7 +503,7 @@
   let searchQuery = '';
   let statusFilter = 'all';
 
-  // Estado SRS en memoria (v3.5.1 — Cascada jerárquica Área -> Bloque -> Lección)
+  // Estado SRS en memoria (v3.5.2 — Cascada jerárquica + 0 nuevas vs ∞ Sin límite)
   let srsFlipped = false;
   let srsSourceFilter = 'all'; // 'all' | 'lessons' | 'glossary'
   let srsScopeOpen = false;
@@ -1109,10 +1110,17 @@
         : `Mazo: ${counts.totalAllDeck}`;
     }
 
-    // 2. Controles de cupo parametrizable de tarjetas nuevas/día
+    // 2. Controles de cupo parametrizable de tarjetas nuevas/día (0 = 0 nuevas, -1 = ∞ Sin límite)
     const limitInp = document.getElementById('srs-new-limit-inp');
     if (limitInp && document.activeElement !== limitInp) {
-      limitInp.value = String(daily.dailyNewLimit);
+      limitInp.value = daily.unlimited ? '' : String(daily.dailyNewLimit);
+    }
+    const unlimBtn = document.getElementById('btn-srs-unlimited');
+    if (unlimBtn) {
+      unlimBtn.className = `btn btn-sm ${daily.unlimited ? 'btn-active' : ''}`;
+      unlimBtn.title = daily.unlimited
+        ? 'Modo sin límite activo (escribe un número y pulsa Aplicar para volver a poner tope)'
+        : 'Mostrar todas las tarjetas nuevas sin tope diario';
     }
     const bonusBtn = document.getElementById('btn-srs-bonus-new');
     if (bonusBtn) {
@@ -1184,7 +1192,7 @@
         stage.innerHTML = `
           <div class="box-intuition text-sm stack-sm">
             <div class="row-between" style="gap:10px;flex-wrap:wrap;">
-              <span><strong>✓ ¡Meta diaria completada!</strong> Terminaste todos tus repasos y tu cupo de tarjetas nuevas de hoy (${daily.newIntroduced}/${daily.effectiveNewLimit}).</span>
+              <span><strong>✓ ¡Meta diaria completada!</strong> ${daily.effectiveNewLimit === 0 ? 'Terminaste todos tus repasos de hoy (cupo de nuevas fijado en 0).' : `Terminaste todos tus repasos y tu cupo de tarjetas nuevas de hoy (${daily.newIntroduced}/${daily.effectiveNewLimit}).`}</span>
               <div class="row" style="gap:6px;">
                 ${undoBtnHtml}
                 <button type="button" class="btn btn-sm btn-active" id="btn-srs-more-new">+10 nuevas hoy</button>
@@ -2124,14 +2132,23 @@
   document.getElementById('btn-refresh-files').onclick = () => detectPublishedLessons(true);
   document.getElementById('btn-start-sim').onclick = startSimulacro;
 
-  // Listeners SRS v3.5 (cupo diario parametrizable, +10 hoy, filtro combinable de alcance y atajos PC)
+  // Listeners SRS v3.5.2 (0 = 0 nuevas/día, ∞ Sin límite = -1, +10 hoy, cascada de alcance y atajos PC)
   function applyDailyNewLimitFromInput() {
     const inp = document.getElementById('srs-new-limit-inp');
     if (!inp) return;
     const raw = inp.value.trim();
-    const val = raw === '' ? 0 : Math.max(0, Math.min(999, Math.floor(Number(raw) || 0)));
+    if (raw === '') {
+      window.RK_CLOUD.setDailyNewLimit(-1);
+      srsLastFeedback = 'Cupo diario: sin límite de nuevas (∞).';
+      renderAll();
+      return;
+    }
+    const parsed = Number(raw);
+    const val = Number.isFinite(parsed) ? Math.max(0, Math.min(999, Math.floor(parsed))) : 20;
     window.RK_CLOUD.setDailyNewLimit(val);
-    srsLastFeedback = val === 0 ? 'Cupo diario: sin límite de nuevas.' : `Cupo diario actualizado a ${val} nuevas/día.`;
+    srsLastFeedback = val === 0
+      ? 'Cupo diario actualizado a 0 nuevas/día (solo repasos y aprendiendo).'
+      : `Cupo diario actualizado a ${val} nuevas/día.`;
     renderAll();
   }
   document.getElementById('btn-srs-save-limit').onclick = applyDailyNewLimitFromInput;
@@ -2140,6 +2157,17 @@
       e.preventDefault();
       applyDailyNewLimitFromInput();
     }
+  };
+  document.getElementById('btn-srs-unlimited').onclick = () => {
+    const daily = window.RK_CLOUD.getDailySrsStats();
+    if (daily.unlimited) {
+      window.RK_CLOUD.setDailyNewLimit(20);
+      srsLastFeedback = 'Cupo diario restablecido a 20 nuevas/día.';
+    } else {
+      window.RK_CLOUD.setDailyNewLimit(-1);
+      srsLastFeedback = 'Cupo diario: sin límite de nuevas (∞).';
+    }
+    renderAll();
   };
   document.getElementById('btn-srs-bonus-new').onclick = () => {
     window.RK_CLOUD.addDailyNewBonus(10);
