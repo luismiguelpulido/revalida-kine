@@ -506,3 +506,146 @@ textarea:not(.textarea):focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================================
+   MODO NOCHE SUAVE (CARBÓN CÁLIDO — SIN NEGRO PURO) Y ERGONOMÍA TÁCTIL >= 44px
+   ============================================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #16181D;
+  --bg-card: #1E2128;
+  --bg-subtle: #262A33;
+  --bg-hover: #2E333E;
+  --border: #323846;
+  --border-strong: #454D5E;
+  --text: #E6E8EC;
+  --text-muted: #9AA4B2;
+
+  --c-concept: #60A5FA;
+  --c-concept-dark: #BFDBFE;
+  --c-concept-bg: #17253D;
+  --c-concept-bd: #1E3A5F;
+
+  --c-intuition: #34D399;
+  --c-intuition-dark: #A7F3D0;
+  --c-intuition-bg: #122922;
+  --c-intuition-bd: #1D4A3B;
+
+  --c-metric: #FBBF24;
+  --c-metric-dark: #FDE68A;
+  --c-metric-bg: #2B2212;
+  --c-metric-bd: #523F1B;
+
+  --c-trap: #FB7185;
+  --c-trap-dark: #FECDD3;
+  --c-trap-bg: #2E161D;
+  --c-trap-bd: #5C2232;
+
+  --c-active: #A78BFA;
+  --c-active-dark: #DDD6FE;
+  --c-active-bg: #221B36;
+  --c-active-bd: #3E3066;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .topbar {
+  background: rgba(22, 24, 29, 0.94);
+}
+[data-theme="dark"] .lesson-row.is-live:hover {
+  background: var(--bg-hover);
+}
+[data-theme="dark"] .lesson-row.is-pending {
+  background: #1A1D24;
+}
+[data-theme="dark"] .btn-dark,
+[data-theme="dark"] .nav-tab.active {
+  background: #E6E8EC;
+  border-color: #E6E8EC;
+  color: #16181D;
+}
+[data-theme="dark"] .btn-dark:hover:not(:disabled) {
+  background: #CBD5E1;
+  border-color: #CBD5E1;
+}
+[data-theme="dark"] .btn-primary {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+}
+[data-theme="dark"] .btn-success {
+  background: #059669;
+  border-color: #059669;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .btn-success:hover:not(:disabled) {
+  background: #047857;
+  border-color: #047857;
+}
+[data-theme="dark"] .btn-active {
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .btn-active:hover:not(:disabled) {
+  background: #6D28D9;
+  border-color: #6D28D9;
+}
+[data-theme="dark"] .btn-danger {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .btn-danger:hover:not(:disabled) {
+  background: #BE123C;
+  border-color: #BE123C;
+}
+[data-theme="dark"] .code-box {
+  background: #0F1115;
+  border: 1px solid var(--border);
+}
+
+/* Adaptación limpia de widgets y diagramas SVG existentes (L133–L136) sin reescribir lecciones */
+[data-theme="dark"] .rk-widget-mount .card-sm,
+[data-theme="dark"] .ctrl-matrix,
+[data-theme="dark"] .svg-cap {
+  background: var(--bg-card) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .svg-cap.tone-concept {
+  border-color: var(--c-concept-bd) !important;
+  color: var(--c-concept-dark) !important;
+}
+[data-theme="dark"] .svg-cap.tone-metric {
+  border-color: var(--c-metric-bd) !important;
+  color: var(--c-metric-dark) !important;
+}
+[data-theme="dark"] .svg-cap.tone-intuition {
+  border-color: var(--c-intuition-bd) !important;
+  color: var(--c-intuition-dark) !important;
+}
+[data-theme="dark"] .svg-cap.tone-trap {
+  border-color: var(--c-trap-bd) !important;
+  color: var(--c-trap-dark) !important;
+}
+[data-theme="dark"] .svg-figure,
+[data-theme="dark"] svg[style*="background:#FAF8F5"],
+[data-theme="dark"] svg[style*="background:#FFFFFF"] {
+  filter: brightness(0.92) contrast(0.98);
+}
+
+/* Ergonomía táctil >= 44 px para tablet y pantallas táctiles */
+@media (pointer: coarse), (max-width: 900px) {
+  .btn { min-height: 44px; padding: 9px 16px; }
+  .btn-sm { min-height: 40px; padding: 7px 12px; font-size: 12.5px; }
+  .nav-tab { min-height: 44px; padding: 9px 14px; }
+  .input, .select { min-height: 44px; font-size: 15px; }
+  .option-btn, .match-btn { min-height: 50px; padding: 12px 14px; }
+  .gloss-term { padding: 2px 3px; }
+}
