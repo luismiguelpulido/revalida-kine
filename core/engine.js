@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.4.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.4.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -10,6 +10,29 @@
 // ============================================================================
 (function() {
   window.RK_WIDGETS = window.RK_WIDGETS || {};
+  const THEME_KEY = 'rk_v3_theme';
+
+  function getStoredTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+
+  function applyTheme(theme) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const btn = document.getElementById('btn-toggle-theme');
+    if (btn) {
+      btn.textContent = next === 'dark' ? '☀️' : '🌙';
+      btn.title = next === 'dark' ? 'Cambiar a modo claro (papel cálido)' : 'Cambiar a modo noche suave';
+      btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    }
+  }
+
+  // Aplicar tema de inmediato al cargar el script (evita destello blanco)
+  applyTheme(getStoredTheme());
 
   // Estilos adicionales del motor v3.3 (autosuficientes sobre core/styles.css)
   function injectEngineStyles() {
@@ -50,7 +73,7 @@
         display: inline-flex; align-items: center; gap: 5px;
         min-height: 30px; padding: 4px 10px; border-radius: 999px;
         border: 1.5px solid var(--border, #E5DFD3);
-        background: #FFFFFF; color: var(--text-muted, #64748B);
+        background: var(--bg-card, #FFFFFF); color: var(--text-muted, #64748B);
         font-size: 12px; font-weight: 800; cursor: pointer;
         transition: all 0.14s ease; white-space: nowrap;
       }
@@ -121,7 +144,7 @@
       .rk-gmodal-backdrop.hidden { display: none !important; }
       .rk-gmodal-panel {
         width: min(820px, 100%); max-height: 88vh;
-        background: #FFFFFF; border: 1.5px solid var(--border, #E5DFD3);
+        background: var(--bg-card, #FFFFFF); border: 1.5px solid var(--border, #E5DFD3);
         border-radius: 18px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
         display: flex; flex-direction: column; overflow: hidden;
       }
@@ -138,6 +161,23 @@
       }
       .gloss-popover {
         max-width: min(370px, calc(100vw - 24px));
+      }
+      [data-theme="dark"] .rk-star-btn:hover,
+      [data-theme="dark"] .rk-star-btn.is-starred {
+        border-color: var(--c-metric);
+        background: var(--c-metric-bg);
+        color: var(--c-metric-dark);
+      }
+      [data-theme="dark"] .rk-gloss-card.is-starred {
+        border-color: var(--c-metric);
+        background: var(--c-metric-bg);
+      }
+      @media (pointer: coarse), (max-width: 900px) {
+        .rk-star-btn,
+        .rk-extra-toggle {
+          min-height: 40px;
+          padding: 7px 12px;
+        }
       }
     `;
     document.head.appendChild(style);
@@ -1098,7 +1138,7 @@
           <div class="kicker k-intuition">Idea base ${i + 1}</div>
           <h3 style="margin-bottom:6px;">${escHtml(a.title)}</h3>
           <p class="text-sm" style="margin:0 0 8px 0;">${renderRichText(a.body, glossary)}</p>
-          ${a.analogy ? `<div class="text-sm" style="background:#fff;border:1px solid var(--c-intuition-bd);border-radius:10px;padding:10px 12px;"><strong>Analogía concreta:</strong> ${renderRichText(a.analogy, glossary)}</div>` : ''}
+          ${a.analogy ? `<div class="text-sm" style="background:var(--bg-card);border:1px solid var(--c-intuition-bd);border-radius:10px;padding:10px 12px;"><strong>Analogía concreta:</strong> ${renderRichText(a.analogy, glossary)}</div>` : ''}
         </div>
       `).join('');
 
@@ -1155,7 +1195,7 @@
                 </button>`;
               }).join('')}
             </div>
-            ${session.capa0Submitted ? `<div class="text-xs" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--border);"><strong>Explicación:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
+            ${session.capa0Submitted ? `<div class="text-xs" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Explicación:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
           `;
           qList.appendChild(qDiv);
         });
@@ -1621,7 +1661,7 @@
             <button type="button" class="btn btn-sm ${hasAns && ans === false ? (ok ? 'btn-success' : 'btn-danger') : ''}" data-vf="${idx}" data-val="false" ${hasAns ? 'disabled' : ''}>Falso</button>
             ${hasAns ? `<span class="text-xs" style="font-weight:800;color:${ok ? 'var(--c-intuition-dark)' : 'var(--c-trap-dark)'};">${ok ? '✓ Correcto' : `✕ Era ${it.isTrue ? 'Verdadero' : 'Falso'}`}</span>` : ''}
           </div>
-          ${hasAns ? `<div class="text-xs" aria-live="polite" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--border);">${renderRichText(it.exp, glossary)}</div>` : ''}
+          ${hasAns ? `<div class="text-xs" aria-live="polite" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);">${renderRichText(it.exp, glossary)}</div>` : ''}
         `;
         listEl.appendChild(row);
       });
@@ -1650,7 +1690,7 @@
             <div class="box-trap">
               <div class="kicker k-trap">Trampa #${i + 1}</div>
               <div style="font-weight:800;font-size:14px;color:var(--c-trap-dark);margin-bottom:6px;">✕ "${renderRichText(t.myth, glossary)}"</div>
-              <div class="text-sm" style="background:#fff;border:1px solid var(--c-trap-bd);border-radius:10px;padding:10px 12px;">
+              <div class="text-sm" style="background:var(--bg-card);border:1px solid var(--c-trap-bd);border-radius:10px;padding:10px 12px;">
                 <strong style="color:var(--c-intuition-dark);">✓ Realidad:</strong> ${renderRichText(t.reality, glossary)}
               </div>
             </div>
@@ -1729,7 +1769,7 @@
               </button>`;
             }).join('')}
           </div>
-          ${session.examSubmitted ? `<div class="text-xs" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--border);"><strong>Fundamento:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
+          ${session.examSubmitted ? `<div class="text-xs" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Fundamento:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
         `;
         listEl.appendChild(qBox);
       });
@@ -2012,6 +2052,7 @@
               </div>
             </div>
             <div class="row" style="gap:8px;">
+              <button type="button" class="btn btn-sm" id="btn-toggle-theme" title="Cambiar tema claro / noche suave" aria-label="Cambiar tema">${getStoredTheme() === 'dark' ? '☀️' : '🌙'}</button>
               <button type="button" class="btn btn-sm ${session.legendOpen ? 'btn-dark' : ''}" id="btn-toggle-legend" title="Mostrar u ocultar código de colores" aria-expanded="${session.legendOpen ? 'true' : 'false'}" aria-controls="rk-legend-strip" aria-label="Código de colores">🎨</button>
               ${hasGlossary ? `<button type="button" class="btn btn-sm" id="btn-open-glossary"></button>` : ''}
               ${lRec.bestPct != null ? `<span class="pill ${lRec.bestPct >= 80 ? 'pill-intuition' : 'pill-metric'}">Mejor: ${lRec.bestPct}%</span>` : ''}
@@ -2044,6 +2085,17 @@
           </div>
         </main>
       `;
+
+      // Botón de Modo Noche suave (sincronizado con Portal vía rk_v3_theme)
+      const themeBtn = document.getElementById('btn-toggle-theme');
+      if (themeBtn) {
+        applyTheme(getStoredTheme());
+        themeBtn.onclick = () => {
+          const next = getStoredTheme() === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
+        };
+      }
 
       // Botón discreto de Código de Colores (despliega/oculta .legend-strip)
       const legendBtn = document.getElementById('btn-toggle-legend');
@@ -2112,6 +2164,10 @@
 
     // Sincronizar estrellas y estado en vivo si marcas ★ Me cuesta en otra pestaña abierta (ej. L133 <-> L135)
     window.addEventListener('storage', (ev) => {
+      if (ev.key === THEME_KEY) {
+        applyTheme(getStoredTheme());
+        return;
+      }
       if (ev.key !== 'rk_v3_state') return;
       if (hasGlossary && window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
         window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
