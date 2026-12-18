@@ -145,6 +145,12 @@
       background: var(--c-active-bg, #EDE9FE);
       color: var(--c-active-dark, #4C1D95);
     }
+    .srs-scope-btn.is-partial {
+      border-color: var(--c-active, #6D28D9);
+      border-style: dashed;
+      background: #F5F3FF;
+      color: var(--c-active-dark, #4C1D95);
+    }
     .srs-active-chip {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 9px; border-radius: 999px;
@@ -496,11 +502,11 @@
   let searchQuery = '';
   let statusFilter = 'all';
 
-  // Estado SRS en memoria (v3.5)
+  // Estado SRS en memoria (v3.5.1 — Cascada jerárquica Área -> Bloque -> Lección)
   let srsFlipped = false;
   let srsSourceFilter = 'all'; // 'all' | 'lessons' | 'glossary'
   let srsScopeOpen = false;
-  let srsScope = { areas: [], blocks: [], lessons: [] }; // Selección combinable (OR / unión)
+  let srsSelectedLessons = new Set(); // Fuente única de verdad (vacío = todo el mazo)
   let srsCurrentCardId = null;
   let srsLastFeedback = '';
 
@@ -814,27 +820,95 @@
     };
   }
 
-  // ---- VISTA 2: REPASO DE HOY (ANKI CLÁSICO v3.5 + MULTI-ALCANCE + UNDO + LEECHES) ----
+  // ---- VISTA 2: REPASO DE HOY (ANKI CLÁSICO v3.5.1 + CASCADA ÁREA→BLOQUE→LECCIÓN + UNDO + LEECHES) ----
   function getActiveScopeCount() {
-    return (srsScope.areas.length + srsScope.blocks.length + srsScope.lessons.length);
+    return srsSelectedLessons.size;
+  }
+
+  function getEffectiveSrsScope() {
+    if (srsSelectedLessons.size === 0) return null;
+    return { areas: [], blocks: [], lessons: Array.from(srsSelectedLessons) };
   }
 
   function clearSrsScope() {
-    srsScope = { areas: [], blocks: [], lessons: [] };
+    srsSelectedLessons.clear();
     srsFlipped = false;
     srsCurrentCardId = null;
     renderSRSView();
   }
 
-  function toggleScopeItem(kind, value) {
-    const arr = srsScope[kind];
-    if (!Array.isArray(arr)) return;
-    const idx = arr.indexOf(value);
-    if (idx >= 0) arr.splice(idx, 1);
-    else arr.push(value);
+  function getLessonIdsForNode(avail, kind, id) {
+    if (kind === 'lessons') return [id];
+    if (kind === 'blocks') return avail.lessons.filter(l => l.blockId === id).map(l => l.id);
+    if (kind === 'areas') return avail.lessons.filter(l => l.areaId === id).map(l => l.id);
+    return [];
+  }
+
+  // Estado tri-estado derivado: 'all' (✓), 'partial' (◐), 'none'
+  function getNodeSelectionState(lessonIds) {
+    if (!lessonIds.length) return 'none';
+    let hit = 0;
+    lessonIds.forEach(lid => { if (srsSelectedLessons.has(lid)) hit++; });
+    if (hit === 0) return 'none';
+    if (hit === lessonIds.length) return 'all';
+    return 'partial';
+  }
+
+  function toggleScopeNode(kind, value) {
+    const avail = window.RK_CLOUD.getSrsAvailableScopes(srsSourceFilter);
+    const targetLids = getLessonIdsForNode(avail, kind, value);
+    if (!targetLids.length) return;
+    const curState = getNodeSelectionState(targetLids);
+    if (curState === 'all') {
+      targetLids.forEach(lid => srsSelectedLessons.delete(lid));
+    } else {
+      targetLids.forEach(lid => srsSelectedLessons.add(lid));
+    }
     srsFlipped = false;
     srsCurrentCardId = null;
     renderSRSView();
+  }
+
+  // Compresión inteligente de chips activos: Área completa -> Bloque completo -> Lecciones sueltas
+  function buildCompressedScopeChips(avail) {
+    const chips = [];
+    const covered = new Set();
+
+    avail.areas.forEach(a => {
+      const lids = getLessonIdsForNode(avail, 'areas', a.id);
+      if (lids.length && getNodeSelectionState(lids) === 'all') {
+        chips.push({ kind: 'areas', val: a.id, label: `Área ${a.code}: ${a.title}` });
+        lids.forEach(id => covered.add(id));
+      }
+    });
+
+    avail.blocks.forEach(b => {
+      const lids = getLessonIdsForNode(avail, 'blocks', b.id);
+      if (!lids.length || lids.every(id => covered.has(id))) return;
+      if (getNodeSelectionState(lids) === 'all') {
+        chips.push({ kind: 'blocks', val: b.id, label: `Bloque ${b.id}` });
+        lids.forEach(id => covered.add(id));
+      }
+    });
+
+    avail.lessons.forEach(l => {
+      if (srsSelectedLessons.has(l.id) && !covered.has(l.id)) {
+        const shortT = l.title.length > 34 ? `${l.title.slice(0, 34)}…` : l.title;
+        chips.push({ kind: 'lessons', val: l.id, label: `${l.id} • ${shortT}` });
+        covered.add(l.id);
+      }
+    });
+
+    // Lecciones seleccionadas que actualmente no tienen tarjetas en el origen elegido
+    srsSelectedLessons.forEach(lid => {
+      if (!covered.has(lid)) {
+        const les = window.RK_findLesson(lid);
+        const shortT = les ? (les.title.length > 34 ? `${les.title.slice(0, 34)}…` : les.title) : '';
+        chips.push({ kind: 'lessons', val: lid, label: shortT ? `${lid} • ${shortT}` : lid });
+      }
+    });
+
+    return chips;
   }
 
   function formatWaitMinutes(targetMs) {
@@ -851,15 +925,15 @@
     return { label: `Repaso (${window.RK_CLOUD.formatSrsDays(card.interval || 1)})`, cls: 'srs-cnt-rev' };
   }
 
-  function renderSrsScopePanel() {
+  function renderSrsScopePanel(avail) {
     const panel = document.getElementById('srs-scope-panel');
     const toggleBtn = document.getElementById('btn-srs-toggle-scope');
-    const activeCount = getActiveScopeCount();
+    const activeLessonCnt = getActiveScopeCount();
 
     if (toggleBtn) {
-      toggleBtn.className = `btn btn-sm ${activeCount > 0 ? 'btn-active' : (srsScopeOpen ? 'btn-dark' : '')}`;
-      toggleBtn.textContent = activeCount > 0
-        ? `🎯 Alcance (${activeCount})`
+      toggleBtn.className = `btn btn-sm ${activeLessonCnt > 0 ? 'btn-active' : (srsScopeOpen ? 'btn-dark' : '')}`;
+      toggleBtn.textContent = activeLessonCnt > 0
+        ? `🎯 Alcance (${activeLessonCnt} lecc.)`
         : (srsScopeOpen ? '🎯 Ocultar alcance' : '🎯 Filtrar alcance');
     }
 
@@ -867,7 +941,6 @@
     panel.classList.toggle('hidden', !srsScopeOpen);
     if (!srsScopeOpen) return;
 
-    const avail = window.RK_CLOUD.getSrsAvailableScopes(srsSourceFilter);
     const hasAny = avail.areas.length || avail.blocks.length || avail.lessons.length;
 
     if (!hasAny) {
@@ -878,10 +951,10 @@
     panel.innerHTML = `
       <div class="row-between" style="gap:8px;flex-wrap:wrap;">
         <div class="text-xs muted">
-          Selecciona una o varias opciones para <strong>combinarlas</strong> (unión). Solo se muestran Áreas, Bloques y Lecciones que ya tienen tarjetas en tu mazo.
+          Selección en cascada: marcar un <strong>Área</strong> o <strong>Bloque</strong> marca automáticamente sus lecciones hijas; puedes desmarcar las que no quieras repasar (<strong>✓</strong> completo · <strong>◐</strong> parcial).
         </div>
         <div class="row" style="gap:6px;">
-          ${activeCount > 0 ? `<button type="button" class="btn btn-sm" id="btn-srs-scope-clear">Limpiar filtros</button>` : ''}
+          ${activeLessonCnt > 0 ? `<button type="button" class="btn btn-sm" id="btn-srs-scope-clear">Limpiar filtros</button>` : ''}
           <button type="button" class="btn btn-sm btn-dark" id="btn-srs-scope-done">Listo</button>
         </div>
       </div>
@@ -891,8 +964,11 @@
           <div class="srs-scope-section-title">Áreas con tarjetas</div>
           <div class="row" style="gap:6px;flex-wrap:wrap;">
             ${avail.areas.map(a => {
-              const sel = srsScope.areas.includes(a.id);
-              return `<button type="button" class="srs-scope-btn ${sel ? 'is-selected' : ''}" data-scope-kind="areas" data-scope-val="${escHtml(a.id)}">${sel ? '✓ ' : ''}${a.icon ? a.icon + ' ' : ''}Área ${escHtml(a.code)}: ${escHtml(a.title)} <span class="muted">(${a.count})</span></button>`;
+              const lids = getLessonIdsForNode(avail, 'areas', a.id);
+              const nState = getNodeSelectionState(lids);
+              const cls = nState === 'all' ? 'is-selected' : nState === 'partial' ? 'is-partial' : '';
+              const mark = nState === 'all' ? '✓ ' : nState === 'partial' ? '◐ ' : '';
+              return `<button type="button" class="srs-scope-btn ${cls}" data-scope-kind="areas" data-scope-val="${escHtml(a.id)}">${mark}${a.icon ? a.icon + ' ' : ''}Área ${escHtml(a.code)}: ${escHtml(a.title)} <span class="muted">(${a.count})</span></button>`;
             }).join('')}
           </div>
         </div>
@@ -903,8 +979,11 @@
           <div class="srs-scope-section-title">Bloques con tarjetas</div>
           <div class="row" style="gap:6px;flex-wrap:wrap;">
             ${avail.blocks.map(b => {
-              const sel = srsScope.blocks.includes(b.id);
-              return `<button type="button" class="srs-scope-btn ${sel ? 'is-selected' : ''}" data-scope-kind="blocks" data-scope-val="${escHtml(b.id)}">${sel ? '✓ ' : ''}Bloque ${escHtml(b.id)} — ${escHtml(b.title)} <span class="muted">(${b.count})</span></button>`;
+              const lids = getLessonIdsForNode(avail, 'blocks', b.id);
+              const nState = getNodeSelectionState(lids);
+              const cls = nState === 'all' ? 'is-selected' : nState === 'partial' ? 'is-partial' : '';
+              const mark = nState === 'all' ? '✓ ' : nState === 'partial' ? '◐ ' : '';
+              return `<button type="button" class="srs-scope-btn ${cls}" data-scope-kind="blocks" data-scope-val="${escHtml(b.id)}">${mark}Bloque ${escHtml(b.id)} — ${escHtml(b.title)} <span class="muted">(${b.count})</span></button>`;
             }).join('')}
           </div>
         </div>
@@ -912,10 +991,10 @@
 
       ${avail.lessons.length ? `
         <div>
-          <div class="srs-scope-section-title">Lecciones con tarjetas</div>
+          <div class="srs-scope-section-title">Lecciones con tarjetas (filtro final efectivo)</div>
           <div class="row" style="gap:6px;flex-wrap:wrap;">
             ${avail.lessons.map(l => {
-              const sel = srsScope.lessons.includes(l.id);
+              const sel = srsSelectedLessons.has(l.id);
               return `<button type="button" class="srs-scope-btn ${sel ? 'is-selected' : ''}" data-scope-kind="lessons" data-scope-val="${escHtml(l.id)}">${sel ? '✓ ' : ''}<span class="mono">${escHtml(l.id)}</span> ${escHtml(l.title)} <span class="muted">(${l.count})</span></button>`;
             }).join('')}
           </div>
@@ -924,38 +1003,28 @@
     `;
 
     panel.querySelectorAll('[data-scope-kind]').forEach(btn => {
-      btn.onclick = () => toggleScopeItem(btn.dataset.scopeKind, btn.dataset.scopeVal);
+      btn.onclick = () => toggleScopeNode(btn.dataset.scopeKind, btn.dataset.scopeVal);
     });
     const clrBtn = document.getElementById('btn-srs-scope-clear');
     if (clrBtn) clrBtn.onclick = clearSrsScope;
     const doneBtn = document.getElementById('btn-srs-scope-done');
-    if (doneBtn) doneBtn.onclick = () => { srsScopeOpen = false; renderSrsScopePanel(); };
+    if (doneBtn) doneBtn.onclick = () => { srsScopeOpen = false; renderSrsScopePanel(avail); };
   }
 
-  function renderSrsActiveScopeBar(session) {
+  function renderSrsActiveScopeBar(session, avail) {
     const bar = document.getElementById('srs-active-scope-bar');
     if (!bar) return;
-    const activeCount = getActiveScopeCount();
-    if (activeCount === 0) {
+    const activeLessonCnt = getActiveScopeCount();
+    if (activeLessonCnt === 0) {
       bar.classList.add('hidden');
       bar.innerHTML = '';
       return;
     }
 
-    const chips = [];
-    srsScope.areas.forEach(aid => {
-      const a = window.RK_SYLLABUS.find(x => x.id === aid);
-      const label = a ? `Área ${a.code}: ${a.shortTitle}` : aid;
-      chips.push(`<button type="button" class="srs-active-chip" data-rm-kind="areas" data-rm-val="${escHtml(aid)}" title="Quitar filtro">${escHtml(label)} ✕</button>`);
-    });
-    srsScope.blocks.forEach(bid => {
-      chips.push(`<button type="button" class="srs-active-chip" data-rm-kind="blocks" data-rm-val="${escHtml(bid)}" title="Quitar filtro">Bloque ${escHtml(bid)} ✕</button>`);
-    });
-    srsScope.lessons.forEach(lid => {
-      const les = window.RK_findLesson(lid);
-      const label = les ? `${lid} • ${les.title.slice(0, 34)}${les.title.length > 34 ? '…' : ''}` : lid;
-      chips.push(`<button type="button" class="srs-active-chip" data-rm-kind="lessons" data-rm-val="${escHtml(lid)}" title="Quitar filtro">${escHtml(label)} ✕</button>`);
-    });
+    const chipObjs = buildCompressedScopeChips(avail);
+    const chipsHtml = chipObjs.map(ch =>
+      `<button type="button" class="srs-active-chip" data-rm-kind="${escHtml(ch.kind)}" data-rm-val="${escHtml(ch.val)}" title="Quitar del filtro">${escHtml(ch.label)} ✕</button>`
+    ).join('');
 
     const outUrgent = (session.counts.outsideReviewDue || 0) + (session.counts.outsideLearningDue || 0);
     const outAlert = outUrgent > 0
@@ -968,15 +1037,15 @@
     bar.classList.remove('hidden');
     bar.innerHTML = `
       <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
-        <span class="text-xs muted" style="font-weight:800;">Estudiando:</span>
-        ${chips.join('')}
+        <span class="text-xs muted" style="font-weight:800;">Estudiando (${activeLessonCnt} lecc.):</span>
+        ${chipsHtml}
         <button type="button" class="btn btn-sm" id="btn-srs-clear-chips" style="min-height:26px;padding:2px 8px;font-size:11.5px;">Ver todo</button>
       </div>
       ${outAlert}
     `;
 
     bar.querySelectorAll('[data-rm-kind]').forEach(btn => {
-      btn.onclick = () => toggleScopeItem(btn.dataset.rmKind, btn.dataset.rmVal);
+      btn.onclick = () => toggleScopeNode(btn.dataset.rmKind, btn.dataset.rmVal);
     });
     const clr = document.getElementById('btn-srs-clear-chips');
     if (clr) clr.onclick = clearSrsScope;
@@ -1011,7 +1080,8 @@
 
   function renderSRSView() {
     const st = window.RK_CLOUD.getState();
-    const activeScope = getActiveScopeCount() > 0 ? srsScope : null;
+    const activeScope = getEffectiveSrsScope();
+    const availScopes = window.RK_CLOUD.getSrsAvailableScopes(srsSourceFilter);
 
     const sessAll = window.RK_CLOUD.getSrsSessionData({ source: 'all', scope: activeScope });
     const sessLessons = window.RK_CLOUD.getSrsSessionData({ source: 'lessons', scope: activeScope });
@@ -1079,9 +1149,9 @@
       });
     }
 
-    // 4. Panel de alcance combinable y chips activos
-    renderSrsScopePanel();
-    renderSrsActiveScopeBar(session);
+    // 4. Panel de alcance combinable (cascada) y chips activos
+    renderSrsScopePanel(availScopes);
+    renderSrsActiveScopeBar(session, availScopes);
 
     // 5. Escenario principal de la tarjeta
     const stage = document.getElementById('srs-stage');
@@ -2078,7 +2148,7 @@
   };
   document.getElementById('btn-srs-toggle-scope').onclick = () => {
     srsScopeOpen = !srsScopeOpen;
-    renderSrsScopePanel();
+    renderSrsScopePanel(window.RK_CLOUD.getSrsAvailableScopes(srsSourceFilter));
   };
 
   // Atajos de teclado en Repaso de Hoy (Espacio voltea, 1–4 califica, Z deshace)
