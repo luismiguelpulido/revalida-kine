@@ -229,6 +229,65 @@
         padding: 7px 12px;
       }
     }
+
+    /* ---- PORTAL ANTI-PARÁLISIS (PUNTO 3) ---- */
+    .portal-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .portal-hero-grid { grid-template-columns: 1fr; }
+    }
+    .portal-hero-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .portal-hero-card.is-lesson {
+      border-color: var(--c-concept-bd);
+      background: var(--c-concept-bg);
+    }
+    .portal-hero-card.is-srs {
+      border-color: var(--c-active-bd);
+      background: var(--c-active-bg);
+    }
+    .block-progress-strip {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+    }
+    .block-acc-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: inherit;
+      min-height: 44px;
+    }
+    .block-acc-chevron {
+      font-size: 13px;
+      font-weight: 850;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+    }
   </style>
 </head>
 <body>
@@ -263,6 +322,9 @@
 
   <!-- VISTA 1: TEMARIO -->
   <section id="view-temario" class="stack-lg fade-in">
+    <!-- Hero anti-parálisis (cero decisiones) -->
+    <div id="portal-hero" class="portal-hero-grid"></div>
+
     <!-- Panel de resumen y progreso -->
     <div class="card stack-md">
       <div class="row-between">
@@ -276,6 +338,7 @@
           <span class="pill pill-active" id="stat-live">Publicadas: 0</span>
         </div>
       </div>
+      <div id="active-block-progress" class="block-progress-strip stack-sm hidden"></div>
       <div class="progress-track">
         <div class="prog-mastered" id="bar-mastered" style="width:0%;"></div>
         <div class="prog-progress" id="bar-progress" style="width:0%;"></div>
@@ -294,11 +357,13 @@
         <div class="row">
           <select class="select" id="status-filter" style="flex:1;">
             <option value="all">Todos los estados</option>
+            <option value="active">Activas (publicadas o en proceso)</option>
             <option value="live">Solo publicadas (listas para estudiar)</option>
             <option value="mastered">Dominadas (≥80%)</option>
             <option value="in_progress">En proceso</option>
             <option value="unseen">Sin iniciar</option>
           </select>
+          <button type="button" class="btn btn-sm" id="btn-toggle-all-blocks" title="Expandir o colapsar todos los bloques visibles">▾ Expandir bloques</button>
           <button type="button" class="btn btn-sm" id="btn-refresh-files" title="Volver a escanear carpeta lessons/">↻ Escanear</button>
         </div>
       </div>
@@ -549,10 +614,45 @@
 
   let publishedIds = new Set();
   let publishedShas = {}; // { L133: 'git-blob-sha', ... }
+  const PORTAL_PREFS_KEY = 'rk_v3_portal_prefs';
+  const VALID_STATUS_FILTERS = new Set(['all', 'active', 'live', 'mastered', 'in_progress', 'unseen']);
+
+  function loadPortalPrefs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PORTAL_PREFS_KEY) || 'null');
+      if (!raw || typeof raw !== 'object') return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {} };
+      const areaOk = raw.activeArea === 'all' || window.RK_SYLLABUS.some(a => a.id === raw.activeArea);
+      const statusOk = VALID_STATUS_FILTERS.has(raw.statusFilter);
+      const overrides = (raw.blockExpandedOverrides && typeof raw.blockExpandedOverrides === 'object')
+        ? raw.blockExpandedOverrides
+        : {};
+      return {
+        activeArea: areaOk ? raw.activeArea : 'all',
+        statusFilter: statusOk ? raw.statusFilter : 'all',
+        blockExpandedOverrides: overrides
+      };
+    } catch (e) {
+      return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {} };
+    }
+  }
+
+  function savePortalPrefs() {
+    try {
+      localStorage.setItem(PORTAL_PREFS_KEY, JSON.stringify({
+        activeArea,
+        statusFilter,
+        blockExpandedOverrides
+      }));
+    } catch (e) {}
+  }
+
+  const initPrefs = loadPortalPrefs();
   let currentView = 'temario';
-  let activeArea = 'all';
+  let activeArea = initPrefs.activeArea;
   let searchQuery = '';
-  let statusFilter = 'all';
+  let statusFilter = initPrefs.statusFilter;
+  let blockExpandedOverrides = { ...initPrefs.blockExpandedOverrides };
+  let lastVisibleBlockIds = [];
 
   // Estado SRS en memoria (v3.5.2 — Cascada jerárquica + 0 nuevas vs ∞ Sin límite)
   let srsFlipped = false;
@@ -676,6 +776,194 @@
     if (currentView === 'glosario') loadGlobalGlossary(forceRefresh);
   }
 
+  // ---- HERO ANTI-PARÁLISIS + PROGRESO DE BLOQUE ACTIVO ----
+  function resolveNextRecommendedLesson(st) {
+    const inProg = allLessons
+      .filter(l => publishedIds.has(l.id) && (st.lessons[l.id] || {}).status === 'in_progress')
+      .sort((a, b) => {
+        const da = String((st.lessons[a.id] || {}).lastStudied || '');
+        const db = String((st.lessons[b.id] || {}).lastStudied || '');
+        if (db !== da) return db.localeCompare(da);
+        return b.num - a.num;
+      });
+    if (inProg.length) return { kind: 'continue', lesson: inProg[0] };
+
+    const unseenLive = allLessons.filter(l => {
+      if (!publishedIds.has(l.id)) return false;
+      const status = (st.lessons[l.id] || {}).status;
+      return !status || status === 'unseen';
+    });
+    if (unseenLive.length) return { kind: 'start', lesson: unseenLive[0] };
+
+    const liveLessons = allLessons.filter(l => publishedIds.has(l.id));
+    const maxLiveNum = liveLessons.length ? Math.max(...liveLessons.map(l => l.num)) : 0;
+    const nextPending = allLessons.find(l => l.num > maxLiveNum) || allLessons[allLessons.length - 1];
+    const lastMastered = liveLessons.slice().sort((a, b) => b.num - a.num)[0] || null;
+    return { kind: 'prepare', lesson: nextPending, fallbackLesson: lastMastered };
+  }
+
+  function renderPortalHero() {
+    const heroEl = document.getElementById('portal-hero');
+    if (!heroEl) return;
+    const st = window.RK_CLOUD.getState();
+    const recInfo = resolveNextRecommendedLesson(st);
+    const les = recInfo.lesson;
+    const lRec = les ? ((st.lessons || {})[les.id] || {}) : {};
+    const minSpent = lRec.timeSpentSec >= 60 ? ` • ${Math.round(lRec.timeSpentSec / 60)} min` : '';
+
+    let lessonCardHtml = '';
+    if (recInfo.kind === 'continue') {
+      const sub = lRec.lastTabLabel ? `En: ${lRec.lastTabLabel}${minSpent}` : `En progreso${minSpent}`;
+      lessonCardHtml = `
+        <div class="portal-hero-card is-lesson">
+          <div class="stack-sm">
+            <span class="kicker k-concept">Siguiente paso • Continuar</span>
+            <h3 style="font-size:1.08rem;font-weight:850;">#${les.num} ${escHtml(les.title)}</h3>
+            <div class="text-xs muted">${escHtml(sub)}</div>
+          </div>
+          <div class="row-between">
+            <span class="pill pill-concept mono">${les.id} • Bloque ${escHtml(les.blockId)}</span>
+            <a href="${escHtml(les.file)}" class="btn btn-primary btn-sm">▶ Continuar ${les.id} →</a>
+          </div>
+        </div>`;
+    } else if (recInfo.kind === 'start') {
+      lessonCardHtml = `
+        <div class="portal-hero-card is-lesson">
+          <div class="stack-sm">
+            <span class="kicker k-concept">Siguiente paso • Lista para iniciar</span>
+            <h3 style="font-size:1.08rem;font-weight:850;">#${les.num} ${escHtml(les.title)}</h3>
+            <div class="text-xs muted">Publicada y sin iniciar${minSpent}</div>
+          </div>
+          <div class="row-between">
+            <span class="pill pill-concept mono">${les.id} • Bloque ${escHtml(les.blockId)}</span>
+            <a href="${escHtml(les.file)}" class="btn btn-primary btn-sm">▶ Empezar ${les.id} →</a>
+          </div>
+        </div>`;
+    } else {
+      const fb = recInfo.fallbackLesson;
+      lessonCardHtml = `
+        <div class="portal-hero-card is-lesson">
+          <div class="stack-sm">
+            <span class="kicker k-concept">Siguiente paso • Preparar módulo</span>
+            <h3 style="font-size:1.08rem;font-weight:850;">#${les.num} ${escHtml(les.title)}</h3>
+            <div class="text-xs muted">Todas las publicadas están dominadas; copia el pedido para NotebookLM.</div>
+          </div>
+          <div class="row-between">
+            <div class="row" style="gap:6px;">
+              ${fb ? `<a href="${escHtml(fb.file)}" class="btn btn-sm">Repasar ${fb.id}</a>` : ''}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="hero-prepare-btn">Preparar ${les.id}</button>
+          </div>
+        </div>`;
+    }
+
+    const sess = typeof window.RK_CLOUD.getSrsSessionData === 'function'
+      ? window.RK_CLOUD.getSrsSessionData({ source: 'all' })
+      : null;
+    const counts = sess ? sess.counts : { new: 0, learning: 0, review: 0, totalDue: 0 };
+    const urgent = (counts.learning || 0) + (counts.review || 0);
+    const errCnt = Object.keys(st.wrongBank || {}).length;
+
+    let srsTitle = '✓ ¡Repaso de hoy al día!';
+    let srsNote = sess && sess.nextScheduledDate ? `Próximo repaso: ${sess.nextScheduledDate}` : 'Sin tarjetas pendientes hoy.';
+    let srsBtnLabel = 'Ver mazo';
+    let srsBtnCls = 'btn btn-sm';
+    if (urgent > 0) {
+      srsTitle = `${urgent} ${urgent === 1 ? 'repaso urgente' : 'repasos urgentes'} hoy`;
+      srsNote = counts.new > 0 ? `+ ${counts.new} nuevas en cupo diario` : 'Prioridad alta (aprendiendo y vencidos)';
+      srsBtnLabel = '▶ Repasar ahora →';
+      srsBtnCls = 'btn btn-active btn-sm';
+    } else if (counts.new > 0) {
+      srsTitle = `Repasos al día • ${counts.new} nuevas listas`;
+      srsNote = 'Dentro de tu cupo diario configurado';
+      srsBtnLabel = '▶ Estudiar nuevas →';
+      srsBtnCls = 'btn btn-active btn-sm';
+    }
+
+    const srsCardHtml = `
+      <div class="portal-hero-card is-srs">
+        <div class="stack-sm">
+          <div class="row-between" style="gap:6px;">
+            <span class="kicker k-active" style="margin:0;">Repaso de Hoy (SRS)</span>
+            ${errCnt > 0 ? `<span class="pill pill-trap" style="padding:1px 7px;">⚠️ ${errCnt} en Banco de Errores</span>` : ''}
+          </div>
+          <h3 style="font-size:1.08rem;font-weight:850;">${escHtml(srsTitle)}</h3>
+          <div class="text-xs muted">${escHtml(srsNote)}</div>
+        </div>
+        <div class="row-between">
+          <span class="pill pill-active">Aprendiendo: ${counts.learning || 0} • Repaso: ${counts.review || 0}</span>
+          <button type="button" class="${srsBtnCls}" id="hero-go-srs">${escHtml(srsBtnLabel)}</button>
+        </div>
+      </div>`;
+
+    heroEl.innerHTML = lessonCardHtml + srsCardHtml;
+
+    const prepBtn = document.getElementById('hero-prepare-btn');
+    if (prepBtn && les) prepBtn.onclick = () => openPendingModal(les.id);
+    const goSrsBtn = document.getElementById('hero-go-srs');
+    if (goSrsBtn) goSrsBtn.onclick = () => switchView('srs');
+  }
+
+  function renderActiveBlockProgress(st, mastered, daysLeft) {
+    const strip = document.getElementById('active-block-progress');
+    if (!strip) return;
+
+    const recInfo = resolveNextRecommendedLesson(st);
+    let targetBlockId = recInfo.lesson ? recInfo.lesson.blockId : null;
+    if (activeArea !== 'all') {
+      const areaObj = window.RK_SYLLABUS.find(a => a.id === activeArea);
+      if (areaObj) {
+        const areaBlocks = areaObj.blocks;
+        const activeInArea = areaBlocks.find(b =>
+          b.lessons.some(l => publishedIds.has(l.id) || (st.lessons[l.id] && st.lessons[l.id].status !== 'unseen'))
+        );
+        targetBlockId = (activeInArea || areaBlocks[0] || {}).id || targetBlockId;
+      }
+    }
+
+    let foundBlock = null;
+    window.RK_SYLLABUS.forEach(a => {
+      a.blocks.forEach(b => { if (b.id === targetBlockId) foundBlock = b; });
+    });
+
+    if (!foundBlock) {
+      strip.classList.add('hidden');
+      strip.innerHTML = '';
+      return;
+    }
+
+    const totalB = foundBlock.lessons.length;
+    let mB = 0, pB = 0, lB = 0;
+    foundBlock.lessons.forEach(l => {
+      const r = st.lessons[l.id] || {};
+      if (r.status === 'mastered') mB++;
+      else if (r.status === 'in_progress') pB++;
+      if (publishedIds.has(l.id)) lB++;
+    });
+
+    const pctM = totalB ? Math.round((mB / totalB) * 100) : 0;
+    const pctP = totalB ? Math.round((pB / totalB) * 100) : 0;
+
+    strip.classList.remove('hidden');
+    strip.innerHTML = `
+      <div class="row-between" style="gap:8px;">
+        <div>
+          <span class="kicker k-concept" style="margin:0;">Bloque activo • Bloque ${escHtml(foundBlock.id)}</span>
+          <div style="font-size:13.5px;font-weight:800;">${escHtml(foundBlock.title)}</div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <span class="pill pill-intuition">${mB} de ${totalB} dominadas (${pctM}%)</span>
+          <span class="pill pill-metric">En proceso: ${pB}</span>
+          <span class="pill pill-concept">Publicadas: ${lB}</span>
+        </div>
+      </div>
+      <div class="progress-track" style="height:8px;">
+        <div class="prog-mastered" style="width:${pctM}%;"></div>
+        <div class="prog-progress" style="width:${pctP}%;"></div>
+      </div>
+    `;
+  }
+
   // ---- HEADER (RACHA, CONTADOR Y SYNC) ----
   function renderHeaderStats() {
     const st = window.RK_CLOUD.getState();
@@ -713,8 +1001,12 @@
     document.getElementById('stat-live').textContent = `Publicadas: ${publishedIds.size}`;
     document.getElementById('bar-mastered').style.width = `${pctMastered}%`;
     document.getElementById('bar-progress').style.width = `${pctProg}%`;
+    renderActiveBlockProgress(st, mastered, daysLeft);
     const errCnt = Object.keys(st.wrongBank || {}).length;
-    document.getElementById('streak-detail').textContent = `Mejor racha: ${bestStreak} días • Errores en banco: ${errCnt} • Objetivo: ${st.settings.targetDate}`;
+    const paceTxt = daysLeft > 7
+      ? ` • Ritmo ref.: ~${((allLessons.length - mastered) / Math.max(1, daysLeft / 7)).toFixed(1)} lecc./sem`
+      : '';
+    document.getElementById('streak-detail').textContent = `Mejor racha: ${bestStreak} días • Errores en banco: ${errCnt} • Objetivo: ${st.settings.targetDate}${paceTxt}`;
   }
 
   // ---- VISTA 1: TEMARIO ----
@@ -729,7 +1021,7 @@
       `<button type="button" class="btn btn-sm ${activeArea === p.id ? 'btn-dark' : ''}" data-area="${p.id}">${escHtml(p.label)}</button>`
     ).join('');
     wrap.querySelectorAll('[data-area]').forEach(b => {
-      b.onclick = () => { activeArea = b.dataset.area; renderSyllabus(); renderAreaPills(); };
+      b.onclick = () => { activeArea = b.dataset.area; savePortalPrefs(); renderHeaderStats(); renderSyllabus(); renderAreaPills(); };
     });
   }
 
@@ -737,9 +1029,12 @@
     const st = window.RK_CLOUD.getState();
     const cont = document.getElementById('syllabus-container');
     const q = searchQuery.trim().toLowerCase();
+    const forceExpand = Boolean(q) || statusFilter !== 'all';
     cont.innerHTML = '';
 
     let totalRendered = 0;
+    const visibleBlockStates = [];
+    lastVisibleBlockIds = [];
 
     window.RK_SYLLABUS.forEach(area => {
       if (activeArea !== 'all' && area.id !== activeArea) return;
@@ -753,6 +1048,8 @@
         const filtered = block.lessons.filter(les => {
           const rec = st.lessons[les.id] || {};
           const isLive = publishedIds.has(les.id);
+          const isActiveStatus = isLive || rec.status === 'in_progress' || rec.status === 'mastered';
+          if (statusFilter === 'active' && !isActiveStatus) return false;
           if (statusFilter === 'live' && !isLive) return false;
           if (statusFilter === 'mastered' && rec.status !== 'mastered') return false;
           if (statusFilter === 'in_progress' && rec.status !== 'in_progress') return false;
@@ -767,6 +1064,25 @@
         if (!filtered.length) return;
         areaMatches += filtered.length;
         totalRendered += filtered.length;
+        lastVisibleBlockIds.push(block.id);
+
+        let blkMastered = 0, blkInProg = 0, blkLive = 0;
+        block.lessons.forEach(les => {
+          const r = st.lessons[les.id] || {};
+          if (r.status === 'mastered') blkMastered++;
+          else if (r.status === 'in_progress') blkInProg++;
+          if (publishedIds.has(les.id)) blkLive++;
+        });
+        const hasActiveContent = (blkLive > 0 || blkInProg > 0 || blkMastered > 0);
+        const hasOverride = Object.prototype.hasOwnProperty.call(blockExpandedOverrides, block.id);
+        const isOpen = forceExpand ? true : (hasOverride ? Boolean(blockExpandedOverrides[block.id]) : hasActiveContent);
+        visibleBlockStates.push({ id: block.id, isOpen });
+
+        const blkPill = blkMastered > 0
+          ? `<span class="pill pill-intuition">${blkMastered}/${block.lessons.length} dom.</span>`
+          : blkLive > 0
+          ? `<span class="pill pill-concept">${blkLive} listas</span>`
+          : `<span class="pill pill-neutral">${block.lessons.length} pend.</span>`;
 
         let lastSub = null;
         const rows = filtered.map(les => {
@@ -817,14 +1133,18 @@
 
         blocksHtml.push(`
           <div class="card stack-sm">
-            <div class="row-between" style="margin-bottom:4px;">
+            <button type="button" class="block-acc-header" data-toggle-block="${escHtml(block.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
               <div>
                 <span class="kicker k-concept">Bloque ${escHtml(block.id)}</span>
                 <h3>${escHtml(block.title)}</h3>
               </div>
-              <span class="pill pill-neutral">${filtered.length} lecc.</span>
-            </div>
-            <div class="stack-sm">${rows}</div>
+              <div class="row" style="gap:6px;">
+                ${blkPill}
+                <span class="pill pill-neutral">${filtered.length} lecc.</span>
+                <span class="block-acc-chevron">${isOpen ? '▾' : '▸'}</span>
+              </div>
+            </button>
+            <div class="stack-sm ${isOpen ? '' : 'hidden'}">${rows}</div>
           </div>
         `);
       });
@@ -844,6 +1164,23 @@
     if (totalRendered === 0) {
       cont.innerHTML = `<div class="card text-sm muted" style="text-align:center;">No hay lecciones que coincidan con los filtros actuales.</div>`;
     }
+
+    const toggleAllBtn = document.getElementById('btn-toggle-all-blocks');
+    if (toggleAllBtn) {
+      const anyCollapsed = visibleBlockStates.some(b => !b.isOpen);
+      toggleAllBtn.textContent = anyCollapsed ? '▾ Expandir bloques' : '▴ Colapsar pendientes';
+      toggleAllBtn.disabled = visibleBlockStates.length === 0 || forceExpand;
+    }
+
+    cont.querySelectorAll('[data-toggle-block]').forEach(btn => {
+      btn.onclick = () => {
+        const bid = btn.dataset.toggleBlock;
+        const curExpanded = btn.getAttribute('aria-expanded') === 'true';
+        blockExpandedOverrides[bid] = !curExpanded;
+        savePortalPrefs();
+        renderSyllabus();
+      };
+    });
 
     cont.querySelectorAll('[data-pending]').forEach(btn => {
       btn.onclick = () => openPendingModal(btn.dataset.pending);
@@ -2071,6 +2408,7 @@
   }
 
   function renderAll() {
+    renderPortalHero();
     renderHeaderStats();
     renderAreaPills();
     renderSyllabus();
@@ -2178,8 +2516,26 @@
     t.onclick = () => switchView(t.dataset.view);
   });
   document.getElementById('brand-home').onclick = () => switchView('temario');
+  const statusSel = document.getElementById('status-filter');
+  statusSel.value = statusFilter;
   document.getElementById('search-input').oninput = (e) => { searchQuery = e.target.value; renderSyllabus(); };
-  document.getElementById('status-filter').onchange = (e) => { statusFilter = e.target.value; renderSyllabus(); };
+  statusSel.onchange = (e) => {
+    statusFilter = e.target.value;
+    savePortalPrefs();
+    renderSyllabus();
+  };
+  document.getElementById('btn-toggle-all-blocks').onclick = () => {
+    if (!lastVisibleBlockIds.length) return;
+    const anyCollapsed = Array.from(document.querySelectorAll('#syllabus-container [data-toggle-block]'))
+      .some(btn => btn.getAttribute('aria-expanded') !== 'true');
+    if (anyCollapsed) {
+      lastVisibleBlockIds.forEach(bid => { blockExpandedOverrides[bid] = true; });
+    } else {
+      lastVisibleBlockIds.forEach(bid => { delete blockExpandedOverrides[bid]; });
+    }
+    savePortalPrefs();
+    renderSyllabus();
+  };
   document.getElementById('btn-refresh-files').onclick = () => detectPublishedLessons(true);
   document.getElementById('btn-start-sim').onclick = startSimulacro;
 
