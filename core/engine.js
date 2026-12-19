@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.4.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.5 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -172,11 +172,137 @@
         border-color: var(--c-metric);
         background: var(--c-metric-bg);
       }
+      /* ---- PUNTO 5: STEPPER EN 1 FILA, MODO ENFOQUE Y SPRINT TIMER 20 MIN ---- */
+      .rk-step-progress-track {
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--bg-subtle);
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .rk-step-progress-fill {
+        height: 100%;
+        background: var(--c-intuition);
+        transition: width 0.25s ease;
+      }
+      .rk-tabs-stepper {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 10px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      .rk-tabs-stepper .nav-tab {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .rk-tab-check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: var(--c-intuition-bg);
+        color: var(--c-intuition-dark);
+        border: 1px solid var(--c-intuition-bd);
+        font-size: 11px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .nav-tab.active .rk-tab-check {
+        background: var(--c-intuition);
+        color: #FFFFFF;
+        border-color: transparent;
+      }
+
+      /* Modo Enfoque (sin re-renderizar #rk-stage) */
+      .rk-focus-bar {
+        display: none;
+        position: sticky;
+        top: 0;
+        z-index: 45;
+        background: var(--bg-paper);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .rk-focus-mode .rk-focus-bar {
+        display: flex;
+      }
+      .rk-focus-bar-inner {
+        max-width: 840px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rk-focus-mode .topbar,
+      .rk-focus-mode #rk-tabs,
+      .rk-focus-mode .rk-step-progress-track,
+      .rk-focus-mode .legend-strip {
+        display: none !important;
+      }
+      .rk-focus-mode main.container {
+        max-width: 840px;
+        margin-top: 12px !important;
+      }
+
+      /* Sprint Timer silencioso de 20 min */
+      .rk-sprint-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: transparent;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .rk-sprint-line-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--c-intuition);
+        transition: width 0.8s linear, background-color 0.3s ease;
+      }
+      .rk-sprint-line-fill.is-ending {
+        background: var(--c-metric);
+      }
+      .rk-sprint-done-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--c-intuition-bg);
+        border: 1.5px solid var(--c-intuition-bd);
+        color: var(--c-intuition-dark);
+        font-size: 13px;
+      }
+
       @media (pointer: coarse), (max-width: 900px) {
         .rk-star-btn,
         .rk-extra-toggle {
           min-height: 40px;
           padding: 7px 12px;
+        }
+        .rk-focus-bar .btn,
+        .rk-tabs-stepper .nav-tab,
+        #btn-sprint-timer,
+        #btn-sprint-reset,
+        #btn-toggle-focus {
+          min-height: 44px;
         }
       }
     `;
@@ -415,6 +541,11 @@
       glossModalFilter: 'all',
       glossModalQuery: '',
       legendOpen: false,
+      visitedTabs: new Set(tabs[0] ? [tabs[0].id] : []),
+      focusMode: false,
+      sprintTotalSec: 20 * 60,
+      sprintRemainingSec: 20 * 60,
+      sprintState: 'idle', // 'idle' | 'running' | 'paused' | 'done'
       _unsubSync: null
     };
 
@@ -474,7 +605,8 @@
           submitted: !!session.capa0Submitted
         },
         games,
-        exam: examDraft
+        exam: examDraft,
+        visitedTabs: Array.from(session.visitedTabs)
       };
     }
 
@@ -524,6 +656,185 @@
       flushActiveTimeOnly();
     });
 
+    // ---- SPRINT TIMER OPT-IN (20 MIN) + MODO ENFOQUE + PROGRESO DE PASOS ----
+    function formatSprintClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function formatSprintLabel() {
+      if (session.sprintState === 'running') {
+        return `⏸ ${Math.max(1, Math.ceil(session.sprintRemainingSec / 60))}m`;
+      }
+      if (session.sprintState === 'paused') {
+        return `▶ ${Math.max(1, Math.ceil(session.sprintRemainingSec / 60))}m`;
+      }
+      if (session.sprintState === 'done') {
+        return '✓ 20m';
+      }
+      return '⏱ Sprint 20m';
+    }
+
+    function getSprintTitle() {
+      const clock = formatSprintClock(session.sprintRemainingSec);
+      if (session.sprintState === 'running') return `Sprint en curso (${clock} restantes) — clic para pausar`;
+      if (session.sprintState === 'paused') return `Sprint en pausa (${clock} restantes) — clic para reanudar`;
+      if (session.sprintState === 'done') return 'Bloque de 20 min completado — clic para iniciar otro sprint';
+      return 'Iniciar bloque enfocado silencioso de 20 minutos';
+    }
+
+    function toggleSprintTimer() {
+      userInteractedLocally = true;
+      if (session.sprintState === 'idle' || session.sprintState === 'done') {
+        session.sprintRemainingSec = session.sprintTotalSec;
+        session.sprintState = 'running';
+      } else if (session.sprintState === 'running') {
+        session.sprintState = 'paused';
+      } else if (session.sprintState === 'paused') {
+        session.sprintState = 'running';
+      }
+      updateSprintDOM();
+    }
+
+    function resetSprintTimer() {
+      userInteractedLocally = true;
+      session.sprintState = 'idle';
+      session.sprintRemainingSec = session.sprintTotalSec;
+      updateSprintDOM();
+    }
+
+    function updateSprintDOM() {
+      const label = formatSprintLabel();
+      const title = getSprintTitle();
+      const isActive = session.sprintState === 'running' || session.sprintState === 'paused';
+      const pct = session.sprintState === 'idle'
+        ? 0
+        : session.sprintState === 'done'
+        ? 100
+        : Math.min(100, Math.max(0, ((session.sprintTotalSec - session.sprintRemainingSec) / session.sprintTotalSec) * 100));
+      const isEnding = isActive && session.sprintRemainingSec <= 180;
+
+      ['btn-sprint-timer', 'btn-focus-sprint'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.textContent = label;
+        btn.title = title;
+        btn.classList.toggle('btn-active', session.sprintState === 'running');
+        btn.classList.toggle('btn-success', session.sprintState === 'done');
+        btn.setAttribute('aria-pressed', session.sprintState === 'running' ? 'true' : 'false');
+      });
+
+      const resetBtn = document.getElementById('btn-sprint-reset');
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !isActive);
+      }
+
+      root.querySelectorAll('.rk-sprint-line-fill').forEach(fill => {
+        fill.style.width = `${pct.toFixed(2)}%`;
+        fill.classList.toggle('is-ending', isEnding);
+      });
+
+      const slot = document.getElementById('rk-sprint-banner-slot');
+      if (slot) {
+        if (session.sprintState === 'done') {
+          if (!slot.querySelector('.rk-sprint-done-banner')) {
+            slot.innerHTML = `
+              <div class="rk-sprint-done-banner">
+                <span><strong>✓ Bloque de 20 min completado.</strong> Buen ritmo: puedes tomar una pausa breve de 3–5 min o iniciar otro bloque.</span>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-success btn-sm" id="btn-sprint-again">Otro sprint (20m)</button>
+                  <button type="button" class="btn btn-sm" id="btn-sprint-dismiss">Cerrar</button>
+                </div>
+              </div>
+            `;
+            const againBtn = document.getElementById('btn-sprint-again');
+            if (againBtn) againBtn.onclick = () => {
+              session.sprintRemainingSec = session.sprintTotalSec;
+              session.sprintState = 'running';
+              updateSprintDOM();
+            };
+            const disBtn = document.getElementById('btn-sprint-dismiss');
+            if (disBtn) disBtn.onclick = resetSprintTimer;
+          }
+        } else if (slot.innerHTML !== '') {
+          slot.innerHTML = '';
+        }
+      }
+    }
+
+    function setFocusMode(next) {
+      session.focusMode = Boolean(next);
+      hidePopover();
+      root.classList.toggle('rk-focus-mode', session.focusMode);
+      const btn = document.getElementById('btn-toggle-focus');
+      if (btn) {
+        btn.classList.toggle('btn-dark', session.focusMode);
+        btn.setAttribute('aria-pressed', session.focusMode ? 'true' : 'false');
+      }
+      updateHeaderGlossaryButton();
+      updateSprintDOM();
+    }
+
+    function getGamesInSection(sec) {
+      if (!sec) return [];
+      if (sec.type === 'composite') {
+        return (sec.blocks || []).filter(b =>
+          b && (b.type === 'game_sequence' || b.type === 'game_match' || b.type === 'game_vf')
+        );
+      }
+      if (sec.type === 'game_sequence' || sec.type === 'game_match' || sec.type === 'game_vf') {
+        return [sec];
+      }
+      return [];
+    }
+
+    function isGameBlockCompleted(blk) {
+      if (!blk) return false;
+      const gs = session.gameStates[blk._key];
+      if (!gs) return false;
+      if (blk.type === 'game_sequence') return gs.checked === true;
+      if (blk.type === 'game_match') {
+        const total = Array.isArray(blk.pairs) ? blk.pairs.length : 0;
+        return total > 0 && Array.isArray(gs.paired) && gs.paired.length === total;
+      }
+      if (blk.type === 'game_vf') {
+        const total = Array.isArray(blk.items) ? blk.items.length : 0;
+        return total > 0 && gs.answers && Object.keys(gs.answers).length === total;
+      }
+      return false;
+    }
+
+    function isTabCompleted(tab, lRec) {
+      if (!tab) return false;
+      const rec = lRec || {};
+      const hasVisitedLater = tabs.some(t => t.idx > tab.idx && session.visitedTabs.has(t.id));
+
+      if (tab.type === 'capa0') {
+        const sec = lesson.sections[tab.idx];
+        const hasQs = sec && Array.isArray(sec.filterQuestions) && sec.filterQuestions.length > 0;
+        if (hasQs) return session.capa0Submitted || Boolean(rec.capa0Passed);
+        return session.visitedTabs.has(tab.id) && (session.activeTab > tab.idx || hasVisitedLater);
+      }
+      if (tab.type === 'glossary') {
+        return session.visitedTabs.has(tab.id) && (session.activeTab !== tab.idx || session.examSubmitted);
+      }
+      if (tab.type === 'exam') {
+        return session.examSubmitted || (rec.bestPct != null && rec.bestPct >= 80);
+      }
+      if (tab.type === 'closure') {
+        return Boolean(session.fbClarity || session.fbDifficulty || session.fbGames);
+      }
+
+      const sec = lesson.sections[tab.idx];
+      const games = getGamesInSection(sec);
+      if (games.length > 0) {
+        return games.every(isGameBlockCompleted);
+      }
+      return session.visitedTabs.has(tab.id) && (session.activeTab > tab.idx || hasVisitedLater);
+    }
+
     setInterval(() => {
       const now = Date.now();
       const delta = Math.max(0, Math.min(5, Math.round((now - lastTickTs) / 1000)));
@@ -533,6 +844,14 @@
         if ((activeSec - lastSavedActiveSec) >= AUTO_FLUSH_SEC) {
           flushActiveTimeOnly();
         }
+      }
+      if (session.sprintState === 'running' && !document.hidden && delta > 0) {
+        session.sprintRemainingSec = Math.max(0, session.sprintRemainingSec - delta);
+        if (session.sprintRemainingSec <= 0) {
+          session.sprintRemainingSec = 0;
+          session.sprintState = 'done';
+        }
+        updateSprintDOM();
       }
     }, 1000);
 
@@ -662,6 +981,14 @@
       if (draft.exam && Array.isArray(draft.exam.orders) && draft.exam.orders.length === (lesson.exam || []).length) {
         prepareExamAttempt(draft.exam);
       }
+
+      // 4. Pestañas visitadas (stepper con checkmarks)
+      if (Array.isArray(draft.visitedTabs)) {
+        session.visitedTabs = new Set(draft.visitedTabs.filter(Boolean));
+      }
+      if (tabs[session.activeTab]) {
+        session.visitedTabs.add(tabs[session.activeTab].id);
+      }
     }
 
     prepareExamAttempt();
@@ -691,17 +1018,29 @@
     }
 
     function updateHeaderGlossaryButton() {
-      const btn = document.getElementById('btn-open-glossary');
-      if (!btn) return;
       const locked = isExamLocked();
       const starCnt = countLessonStars();
-      btn.disabled = locked;
-      btn.title = locked
+      const tip = locked
         ? 'Glosario bloqueado durante Modo Examen (disponible en Modo Práctica o al corregir)'
         : 'Abrir Glosario y Siglas del módulo sin perder tu posición';
-      btn.innerHTML = locked
-        ? '🔒 Glosario'
-        : (starCnt > 0 ? `📖 Glosario <span class="pill pill-metric" style="padding:0 6px;min-height:18px;font-size:11px;">★ ${starCnt}</span>` : '📖 Glosario');
+
+      const btn = document.getElementById('btn-open-glossary');
+      if (btn) {
+        btn.disabled = locked;
+        btn.title = tip;
+        btn.innerHTML = locked
+          ? '🔒 Glosario'
+          : (starCnt > 0 ? `📖 Glosario <span class="pill pill-metric" style="padding:0 6px;min-height:18px;font-size:11px;">★ ${starCnt}</span>` : '📖 Glosario');
+      }
+
+      const fBtn = document.getElementById('btn-focus-glossary');
+      if (fBtn) {
+        fBtn.disabled = locked;
+        fBtn.title = tip;
+        fBtn.innerHTML = locked
+          ? '🔒'
+          : (starCnt > 0 ? `📖 <span class="pill pill-metric" style="padding:0 6px;min-height:18px;font-size:11px;">★ ${starCnt}</span>` : '📖');
+      }
     }
 
     // ---- POPOVER ÚNICO DEL GLOSARIO AL TOQUE (CON ANALOGÍA, EXTRAS OPCIONALES Y ★ ME CUESTA) ----
@@ -1001,8 +1340,25 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        hidePopover();
-        if (session.glossModalOpen) closeGlossaryModal();
+        const popOpen = !popover.classList.contains('hidden');
+        const modalOpen = Boolean(session.glossModalOpen);
+        if (popOpen || modalOpen) {
+          hidePopover();
+          if (modalOpen) closeGlossaryModal();
+          return;
+        }
+        if (session.focusMode) {
+          setFocusMode(false);
+        }
+        return;
+      }
+
+      if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+        if (session.glossModalOpen) return;
+        e.preventDefault();
+        setFocusMode(!session.focusMode);
       }
     });
 
@@ -1259,11 +1615,7 @@
         const nextBtn = filterBox.querySelector('#rk-capa0-next');
         if (nextBtn) {
           nextBtn.onclick = () => {
-            userInteractedLocally = true;
-            session.activeTab = Math.min(tabs.length - 1, session.activeTab + 1);
-            persistProgress();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            renderApp();
+            goToTab(Math.min(tabs.length - 1, session.activeTab + 1));
           };
         }
       }
@@ -2023,7 +2375,9 @@
       if (newIdx < 0 || newIdx >= tabs.length || newIdx === session.activeTab) return;
       if (isExamLocked() && tabs[newIdx] && tabs[newIdx].type === 'glossary') return;
       userInteractedLocally = true;
+      if (tabs[session.activeTab]) session.visitedTabs.add(tabs[session.activeTab].id);
       session.activeTab = newIdx;
+      if (tabs[newIdx]) session.visitedTabs.add(tabs[newIdx].id);
       hidePopover();
       if (isExamLocked()) closeGlossaryModal();
       persistProgress();
@@ -2033,9 +2387,14 @@
 
     function renderApp() {
       const curTab = tabs[session.activeTab] || tabs[0];
+      if (curTab) session.visitedTabs.add(curTab.id);
       const st = window.RK_CLOUD.getState();
       const lRec = st.lessons[lesson.id] || {};
       const locked = isExamLocked();
+      const completedCount = tabs.filter(t => isTabCompleted(t, lRec)).length;
+      const stepPct = tabs.length ? Math.round((completedCount / tabs.length) * 100) : 0;
+
+      root.classList.toggle('rk-focus-mode', session.focusMode);
 
       root.innerHTML = `
         <header class="topbar">
@@ -2051,7 +2410,10 @@
                 <div class="brand-title" style="margin-top:3px;">${escHtml(lesson.title)}</div>
               </div>
             </div>
-            <div class="row" style="gap:8px;">
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn btn-sm" id="btn-sprint-timer" title="Iniciar bloque enfocado de 20 minutos">${escHtml(formatSprintLabel())}</button>
+              <button type="button" class="btn btn-sm hidden" id="btn-sprint-reset" title="Reiniciar Sprint Timer" aria-label="Reiniciar Sprint Timer">↺</button>
+              <button type="button" class="btn btn-sm ${session.focusMode ? 'btn-dark' : ''}" id="btn-toggle-focus" title="Activar Modo Enfoque sin distracciones (tecla F)" aria-pressed="${session.focusMode ? 'true' : 'false'}">🎯 Enfoque</button>
               <button type="button" class="btn btn-sm" id="btn-toggle-theme" title="Cambiar tema claro / noche suave" aria-label="Cambiar tema">${getStoredTheme() === 'dark' ? '☀️' : '🌙'}</button>
               <button type="button" class="btn btn-sm ${session.legendOpen ? 'btn-dark' : ''}" id="btn-toggle-legend" title="Mostrar u ocultar código de colores" aria-expanded="${session.legendOpen ? 'true' : 'false'}" aria-controls="rk-legend-strip" aria-label="Código de colores">🎨</button>
               ${hasGlossary ? `<button type="button" class="btn btn-sm" id="btn-open-glossary"></button>` : ''}
@@ -2059,9 +2421,27 @@
               <span class="pill pill-neutral" id="rk-sync-pill">☁️ Local</span>
             </div>
           </div>
+          <div class="rk-sprint-line"><div class="rk-sprint-line-fill"></div></div>
         </header>
 
+        <div class="rk-focus-bar" aria-label="Barra de Modo Enfoque">
+          <div class="rk-focus-bar-inner">
+            <div class="row" style="gap:8px;align-items:center;">
+              <span class="pill pill-concept">Paso ${session.activeTab + 1}/${tabs.length}</span>
+              <span class="text-sm" style="font-weight:800;">${escHtml(curTab ? curTab.label : '')}</span>
+            </div>
+            <div class="row" style="gap:6px;align-items:center;">
+              <button type="button" class="btn btn-sm" id="btn-focus-sprint" title="Sprint Timer 20 min">${escHtml(formatSprintLabel())}</button>
+              ${hasGlossary ? `<button type="button" class="btn btn-sm" id="btn-focus-glossary" aria-label="Glosario rápido"></button>` : ''}
+              <button type="button" class="btn btn-sm btn-dark" id="btn-exit-focus" title="Salir de Modo Enfoque (Escape o tecla F)">✕ Salir de Enfoque</button>
+            </div>
+          </div>
+          <div class="rk-sprint-line"><div class="rk-sprint-line-fill"></div></div>
+        </div>
+
         <main class="container stack-md" style="margin-top:18px;">
+          <div id="rk-sprint-banner-slot" aria-live="polite"></div>
+
           <div id="rk-legend-strip" class="legend-strip ${session.legendOpen ? '' : 'hidden'}">
             <span><span class="dot" style="background:var(--c-intuition);"></span> Intuición / Base</span>
             <span><span class="dot" style="background:var(--c-concept);"></span> Conceptos</span>
@@ -2070,10 +2450,15 @@
             <span><span class="dot" style="background:var(--c-active);"></span> Glosario / Juegos</span>
           </div>
 
-          <nav class="nav-tabs" id="rk-tabs">
+          <div class="rk-step-progress-track" role="progressbar" aria-valuenow="${completedCount}" aria-valuemin="0" aria-valuemax="${tabs.length}" title="Avance de la lección: ${completedCount}/${tabs.length} pasos completados (${stepPct}%)">
+            <div class="rk-step-progress-fill" style="width:${stepPct}%;"></div>
+          </div>
+
+          <nav class="nav-tabs rk-tabs-stepper" id="rk-tabs">
             ${tabs.map(t => {
               const tabDisabled = locked && t.type === 'glossary';
-              return `<button type="button" class="nav-tab ${t.idx === session.activeTab ? 'active' : ''}" data-tab="${t.idx}" ${tabDisabled ? 'disabled title="Bloqueado durante Modo Examen"' : ''}>${tabDisabled ? '🔒 ' : ''}${escHtml(t.label)}</button>`;
+              const done = !tabDisabled && isTabCompleted(t, lRec);
+              return `<button type="button" class="nav-tab ${t.idx === session.activeTab ? 'active' : ''}" data-tab="${t.idx}" ${tabDisabled ? 'disabled title="Bloqueado durante Modo Examen"' : ''}>${tabDisabled ? '🔒 ' : ''}${done ? '<span class="rk-tab-check" aria-hidden="true">✓</span>' : ''}${escHtml(t.label)}</button>`;
             }).join('')}
           </nav>
 
@@ -2085,6 +2470,21 @@
           </div>
         </main>
       `;
+
+      // Sprint Timer opt-in (actualiza solo DOM puntual, sin llamar a renderApp)
+      const sprintBtn = document.getElementById('btn-sprint-timer');
+      if (sprintBtn) sprintBtn.onclick = toggleSprintTimer;
+      const focusSprintBtn = document.getElementById('btn-focus-sprint');
+      if (focusSprintBtn) focusSprintBtn.onclick = toggleSprintTimer;
+      const sprintResetBtn = document.getElementById('btn-sprint-reset');
+      if (sprintResetBtn) sprintResetBtn.onclick = resetSprintTimer;
+      updateSprintDOM();
+
+      // Modo Enfoque (toggle CSS directo sin destruir #rk-stage ni reiniciar scroll/widgets)
+      const focusBtn = document.getElementById('btn-toggle-focus');
+      if (focusBtn) focusBtn.onclick = () => setFocusMode(!session.focusMode);
+      const exitFocusBtn = document.getElementById('btn-exit-focus');
+      if (exitFocusBtn) exitFocusBtn.onclick = () => setFocusMode(false);
 
       // Botón de Modo Noche suave (sincronizado con Portal vía rk_v3_theme)
       const themeBtn = document.getElementById('btn-toggle-theme');
@@ -2109,10 +2509,12 @@
         };
       }
 
-      // Botón superior de Glosario rápido
+      // Botón superior de Glosario rápido (topbar + Modo Enfoque)
       updateHeaderGlossaryButton();
       const glossBtn = document.getElementById('btn-open-glossary');
       if (glossBtn) glossBtn.onclick = openGlossaryModal;
+      const focusGlossBtn = document.getElementById('btn-focus-glossary');
+      if (focusGlossBtn) focusGlossBtn.onclick = openGlossaryModal;
 
       // Guardar tiempo y pestaña al pulsar "← Portal"
       const backBtn = document.getElementById('btn-back-portal');
@@ -2147,6 +2549,17 @@
         }
         if (target < tabs.length) goToTab(target);
       };
+
+      // Centrar suavemente la pestaña activa dentro del stepper desplazable
+      const activeTabBtn = root.querySelector('#rk-tabs .nav-tab.active');
+      if (activeTabBtn && typeof activeTabBtn.scrollIntoView === 'function') {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        activeTabBtn.scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          inline: 'nearest',
+          block: 'nearest'
+        });
+      }
 
       // Render active tab body
       const stage = document.getElementById('rk-stage');
