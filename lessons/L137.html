@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 137 — Diferencias anátomo-funcionales respiratorias entre el niño y el adulto</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <style>
+    /* Widget L137 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .l137-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .l137-dim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .l137-viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .l137-viz-grid { grid-template-columns: 1fr; }
+    }
+    .l137-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .l137-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .l137-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .l137-metric-grid { grid-template-columns: 1fr; }
+    }
+    .l137-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .l137-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .l137-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .l137-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .l137-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .l137-kpi-val {
+      font-size: 1.08rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .l137-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .l137-bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .l137-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+    .l137-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .l137-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .l137-table th,
+    .l137-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .l137-table th {
+      background: var(--bg-paper);
+      font-weight: 800;
+      color: var(--c-concept-dark);
+    }
+    .l137-table tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L137",
+  "num": 137,
+  "blockId": "3.1",
+  "title": "Diferencias anátomo-funcionales respiratorias entre el niño y el adulto",
+  "domain": "basico",
+  "duration": "35–45 min",
+  "glossary": {
+    "Subglotis": {
+      "conceptId": "term__region_subglotica",
+      "type": "termino",
+      "short": "región subglótica",
+      "term": "Región subglótica",
+      "simple": "Segmento laríngeo inmediatamente inferior a las cuerdas vocales, de sección elíptica en estudios in vivo.",
+      "analogy": "Es el cuello elíptico justo debajo de las puertas de un túnel antes del anillo rígido.",
+      "role": "Identifica el diámetro transverso más estrecho de la laringe pediátrica según tomografía in vivo.",
+      "metric": "7,5 ± 1,6 mm (diámetro transverso en lactantes, Wani et al.).",
+      "contrast": "No confundir con el cartílago cricoides (anillo rígido completo de 8,3 ± 1,5 mm)."
+    },
+    "Cricoides": {
+      "conceptId": "term__cartilago_cricoides",
+      "type": "termino",
+      "short": "cartílago cricoides",
+      "term": "Cartílago cricoides",
+      "simple": "Único anillo cartilaginoso completo e inextensible de la laringe que marca su límite inferior.",
+      "analogy": "Es una argolla metálica cerrada dentro de una manguera flexible de goma.",
+      "role": "Clásicamente descrito como punto más estrecho pediátrico; limita la expansión subglótica.",
+      "metric": "8,3 ± 1,5 mm en estudios tomográficos in vivo.",
+      "contrast": "No confundir con la región subglótica (menor diámetro transverso in vivo)."
+    },
+    "Raw": {
+      "conceptId": "raw__resistencia_de_la_via_aerea",
+      "type": "sigla",
+      "abbr": "Raw",
+      "short": "Resistencia de la Vía Aérea (Raw)",
+      "term": "Resistencia de la Vía Aérea (Raw)",
+      "simple": "Oposición friccional del árbol respiratorio al paso del aire por unidad de flujo.",
+      "analogy": "Es el freno que siente el aire al atravesar sorbetes muy delgados en vez de tubos anchos.",
+      "role": "Cuantifica cuánto mayor es la carga resistiva en lactantes (~26 veces más) frente a adultos.",
+      "metric": "42 cmH₂O/L/s (recién nacido) vs. 1,6 cmH₂O/L/s (adulto).",
+      "contrast": "No confundir con Rpt (suma la resistencia de vía aérea más la resistencia tisular)."
+    },
+    "Rpt": {
+      "conceptId": "rpt__resistencia_pulmonar_total",
+      "type": "sigla",
+      "abbr": "Rpt",
+      "short": "Resistencia Pulmonar Total (Rpt)",
+      "term": "Resistencia Pulmonar Total (Rpt)",
+      "simple": "Suma de la resistencia friccional de la vía aérea y la resistencia viscosa de los tejidos.",
+      "analogy": "Es el roce total de una jeringa sumando la aguja angosta y el émbolo contra el tubo.",
+      "role": "Muestra la carga resistiva global del pulmón infantil frente al adulto.",
+      "metric": "50 cmH₂O/L/s (recién nacido) vs. 4,5 cmH₂O/L/s (adulto).",
+      "contrast": "No confundir con Raw (solo mide el roce dentro de los conductos aéreos)."
+    },
+    "Ct": {
+      "conceptId": "ct__distensibilidad_toracica",
+      "type": "sigla",
+      "abbr": "Ct",
+      "short": "Distensibilidad torácica (Ct)",
+      "term": "Distensibilidad torácica (Ct)",
+      "simple": "Facilidad con que la pared torácica cambia de volumen ante una variación de presión.",
+      "analogy": "Una carpa con varillas blandas de plástico cede mucho más fácil que una de aluminio rígido.",
+      "role": "Explica la alta deformabilidad parietal del recién nacido y su menor soporte elástico pasivo.",
+      "metric": "22–50 mL/cmH₂O (lactante) vs. 200 mL/cmH₂O (adulto).",
+      "contrast": "No confundir con Cp (distensibilidad propia del tejido pulmonar)."
+    },
+    "Cp": {
+      "conceptId": "cp__distensibilidad_pulmonar",
+      "type": "sigla",
+      "abbr": "Cp",
+      "short": "Distensibilidad pulmonar (Cp)",
+      "term": "Distensibilidad pulmonar (Cp)",
+      "simple": "Cambio de volumen pulmonar obtenido por cada unidad de variación en la presión transpulmonar.",
+      "analogy": "Un globo pequeño requiere más presión inicial para inflarse que uno grande ya estirado.",
+      "role": "Refleja el aumento progresivo de la distensibilidad absoluta con el crecimiento alveolar.",
+      "metric": "5,2 mL/cmH₂O (lactante) vs. 200 mL/cmH₂O (adulto).",
+      "contrast": "No confundir con Ct (en el lactante, Ct supera ampliamente a Cp)."
+    },
+    "CRF": {
+      "conceptId": "crf__capacidad_residual_funcional",
+      "type": "sigla",
+      "abbr": "CRF",
+      "short": "Capacidad Residual Funcional (CRF)",
+      "term": "Capacidad Residual Funcional (CRF)",
+      "simple": "Volumen de aire que permanece en los pulmones al finalizar una espiración tranquila.",
+      "analogy": "Es el agua que queda siempre en el estanque para que la bomba no trabaje en seco.",
+      "role": "En adultos es pasiva; en lactantes se eleva dinámicamente por tono muscular y frenado laríngeo.",
+      "metric": "20–30 mL/kg dinámica (lactante) vs. 34 mL/kg pasiva (adulto).",
+      "contrast": "No confundir con el Volumen de cierre (nivel donde colapsan las vías pequeñas)."
+    },
+    "VolCierre": {
+      "conceptId": "term__volumen_de_cierre",
+      "type": "termino",
+      "short": "Volumen de cierre",
+      "term": "Volumen de cierre",
+      "simple": "Volumen pulmonar al cual comienzan a cerrarse las vías aéreas pequeñas en zonas declives.",
+      "analogy": "Es el nivel mínimo de agua en un tubo blando antes de que sus paredes se aplasten.",
+      "role": "En el niño pequeño se sitúa cerca del 60% de la CPT, exigiendo elevar activamente la CRF.",
+      "metric": "~60% de la CPT (niño pequeño) vs. ~30% de la CPT (adulto).",
+      "contrast": "No confundir con el Volumen Corriente (aire movilizado en cada respiración tranquila)."
+    },
+    "CPT": {
+      "conceptId": "cpt__capacidad_pulmonar_total",
+      "type": "sigla",
+      "abbr": "CPT",
+      "short": "Capacidad Pulmonar Total (CPT)",
+      "term": "Capacidad Pulmonar Total (CPT)",
+      "simple": "Volumen máximo de aire contenido en los pulmones tras una inspiración máxima completa.",
+      "analogy": "Es la capacidad máxima total de una mochila llena hasta sus costuras.",
+      "role": "Sirve de referencia para comparar el Volumen de cierre y la reserva infantil por kilogramo.",
+      "metric": "63 mL/kg (recién nacido) vs. 86 mL/kg (adulto).",
+      "contrast": "No confundir con la CRF (volumen al final de una espiración tranquila, no máxima)."
+    },
+    "VC": {
+      "conceptId": "vc__volumen_corriente",
+      "type": "sigla",
+      "abbr": "VC",
+      "short": "Volumen Corriente (VC)",
+      "term": "Volumen Corriente (VC)",
+      "simple": "Volumen de aire que entra y sale de los pulmones en cada respiración tranquila.",
+      "analogy": "Es el tamaño de cada sorbo normal de aire sin hacer esfuerzo extra.",
+      "role": "Permite comprobar que por kilogramo es casi igual al nacer y en la adultez.",
+      "metric": "6–8 mL/kg (recién nacido) vs. 7 mL/kg (adulto).",
+      "contrast": "No confundir con el Volumen de cierre ni con la Ventilación Minuto (Vmin)."
+    },
+    "VD": {
+      "conceptId": "vd__espacio_muerto_anatomico",
+      "type": "sigla",
+      "abbr": "VD",
+      "short": "Espacio Muerto anatómico (VD)",
+      "term": "Espacio Muerto anatómico (VD)",
+      "simple": "Volumen de aire de las vías de conducción que no participa en el intercambio gaseoso.",
+      "analogy": "Es el aire que queda en el pasillo de entrada sin llegar nunca a las habitaciones.",
+      "role": "Mantiene una proporción constante frente al Volumen Corriente (~30%) en ambas edades.",
+      "metric": "2–2,2 mL/kg (relación VD/VC ≈ 0,30).",
+      "contrast": "No confundir con la Ventilación Alveolar (aire que sí alcanza los alvéolos)."
+    },
+    "VO2": {
+      "conceptId": "vo2__consumo_de_oxigeno",
+      "type": "sigla",
+      "abbr": "VO₂",
+      "short": "Consumo de Oxígeno (VO₂)",
+      "term": "Consumo de Oxígeno (VO₂)",
+      "simple": "Cantidad de oxígeno utilizada por los tejidos del organismo por minuto y kilogramo.",
+      "analogy": "Es el gasto de combustible por minuto que exige un motor pequeño trabajando acelerado.",
+      "role": "Al duplicarse en el recién nacido, explica su mayor frecuencia y ventilación por kilogramo.",
+      "metric": "6–8 mL/kg/min (recién nacido) vs. 3,2 mL/kg/min (adulto).",
+      "contrast": "No confundir con la Ventilación Alveolar (VA), que es aire movilizado y no oxígeno consumido."
+    },
+    "Vmin": {
+      "conceptId": "vmin__ventilacion_minuto",
+      "type": "sigla",
+      "abbr": "Vmin",
+      "short": "Ventilación Minuto (Vmin)",
+      "term": "Ventilación Minuto (Vmin)",
+      "simple": "Volumen total de aire movilizado hacia adentro y afuera de los pulmones en un minuto.",
+      "analogy": "Es el caudal total de agua que cruza la llave principal de la casa cada minuto.",
+      "role": "En el recién nacido duplica o triplica al adulto por kilo debido a su alta frecuencia.",
+      "metric": "200–260 mL/kg/min (recién nacido) vs. 90 mL/kg/min (adulto).",
+      "contrast": "No confundir con la Ventilación Alveolar (VA), que descuenta el espacio muerto."
+    },
+    "VA": {
+      "conceptId": "va__ventilacion_alveolar",
+      "type": "sigla",
+      "abbr": "VA",
+      "short": "Ventilación Alveolar (VA)",
+      "term": "Ventilación Alveolar (VA)",
+      "simple": "Fracción de aire fresco que efectivamente llega a los alvéolos cada minuto para intercambiar gases.",
+      "analogy": "Es el caudal útil que realmente entra a las piezas después de restar lo que queda en el pasillo.",
+      "role": "Refleja el aporte efectivo necesario para sostener el consumo metabólico neonatal.",
+      "metric": "100–150 mL/kg/min (recién nacido) vs. 60 mL/kg/min (adulto).",
+      "contrast": "No confundir con la Ventilación Minuto (Vmin), que incluye el espacio muerto."
+    },
+    "Disanapsis": {
+      "conceptId": "term__crecimiento_disanaptico",
+      "type": "termino",
+      "short": "disanapsis",
+      "term": "Crecimiento disanáptico (disanapsis)",
+      "simple": "Desarrollo desigual en ritmo y proporción entre el calibre de las vías aéreas y el parénquima.",
+      "analogy": "Es cuando las cañerías de una casa crecen a distinto ritmo que las habitaciones hasta igualarse.",
+      "role": "Explica diferencias de flujo infantil hasta los ~8 años antes del crecimiento isotrópico.",
+      "metric": "Presente hasta los ~8 años de edad.",
+      "contrast": "No confundir con neoalveolarización (multiplicación de nuevos alvéolos hasta los 21 años)."
+    },
+    "Neoalveolarizacion": {
+      "conceptId": "term__alveolarizacion_posnatal",
+      "type": "termino",
+      "short": "neoalveolarización",
+      "term": "Alveolarización posnatal (neoalveolarización)",
+      "simple": "Formación de nuevos alvéolos después del nacimiento mediante tabicación de sacos primitivos.",
+      "analogy": "Es construir habitaciones nuevas dentro de la casa en vez de solo agrandar las existentes.",
+      "role": "Extiende la ventana de formación alveolar desde ~50 millones al nacer hasta la adultez joven.",
+      "metric": "~50 millones al nacer hasta ~300–480 millones (~21 años).",
+      "contrast": "No confundir con disanapsis (crecimiento desigual vía aérea-parénquima hasta los 8 años)."
+    },
+    "PorosKohn": {
+      "conceptId": "term__comunicaciones_interalveolares",
+      "type": "termino",
+      "short": "poros de Köhn",
+      "term": "Poros de Köhn (comunicaciones interalveolares)",
+      "simple": "Orificios microscópicos en los tabiques que conectan alvéolos vecinos entre sí.",
+      "analogy": "Son ventanitas entre piezas contiguas que dejan pasar aire si una puerta principal se frena.",
+      "role": "Aportan ventilación colateral periférica; están ausentes o escasos en el lactante menor.",
+      "metric": "~3 µm de diámetro; aparecen progresivamente entre 3–4 y 6 años.",
+      "contrast": "No confundir con canales de Lambert (conectan bronquiolos con alvéolos)."
+    },
+    "CanalesLambert": {
+      "conceptId": "term__conexiones_bronquiolo_alveolares",
+      "type": "termino",
+      "short": "canales de Lambert",
+      "term": "Canales de Lambert (conexiones bronquiolo-alveolares)",
+      "simple": "Conductos accesorios cortos que comunican bronquiolos terminales o respiratorios con alvéolos.",
+      "analogy": "Son atajos directos desde el pasillo hacia las habitaciones saltándose la entrada principal.",
+      "role": "Proveen ventilación colateral distal al madurar progresivamente durante la infancia.",
+      "metric": "~30 µm de diámetro; maduran entre los 3–4 y 7–8 años.",
+      "contrast": "No confundir con poros de Köhn (comunican alvéolo con alvéolo)."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de los tecnicismos: por qué un niño no es un adulto en miniatura",
+      "intro": "Tres ideas físicas en lenguaje cotidiano para construir el mapa mental completo antes de pasar a siglas y cifras.",
+      "analogies": [
+        {
+          "title": "Tuberías más estrechas en una casa aún en construcción",
+          "body": "El aparato respiratorio de un bebé no es un pulmón adulto reducido a escala, sino un sistema todavía en obra. Sus conductos son tan angostos que una mínima reducción de espacio multiplica enormemente el roce del aire, y sus sacos finales son apenas una fracción de los que tendrá de adulto. Además, su laringe está ubicada muy arriba, cerca de la base de la lengua, por lo que durante los primeros meses respira casi exclusivamente por la nariz.",
+          "analogy": "Es como intentar soplar a través de un sorbete finísimo dentro de una casa que recién empieza a levantar sus habitaciones: cualquier roce cuenta mucho más que en una tubería ancha."
+        },
+        {
+          "title": "Una caja blanda con costillas horizontales que frena la salida del aire",
+          "body": "Mientras el adulto tiene costillas inclinadas y rígidas que se abren como palancas eficaces, el recién nacido tiene costillas blandas de cartílago dispuestas en plano horizontal, formando un tórax casi circular y muy flexible. Como esa caja blanda no tira con fuerza hacia afuera para mantener el pulmón abierto, el bebé evita que sus vías pequeñas se cierren al exhalar usando un truco activo.",
+          "analogy": "Para que un globo no se vacíe ni se aplaste del todo al soltarlo, aprietas suavemente su boquilla y mantienes tensión constante en las manos; el lactante hace lo mismo con su laringe y sus músculos respiratorios."
+        },
+        {
+          "title": "Alvéolos sin atajos laterales y un termostato en maduración",
+          "body": "En el pulmón adulto existen pequeños túneles vecinos que permiten que el aire pase de un saco a otro si un conducto se frena, pero en el lactante esos atajos casi no existen todavía. A esto se suma que su centro de control respiratorio aún madura: respira mucho más rápido que el adulto, alterna pausas breves normales y, ante una baja sostenida de oxígeno, acelera solo unos segundos antes de frenarse.",
+          "analogy": "Es un barrio recién construido sin pasajes peatonales entre cuadras, regulado por un piloto automático joven que reacciona rápido al inicio pero se fatiga pronto."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Por qué los recién nacidos y lactantes pequeños respiran casi exclusivamente por la nariz durante los primeros meses?",
+          "options": [
+            "Porque la laringe ocupa una posición alta cerca del paladar blando.",
+            "Porque las costillas horizontales impiden la apertura voluntaria de la boca.",
+            "Porque los sacos alveolares carecen de musculatura lisa en sus paredes."
+          ],
+          "correct": 0,
+          "exp": "La posición elevada de la laringe y la cercanía de la epiglotis al velo del paladar favorecen una respiración nasal preferente los primeros meses."
+        },
+        {
+          "q": "¿Cómo evita el lactante sano que sus pequeñas vías aéreas se cierren al final de cada espiración?",
+          "options": [
+            "Apoyándose en la rigidez completa de sus costillas osificadas desde el nacimiento.",
+            "Manteniendo tono muscular inspiratorio continuo y frenando suavemente la salida laríngea.",
+            "Desviando aire por abundantes túneles laterales entre los sacos alveolares vecinos."
+          ],
+          "correct": 1,
+          "exp": "Ante una pared torácica muy flexible, el lactante eleva dinámicamente su volumen de reposo al final de la espiración mediante tono muscular tónico y frenado laríngeo."
+        },
+        {
+          "q": "¿Cómo responde el centro respiratorio del recién nacido frente a una disminución sostenida de oxígeno?",
+          "options": [
+            "Mantiene una aceleración ventilatoria constante mientras dure la falta de oxígeno.",
+            "Detiene por completo la entrada de aire sin fase previa de aceleración.",
+            "Acelera brevemente la respiración por segundos y luego presenta depresión central."
+          ],
+          "correct": 2,
+          "exp": "El recién nacido exhibe una respuesta en dos fases: acelera de forma breve y transitoria y luego presenta depresión respiratoria central."
+        }
+      ]
+    },
+    {
+      "id": "sec_via_aerea",
+      "tabLabel": "1. Vía Aérea y Alvéolos",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Bloque Puente • De lo intuitivo a lo técnico",
+          "title": "Traducción rápida de Capa 0 al lenguaje fisiológico",
+          "intro": "Conecta cada imagen mental con las siglas que usarás en los tres bloques técnicos.",
+          "items": [
+            {
+              "tag": "Puente 1–4",
+              "tone": "intuition",
+              "title": "Mapa rápido de equivalencias",
+              "bullets": [
+                "**Laringe alta y conductos estrechos:** respiración nasal preferente, {{Subglotis|región subglótica}} y alta {{Raw|Resistencia de la Vía Aérea (Raw)}} (*manguera muy fina donde cualquier estrechez dispara el roce*).",
+                "**Caja blanda que frena el vaciamiento:** alta {{Ct|Distensibilidad torácica (Ct)}}, {{CRF|Capacidad Residual Funcional (CRF)}} dinámica y frenado laríngeo (*mantener un globo semiinflado apretando suavemente su boquilla*).",
+                "**Sacos sin atajos y en multiplicación:** ventilación colateral ({{PorosKohn|poros de Köhn}}, {{CanalesLambert|canales de Lambert}}), {{Disanapsis|disanapsis}} y {{Neoalveolarizacion|neoalveolarización}} (*barrio nuevo sin pasajes entre cuadras*).",
+                "**Termostato en maduración:** respuesta bifásica a la hipoxemia, respiración periódica y reflejos vagales de Hering-Breuer y de Head (*piloto automático joven que reacciona rápido al inicio*)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Anatomía comparada y maduración distal",
+          "title": "Vía aérea superior, resistencia distal y desarrollo alveolar",
+          "metrics": [
+            {
+              "label": "Subglotis in vivo",
+              "value": "7,5 ± 1,6 mm",
+              "note": "Menor diámetro transverso (Wani et al.) vs. {{Cricoides|cricoides}} 8,3 ± 1,5 mm"
+            },
+            {
+              "label": "Aporte distal (<2 mm)",
+              "value": "Hasta 50%",
+              "note": "De la {{Raw}} en <5 años (vs. ~20% en adultos)"
+            },
+            {
+              "label": "Alvéolos al nacer",
+              "value": "~50 millones",
+              "note": "3–4 m² y 60 g; {{Neoalveolarizacion}} hasta ~21 años"
+            }
+          ],
+          "items": [
+            {
+              "tag": "Concepto + Discrepancia",
+              "tone": "concept",
+              "title": "Vía aérea alta: visión clásica frente a evidencia *in vivo*",
+              "bullets": [
+                "En lactantes la lengua es proporcionalmente más grande, la laringe es más cefálica (**C3–C4** vs. **C4–C5** adulto) y la epiglotis larga en «U» o «V» queda junto al paladar blando: respiración nasal preferente los primeros **3–5 meses** (~80% de resistencia nasal al nacer).",
+                "**Discrepancia clásica vs. moderna:** moldes cadavéricos clásicos (Bertrand & Sánchez) describen laringe cónica con estrechez en el {{Cricoides|cartílago cricoides}}. La tomografía *in vivo* (Wani et al., en Sánchez & Concha) demuestra forma **cilíndrica** con menor diámetro transverso en la {{Subglotis|región subglótica}} (**7,5 ± 1,6 mm** vs. **8,3 ± 1,5 mm** en cricoides).",
+                "**Jerarquía aplicada:** prevalece el patrón cilíndrico *in vivo*, manteniendo al {{Cricoides|cricoides}} como único anillo cartilaginoso completo e inextensible."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Calibre bronquial, resistencia periférica y pared aérea",
+              "bullets": [
+                "Las vías aéreas de conducción ya están **completas al nacer** (formadas antes de la semana 16 gestacional), pero su diámetro es diminuto: bronquiolo terminal de **0,1 mm** al nacer vs. **0,5 mm** a los 18 años.",
+                "En adultos, ~80% de la resistencia intratorácica reside en vías >2 mm (~20% en <2 mm); en menores de 5 años, la vía distal (<2 mm) aporta hasta **50%** de la {{Raw|Resistencia de la Vía Aérea (Raw)}} total (Sánchez & Concha).",
+                "La pared bronquial infantil ocupa **30%** del área (vs. **15%** en adultos), con doble densidad de glándulas mucosas y escaso colágeno, elastina y soporte cartilaginoso."
+              ]
+            },
+            {
+              "tag": "Trampa + Discrepancia",
+              "tone": "trap",
+              "title": "Neoalveolarización, disanapsis y ventilación colateral",
+              "bullets": [
+                "Al nacer hay **~50 millones** de alvéolos (**3–4 m²**; **60 g** de peso pulmonar) frente a **300–480 millones** (**75–140 m²**) en el adulto (Postiaux, Plotnikow & Gogniat).",
+                "**Discrepancia alveolar:** textos clásicos (Postiaux) fijan el fin de la multiplicación alveolar a los **8 años** (~280–296 millones), mientras la resonancia con Helio-3 (Narayanan et al., en Sánchez & Concha) prueba {{Neoalveolarizacion|neoalveolarización}} continua hasta los **~21 años** (prevalece evidencia moderna).",
+                "Hasta los **~8 años** existe {{Disanapsis|disanapsis}} (crecimiento desigual entre vía aérea y parénquima). Los {{PorosKohn|poros de Köhn}} y {{CanalesLambert|canales de Lambert}} son escasos o ausentes en el lactante: Sánchez & Concha sitúan su aparición a los **3–4 años**, mientras Postiaux y Plotnikow & Gogniat los describen desde los **6 años** (Köhn) y **7–8 años** (Lambert)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_maduracion",
+          "title": "Ordena la maduración anátomo-funcional del nacimiento a la adultez",
+          "steps": [
+            {
+              "label": "Primeras respiraciones al nacer (>40 cmH₂O)",
+              "detail": "Reabsorben el fluido pulmonar fetal, dispersan surfactante y abren los ~50 millones de alvéolos iniciales."
+            },
+            {
+              "label": "Estabilización dinámica en el lactante",
+              "detail": "Mantiene activa la {{CRF}} mediante tono muscular tónico y frenado laríngeo ante una caja muy flexible."
+            },
+            {
+              "label": "Aparición de ventilación colateral (3–8 años)",
+              "detail": "Maduran progresivamente los {{PorosKohn|poros de Köhn}} y los {{CanalesLambert|canales de Lambert}}."
+            },
+            {
+              "label": "Superación de la disanapsis (~8 años)",
+              "detail": "El crecimiento desigual vía aérea–parénquima da paso a un crecimiento isotrópico proporcional."
+            },
+            {
+              "label": "Configuración torácica adulta (~10 años)",
+              "detail": "La bipedestación y la gravedad inclinan las costillas hacia abajo formando la jaula ovoide."
+            },
+            {
+              "label": "Cierre de neoalveolarización y osificación (~21–25 años)",
+              "detail": "Concluye la formación alveolar (~21 años, 300–480 millones) y la osificación costal/esternal (~25 años)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_torax_mecanica",
+      "tabLabel": "2. Tórax y Mecánica",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Caja torácica, transición y mecánica",
+          "title": "Parrilla costal, distensibilidad y CRF dinámica",
+          "metrics": [
+            {
+              "label": "Ct vs. Cp (lactante)",
+              "value": "22–50 vs. 5,2",
+              "note": "mL/cmH₂O (adulto: 200 y 200 mL/cmH₂O)"
+            },
+            {
+              "label": "Raw / Rpt (bebé vs. adulto)",
+              "value": "42 / 50",
+              "note": "cmH₂O/L/s vs. 1,6 / 4,5 en adulto (~26× mayor {{Raw}})"
+            },
+            {
+              "label": "Volumen de cierre",
+              "value": "~60% CPT",
+              "note": "En niño pequeño vs. ~30% de la {{CPT}} en adulto"
+            }
+          ],
+          "items": [
+            {
+              "tag": "Intuición estructural",
+              "tone": "intuition",
+              "title": "Arquitectura costal infantil y su evolución con la gravedad",
+              "bullets": [
+                "Al nacer las costillas son cartilaginosas y se insertan en **ángulo recto (horizontales)** respecto a la columna, formando un **tórax circular** con escasa ventaja mecánica para aumentar el diámetro anteroposterior.",
+                "El diafragma se inserta en un plano más horizontal y un volumen visceral abdominal proporcionalmente mayor restringe su descenso vertical.",
+                "Con la bipedestación y la gravedad, las costillas descienden progresivamente hasta alcanzar la configuración **ovoide adulta (~10 años)**, completándose la osificación esternal y costal hacia los **~25 años** (Sánchez & Concha, Egan's)."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Transición al nacer, distensibilidad y resistencia comparadas",
+              "bullets": [
+                "En las primeras respiraciones, el recién nacido genera presiones transpulmonares **>40 cmH₂O** para reabsorber el fluido pulmonar fetal (canales epiteliales de sodio y drenaje linfático), dispersar surfactante y bajar la resistencia vascular pulmonar al subir el oxígeno alveolar (Egan's).",
+                "En el lactante, la {{Ct|Distensibilidad torácica (Ct)}} (**22–50 mL/cmH₂O**) supera ampliamente a la {{Cp|Distensibilidad pulmonar (Cp)}} (**5,2 mL/cmH₂O**), mientras en el adulto ambas rondan **200 mL/cmH₂O** (Postiaux / Fans).",
+                "La {{Raw|Resistencia de la Vía Aérea (Raw)}} absoluta neonatal es ~26 veces mayor (**42** vs. **1,6 cmH₂O/L/s**) y la {{Rpt|Resistencia Pulmonar Total (Rpt)}} alcanza **50** vs. **4,5 cmH₂O/L/s**."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Mantenimiento dinámico de la Capacidad Residual Funcional",
+              "bullets": [
+                "En el adulto, la {{CRF|Capacidad Residual Funcional (CRF)}} (**~34 mL/kg**) es un equilibrio **pasivo** entre el retroceso elástico pulmonar y la expansión de la caja torácica.",
+                "En el lactante, la pared demasiado complaciente no sostiene el pulmón y el {{VolCierre|Volumen de cierre}} se ubica cerca del **60%** de la {{CPT|Capacidad Pulmonar Total (CPT)}} (**63 mL/kg** bebé vs. **86 mL/kg** adulto, con cierre en **~30%**).",
+                "Para evitar el cierre de vías pequeñas, el lactante mantiene su {{CRF}} (**20–30 mL/kg**) **dinámicamente elevada** mediante **tono muscular tónico** intercostal/diafragmático, espiración incompleta por frecuencia alta y **frenado laríngeo** espiratorio (Postiaux, Bertrand & Sánchez, Egan's)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "id": "w_comparador_nino_adulto",
+          "widgetId": "pediatric_adult_comparator",
+          "kicker": "Comparador Interactivo • 3 Etapas × 4 Dimensiones",
+          "title": "Modelo Anátomo-Funcional: Recién Nacido / Lactante vs. Escolar vs. Adulto",
+          "intro": "Alterna la etapa madurativa y recorre las 4 dimensiones para visualizar qué cambia en anatomía, mecánica, volúmenes y control ventilatorio con las cifras exactas de las fuentes."
+        }
+      ]
+    },
+    {
+      "id": "sec_volumenes_control",
+      "tabLabel": "3. Volúmenes y Control",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Demanda metabólica y regulación neural",
+          "title": "Volúmenes por peso, respuesta a hipoxemia y reflejos neonatales",
+          "metrics": [
+            {
+              "label": "VO₂ (recién nacido)",
+              "value": "6–8 mL/kg/min",
+              "note": "El doble del adulto (3,2 mL/kg/min)"
+            },
+            {
+              "label": "Vmin / VA (bebé)",
+              "value": "200–260 / 100–150",
+              "note": "mL/kg/min vs. 90 / 60 en adulto"
+            },
+            {
+              "label": "Frecuencia basal",
+              "value": "34–45 rpm",
+              "note": "~40 en lactante vs. 13–20 rpm en adulto"
+            }
+          ],
+          "items": [
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Volúmenes ajustados por peso y demanda energética",
+              "bullets": [
+                "Ajustado por peso corporal, el {{VC|Volumen Corriente (VC)}} es prácticamente igual (**6–8 mL/kg** en recién nacido vs. **7 mL/kg** en adulto) y el {{VD|Espacio Muerto anatómico (VD)}} guarda la misma proporción (**2–2,2 mL/kg**; relación VD/VC ≈ **0,30**).",
+                "Sin embargo, el {{VO2|Consumo de Oxígeno (VO₂)}} neonatal es el **doble** (**6–8** vs. **3,2 mL/kg/min**), obligando a sostener una frecuencia basal de **34–45 respiraciones/min** (~40 en lactante vs. **13–20** en adulto).",
+                "Esa mayor frecuencia duplica o triplica la {{Vmin|Ventilación Minuto (Vmin)}} (**200–260** vs. **90 mL/kg/min**) y la {{VA|Ventilación Alveolar (VA)}} (**100–150** vs. **60 mL/kg/min**) (Bertrand & Sánchez)."
+              ]
+            },
+            {
+              "tag": "Concepto",
+              "tone": "concept",
+              "title": "Control químico y reflejos vagales en el recién nacido",
+              "bullets": [
+                "La respuesta ventilatoria al dióxido de carbono existe desde el nacimiento, aunque es menor en prematuros y se atenúa si coexiste hipoxemia.",
+                "Ante una caída sostenida de oxígeno, el recién nacido presenta una **respuesta bifásica («paradojal») a la hipoxemia**: hiperventilación transitoria breve de pocos segundos (quimiorreceptores periféricos) seguida de **depresión respiratoria central** (en adultos hay hiperventilación sostenida con presión arterial de oxígeno <60 mmHg).",
+                "En el recién nacido están muy activos el **reflejo de Hering-Breuer** (vagal inhibitorio que frena la inspiración ante la distensión) y el **reflejo de Head** (induce una inspiración más profunda o suspiro para mantener los alvéolos abiertos). La **respiración periódica** puede ocupar hasta **20%** del tiempo en recién nacidos sanos antes de los 3 meses (Bertrand & Sánchez, Egan's)."
+              ]
+            },
+            {
+              "tag": "Nota de cobertura documental",
+              "tone": "intuition",
+              "title": "Alcance exacto de las fuentes cargadas",
+              "body": "Todas las cifras de vía aérea, mecánica, volúmenes y control reflejo de este módulo provienen de Sánchez & Concha (2018), Bertrand & Sánchez, Postiaux, Plotnikow & Gogniat y Egan's. La proporción porcentual exacta de fibras diafragmáticas tipo I frente a tipo II en el recién nacido a término sano respecto al adulto figura **sin cobertura directa en las fuentes cargadas** y no se incluye en las evaluaciones."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_nino_adulto",
+          "title": "Asocia cada rasgo pediátrico con su consecuencia fisiológica",
+          "pairs": [
+            {
+              "left": "Laringe infantil *in vivo* (Wani et al.)",
+              "right": "Forma cilíndrica con diámetro transverso mínimo en {{Subglotis}} (7,5 mm)"
+            },
+            {
+              "left": "Resistencia distal (<2 mm) en menores de 5 años",
+              "right": "Aporta hasta 50% de la {{Raw}} total frente a 20% adulto"
+            },
+            {
+              "left": "{{CRF|Capacidad Residual Funcional (CRF)}} del lactante",
+              "right": "Se mantiene activamente elevada por tono muscular tónico y frenado laríngeo"
+            },
+            {
+              "left": "{{Vmin|Ventilación Minuto (Vmin)}} del recién nacido",
+              "right": "Duplica o triplica al adulto por kilo (200–260 frente a 90 mL/kg/min)"
+            },
+            {
+              "left": "Respuesta neonatal a la hipoxemia sostenida",
+              "right": "Hiperventilación transitoria breve seguida de depresión respiratoria central"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. Reto V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "vf_l137",
+          "title": "Detector de inversiones niño ↔ adulto (Verdadero / Falso)",
+          "items": [
+            {
+              "statement": "En el lactante sano, el {{VolCierre|Volumen de cierre}} de las pequeñas vías aéreas se ubica cerca del 60% de la {{CPT|Capacidad Pulmonar Total (CPT)}}, por encima del nivel adulto (~30%).",
+              "isTrue": true,
+              "exp": "Verdadero. La alta distensibilidad parietal y menor retracción elástica acercan el Volumen de cierre a la respiración corriente normal, exigiendo elevar dinámicamente la CRF."
+            },
+            {
+              "statement": "Según la evidencia moderna con resonancia de Helio-3, la formación de nuevos alvéolos se detiene definitivamente a los 8 años de edad.",
+              "isTrue": false,
+              "exp": "Falso. Aunque textos clásicos fijan el límite en 8 años, estudios modernos demuestran neoalveolarización continua hasta la adolescencia y los ~21 años."
+            },
+            {
+              "statement": "Ajustado por peso corporal, el {{VC|Volumen Corriente (VC)}} del recién nacido (6–8 mL/kg) es aproximadamente la mitad del Volumen Corriente del adulto (7 mL/kg).",
+              "isTrue": false,
+              "exp": "Falso. El Volumen Corriente por kilogramo es prácticamente igual; lo que se duplica o triplica en el recién nacido es la Ventilación Minuto (Vmin) por su mayor frecuencia."
+            },
+            {
+              "statement": "El recién nacido y lactante sano respira preferentemente por la nariz durante los primeros 3–5 meses debido a la posición alta de la laringe (C3–C4).",
+              "isTrue": true,
+              "exp": "Verdadero. La laringe cefálica y la cercanía entre la epiglotis y el velo del paladar favorecen el paso aéreo nasal preferente los primeros meses."
+            },
+            {
+              "statement": "En el lactante, la {{Cp|Distensibilidad pulmonar (Cp)}} supera ampliamente a la {{Ct|Distensibilidad torácica (Ct)}}, igual que en el adulto.",
+              "isTrue": false,
+              "exp": "Falso. En el lactante la Distensibilidad torácica (22–50 mL/cmH₂O) es muy superior a la Distensibilidad pulmonar (5,2 mL/cmH₂O), y en el adulto ambas rondan 200 mL/cmH₂O."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_l137",
+          "title": "5 trampas clásicas de examen en fisiología pediátrica comparada",
+          "items": [
+            {
+              "myth": "La laringe pediátrica es siempre un embudo cónico cuyo punto más estrecho anatómico in vivo es el cartílago cricoides.",
+              "reality": "Aunque los moldes cadavéricos clásicos describen forma cónica con estrechez cricoidea, la tomografía *in vivo* (Wani et al.) demuestra forma cilíndrica con diámetro transverso mínimo en la {{Subglotis|región subglótica}} (**7,5 mm** frente a **8,3 mm** en el {{Cricoides|cricoides}})."
+            },
+            {
+              "myth": "El árbol bronquial del recién nacido sigue formando nuevas ramas conductoras hasta los 8 años.",
+              "reality": "Las vías aéreas de conducción quedan completas antes de la **semana 16 de gestación**; tras nacer aumenta su calibre (con {{Disanapsis|disanapsis}} hasta los ~8 años) y continúa la {{Neoalveolarizacion|neoalveolarización}} hasta los **~21 años**."
+            },
+            {
+              "myth": "El lactante ventila más por kilo porque su Volumen Corriente por kilogramo duplica al del adulto.",
+              "reality": "El {{VC|Volumen Corriente (VC)}} por peso es similar (**6–8** vs. **7 mL/kg**); la {{Vmin|Ventilación Minuto (Vmin)}} se duplica o triplica (**200–260** vs. **90 mL/kg/min**) gracias a su elevada frecuencia respiratoria para cubrir un {{VO2|Consumo de Oxígeno (VO₂)}} doble."
+            },
+            {
+              "myth": "En reposo, la Capacidad Residual Funcional del lactante se sostiene pasivamente por el equilibrio elástico entre tórax y pulmón.",
+              "reality": "Como la pared torácica infantil es muy complaciente ({{Ct}} **22–50** vs. {{Cp}} **5,2 mL/cmH₂O**), el lactante mantiene su {{CRF}} activamente elevada mediante tono muscular tónico, espiración incompleta y frenado laríngeo."
+            },
+            {
+              "myth": "Ante una baja sostenida de oxígeno, el recién nacido mantiene una hiperventilación constante igual que el adulto.",
+              "reality": "El recién nacido presenta una **respuesta bifásica («paradojal»)** a la hipoxemia: acelera brevemente la ventilación por pocos segundos y luego cae en depresión respiratoria central."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Según la evidencia tomográfica *in vivo* comparada con las descripciones clásicas de la vía aérea superior pediátrica, ¿qué característica distingue actualmente a la laringe del lactante sano?",
+      "hint": "Contrasta la geometría descrita en moldes anatómicos antiguos con las mediciones transversales obtenidas en sujetos vivos.",
+      "options": [
+        "Presenta forma cónica invertida con estrechamiento rígido ubicado en la epiglotis superior.",
+        "Exhibe forma cilíndrica con su diámetro transverso más estrecho en la subglotis.",
+        "Carece de anillo cartilaginoso completo hasta culminar la osificación costal adulta.",
+        "Mantiene la glotis como el punto más estrecho desde el nacimiento."
+      ],
+      "correct": 1,
+      "exp": "Mientras textos clásicos describen laringe cónica con estrechez en el cricoides, la tomografía *in vivo* (Wani et al., en Sánchez & Concha) muestra forma cilíndrica y menor diámetro transverso en la subglotis (7,5 ± 1,6 mm frente a 8,3 ± 1,5 mm en cricoides)."
+    },
+    {
+      "q": "¿Cuál es la distribución comparativa de la {{Raw|Resistencia de la Vía Aérea (Raw)}} en las vías pequeñas menores de 2 mm entre el niño menor de 5 años y el adulto sano?",
+      "hint": "Recuerda cuánto mayor es la contribución de la vía aérea periférica en los primeros años respecto a la zona silenciosa adulta.",
+      "options": [
+        "En ambos grupos aporta menos del diez por ciento del total.",
+        "En el adulto alcanza el cincuenta por ciento por flujo turbulento.",
+        "En menores de cinco años resulta nula por ausencia de cartílago.",
+        "En menores de cinco años aporta hasta cincuenta por ciento total."
+      ],
+      "correct": 3,
+      "exp": "Según Sánchez & Concha, en adultos ~80% de la resistencia intratorácica reside en vías >2 mm (~20% en <2 mm), mientras en menores de 5 años las vías periféricas aportan hasta ~50% del total por su diminuto calibre."
+    },
+    {
+      "q": "En relación con la maduración alveolar posnatal y la ventilación colateral en el niño sano, ¿qué afirmación concuerda con la evidencia actual?",
+      "hint": "Diferencia cuándo se completan las vías de conducción, cuándo aparecen los atajos interalveolares y hasta qué edad surgen nuevos alvéolos.",
+      "options": [
+        "La neoalveolarización continúa hasta la adultez joven y los poros maduran después.",
+        "Las vías de conducción siguen ramificándose mediante dicotomía hasta los diez años.",
+        "Los poros de Köhn y canales de Lambert abundan desde el nacimiento.",
+        "El número alveolar queda fijado definitivamente en cincuenta millones al tercer año."
+      ],
+      "correct": 0,
+      "exp": "La resonancia con Helio-3 (Narayanan et al., en Sánchez & Concha) demuestra neoalveolarización continua hasta ~21 años (desde ~50 millones al nacer), mientras los poros de Köhn y canales de Lambert maduran entre los 3–4 y 6–8 años (Postiaux)."
+    },
+    {
+      "q": "¿Qué mecanismo explica que el lactante sano mantenga una {{CRF|Capacidad Residual Funcional (CRF)}} superior a su volumen de equilibrio pasivo?",
+      "hint": "Evalúa la relación entre la alta distensibilidad parietal infantil, el Volumen de cierre y las estrategias musculares activas al espirar.",
+      "options": [
+        "La rigidez temprana de sus costillas osificadas impide el retroceso pulmonar.",
+        "Su Volumen de cierre bajo permite vaciar completamente cada espiración tranquila.",
+        "Emplea tono muscular inspiratorio continuo, espiración rápida y frenado laríngeo dinámico.",
+        "Su diafragma vertical tracciona la pared torácica hacia afuera durante el reposo."
+      ],
+      "correct": 2,
+      "exp": "Ante una Ct muy alta (22–50 vs. Cp 5,2 mL/cmH₂O) y un Volumen de cierre de ~60% de la CPT, el lactante eleva dinámicamente su CRF (20–30 mL/kg) con tono tónico, frecuencia alta y frenado laríngeo (Postiaux, Bertrand & Sánchez)."
+    },
+    {
+      "q": "Al comparar las propiedades elásticas y resistivas medidas en el recién nacido frente al adulto sano, ¿qué relación cuantitativa es correcta?",
+      "hint": "Contrasta los valores absolutos de Ct, Cp y Raw reportados en las tablas comparativas.",
+      "options": [
+        "La distensibilidad pulmonar infantil supera cuatro veces a su distensibilidad torácica.",
+        "La resistencia aérea absoluta neonatal supera veinticinco veces a la adulta.",
+        "La distensibilidad torácica neonatal iguala exactamente los doscientos mililitros por centímetro.",
+        "La resistencia pulmonar total del adulto triplica a la del recién nacido."
+      ],
+      "correct": 1,
+      "exp": "En la tabla de Postiaux (Fans), la Raw absoluta neonatal es 42 cmH₂O/L/s frente a 1,6 cmH₂O/L/s en el adulto (~26 veces mayor), mientras en el lactante Ct (22–50) supera ampliamente a Cp (5,2 mL/cmH₂O)."
+    },
+    {
+      "q": "¿Por qué la {{Vmin|Ventilación Minuto (Vmin)}} por kilogramo de peso en el recién nacido sano (200–260 mL/kg/min) más que duplica la del adulto (90 mL/kg/min)?",
+      "hint": "Analiza qué variable ventilatoria y qué demanda metabólica basal cambian por kilogramo al comparar ambas edades.",
+      "options": [
+        "Porque su Volumen Corriente por kilogramo duplica ampliamente al del adulto.",
+        "Porque su Espacio Muerto anatómico ocupa el ochenta por ciento corriente.",
+        "Porque sus costillas horizontales generan mayor excursión anteroposterior en cada ciclo.",
+        "Porque su consumo de oxígeno doble exige mayor frecuencia respiratoria basal."
+      ],
+      "correct": 3,
+      "exp": "Según Bertrand & Sánchez, el Volumen Corriente por kilo es similar (6–8 vs. 7 mL/kg), pero el VO₂ neonatal es el doble (6–8 vs. 3,2 mL/kg/min), exigiendo frecuencias de 34–45 respiraciones/min para duplicar Vmin y VA."
+    },
+    {
+      "q": "¿Cómo cambia la arquitectura y la mecánica de la parrilla costal desde el nacimiento hasta los 10 años de edad en el desarrollo normal?",
+      "hint": "Relaciona el efecto de la bipedestación y la gravedad sobre la orientación costal y la eficiencia de expansión.",
+      "options": [
+        "Las costillas descienden desde el plano horizontal adquiriendo configuración ovoide oblicua.",
+        "Las costillas pasan de posición vertical oblicua a un plano horizontal cartilaginoso.",
+        "La osificación costal y esternal concluye completamente antes del segundo año.",
+        "El tórax adopta forma circular permanente para facilitar el descenso diafragmático."
+      ],
+      "correct": 0,
+      "exp": "Al nacer las costillas cartilaginosas son horizontales formando un tórax circular; con la bipedestación y la gravedad descienden hasta la forma ovoide adulta hacia los 10 años, osificándose por completo hacia los 25 años (Sánchez & Concha, Egan's)."
+    },
+    {
+      "q": "Durante los primeros minutos tras el nacimiento a término, ¿qué papel cumple la generación de presiones transpulmonares mayores a 40 cmH₂O en las primeras respiraciones?",
+      "hint": "Identifica los eventos fisiológicos inmediatos de transición del pulmón lleno de líquido fetal a la respiración aérea.",
+      "options": [
+        "Activa los poros de Köhn para igualar presiones entre ambos pulmones.",
+        "Cierra definitivamente la laringe para elevar la resistencia vascular pulmonar.",
+        "Reabsorbe el fluido fetal, dispersa surfactante y cae la resistencia vascular.",
+        "Permite que la respiración oral reemplace inmediatamente a la respiración nasal."
+      ],
+      "correct": 2,
+      "exp": "Según Egan's, las primeras inspiraciones (>40 cmH₂O) superan la tensión superficial, impulsan la reabsorción del líquido fetal (canales epiteliales de sodio y linfáticos), dispersan surfactante y bajan la resistencia vascular pulmonar al subir el oxígeno alveolar."
+    },
+    {
+      "q": "En un recién nacido sano de término evaluado en reposo, se observa un descenso breve de la presión arterial de oxígeno. ¿Qué respuesta ventilatoria fisiológica se espera en el tiempo?",
+      "hint": "Recuerda la respuesta temporal característica del centro respiratorio neonatal frente a la hipoxemia respecto al adulto.",
+      "options": [
+        "Aumenta de forma sostenida la profundidad inspiratoria mientras dure el estímulo.",
+        "Presenta hiperventilación transitoria por pocos segundos seguida de depresión central.",
+        "Desencadena el reflejo de Head inhibiendo de inmediato toda actividad diafragmática.",
+        "Suprime la respuesta al dióxido de carbono aumentando la frecuencia cardiaca."
+      ],
+      "correct": 1,
+      "exp": "A diferencia del adulto, el recién nacido exhibe una respuesta bifásica («paradojal») a la hipoxemia: hiperventilación transitoria breve mediada por quimiorreceptores periféricos seguida de depresión respiratoria central (Bertrand & Sánchez)."
+    },
+    {
+      "q": "En el control reflejo normal del recién nacido y lactante, ¿qué diferencia funcional existe entre el reflejo de insuflación de Hering-Breuer y el reflejo de Head?",
+      "hint": "Distingue cuál reflejo vagal limita la duración inspiratoria y cuál promueve una inspiración profunda de reclutamiento.",
+      "options": [
+        "Ambos reflejos inhiben por completo el tono muscular espiratorio durante el sueño.",
+        "El de Head frena la inspiración y el de Hering-Breuer induce suspiros.",
+        "Ambos se activan únicamente cuando el niño alcanza los diez años.",
+        "El de Hering-Breuer frena la inspiración y el de Head induce suspiros."
+      ],
+      "correct": 3,
+      "exp": "En el recién nacido están muy activos el reflejo de Hering-Breuer (vagal inhibitorio que frena la inspiración ante la distensión) y el reflejo de Head (paradójico, que induce una inspiración profunda o suspiro para evitar el colapso alveolar) (Bertrand & Sánchez, Egan's)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué diferencia la visión clásica de la laringe pediátrica frente a la evidencia tomográfica in vivo de Wani y colaboradores?",
+      "back": "La visión clásica describe forma cónica con estrechez en el cricoides y la tomografía in vivo muestra forma cilíndrica con diámetro transverso mínimo en la subglotis de 7,5 mm"
+    },
+    {
+      "front": "¿Por qué los lactantes menores de cinco meses son respiradores nasales preferentes y qué porcentaje de resistencia aporta la nariz al nacer?",
+      "back": "Por tener lengua grande, laringe alta en C3 a C4 y epiglotis cercana al paladar blando, aportando la nariz cerca de 80 por ciento de la resistencia en el recién nacido"
+    },
+    {
+      "front": "¿Cómo difiere el aporte de la vía aérea menor de 2 mm a la resistencia intratorácica entre menores de 5 años y adultos?",
+      "back": "En menores de 5 años aporta hasta 50 por ciento de la resistencia total por su calibre diminuto frente a solo 20 por ciento en el adulto"
+    },
+    {
+      "front": "¿Cuál es la diferencia en la evolución de los alvéolos desde el nacimiento hasta la edad adulta y qué es la disanapsis?",
+      "back": "Se nace con unos 50 millones de alvéolos y la neoalveolarización continúa hasta los 21 años llegando a 300 a 480 millones, existiendo crecimiento desigual vía aérea parénquima llamado disanapsis hasta los 8 años"
+    },
+    {
+      "front": "¿Cuándo aparecen los poros de Köhn y los canales de Lambert y qué implica su ausencia en el lactante?",
+      "back": "Aparecen progresivamente entre los 3 a 4 años y los 6 a 8 años, por lo que el lactante carece de ventilación colateral eficaz frente al cierre de vías distales"
+    },
+    {
+      "front": "¿Por qué la caja torácica del lactante tiene menor eficiencia mecánica y cuándo adquiere la configuración adulta?",
+      "back": "Sus costillas cartilaginosas horizontales forman un tórax circular y el diafragma es más horizontal, adoptando forma ovoide oblicua hacia los 10 años y osificándose hasta los 25 años"
+    },
+    {
+      "front": "¿Cómo mantiene el lactante su Capacidad Residual Funcional frente a una pared torácica muy complaciente y un Volumen de cierre de 60 por ciento?",
+      "back": "La eleva dinámicamente por encima del equilibrio pasivo mediante tono muscular inspiratorio continuo, espiración incompleta por frecuencia alta y frenado laríngeo"
+    },
+    {
+      "front": "¿Por qué el recién nacido duplica la Ventilación Minuto por kilo respecto al adulto si su Volumen Corriente por peso es similar?",
+      "back": "Porque su Volumen Corriente es de 6 a 8 mL por kilo frente a 7 en adultos, pero su consumo de oxígeno doble exige frecuencias de 34 a 45 respiraciones por minuto"
+    },
+    {
+      "front": "¿Cómo es la respuesta del recién nacido frente a la hipoxemia sostenida comparada con el adulto?",
+      "back": "Presenta una respuesta bifásica con hiperventilación transitoria breve seguida de depresión respiratoria central, a diferencia de la hiperventilación sostenida adulta"
+    },
+    {
+      "front": "¿Qué diferencia funcional existe entre el reflejo de Hering-Breuer y el reflejo de Head en el recién nacido?",
+      "back": "El reflejo de Hering-Breuer frena la inspiración ante la distensión pulmonar y el reflejo de Head induce una inspiración profunda o suspiro para mantener los alvéolos abiertos"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.pediatric_adult_comparator = function(mountEl, lesson, helpers) {
+      const state = {
+        stage: 'rn',      // 'rn' | 'esc' | 'ad'
+        dim: 'airway',    // 'airway' | 'thorax' | 'volumes' | 'control'
+        larynxView: 'invivo', // 'invivo' | 'clasica'
+        reflex: 'hb',     // 'hb' | 'head' | 'periodica'
+        showTable: false
+      };
+
+      const STAGES = {
+        rn: {
+          id: 'rn',
+          label: 'Recién Nacido / Lactante',
+          short: 'RN / Lactante',
+          badge: '0–5 meses (y <5 años)',
+          larynxLevel: 'C3–C4',
+          breathing: 'Nasal preferente (3–5 meses); ~80% resistencia nasal al nacer',
+          subglotis: '7,5 ± 1,6 mm (transverso in vivo)',
+          cricoides: '8,3 ± 1,5 mm (anillo rígido completo)',
+          bronchiole: '0,1 mm (bronquiolo terminal al nacer)',
+          distalShare: 50,
+          distalLabel: 'Hasta 50% en <5 años',
+          raw: 42,
+          rpt: 50,
+          alveoli: '~50 millones (3–4 m² · 60 g)',
+          collateral: 'Ausente o muy escasa (Köhn y Lambert aún inmaduros)',
+          ribShape: 'Horizontales cartilaginosas · Tórax circular',
+          ribAngle: 4,
+          ct: '22–50 mL/cmH₂O',
+          ctPct: 22,
+          cp: '5,2 mL/cmH₂O',
+          cpPct: 6,
+          crf: '20–30 mL/kg (dinámica)',
+          crfPct: 45,
+          closingPct: 60,
+          cpt: '63 mL/kg',
+          crfNote: 'Mantenida activamente con tono muscular tónico, espiración rápida y frenado laríngeo.',
+          vc: '6–8 mL/kg',
+          vd: '2–2,2 mL/kg (VD/VC ≈ 0,30)',
+          vo2: '6–8 mL/kg/min (doble)',
+          vo2Pct: 92,
+          fr: '34–45 rpm (~40 en lactante)',
+          frPct: 90,
+          vmin: '200–260 mL/kg/min',
+          vminPct: 95,
+          va: '100–150 mL/kg/min',
+          vaPct: 92,
+          hypoxTitle: 'Respuesta bifásica («paradojal») a la hipoxemia',
+          hypoxDesc: 'Hiperventilación transitoria breve (segundos) por quimiorreceptores periféricos, seguida de depresión respiratoria central.',
+          reflexActive: 'Muy activos en el recién nacido y lactante.'
+        },
+        esc: {
+          id: 'esc',
+          label: 'Escolar (8–10 años)',
+          short: 'Escolar (8–10 a)',
+          badge: 'Transición madurativa',
+          larynxLevel: 'Descenso progresivo (hacia C4–C5)',
+          breathing: 'Respiración nasal u oral establecida',
+          subglotis: 'Aumento progresivo de calibre laríngeo',
+          cricoides: 'Anillo cartilaginoso completo en crecimiento',
+          bronchiole: 'Ensanchamiento progresivo (hacia 0,5 mm a los 18 a)',
+          distalShare: 30,
+          distalLabel: 'En descenso tras superar los 5 años',
+          raw: 12,
+          rpt: 16,
+          alveoli: '~280–296 millones a los 8 a (continúa hasta ~21 a)',
+          collateral: 'Establecida progresivamente (Köhn 3–6 a; Lambert 3–8 a)',
+          ribShape: 'Costillas descienden por gravedad → tórax ovoide (~10 a)',
+          ribAngle: 20,
+          ct: 'Descenso relativo de deformabilidad parietal',
+          ctPct: 58,
+          cp: 'Aumento progresivo con crecimiento alveolar',
+          cpPct: 52,
+          crf: 'Transición hacia equilibrio elástico pasivo',
+          crfPct: 44,
+          closingPct: 38,
+          cpt: 'En aumento hacia valores adultos',
+          crfNote: 'Con la superación de la disanapsis (~8 años) y la forma ovoide (~10 años), disminuye el riesgo de cierre distal.',
+          vc: '6–7 mL/kg (proporcional)',
+          vd: '~2 mL/kg (VD/VC ≈ 0,30)',
+          vo2: 'En descenso progresivo hacia 3,2 mL/kg/min',
+          vo2Pct: 58,
+          fr: 'Intermedia en descenso hacia rango adulto',
+          frPct: 55,
+          vmin: 'Intermedia en descenso por kg',
+          vminPct: 58,
+          va: 'Intermedia en descenso por kg',
+          vaPct: 56,
+          hypoxTitle: 'Maduración hacia respuesta adulta sostenida',
+          hypoxDesc: 'Se consolida la respuesta ventilatoria sostenida ante la hipoxemia; la respiración periódica neonatal desaparece tras los primeros 3 meses.',
+          reflexActive: 'Reflejos neonatales atenuados frente a la etapa del recién nacido.'
+        },
+        ad: {
+          id: 'ad',
+          label: 'Adulto Joven (21–25 años)',
+          short: 'Adulto (21–25 a)',
+          badge: 'Madurez completa',
+          larynxLevel: 'C4–C5',
+          breathing: 'Nasal u oral indistinta',
+          subglotis: 'Glotis (rima glottidis) como punto más estrecho',
+          cricoides: 'Anillo cartilaginoso completo osificado',
+          bronchiole: '0,5 mm (5× mayor que al nacer)',
+          distalShare: 20,
+          distalLabel: '~20% en <2 mm (80% en >2 mm)',
+          raw: 1.6,
+          rpt: 4.5,
+          alveoli: '~300–480 millones (75–140 m² · fin ~21 a)',
+          collateral: 'Plenamente desarrollada (poros de Köhn y canales de Lambert)',
+          ribShape: 'Oblicuas osificadas (~25 a) · Tórax ovoide',
+          ribAngle: 32,
+          ct: '200 mL/cmH₂O',
+          ctPct: 100,
+          cp: '200 mL/cmH₂O',
+          cpPct: 100,
+          crf: '34 mL/kg (equilibrio pasivo)',
+          crfPct: 40,
+          closingPct: 30,
+          cpt: '86 mL/kg',
+          crfNote: 'Punto de equilibrio pasivo estable (retracción pulmonar = expansión torácica); el Volumen de cierre queda por debajo de la CRF.',
+          vc: '7 mL/kg',
+          vd: '~2–2,2 mL/kg (VD/VC ≈ 0,30)',
+          vo2: '3,2 mL/kg/min',
+          vo2Pct: 42,
+          fr: '13–20 rpm',
+          frPct: 38,
+          vmin: '90 mL/kg/min',
+          vminPct: 36,
+          va: '60 mL/kg/min',
+          vaPct: 44,
+          hypoxTitle: 'Hiperventilación sostenida ante hipoxemia',
+          hypoxDesc: 'Mantiene incremento ventilatorio estable cuando la presión arterial de oxígeno desciende bajo 60 mmHg (Bertrand & Sánchez).',
+          reflexActive: 'Hering-Breuer solo se activa con grandes volúmenes; sin respiración periódica basal.'
+        }
+      };
+
+      const COMP_ROWS = [
+        ['Posición laríngea y respiración', 'Laringe alta (C3–C4); nasal preferente (3–5 meses)', 'Laringe en C4–C5; nasal u oral indistinta', 'Sánchez & Concha, Postiaux'],
+        ['Zona laríngea más estrecha', 'Clásica: cricoides · In vivo: transverso subglótico (7,5 mm)', 'Glotis (rima glottidis)', 'Sánchez & Concha, Bertrand & Sánchez'],
+        ['Aporte distal (<2 mm) a Raw', 'Hasta ~50% en <5 años (y ~80% nasal en RN)', '~20% en <2 mm (80% en vías >2 mm)', 'Sánchez & Concha, Egan\'s'],
+        ['Número y superficie alveolar', '~50 millones al nacer (3–4 m² · 60 g)', '~300–480 millones (75–140 m² · hasta ~21 a)', 'Postiaux, Sánchez & Concha'],
+        ['Ventilación colateral', 'Escasa o ausente (aparece entre 3–4 y 6–8 años)', 'Plenamente desarrollada (Köhn y Lambert)', 'Sánchez & Concha, Postiaux'],
+        ['Parrilla costal y osificación', 'Horizontales cartilaginosas; tórax circular', 'Oblicuas osificadas (~25 a); tórax ovoide (~10 a)', 'Sánchez & Concha, Egan\'s'],
+        ['Distensibilidad (Cp / Ct)', 'Cp: 5,2 · Ct: 22–50 mL/cmH₂O', 'Cp: 200 · Ct: 200 mL/cmH₂O', 'Postiaux (Fans)'],
+        ['Resistencia (Raw / Rpt)', 'Raw: 42 · Rpt: 50 cmH₂O/L/s', 'Raw: 1,6 · Rpt: 4,5 cmH₂O/L/s', 'Postiaux (Fans)'],
+        ['CRF y Volumen de cierre', 'CRF dinámica (20–30 mL/kg); cierre ~60% CPT (63 mL/kg)', 'CRF pasiva (34 mL/kg); cierre ~30% CPT (86 mL/kg)', 'Postiaux, Bertrand & Sánchez'],
+        ['VC, VO₂, Vmin y VA (por kg)', 'VC 6–8 · VO₂ 6–8 · Vmin 200–260 · VA 100–150', 'VC 7 · VO₂ 3,2 · Vmin 90 · VA 60', 'Bertrand & Sánchez'],
+        ['Control ventilatorio', 'Respuesta bifásica a hipoxemia; Hering-Breuer y Head activos', 'Hiperventilación sostenida (<60 mmHg)', 'Bertrand & Sánchez, Egan\'s']
+      ];
+
+      function renderAirwayDim(s) {
+        const isRN = s.id === 'rn';
+        const isAd = s.id === 'ad';
+        const larynxY = isRN ? 34 : isAd ? 66 : 52;
+        const tubeW = isRN ? 18 : isAd ? 42 : 30;
+        const tubeX = 76 - tubeW / 2;
+        const showConical = isRN && state.larynxView === 'clasica';
+        const poreOpacity = isRN ? '0.12' : isAd ? '1' : '0.68';
+
+        const larynxSvg = showConical
+          ? `<polygon points="${tubeX - 4},${larynxY} ${tubeX + tubeW + 4},${larynxY} ${tubeX + tubeW - 4},${larynxY + 42} ${tubeX + 4},${larynxY + 42}" fill="var(--c-concept-bg)" stroke="var(--c-concept)" stroke-width="2" />`
+          : `<rect x="${tubeX}" y="${larynxY}" width="${tubeW}" height="42" rx="6" fill="var(--c-concept-bg)" stroke="var(--c-concept)" stroke-width="2" />`;
+
+        const narrowY = showConical ? larynxY + 38 : larynxY + 14;
+        const narrowLabel = isAd ? 'Glotis' : (showConical ? 'Cricoides (clásica)' : 'Subglotis 7,5 mm');
+
+        return `
+          <div class="l137-viz-grid">
+            <div class="l137-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-concept" style="margin:0;">Esquema • Vía aérea y atajos colaterales</span>
+                ${isRN ? `
+                  <div class="row" style="gap:4px;">
+                    <button type="button" class="btn btn-sm ${state.larynxView === 'invivo' ? 'btn-dark' : ''}" data-lview="invivo">In vivo (Wani)</button>
+                    <button type="button" class="btn btn-sm ${state.larynxView === 'clasica' ? 'btn-dark' : ''}" data-lview="clasica">Clásica</button>
+                  </div>
+                ` : `<span class="pill pill-neutral">${helpers.escHtml(s.larynxLevel)}</span>`}
+              </div>
+              <svg viewBox="0 0 360 175" role="img" aria-label="Comparador de vía aérea y ventilación colateral">
+                <rect x="4" y="4" width="148" height="167" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="78" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--c-concept-dark)">Laringe (${helpers.escHtml(s.larynxLevel)})</text>
+                ${larynxSvg}
+                <line x1="28" y1="${narrowY}" x2="128" y2="${narrowY}" stroke="var(--c-trap)" stroke-width="1.8" stroke-dasharray="4 3" />
+                <text x="78" y="${larynxY + 58}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--c-trap-dark)">${helpers.escHtml(narrowLabel)}</text>
+                <text x="78" y="156" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${isRN ? 'Epiglotis junto al paladar' : isAd ? 'Nasal u oral indistinta' : 'Descenso progresivo'}</text>
+
+                <rect x="164" y="4" width="192" height="167" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="260" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--c-intuition-dark)">Acino y Ventilación Colateral</text>
+                <line x1="260" y1="32" x2="260" y2="68" stroke="var(--c-concept)" stroke-width="${isRN ? 3 : isAd ? 9 : 6}" stroke-linecap="round" />
+                <text x="260" y="54" text-anchor="middle" font-size="9" fill="var(--text-muted)">${isRN ? '0,1 mm' : isAd ? '0,5 mm (5×)' : 'En expansión'}</text>
+                <circle cx="222" cy="108" r="${isRN ? 22 : 28}" fill="var(--c-intuition-bg)" stroke="var(--c-intuition)" stroke-width="2" />
+                <circle cx="298" cy="108" r="${isRN ? 22 : 28}" fill="var(--c-intuition-bg)" stroke="var(--c-intuition)" stroke-width="2" />
+                <g opacity="${poreOpacity}">
+                  <line x1="246" y1="108" x2="274" y2="108" stroke="var(--c-active)" stroke-width="3.2" stroke-dasharray="4 2" />
+                  <path d="M 260 66 Q 230 74 226 84" fill="none" stroke="var(--c-metric)" stroke-width="2.4" stroke-dasharray="3 2" />
+                  <path d="M 260 66 Q 290 74 294 84" fill="none" stroke="var(--c-metric)" stroke-width="2.4" stroke-dasharray="3 2" />
+                </g>
+                <text x="260" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">${isRN ? 'Poros de Köhn / Lambert: ausentes o escasos' : isAd ? 'Köhn (~3 µm) + Lambert (~30 µm) plenos' : 'Köhn (3–6 a) + Lambert (3–8 a)'}</text>
+              </svg>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l137-metric-grid">
+                <div class="l137-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Laringe y vía alta</div>
+                  <div class="l137-kpi-val">${helpers.escHtml(s.larynxLevel)}</div>
+                  <div class="text-xs muted">${helpers.escHtml(s.breathing)}</div>
+                </div>
+                <div class="l137-kpi tone-trap">
+                  <div class="kicker k-trap" style="margin:0;">Resistencia distal (&lt;2 mm)</div>
+                  <div class="l137-kpi-val">${s.distalShare}%</div>
+                  <div class="text-xs muted">${helpers.escHtml(s.distalLabel)}</div>
+                </div>
+                <div class="l137-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Raw / Rpt absoluta</div>
+                  <div class="l137-kpi-val">${s.id === 'esc' ? 'En descenso' : `${s.raw} / ${s.rpt} cmH₂O/L/s`}</div>
+                  <div class="text-xs muted">${isRN ? '~26× mayor Raw que el adulto' : isAd ? '80% en vías >2 mm' : 'Crecimiento de calibre tras disanapsis'}</div>
+                </div>
+                <div class="l137-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">Alvéolos y colateral</div>
+                  <div class="l137-kpi-val">${isRN ? '~50 millones' : isAd ? '300–480 millones' : '~280–296 millones'}</div>
+                  <div class="text-xs muted">${helpers.escHtml(s.collateral)}</div>
+                </div>
+              </div>
+              <div class="box-concept text-xs">
+                <strong>Punto clave:</strong> ${isRN ? (state.larynxView === 'invivo' ? 'Tomografía in vivo (Wani et al.): laringe cilíndrica con menor diámetro transverso en subglotis (7,5 ± 1,6 mm vs. 8,3 ± 1,5 mm en cricoides).' : 'Visión clásica (moldes cadavéricos): describe embudo cónico con estrechez en el cartílago cricoides; hoy prevalece la medición in vivo.') : isAd ? 'Bronquiolo terminal de 0,5 mm, neoalveolarización cerrada (~21 años) y ventilación colateral plenamente operativa.' : 'Entre los 3 y 8 años aparecen poros de Köhn y canales de Lambert y finaliza la disanapsis (~8 años).'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderThoraxDim(s) {
+        const isRN = s.id === 'rn';
+        const isAd = s.id === 'ad';
+        const dy = Math.round(Math.sin(s.ribAngle * Math.PI / 180) * 58);
+
+        return `
+          <div class="l137-viz-grid">
+            <div class="l137-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-intuition" style="margin:0;">Parrilla costal, Ct/Cp y CRF vs. Cierre</span>
+                <span class="pill ${isRN ? 'pill-metric' : 'pill-intuition'}">${isRN ? 'CRF dinámica' : isAd ? 'CRF pasiva' : 'Transición (~10 a)'}</span>
+              </div>
+              <svg viewBox="0 0 360 175" role="img" aria-label="Inclinación costal y relación CRF frente a Volumen de cierre">
+                <rect x="4" y="4" width="150" height="167" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="79" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--c-concept-dark)">Orientación Costal</text>
+                <line x1="34" y1="36" x2="34" y2="144" stroke="var(--text-muted)" stroke-width="5" stroke-linecap="round" />
+                ${[48, 74, 100].map(y => `
+                  <path d="M 38 ${y} Q 88 ${y + dy * 0.45} 124 ${y + dy}" fill="none" stroke="${isRN ? 'var(--c-metric)' : 'var(--c-concept)'}" stroke-width="6" stroke-linecap="round" />
+                `).join('')}
+                <path d="M 38 136 Q 82 ${isRN ? 132 : 114} 126 136" fill="none" stroke="var(--c-intuition)" stroke-width="3.5" stroke-dasharray="5 3" />
+                <text x="79" y="158" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${isRN ? 'Costillas horizontales · Tórax circular' : isAd ? 'Oblicuas osificadas · Ovoide' : 'Descenso costal por gravedad'}</text>
+
+                <rect x="166" y="4" width="190" height="167" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="261" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--c-active-dark)">% de CPT: CRF vs. Cierre</text>
+                <rect x="190" y="38" width="46" height="104" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" />
+                <rect x="190" y="${142 - s.crfPct}" width="46" height="${s.crfPct}" rx="6" fill="var(--c-intuition)" opacity="0.82" />
+                <text x="213" y="158" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--c-intuition-dark)">CRF</text>
+
+                <rect x="278" y="38" width="46" height="104" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" />
+                <rect x="278" y="${142 - s.closingPct}" width="46" height="${s.closingPct}" rx="6" fill="${isRN ? 'var(--c-trap)' : 'var(--c-concept)'}" opacity="0.82" />
+                <text x="301" y="158" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isRN ? 'var(--c-trap-dark)' : 'var(--c-concept-dark)'}">Cierre (${s.closingPct}%)</text>
+              </svg>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l137-kpi">
+                <div class="l137-bar-row">
+                  <div class="row-between text-xs"><strong>Distensibilidad torácica (Ct)</strong><span class="mono">${helpers.escHtml(s.ct)}</span></div>
+                  <div class="l137-bar-track"><div class="l137-bar-fill" style="width:${s.ctPct}%;background:var(--c-metric);"></div></div>
+                </div>
+                <div class="l137-bar-row" style="margin-top:8px;">
+                  <div class="row-between text-xs"><strong>Distensibilidad pulmonar (Cp)</strong><span class="mono">${helpers.escHtml(s.cp)}</span></div>
+                  <div class="l137-bar-track"><div class="l137-bar-fill" style="width:${s.cpPct}%;background:var(--c-concept);"></div></div>
+                </div>
+              </div>
+              <div class="l137-metric-grid">
+                <div class="l137-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">CRF / CPT</div>
+                  <div class="l137-kpi-val">${helpers.escHtml(s.crf)}</div>
+                  <div class="text-xs muted">CPT: ${helpers.escHtml(s.cpt)}</div>
+                </div>
+                <div class="l137-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Caja torácica</div>
+                  <div class="text-xs" style="font-weight:750;margin-top:3px;">${helpers.escHtml(s.ribShape)}</div>
+                </div>
+              </div>
+              <div class="box-trap text-xs">
+                <strong>Mecanismo fisiológico:</strong> ${helpers.escHtml(s.crfNote)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderVolumesDim(s) {
+        return `
+          <div class="l137-viz-grid">
+            <div class="l137-svg-box">
+              <span class="kicker k-metric" style="margin:0;">Escala por kg • Por qué se duplica Vmin si VC es igual</span>
+              <div class="stack-sm" style="margin-top:4px;">
+                <div class="l137-bar-row">
+                  <div class="row-between text-xs"><strong>Consumo de Oxígeno (VO₂)</strong><span class="mono">${helpers.escHtml(s.vo2)}</span></div>
+                  <div class="l137-bar-track"><div class="l137-bar-fill" style="width:${s.vo2Pct}%;background:var(--c-trap);"></div></div>
+                </div>
+                <div class="l137-bar-row">
+                  <div class="row-between text-xs"><strong>Frecuencia respiratoria basal</strong><span class="mono">${helpers.escHtml(s.fr)}</span></div>
+                  <div class="l137-bar-track"><div class="l137-bar-fill" style="width:${s.frPct}%;background:var(--c-metric);"></div></div>
+                </div>
+                <div class="l137-bar-row">
+                  <div class="row-between text-xs"><strong>Ventilación Minuto (Vmin)</strong><span class="mono">${helpers.escHtml(s.vmin)}</span></div>
+                  <div class="l137-bar-track"><div class="l137-bar-fill" style="width:${s.vminPct}%;background:var(--c-active);"></div></div>
+                </div>
+                <div class="l137-bar-row">
+                  <div class="row-between text-xs"><strong>Ventilación Alveolar (VA)</strong><span class="mono">${helpers.escHtml(s.va)}</span></div>
+                  <div class="l137-bar-track"><div class="l137-bar-fill" style="width:${s.vaPct}%;background:var(--c-intuition);"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l137-metric-grid">
+                <div class="l137-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Volumen Corriente</div>
+                  <div class="l137-kpi-val">${helpers.escHtml(s.vc)}</div>
+                  <div class="text-xs muted">Casi constante por kilogramo de peso.</div>
+                </div>
+                <div class="l137-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">Espacio Muerto (VD)</div>
+                  <div class="l137-kpi-val">${helpers.escHtml(s.vd)}</div>
+                  <div class="text-xs muted">Proporción estable (~30% del corriente).</div>
+                </div>
+              </div>
+              <div class="box-metric text-xs">
+                <strong>Relación clave de examen:</strong> El recién nacido no moviliza el doble de Volumen Corriente por kilo; moviliza el doble o triple de <strong>Ventilación Minuto (200–260 vs. 90 mL/kg/min)</strong> porque su <strong>VO₂ doble (6–8 vs. 3,2 mL/kg/min)</strong> exige sostener frecuencias de <strong>34–45 rpm</strong> (Bertrand & Sánchez).
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderControlDim(s) {
+        const isRN = s.id === 'rn';
+        const curvePath = isRN
+          ? 'M 28 112 L 85 112 Q 112 42 135 52 Q 168 68 205 130 L 325 130'
+          : 'M 28 112 L 85 112 Q 118 52 155 52 L 325 52';
+
+        const reflexText = state.reflex === 'hb'
+          ? 'Reflejo de insuflación de Hering-Breuer: reflejo vagal inhibitorio ante la distensión pulmonar que frena la inspiración y regula la profundidad ventilatoria (muy activo en recién nacidos y lactantes).'
+          : state.reflex === 'head'
+          ? 'Reflejo paradójico de Head: ante una insuflación induce una inspiración aún más profunda (suspiro) para reclutar alvéolos y prevenir su colapso (muy activo al nacer).'
+          : 'Respiración periódica neonatal: alternancia fisiológica de ciclos respiratorios con pausas breves; puede ocupar hasta el 20% del tiempo en recién nacidos sanos menores de 3 meses.';
+
+        return `
+          <div class="l137-viz-grid">
+            <div class="l137-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-active" style="margin:0;">Curva ventilatoria ante descenso de oxígeno</span>
+                <span class="pill ${isRN ? 'pill-trap' : 'pill-intuition'}">${isRN ? 'Bifásica neonatal' : 'Sostenida'}</span>
+              </div>
+              <svg viewBox="0 0 350 155" role="img" aria-label="Respuesta ventilatoria a la hipoxemia según edad">
+                <rect x="6" y="6" width="338" height="143" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <line x1="28" y1="112" x2="330" y2="112" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <rect x="85" y="18" width="240" height="122" fill="${isRN ? 'var(--c-trap-bg)' : 'var(--c-concept-bg)'}" opacity="0.45" />
+                <text x="205" y="31" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)">Descenso sostenido de O₂</text>
+                <path d="${curvePath}" fill="none" stroke="${isRN ? 'var(--c-trap)' : 'var(--c-intuition)'}" stroke-width="3.5" stroke-linecap="round" />
+                <text x="55" y="106" text-anchor="middle" font-size="9" fill="var(--text-muted)">Basal</text>
+                <text x="128" y="44" text-anchor="middle" font-size="9" font-weight="800" fill="${isRN ? 'var(--c-metric-dark)' : 'var(--c-intuition-dark)'}">${isRN ? '1° Pico breve' : 'Hiperventilación sostenida'}</text>
+                ${isRN ? '<text x="262" y="124" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--c-trap-dark)">2° Depresión central</text>' : ''}
+              </svg>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l137-kpi ${isRN ? 'tone-trap' : 'tone-intuition'}">
+                <div class="kicker ${isRN ? 'k-trap' : 'k-intuition'}" style="margin:0;">${helpers.escHtml(s.hypoxTitle)}</div>
+                <div class="text-xs" style="margin-top:4px;">${helpers.escHtml(s.hypoxDesc)}</div>
+              </div>
+              <div class="l137-kpi">
+                <div class="text-xs" style="font-weight:800;margin-bottom:6px;">Explora los mecanismos reflejos y ritmo basal:</div>
+                <div class="row" style="gap:6px;margin-bottom:8px;">
+                  <button type="button" class="btn btn-sm ${state.reflex === 'hb' ? 'btn-active' : ''}" data-ref="hb">Hering-Breuer</button>
+                  <button type="button" class="btn btn-sm ${state.reflex === 'head' ? 'btn-active' : ''}" data-ref="head">Reflejo de Head</button>
+                  <button type="button" class="btn btn-sm ${state.reflex === 'periodica' ? 'btn-active' : ''}" data-ref="periodica">Resp. periódica</button>
+                </div>
+                <div class="text-xs muted">${helpers.escHtml(reflexText)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const s = STAGES[state.stage];
+        const dimBody = state.dim === 'airway'
+          ? renderAirwayDim(s)
+          : state.dim === 'thorax'
+          ? renderThoraxDim(s)
+          : state.dim === 'volumes'
+          ? renderVolumesDim(s)
+          : renderControlDim(s);
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="l137-stage-bar">
+              <div class="row" style="gap:6px;">
+                <span class="text-xs muted" style="font-weight:800;">Etapa:</span>
+                ${['rn', 'esc', 'ad'].map(k => `
+                  <button type="button" class="btn btn-sm ${state.stage === k ? 'btn-primary' : ''}" data-stage="${k}">${helpers.escHtml(STAGES[k].short)}</button>
+                `).join('')}
+              </div>
+              <span class="pill pill-concept">${helpers.escHtml(s.label)} • ${helpers.escHtml(s.badge)}</span>
+            </div>
+
+            <div class="row-between" style="gap:8px;">
+              <div class="l137-dim-tabs">
+                <button type="button" class="btn btn-sm ${state.dim === 'airway' ? 'btn-dark' : ''}" data-dim="airway">1. Vía aérea y colateral</button>
+                <button type="button" class="btn btn-sm ${state.dim === 'thorax' ? 'btn-dark' : ''}" data-dim="thorax">2. Tórax, Ct/Cp y CRF</button>
+                <button type="button" class="btn btn-sm ${state.dim === 'volumes' ? 'btn-dark' : ''}" data-dim="volumes">3. Volúmenes y VO₂</button>
+                <button type="button" class="btn btn-sm ${state.dim === 'control' ? 'btn-dark' : ''}" data-dim="control">4. Control ventilatorio</button>
+              </div>
+              <button type="button" class="btn btn-sm ${state.showTable ? 'btn-active' : ''}" id="l137-toggle-table">${state.showTable ? '− Ocultar tabla' : '📊 Tabla comparativa (11)'}</button>
+            </div>
+
+            ${dimBody}
+
+            ${state.showTable ? `
+              <div class="l137-table-wrap">
+                <table class="l137-table">
+                  <thead>
+                    <tr>
+                      <th>Parámetro anátomo-funcional</th>
+                      <th>Recién nacido / Lactante sano</th>
+                      <th>Adulto sano</th>
+                      <th>Fuente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${COMP_ROWS.map(r => `
+                      <tr>
+                        <td><strong>${helpers.escHtml(r[0])}</strong></td>
+                        <td>${helpers.escHtml(r[1])}</td>
+                        <td>${helpers.escHtml(r[2])}</td>
+                        <td class="muted">${helpers.escHtml(r[3])}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-stage]').forEach(btn => {
+          btn.onclick = () => { state.stage = btn.dataset.stage; render(); };
+        });
+        mountEl.querySelectorAll('[data-dim]').forEach(btn => {
+          btn.onclick = () => { state.dim = btn.dataset.dim; render(); };
+        });
+        mountEl.querySelectorAll('[data-lview]').forEach(btn => {
+          btn.onclick = () => { state.larynxView = btn.dataset.lview; render(); };
+        });
+        mountEl.querySelectorAll('[data-ref]').forEach(btn => {
+          btn.onclick = () => { state.reflex = btn.dataset.ref; render(); };
+        });
+        const tblBtn = mountEl.querySelector('#l137-toggle-table');
+        if (tblBtn) tblBtn.onclick = () => { state.showTable = !state.showTable; render(); };
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
