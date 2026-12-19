@@ -62,8 +62,9 @@
       transition: border-color 0.14s ease;
     }
     .rk-gloss-card.is-starred {
-      border-color: #F59E0B;
-      background: #FFFDF7;
+      border-color: var(--border);
+      border-left: 4px solid var(--c-metric);
+      background: var(--bg-paper);
     }
     .rk-gloss-abbr {
       display: inline-flex; align-items: center; justify-content: center;
@@ -207,10 +208,6 @@
       border-color: var(--c-metric);
       background: var(--c-metric-bg);
       color: var(--c-metric-dark);
-    }
-    [data-theme="dark"] .rk-gloss-card.is-starred {
-      border-color: var(--c-metric);
-      background: var(--c-metric-bg);
     }
     [data-theme="dark"] .rk-lesson-chip {
       color: var(--c-concept-dark);
@@ -371,10 +368,75 @@
     .srs-back-row.tone-trap strong {
       color: var(--c-trap-dark);
     }
+    /* ---- GLOSARIO GLOBAL ESCALABLE (PUNTO 7) ---- */
+    .rk-gloss-list-compact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rk-gloss-row {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.14s ease;
+    }
+    .rk-gloss-row.is-starred {
+      border-left: 4px solid var(--c-metric);
+    }
+    .rk-gloss-row-head {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      min-height: 46px;
+    }
+    .rk-gloss-row-head:hover {
+      background: var(--bg-subtle);
+    }
+    .rk-gloss-row-head:focus-visible {
+      outline: 2px solid var(--c-active);
+      outline-offset: -2px;
+    }
+    .rk-gloss-row-chevron {
+      font-size: 13px;
+      font-weight: 850;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+    }
+    .rk-gloss-row-body {
+      padding: 10px 14px 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-paper);
+    }
+    .rk-gloss-more-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
     @media (pointer: coarse), (max-width: 900px) {
       .srs-sprint-strip { min-height: 44px; }
       .srs-compact-btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
       .srs-limit-input { min-height: 44px; width: 78px; font-size: 15px; }
+      #gloss-view-toggle .btn,
+      #btn-gloss-load-more { min-height: 44px; padding: 8px 14px; }
+      .rk-gloss-row-head { min-height: 52px; padding: 10px 14px; }
     }
   </style>
 </head>
@@ -610,7 +672,11 @@
           <button type="button" class="btn btn-sm" data-gtf="termino">Términos (0)</button>
           <button type="button" class="btn btn-sm" data-gtf="starred">★ Me cuesta (0)</button>
         </div>
-        <div class="row" style="gap:8px;flex-wrap:wrap;">
+        <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+          <div class="row" style="gap:4px;" id="gloss-view-toggle">
+            <button type="button" class="btn btn-sm btn-dark" data-gview="cards" aria-pressed="true" title="Vista en tarjetas completas">Tarjetas</button>
+            <button type="button" class="btn btn-sm" data-gview="compact" aria-pressed="false" title="Vista en lista compacta expandible">Lista</button>
+          </div>
           <label class="rk-gloss-switch" title="Despliega cifras, fórmulas y contrastes en todas las fichas visibles">
             <input type="checkbox" id="gloss-show-extras" />
             <span>Detalles de examen</span>
@@ -718,19 +784,21 @@
   function loadPortalPrefs() {
     try {
       const raw = JSON.parse(localStorage.getItem(PORTAL_PREFS_KEY) || 'null');
-      if (!raw || typeof raw !== 'object') return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {} };
+      if (!raw || typeof raw !== 'object') return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {}, glossViewMode: 'cards' };
       const areaOk = raw.activeArea === 'all' || window.RK_SYLLABUS.some(a => a.id === raw.activeArea);
       const statusOk = VALID_STATUS_FILTERS.has(raw.statusFilter);
       const overrides = (raw.blockExpandedOverrides && typeof raw.blockExpandedOverrides === 'object')
         ? raw.blockExpandedOverrides
         : {};
+      const gView = raw.glossViewMode === 'compact' ? 'compact' : 'cards';
       return {
         activeArea: areaOk ? raw.activeArea : 'all',
         statusFilter: statusOk ? raw.statusFilter : 'all',
-        blockExpandedOverrides: overrides
+        blockExpandedOverrides: overrides,
+        glossViewMode: gView
       };
     } catch (e) {
-      return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {} };
+      return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {}, glossViewMode: 'cards' };
     }
   }
 
@@ -739,7 +807,8 @@
       localStorage.setItem(PORTAL_PREFS_KEY, JSON.stringify({
         activeArea,
         statusFilter,
-        blockExpandedOverrides
+        blockExpandedOverrides,
+        glossViewMode
       }));
     } catch (e) {}
   }
@@ -771,7 +840,8 @@
   let simTimerHandle = null;
   let simRemainingSec = 0;
 
-  // Estado Glosario Global en memoria
+  // Estado Glosario Global en memoria (Punto 7: vista compacta + paginación de 30)
+  const GLOSS_PAGE_SIZE = 30;
   let globalMasterEntries = [];
   let glossLoadedOnce = false;
   let glossLoading = false;
@@ -781,6 +851,9 @@
   let glossTypeFilter = 'all'; // 'all' | 'sigla' | 'termino' | 'starred'
   let glossShowAllExtras = false;
   let glossExpanded = {}; // { conceptId: true }
+  let glossViewMode = initPrefs.glossViewMode || 'cards'; // 'cards' | 'compact'
+  let glossVisibleLimit = GLOSS_PAGE_SIZE;
+  let glossRowOpen = {}; // { conceptId: true }
 
   function escHtml(s) {
     return String(s == null ? '' : s)
@@ -1117,7 +1190,8 @@
     const pills = [{ id: 'all', label: `Todas (${allLessons.length})` }];
     window.RK_SYLLABUS.forEach(a => {
       const cnt = a.blocks.reduce((acc, b) => acc + b.lessons.length, 0);
-      pills.push({ id: a.id, label: `${a.icon} ${a.code}. ${a.shortTitle} (${cnt})` });
+      const weightPct = Math.round((cnt / allLessons.length) * 100);
+      pills.push({ id: a.id, label: `${a.icon} ${a.code}. ${a.shortTitle} (${cnt} · ${weightPct}%)` });
     });
     wrap.innerHTML = pills.map(p =>
       `<button type="button" class="btn btn-sm ${activeArea === p.id ? 'btn-dark' : ''}" data-area="${p.id}">${escHtml(p.label)}</button>`
@@ -1252,10 +1326,15 @@
       });
 
       if (areaMatches > 0) {
+        const areaTotal = area.blocks.reduce((acc, b) => acc + b.lessons.length, 0);
+        const areaPct = Math.round((areaTotal / allLessons.length) * 100);
         areaEl.innerHTML = `
-          <div class="row" style="padding:4px 2px;">
-            <span style="font-size:1.25rem;">${area.icon}</span>
-            <h2>Área ${area.code}: ${escHtml(area.title)}</h2>
+          <div class="row-between" style="padding:4px 2px;gap:8px;flex-wrap:wrap;">
+            <div class="row" style="gap:8px;align-items:center;">
+              <span style="font-size:1.25rem;">${area.icon}</span>
+              <h2>Área ${area.code}: ${escHtml(area.title)}</h2>
+            </div>
+            <span class="pill pill-neutral" title="Peso aproximado de esta área en el temario oficial de ${allLessons.length} lecciones">Peso: ${areaPct}% (${areaTotal}/${allLessons.length})</span>
           </div>
           ${blocksHtml.join('')}
         `;
@@ -2490,6 +2569,35 @@
     renderGlobalGlossaryView();
   }
 
+  function renderGlobalGlossaryDetailsHtml(item, showExtras) {
+    return `
+      ${item.simple ? `<div class="text-sm"><strong>En simple:</strong> ${escHtml(item.simple)}</div>` : ''}
+      ${item.analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(item.analogy)}</div>` : ''}
+      ${item.baseRole ? `<div class="text-xs muted"><strong>Para qué sirve:</strong> ${escHtml(item.baseRole)}</div>` : ''}
+
+      ${item.extraRoles.length ? `
+        <div class="rk-ctx-box">
+          <div class="text-xs" style="font-weight:800;color:var(--c-concept-dark);margin-bottom:3px;">Aportes por lección:</div>
+          ${item.extraRoles.map(er => `<div style="margin-top:2px;"><strong>${escHtml(er.lessonId)}:</strong> ${escHtml(er.text)}</div>`).join('')}
+        </div>
+      ` : ''}
+
+      ${item.hasExtras ? (showExtras ? `
+        <div class="rk-extra-box">
+          ${item.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(item.metric)}</div>` : ''}
+          ${item.extraMetrics.map(em => `<div style="margin-top:3px;"><strong>Cifra (${escHtml(em.lessonId)}):</strong> ${escHtml(em.text)}</div>`).join('')}
+          ${item.contrast ? `<div style="margin-top:4px;"><strong>No confundir con:</strong> ${escHtml(item.contrast)}</div>` : ''}
+          ${item.extraContrasts.map(ec => `<div style="margin-top:3px;"><strong>Contraste (${escHtml(ec.lessonId)}):</strong> ${escHtml(ec.text)}</div>`).join('')}
+          ${!glossShowAllExtras ? `<div style="margin-top:6px;"><button type="button" class="rk-extra-toggle" data-global-extra="${escHtml(item.conceptId)}">− Ocultar detalles</button></div>` : ''}
+        </div>
+      ` : `
+        <div style="margin-top:2px;">
+          <button type="button" class="rk-extra-toggle" data-global-extra="${escHtml(item.conceptId)}">+ Cifra / No confundir</button>
+        </div>
+      `) : ''}
+    `;
+  }
+
   function renderGlobalGlossaryView() {
     const listEl = document.getElementById('gloss-list');
     const visEl = document.getElementById('gloss-visible-count');
@@ -2505,6 +2613,16 @@
     if (totalPill) totalPill.textContent = `${globalMasterEntries.length} conceptos únicos`;
     const starsPill = document.getElementById('gloss-stat-stars');
     if (starsPill) starsPill.textContent = `★ ${countAllGlossaryStars()} marcados`;
+
+    // Actualizar alternador de vista (Tarjetas / Lista)
+    const viewWrap = document.getElementById('gloss-view-toggle');
+    if (viewWrap) {
+      viewWrap.querySelectorAll('[data-gview]').forEach(btn => {
+        const active = btn.dataset.gview === glossViewMode;
+        btn.className = `btn btn-sm ${active ? 'btn-dark' : ''}`;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
 
     // Actualizar contadores de botones de filtro
     const filterWrap = document.getElementById('gloss-type-filters');
@@ -2528,8 +2646,13 @@
       .filter(i => window.RK_CLOUD.isGlossaryStarred(i.conceptId))
       .map(i => i.conceptId);
 
+    const pageItems = visible.slice(0, glossVisibleLimit);
+    const remaining = Math.max(0, visible.length - pageItems.length);
+
     if (visEl) {
-      visEl.textContent = `Mostrando ${visible.length} de ${globalMasterEntries.length} conceptos`;
+      visEl.textContent = remaining > 0
+        ? `Mostrando ${pageItems.length} de ${visible.length} coincidencias (${globalMasterEntries.length} totales)`
+        : `Mostrando ${visible.length} de ${globalMasterEntries.length} conceptos`;
     }
     if (copyBtn) {
       copyBtn.disabled = visibleStarIds.length === 0;
@@ -2546,6 +2669,8 @@
       };
     }
 
+    listEl.className = glossViewMode === 'compact' ? 'rk-gloss-list-compact' : 'grid-2';
+
     if (!visible.length) {
       listEl.innerHTML = `<div class="card text-sm muted" style="grid-column:1 / -1;text-align:center;">
         ${glossLoading
@@ -2557,12 +2682,35 @@
       return;
     }
 
-    listEl.innerHTML = visible.map(item => {
+    const itemsHtml = pageItems.map(item => {
       const starred = window.RK_CLOUD.isGlossaryStarred(item.conceptId);
       const showExtras = glossShowAllExtras || !!glossExpanded[item.conceptId];
       const lessonChips = item.occurrences.map(occ =>
         `<a href="${escHtml(occ.lesson.file)}" class="rk-lesson-chip" title="Abrir ${escHtml(occ.lesson.title)}">${escHtml(occ.lesson.id)}</a>`
       ).join('');
+
+      if (glossViewMode === 'compact') {
+        const isOpen = Boolean(glossRowOpen[item.conceptId]);
+        return `
+          <article class="rk-gloss-row ${starred ? 'is-starred' : ''}">
+            <div class="rk-gloss-row-head" role="button" tabindex="0" data-grow-toggle="${escHtml(item.conceptId)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;min-width:200px;">
+                ${item.abbr ? `<span class="rk-gloss-abbr">${escHtml(item.abbr)}</span>` : ''}
+                <span style="font-weight:800;font-size:14px;line-height:1.3;">${escHtml(item.title)}</span>
+                <span class="pill ${item.type === 'sigla' ? 'pill-concept' : 'pill-neutral'}" style="padding:1px 7px;font-size:10.5px;">${item.type === 'sigla' ? 'Sigla' : 'Término'}</span>
+                <span class="row" style="gap:4px;flex-wrap:wrap;">${lessonChips}</span>
+              </div>
+              <div class="row" style="gap:6px;align-items:center;flex-shrink:0;">
+                <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" data-global-star="${escHtml(item.conceptId)}" title="${starred ? 'Quitar de Repaso de Hoy y Anki (global)' : 'Agregar a Repaso de Hoy (SRS) y Anki'}">
+                  ${starred ? '★ Me cuesta' : '☆ Me cuesta'}
+                </button>
+                <span class="rk-gloss-row-chevron" aria-hidden="true">${isOpen ? '▾' : '▸'}</span>
+              </div>
+            </div>
+            ${isOpen ? `<div class="rk-gloss-row-body">${renderGlobalGlossaryDetailsHtml(item, showExtras)}</div>` : ''}
+          </article>
+        `;
+      }
 
       return `
         <article class="rk-gloss-card ${starred ? 'is-starred' : ''}">
@@ -2582,44 +2730,62 @@
             ${lessonChips}
           </div>
 
-          ${item.simple ? `<div class="text-sm"><strong>En simple:</strong> ${escHtml(item.simple)}</div>` : ''}
-          ${item.analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(item.analogy)}</div>` : ''}
-          ${item.baseRole ? `<div class="text-xs muted"><strong>Para qué sirve:</strong> ${escHtml(item.baseRole)}</div>` : ''}
-
-          ${item.extraRoles.length ? `
-            <div class="rk-ctx-box">
-              <div class="text-xs" style="font-weight:800;color:var(--c-concept-dark);margin-bottom:3px;">Aportes por lección:</div>
-              ${item.extraRoles.map(er => `<div style="margin-top:2px;"><strong>${escHtml(er.lessonId)}:</strong> ${escHtml(er.text)}</div>`).join('')}
-            </div>
-          ` : ''}
-
-          ${item.hasExtras ? (showExtras ? `
-            <div class="rk-extra-box">
-              ${item.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(item.metric)}</div>` : ''}
-              ${item.extraMetrics.map(em => `<div style="margin-top:3px;"><strong>Cifra (${escHtml(em.lessonId)}):</strong> ${escHtml(em.text)}</div>`).join('')}
-              ${item.contrast ? `<div style="margin-top:4px;"><strong>No confundir con:</strong> ${escHtml(item.contrast)}</div>` : ''}
-              ${item.extraContrasts.map(ec => `<div style="margin-top:3px;"><strong>Contraste (${escHtml(ec.lessonId)}):</strong> ${escHtml(ec.text)}</div>`).join('')}
-              ${!glossShowAllExtras ? `<div style="margin-top:6px;"><button type="button" class="rk-extra-toggle" data-global-extra="${escHtml(item.conceptId)}">− Ocultar detalles</button></div>` : ''}
-            </div>
-          ` : `
-            <div style="margin-top:2px;">
-              <button type="button" class="rk-extra-toggle" data-global-extra="${escHtml(item.conceptId)}">+ Cifra / No confundir</button>
-            </div>
-          `) : ''}
+          ${renderGlobalGlossaryDetailsHtml(item, showExtras)}
         </article>
       `;
     }).join('');
 
+    const moreHtml = remaining > 0
+      ? `<div class="rk-gloss-more-wrap">
+           <button type="button" class="btn btn-sm" id="btn-gloss-load-more">Mostrar ${Math.min(GLOSS_PAGE_SIZE, remaining)} más (quedan ${remaining})</button>
+         </div>`
+      : '';
+
+    listEl.innerHTML = itemsHtml + moreHtml;
+
     listEl.querySelectorAll('[data-global-star]').forEach(btn => {
-      btn.onclick = () => toggleGlobalStar(btn.dataset.globalStar);
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        toggleGlobalStar(btn.dataset.globalStar);
+      };
     });
     listEl.querySelectorAll('[data-global-extra]').forEach(btn => {
-      btn.onclick = () => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
         const cid = btn.dataset.globalExtra;
         glossExpanded[cid] = !glossExpanded[cid];
         renderGlobalGlossaryView();
       };
     });
+    listEl.querySelectorAll('.rk-lesson-chip').forEach(link => {
+      link.onclick = (e) => { e.stopPropagation(); };
+    });
+    listEl.querySelectorAll('[data-grow-toggle]').forEach(head => {
+      const toggleRow = () => {
+        const cid = head.dataset.growToggle;
+        glossRowOpen[cid] = !glossRowOpen[cid];
+        renderGlobalGlossaryView();
+      };
+      head.onclick = (e) => {
+        if (e.target.closest('a, button')) return;
+        toggleRow();
+      };
+      head.onkeydown = (e) => {
+        if (e.target.closest('a, button')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleRow();
+        }
+      };
+    });
+
+    const loadMoreBtn = document.getElementById('btn-gloss-load-more');
+    if (loadMoreBtn) {
+      loadMoreBtn.onclick = () => {
+        glossVisibleLimit += GLOSS_PAGE_SIZE;
+        renderGlobalGlossaryView();
+      };
+    }
   }
 
   // ---- NAVEGACIÓN Y MODALES ----
@@ -2878,14 +3044,21 @@
     }
   }, 15000);
 
-  // Listeners Glosario Global
-  document.getElementById('gloss-search').oninput = (e) => { glossSearch = e.target.value; renderGlobalGlossaryView(); };
-  document.getElementById('gloss-area-filter').onchange = (e) => { glossAreaFilter = e.target.value; renderGlobalGlossaryView(); };
-  document.getElementById('gloss-lesson-filter').onchange = (e) => { glossLessonFilter = e.target.value; renderGlobalGlossaryView(); };
+  // Listeners Glosario Global (resetea paginación al cambiar búsqueda o filtros)
+  document.getElementById('gloss-search').oninput = (e) => { glossSearch = e.target.value; glossVisibleLimit = GLOSS_PAGE_SIZE; renderGlobalGlossaryView(); };
+  document.getElementById('gloss-area-filter').onchange = (e) => { glossAreaFilter = e.target.value; glossVisibleLimit = GLOSS_PAGE_SIZE; renderGlobalGlossaryView(); };
+  document.getElementById('gloss-lesson-filter').onchange = (e) => { glossLessonFilter = e.target.value; glossVisibleLimit = GLOSS_PAGE_SIZE; renderGlobalGlossaryView(); };
   document.getElementById('gloss-show-extras').onchange = (e) => { glossShowAllExtras = e.target.checked; renderGlobalGlossaryView(); };
   document.getElementById('btn-refresh-gloss').onclick = () => loadGlobalGlossary(true);
   document.querySelectorAll('#gloss-type-filters [data-gtf]').forEach(btn => {
-    btn.onclick = () => { glossTypeFilter = btn.dataset.gtf; renderGlobalGlossaryView(); };
+    btn.onclick = () => { glossTypeFilter = btn.dataset.gtf; glossVisibleLimit = GLOSS_PAGE_SIZE; renderGlobalGlossaryView(); };
+  });
+  document.querySelectorAll('#gloss-view-toggle [data-gview]').forEach(btn => {
+    btn.onclick = () => {
+      glossViewMode = btn.dataset.gview === 'compact' ? 'compact' : 'cards';
+      savePortalPrefs();
+      renderGlobalGlossaryView();
+    };
   });
 
   // ---- MODO NOCHE SUAVE (rk_v3_theme en localStorage, sincronizado entre pestañas) ----
