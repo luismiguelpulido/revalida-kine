@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.5 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -291,11 +291,106 @@
         font-size: 13px;
       }
 
+      /* ---- PUNTO 6: MICRO-CHECKS DE LECTURA Y EXAMEN 1 A 1 ---- */
+      .rk-read-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 30px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.14s ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .rk-read-toggle:hover {
+        border-color: var(--c-intuition);
+        color: var(--c-intuition-dark);
+      }
+      .rk-read-toggle.is-read {
+        border-color: var(--c-intuition);
+        background: var(--c-intuition-bg);
+        color: var(--c-intuition-dark);
+      }
+      .rk-concept-item {
+        transition: opacity 0.16s ease;
+      }
+      .rk-concept-item.is-read {
+        opacity: 0.72;
+      }
+      .rk-concept-item.is-read:hover,
+      .rk-concept-item.is-read:focus-within {
+        opacity: 1;
+      }
+
+      .rk-exam-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .rk-exam-dot {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-size: 12.5px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.14s ease;
+      }
+      .rk-exam-dot:hover {
+        border-color: var(--c-active);
+        color: var(--text);
+      }
+      .rk-exam-dot.is-answered {
+        background: var(--c-concept-bg);
+        border-color: var(--c-concept-bd);
+        color: var(--c-concept-dark);
+      }
+      .rk-exam-dot.is-ok {
+        background: var(--c-intuition-bg);
+        border-color: var(--c-intuition);
+        color: var(--c-intuition-dark);
+      }
+      .rk-exam-dot.is-bad {
+        background: var(--c-trap-bg);
+        border-color: var(--c-trap);
+        color: var(--c-trap-dark);
+      }
+      .rk-exam-dot.is-current {
+        box-shadow: 0 0 0 2.5px var(--c-active);
+        border-color: var(--c-active);
+        color: var(--text);
+      }
+
       @media (pointer: coarse), (max-width: 900px) {
         .rk-star-btn,
         .rk-extra-toggle {
           min-height: 40px;
           padding: 7px 12px;
+        }
+        .rk-read-toggle {
+          min-height: 44px;
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+        .rk-exam-dot {
+          min-width: 44px;
+          height: 44px;
+          font-size: 13.5px;
         }
         .rk-focus-bar .btn,
         .rk-tabs-stepper .nav-tab,
@@ -546,6 +641,11 @@
       sprintTotalSec: 20 * 60,
       sprintRemainingSec: 20 * 60,
       sprintState: 'idle', // 'idle' | 'running' | 'paused' | 'done'
+      readItems: new Set(),
+      examView: 'single', // 'single' | 'list'
+      examCurrentIdx: 0,
+      examCheckedQs: {},
+      examReviewFilter: 'all', // 'all' | 'missed'
       _unsubSync: null
     };
 
@@ -589,12 +689,14 @@
       });
 
       let examDraft = null;
-      if (!session.examSubmitted && Object.keys(session.examAnswers).length > 0) {
+      if (!session.examSubmitted && (Object.keys(session.examAnswers).length > 0 || Object.keys(session.examCheckedQs).length > 0)) {
         examDraft = {
           mode: session.examMode,
+          view: session.examView,
           orders: session.examOrder.map(q => (q.shuffledOptions || []).map(o => o.origIdx)),
           answers: { ...session.examAnswers },
-          hints: { ...session.examHints }
+          hints: { ...session.examHints },
+          checkedQs: { ...session.examCheckedQs }
         };
       }
 
@@ -606,7 +708,8 @@
         },
         games,
         exam: examDraft,
-        visitedTabs: Array.from(session.visitedTabs)
+        visitedTabs: Array.from(session.visitedTabs),
+        readItems: Array.from(session.readItems)
       };
     }
 
@@ -832,7 +935,57 @@
       if (games.length > 0) {
         return games.every(isGameBlockCompleted);
       }
+      const conceptKeys = getConceptItemKeysInSection(sec);
+      if (conceptKeys.length > 0 && conceptKeys.every(k => session.readItems.has(k))) {
+        return true;
+      }
       return session.visitedTabs.has(tab.id) && (session.activeTab > tab.idx || hasVisitedLater);
+    }
+
+    function getConceptItemKeysInSection(sec) {
+      if (!sec) return [];
+      const keys = [];
+      const blocks = sec.type === 'composite' ? (sec.blocks || []) : [sec];
+      blocks.forEach(blk => {
+        if (blk && blk.type === 'concepts' && Array.isArray(blk.items)) {
+          const base = blk._key || blk.id || 'con';
+          blk.items.forEach((_, idx) => keys.push(`${base}_${idx}`));
+        }
+      });
+      return keys;
+    }
+
+    function updateStepperProgressDOM() {
+      const st = window.RK_CLOUD.getState();
+      const lRec = (st.lessons || {})[lesson.id] || {};
+      const locked = isExamLocked();
+      const completedCount = tabs.filter(t => isTabCompleted(t, lRec)).length;
+      const stepPct = tabs.length ? Math.round((completedCount / tabs.length) * 100) : 0;
+
+      const track = root.querySelector('.rk-step-progress-track');
+      if (track) {
+        track.setAttribute('aria-valuenow', String(completedCount));
+        track.title = `Avance de la lección: ${completedCount}/${tabs.length} pasos completados (${stepPct}%)`;
+      }
+      const fill = root.querySelector('.rk-step-progress-fill');
+      if (fill) fill.style.width = `${stepPct}%`;
+
+      tabs.forEach(t => {
+        const btn = root.querySelector(`#rk-tabs [data-tab="${t.idx}"]`);
+        if (!btn) return;
+        const tabDisabled = locked && t.type === 'glossary';
+        const done = !tabDisabled && isTabCompleted(t, lRec);
+        const existingCheck = btn.querySelector('.rk-tab-check');
+        if (done && !existingCheck) {
+          const chk = document.createElement('span');
+          chk.className = 'rk-tab-check';
+          chk.setAttribute('aria-hidden', 'true');
+          chk.textContent = '✓';
+          btn.insertBefore(chk, btn.firstChild);
+        } else if (!done && existingCheck) {
+          existingCheck.remove();
+        }
+      });
     }
 
     setInterval(() => {
@@ -892,13 +1045,19 @@
         };
       });
       session.examOrder = qs;
+      session.examCurrentIdx = 0;
+      session.examReviewFilter = 'all';
       if (savedExam) {
         session.examMode = savedExam.mode === 'examen' ? 'examen' : 'practica';
         session.examAnswers = { ...(savedExam.answers || {}) };
         session.examHints = { ...(savedExam.hints || {}) };
+        session.examCheckedQs = { ...(savedExam.checkedQs || {}) };
+        session.examView = session.examMode === 'examen' ? 'list' : (savedExam.view === 'list' ? 'list' : 'single');
       } else {
         session.examAnswers = {};
         session.examHints = {};
+        session.examCheckedQs = {};
+        session.examView = session.examMode === 'examen' ? 'list' : 'single';
       }
       session.examSubmitted = false;
       session.examResult = null;
@@ -982,9 +1141,12 @@
         prepareExamAttempt(draft.exam);
       }
 
-      // 4. Pestañas visitadas (stepper con checkmarks)
+      // 4. Pestañas visitadas (stepper con checkmarks) y tarjetas leídas
       if (Array.isArray(draft.visitedTabs)) {
         session.visitedTabs = new Set(draft.visitedTabs.filter(Boolean));
+      }
+      if (Array.isArray(draft.readItems)) {
+        session.readItems = new Set(draft.readItems.filter(Boolean));
       }
       if (tabs[session.activeTab]) {
         session.visitedTabs.add(tabs[session.activeTab].id);
@@ -1353,12 +1515,75 @@
         return;
       }
 
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      if (session.glossModalOpen) return;
+
       if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
-        if (session.glossModalOpen) return;
         e.preventDefault();
         setFocusMode(!session.focusMode);
+        return;
+      }
+
+      // Atajos PC para Examen 1 a 1 en Modo Práctica
+      const curTab = tabs[session.activeTab];
+      const inSingleExam = Boolean(
+        curTab && curTab.type === 'exam' &&
+        !session.examSubmitted &&
+        session.examMode === 'practica' &&
+        session.examView === 'single' &&
+        session.examOrder.length > 0
+      );
+      if (!inSingleExam || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const qIdx = Math.max(0, Math.min(session.examOrder.length - 1, session.examCurrentIdx));
+      const qObj = session.examOrder[qIdx];
+
+      if (e.key === 'ArrowLeft') {
+        if (qIdx > 0) {
+          e.preventDefault();
+          session.examCurrentIdx = qIdx - 1;
+          hidePopover();
+          renderApp();
+        }
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        if (qIdx < session.examOrder.length - 1) {
+          e.preventDefault();
+          session.examCurrentIdx = qIdx + 1;
+          hidePopover();
+          renderApp();
+        }
+        return;
+      }
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const optIdx = Number(e.key) - 1;
+        if (!session.examCheckedQs[qIdx] && qObj && qObj.shuffledOptions && qObj.shuffledOptions[optIdx]) {
+          e.preventDefault();
+          userInteractedLocally = true;
+          session.examAnswers[qIdx] = optIdx;
+          persistProgress();
+          renderApp();
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        if (tag === 'BUTTON' || tag === 'A') return;
+        const hasAns = session.examAnswers[qIdx] !== undefined;
+        const isChecked = Boolean(session.examCheckedQs[qIdx]);
+        if (hasAns && !isChecked) {
+          e.preventDefault();
+          userInteractedLocally = true;
+          session.examCheckedQs[qIdx] = true;
+          persistProgress();
+          renderApp();
+        } else if (isChecked && qIdx < session.examOrder.length - 1) {
+          e.preventDefault();
+          session.examCurrentIdx = qIdx + 1;
+          hidePopover();
+          renderApp();
+        }
       }
     });
 
@@ -1626,12 +1851,22 @@
     function renderConcepts(sec, container) {
       const card = document.createElement('div');
       card.className = 'card stack-md';
-      let itemsHtml = (sec.items || []).map(it => {
+      const items = sec.items || [];
+      const keyBase = sec._key || sec.id || 'con';
+      const itemKeys = items.map((_, itIdx) => `${keyBase}_${itIdx}`);
+      const readCount = itemKeys.filter(k => session.readItems.has(k)).length;
+
+      let itemsHtml = items.map((it, itIdx) => {
         const tone = it.tone === 'metric' ? 'box-metric' : it.tone === 'intuition' ? 'box-intuition' : it.tone === 'trap' ? 'box-trap' : 'box-concept';
         const kTone = it.tone === 'metric' ? 'k-metric' : it.tone === 'intuition' ? 'k-intuition' : it.tone === 'trap' ? 'k-trap' : 'k-concept';
+        const itemKey = itemKeys[itIdx];
+        const isRead = session.readItems.has(itemKey);
         return `
-          <div class="${tone}">
-            ${it.tag ? `<div class="kicker ${kTone}">${escHtml(it.tag)}</div>` : ''}
+          <div class="${tone} rk-concept-item ${isRead ? 'is-read' : ''}" data-concept-card="${escHtml(itemKey)}">
+            <div class="row-between" style="gap:8px;align-items:flex-start;margin-bottom:4px;">
+              <div>${it.tag ? `<div class="kicker ${kTone}" style="margin:0;">${escHtml(it.tag)}</div>` : ''}</div>
+              <button type="button" class="rk-read-toggle ${isRead ? 'is-read' : ''}" data-read-key="${escHtml(itemKey)}" aria-pressed="${isRead ? 'true' : 'false'}" title="${isRead ? 'Desmarcar lectura' : 'Marcar esta tarjeta como leída'}">${isRead ? '✓ Leído' : '○ Leído'}</button>
+            </div>
             <h3 style="margin-bottom:6px;">${escHtml(it.title)}</h3>
             ${it.body ? `<p class="text-sm" style="margin:0;">${renderRichText(it.body, glossary)}</p>` : ''}
             ${it.bullets && it.bullets.length ? `<ul class="text-sm" style="margin:8px 0 0 0;padding-left:18px;">${it.bullets.map(b => `<li style="margin-bottom:4px;">${renderRichText(b, glossary)}</li>`).join('')}</ul>` : ''}
@@ -1654,15 +1889,52 @@
         `;
       }
 
+      const readPillHtml = items.length > 1
+        ? `<span class="pill ${readCount === items.length ? 'pill-intuition' : 'pill-neutral'}" data-read-pill>Leídos: ${readCount}/${items.length}</span>`
+        : '';
+
       card.innerHTML = `
-        <div>
-          <span class="kicker k-concept">${escHtml(sec.kicker || 'Estructura y Fundamentos')}</span>
-          <h2>${escHtml(sec.title)}</h2>
-          ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
+        <div class="row-between" style="gap:8px;align-items:flex-start;">
+          <div>
+            <span class="kicker k-concept">${escHtml(sec.kicker || 'Estructura y Fundamentos')}</span>
+            <h2>${escHtml(sec.title)}</h2>
+            ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
+          </div>
+          ${readPillHtml}
         </div>
         ${metricsHtml}
         <div class="${sec.columns === 2 ? 'grid-2' : 'stack-md'}">${itemsHtml}</div>
       `;
+
+      // Actualización DOM directa (sin renderApp) para preservar scroll y no reiniciar widgets SVG del mismo paso
+      card.querySelectorAll('[data-read-key]').forEach(btn => {
+        btn.onclick = () => {
+          userInteractedLocally = true;
+          const rk = btn.dataset.readKey;
+          const nowRead = !session.readItems.has(rk);
+          if (nowRead) session.readItems.add(rk);
+          else session.readItems.delete(rk);
+
+          btn.classList.toggle('is-read', nowRead);
+          btn.setAttribute('aria-pressed', nowRead ? 'true' : 'false');
+          btn.textContent = nowRead ? '✓ Leído' : '○ Leído';
+          btn.title = nowRead ? 'Desmarcar lectura' : 'Marcar esta tarjeta como leída';
+
+          const itemCard = btn.closest('.rk-concept-item');
+          if (itemCard) itemCard.classList.toggle('is-read', nowRead);
+
+          const pill = card.querySelector('[data-read-pill]');
+          if (pill) {
+            const cnt = itemKeys.filter(k => session.readItems.has(k)).length;
+            pill.textContent = `Leídos: ${cnt}/${items.length}`;
+            pill.className = `pill ${cnt === items.length ? 'pill-intuition' : 'pill-neutral'}`;
+          }
+
+          persistProgress();
+          updateStepperProgressDOM();
+        };
+      });
+
       container.appendChild(card);
     }
 
@@ -2052,76 +2324,162 @@
       container.appendChild(card);
     }
 
-    // ---- EXAMEN NIVEL B (MODO PRÁCTICA / EXAMEN + BLOQUEO DE GLOSARIO + FISHER-YATES) ----
+    // ---- EXAMEN NIVEL B (VISTA 1 A 1 EN PRÁCTICA + COMPROBACIÓN INMEDIATA + MODO EXAMEN + FISHER-YATES) ----
     function renderExam(container) {
       const qs = session.examOrder;
       const answeredCount = Object.keys(session.examAnswers).length;
+      const hasCheckedQs = Object.keys(session.examCheckedQs).length > 0;
       const locked = isExamLocked();
+      const isSingleView = Boolean(session.examMode === 'practica' && session.examView === 'single' && !session.examSubmitted && qs.length > 0);
+      if (qs.length > 0) {
+        session.examCurrentIdx = Math.max(0, Math.min(qs.length - 1, session.examCurrentIdx));
+      }
+
+      const missedCount = session.examResult ? Math.max(0, session.examResult.total - session.examResult.hits) : 0;
+
       const card = document.createElement('div');
       card.className = 'card stack-md';
 
+      const viewSwitchHtml = (session.examMode === 'practica' && !session.examSubmitted && qs.length > 1)
+        ? `<div class="row" style="gap:4px;">
+             <button type="button" class="btn btn-sm ${session.examView === 'single' ? 'btn-dark' : ''}" id="exam-view-single" aria-pressed="${session.examView === 'single' ? 'true' : 'false'}">1 a 1</button>
+             <button type="button" class="btn btn-sm ${session.examView === 'list' ? 'btn-dark' : ''}" id="exam-view-list" aria-pressed="${session.examView === 'list' ? 'true' : 'false'}">Lista (${qs.length})</button>
+           </div>`
+        : '';
+
+      const examModeDisabled = session.examSubmitted || hasCheckedQs;
+      const examModeTitle = hasCheckedQs && !session.examSubmitted
+        ? 'Ya comprobaste preguntas en Modo Práctica; inicia un nuevo intento para usar Modo Examen'
+        : 'Sin pistas, sin glosario y vista completa tipo examen oficial';
+
+      const reviewFilterHtml = (session.examSubmitted && missedCount > 0)
+        ? `<div class="row" style="gap:6px;flex-wrap:wrap;">
+             <button type="button" class="btn btn-sm ${session.examReviewFilter === 'all' ? 'btn-dark' : ''}" id="exam-rev-all">Ver todas (${qs.length})</button>
+             <button type="button" class="btn btn-sm ${session.examReviewFilter === 'missed' ? 'btn-danger' : ''}" id="exam-rev-missed">Solo falladas (${missedCount})</button>
+           </div>`
+        : '';
+
+      const navDotsHtml = isSingleView
+        ? `<div class="rk-exam-nav" aria-label="Navegador de preguntas">
+             ${qs.map((q, i) => {
+               const ans = session.examAnswers[i];
+               const hasAns = ans !== undefined;
+               const isChk = Boolean(session.examCheckedQs[i]);
+               let dotCls = 'rk-exam-dot';
+               if (isChk) {
+                 const chosen = hasAns ? q.shuffledOptions[ans] : null;
+                 dotCls += (chosen && chosen.isCorrect) ? ' is-ok' : ' is-bad';
+               } else if (hasAns) {
+                 dotCls += ' is-answered';
+               }
+               if (i === session.examCurrentIdx) dotCls += ' is-current';
+               return `<button type="button" class="${dotCls}" data-exam-jump="${i}" ${i === session.examCurrentIdx ? 'aria-current="step"' : ''} title="Ir a pregunta ${i + 1}">${i + 1}</button>`;
+             }).join('')}
+           </div>`
+        : '';
+
       card.innerHTML = `
-        <div class="row-between">
+        <div class="row-between" style="gap:10px;align-items:flex-start;">
           <div>
             <span class="kicker k-active">Evaluación Estándar Nivel B • Aleatorización en vivo</span>
             <h2>Examen del Módulo (${qs.length} preguntas)</h2>
           </div>
-          <div class="row">
+          <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end;">
             <button type="button" class="btn btn-sm ${session.examMode === 'practica' ? 'btn-active' : ''}" id="mode-practica" ${session.examSubmitted ? 'disabled' : ''}>Modo Práctica (con pista)</button>
-            <button type="button" class="btn btn-sm ${session.examMode === 'examen' ? 'btn-dark' : ''}" id="mode-examen" ${session.examSubmitted ? 'disabled' : ''}>Modo Examen (sin ayudas)</button>
+            <button type="button" class="btn btn-sm ${session.examMode === 'examen' ? 'btn-dark' : ''}" id="mode-examen" ${examModeDisabled ? 'disabled' : ''} title="${escHtml(examModeTitle)}">Modo Examen (sin ayudas)</button>
+            ${viewSwitchHtml}
           </div>
         </div>
         ${locked ? `<div class="text-xs muted" style="padding:8px 12px;border-radius:10px;background:var(--bg-paper);border:1px solid var(--border);">🔒 <strong>Modo Examen activo:</strong> el botón superior 📖 Glosario, el glosario al toque y la pestaña de Glosario permanecen bloqueados hasta corregir el intento.</div>` : ''}
         ${session.examResult ? `
-          <div class="${session.examResult.pct >= 80 ? 'box-intuition' : 'box-metric'} row-between" aria-live="polite">
-            <div>
-              <div class="kicker ${session.examResult.pct >= 80 ? 'k-intuition' : 'k-metric'}">${session.examResult.pct >= 80 ? '¡Módulo dominado!' : 'En consolidación'}</div>
-              <div style="font-size:1.25rem;font-weight:900;">Nota: ${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)</div>
-              <div class="text-xs muted">Tus tarjetas clave quedaron programadas en "Repaso de Hoy (SRS)" y los errores pasaron al Banco de Errores.</div>
+          <div class="${session.examResult.pct >= 80 ? 'box-intuition' : 'box-metric'} stack-sm" aria-live="polite">
+            <div class="row-between" style="gap:10px;">
+              <div>
+                <div class="kicker ${session.examResult.pct >= 80 ? 'k-intuition' : 'k-metric'}">${session.examResult.pct >= 80 ? '¡Módulo dominado!' : 'En consolidación'}</div>
+                <div style="font-size:1.25rem;font-weight:900;">Nota: ${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)</div>
+                <div class="text-xs muted">Tus tarjetas clave quedaron programadas en "Repaso de Hoy (SRS)" y los errores pasaron al Banco de Errores.</div>
+              </div>
+              <button type="button" class="btn btn-dark" id="exam-retry">Nuevo intento (re-mezclar)</button>
             </div>
-            <button type="button" class="btn btn-dark" id="exam-retry">Nuevo intento (re-mezclar)</button>
+            ${reviewFilterHtml}
           </div>
         ` : ''}
+        ${navDotsHtml}
         <div id="exam-qs" class="stack-md"></div>
-        ${!session.examSubmitted ? `
+        ${!session.examSubmitted ? (isSingleView ? `
+          <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="exam-prev-q" ${session.examCurrentIdx === 0 ? 'disabled' : ''}>← Anterior</button>
+            <span class="text-xs muted">Pregunta <strong>${session.examCurrentIdx + 1}</strong> de ${qs.length} • Respondidas: <strong>${answeredCount}/${qs.length}</strong></span>
+            <div class="row" style="gap:6px;">
+              ${session.examCurrentIdx < qs.length - 1 ? `<button type="button" class="btn btn-sm ${answeredCount === qs.length ? '' : 'btn-active'}" id="exam-next-q">Siguiente pregunta →</button>` : ''}
+              ${(answeredCount === qs.length || session.examCurrentIdx === qs.length - 1) ? `<button type="button" class="btn btn-primary" id="exam-submit" ${answeredCount < qs.length ? 'disabled' : ''}>Finalizar y corregir</button>` : ''}
+            </div>
+          </div>
+          <div class="text-xs muted" style="text-align:center;">Atajos PC (1 a 1): <code>1–4</code> elegir • <code>Enter</code> comprobar / avanzar • <code>←</code> / <code>→</code> navegar</div>
+        ` : `
           <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
             <span class="text-sm muted">Respondidas: <strong>${answeredCount}/${qs.length}</strong></span>
             <button type="button" class="btn btn-primary" id="exam-submit" ${answeredCount < qs.length ? 'disabled' : ''}>Finalizar y corregir</button>
           </div>
-        ` : ''}
+        `) : ''}
       `;
 
       const listEl = card.querySelector('#exam-qs');
-      qs.forEach((q, qIdx) => {
+      let indicesToRender = qs.map((_, idx) => idx);
+      if (isSingleView) {
+        indicesToRender = [session.examCurrentIdx];
+      } else if (session.examSubmitted && session.examReviewFilter === 'missed') {
+        indicesToRender = indicesToRender.filter(idx => {
+          const chosen = qs[idx].shuffledOptions[session.examAnswers[idx]];
+          return !(chosen && chosen.isCorrect);
+        });
+      }
+
+      indicesToRender.forEach(qIdx => {
+        const q = qs[qIdx];
         const pickedIdx = session.examAnswers[qIdx];
         const showHint = session.examHints[qIdx];
+        const isQChecked = Boolean(session.examCheckedQs[qIdx]);
+        const revealQ = session.examSubmitted || (session.examMode === 'practica' && isQChecked);
+        const chosenOpt = pickedIdx !== undefined ? q.shuffledOptions[pickedIdx] : null;
+        const isQCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+
         const qBox = document.createElement('div');
         qBox.className = 'card-sm';
         qBox.style.border = '1.5px solid var(--border)';
         qBox.style.background = 'var(--bg-paper)';
         qBox.innerHTML = `
-          <div class="row-between" style="margin-bottom:8px;">
-            <span class="pill pill-concept">Pregunta ${qIdx + 1}</span>
-            ${session.examMode === 'practica' && q.hint && !session.examSubmitted ? `<button type="button" class="btn btn-sm" data-hint="${qIdx}">${showHint ? 'Ocultar pista' : '💡 Ver pista'}</button>` : ''}
+          <div class="row-between" style="margin-bottom:8px;gap:8px;">
+            <div class="row" style="gap:6px;align-items:center;">
+              <span class="pill pill-concept">Pregunta ${qIdx + 1}</span>
+              ${revealQ ? `<span class="pill ${isQCorrect ? 'pill-intuition' : 'pill-trap'}">${isQCorrect ? '✓ Correcta' : '✕ Incorrecta'}</span>` : ''}
+            </div>
+            ${session.examMode === 'practica' && q.hint && !revealQ ? `<button type="button" class="btn btn-sm" data-hint="${qIdx}">${showHint ? 'Ocultar pista' : '💡 Ver pista'}</button>` : ''}
           </div>
           <div style="font-weight:750;font-size:14.5px;margin-bottom:10px;">${renderRichText(q.q, glossary)}</div>
-          ${showHint && !session.examSubmitted ? `<div class="box-intuition text-xs" style="margin-bottom:10px;padding:10px 12px;"><strong>Pista conceptual:</strong> ${renderRichText(q.hint, glossary)}</div>` : ''}
+          ${showHint && !revealQ ? `<div class="box-intuition text-xs" style="margin-bottom:10px;padding:10px 12px;"><strong>Pista conceptual:</strong> ${renderRichText(q.hint, glossary)}</div>` : ''}
           <div class="stack-sm">
             ${q.shuffledOptions.map((opt, sIdx) => {
               let cls = 'option-btn';
-              if (session.examSubmitted) {
+              if (revealQ) {
                 if (opt.isCorrect) cls += ' is-correct';
                 else if (pickedIdx === sIdx) cls += ' is-wrong';
               } else if (pickedIdx === sIdx) {
                 cls += ' selected';
               }
-              return `<button type="button" class="${cls}" data-eq="${qIdx}" data-eo="${sIdx}" ${session.examSubmitted ? 'disabled' : ''}>
+              return `<button type="button" class="${cls}" data-eq="${qIdx}" data-eo="${sIdx}" ${revealQ ? 'disabled' : ''}>
                 <span class="opt-letter">${String.fromCharCode(65 + sIdx)}</span>
                 <span>${renderRichText(opt.text, glossary)}</span>
               </button>`;
             }).join('')}
           </div>
-          ${session.examSubmitted ? `<div class="text-xs" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Fundamento:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
+          ${session.examMode === 'practica' && !session.examSubmitted && !isQChecked ? `
+            <div class="row-between" style="margin-top:10px;gap:8px;">
+              <span class="text-xs muted">${pickedIdx !== undefined ? 'Opción elegida. Puedes comprobar ahora o seguir.' : 'Elige una alternativa para habilitar la comprobación.'}</span>
+              <button type="button" class="btn btn-sm btn-success" ${isSingleView ? 'id="exam-check-one"' : ''} data-check-q="${qIdx}" ${pickedIdx === undefined ? 'disabled' : ''}>✓ Comprobar esta pregunta</button>
+            </div>
+          ` : ''}
+          ${revealQ ? `<div class="text-xs" aria-live="polite" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Fundamento:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
         `;
         listEl.appendChild(qBox);
       });
@@ -2137,15 +2495,83 @@
         persistProgress();
         renderApp();
       };
-      card.querySelector('#mode-examen').onclick = () => {
-        userInteractedLocally = true;
-        session.examMode = 'examen';
-        session.examHints = {};
-        hidePopover();
-        closeGlossaryModal();
-        persistProgress();
-        renderApp();
-      };
+      const modeExamBtn = card.querySelector('#mode-examen');
+      if (modeExamBtn) {
+        modeExamBtn.onclick = () => {
+          if (Object.keys(session.examCheckedQs).length > 0) return;
+          userInteractedLocally = true;
+          session.examMode = 'examen';
+          session.examView = 'list';
+          session.examHints = {};
+          hidePopover();
+          closeGlossaryModal();
+          persistProgress();
+          renderApp();
+        };
+      }
+
+      const viewSingleBtn = card.querySelector('#exam-view-single');
+      if (viewSingleBtn) {
+        viewSingleBtn.onclick = () => {
+          userInteractedLocally = true;
+          session.examView = 'single';
+          persistProgress();
+          renderApp();
+        };
+      }
+      const viewListBtn = card.querySelector('#exam-view-list');
+      if (viewListBtn) {
+        viewListBtn.onclick = () => {
+          userInteractedLocally = true;
+          session.examView = 'list';
+          persistProgress();
+          renderApp();
+        };
+      }
+
+      card.querySelectorAll('[data-exam-jump]').forEach(btn => {
+        btn.onclick = () => {
+          session.examCurrentIdx = Number(btn.dataset.examJump);
+          hidePopover();
+          renderApp();
+        };
+      });
+      const prevQBtn = card.querySelector('#exam-prev-q');
+      if (prevQBtn) {
+        prevQBtn.onclick = () => {
+          if (session.examCurrentIdx > 0) {
+            session.examCurrentIdx--;
+            hidePopover();
+            renderApp();
+          }
+        };
+      }
+      const nextQBtn = card.querySelector('#exam-next-q');
+      if (nextQBtn) {
+        nextQBtn.onclick = () => {
+          if (session.examCurrentIdx < qs.length - 1) {
+            session.examCurrentIdx++;
+            hidePopover();
+            renderApp();
+          }
+        };
+      }
+
+      const revAllBtn = card.querySelector('#exam-rev-all');
+      if (revAllBtn) {
+        revAllBtn.onclick = () => {
+          session.examReviewFilter = 'all';
+          renderApp();
+        };
+      }
+      const revMissedBtn = card.querySelector('#exam-rev-missed');
+      if (revMissedBtn) {
+        revMissedBtn.onclick = () => {
+          session.examReviewFilter = 'missed';
+          renderApp();
+        };
+      }
+
       card.querySelectorAll('[data-hint]').forEach(btn => {
         btn.onclick = () => {
           userInteractedLocally = true;
@@ -2157,8 +2583,20 @@
       });
       card.querySelectorAll('[data-eq]').forEach(btn => {
         btn.onclick = () => {
+          const qi = Number(btn.dataset.eq);
+          if (session.examCheckedQs[qi]) return;
           userInteractedLocally = true;
-          session.examAnswers[Number(btn.dataset.eq)] = Number(btn.dataset.eo);
+          session.examAnswers[qi] = Number(btn.dataset.eo);
+          persistProgress();
+          renderApp();
+        };
+      });
+      card.querySelectorAll('[data-check-q]').forEach(btn => {
+        btn.onclick = () => {
+          const qi = Number(btn.dataset.checkQ);
+          if (session.examAnswers[qi] === undefined) return;
+          userInteractedLocally = true;
+          session.examCheckedQs[qi] = true;
           persistProgress();
           renderApp();
         };
@@ -2171,6 +2609,7 @@
           let hits = 0;
           const missedStems = [];
           session.examSubmitted = true;
+          session.examReviewFilter = 'all';
 
           persistProgress((rec, st) => {
             qs.forEach((q, qIdx) => {
