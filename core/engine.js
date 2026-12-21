@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -374,6 +374,70 @@
         box-shadow: 0 0 0 2.5px var(--c-active);
         border-color: var(--c-active);
         color: var(--text);
+      }
+
+      /* ---- SÍNTESIS NUMÉRICA POST-CONCEPTOS (v3.6.2) ---- */
+      .rk-metrics-section {
+        margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .rk-metrics-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rk-metric-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .rk-metric-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--c-metric-dark);
+        line-height: 1.35;
+      }
+      .rk-metric-label .gloss-term {
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 12px;
+      }
+      .rk-metric-val {
+        font-size: 1.18rem;
+        font-weight: 900;
+        color: var(--c-metric-dark);
+        line-height: 1.3;
+      }
+      .rk-metric-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13.5px;
+        color: var(--text);
+        line-height: 1.45;
+      }
+      .rk-metric-line {
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: var(--bg-card);
+        border: 1px solid var(--c-metric-bd);
+      }
+      .rk-metric-unit-read {
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: var(--text);
+        background: var(--bg-card);
+        border: 1px dashed var(--c-metric-bd);
+        border-radius: 8px;
+        padding: 6px 8px;
       }
 
       @media (pointer: coarse), (max-width: 900px) {
@@ -1867,7 +1931,7 @@
               <div>${it.tag ? `<div class="kicker ${kTone}" style="margin:0;">${escHtml(it.tag)}</div>` : ''}</div>
               <button type="button" class="rk-read-toggle ${isRead ? 'is-read' : ''}" data-read-key="${escHtml(itemKey)}" aria-pressed="${isRead ? 'true' : 'false'}" title="${isRead ? 'Desmarcar lectura' : 'Marcar esta tarjeta como leída'}">${isRead ? '✓ Leído' : '○ Leído'}</button>
             </div>
-            <h3 style="margin-bottom:6px;">${escHtml(it.title)}</h3>
+            <h3 style="margin-bottom:6px;">${renderRichText(it.title, glossary)}</h3>
             ${it.body ? `<p class="text-sm" style="margin:0;">${renderRichText(it.body, glossary)}</p>` : ''}
             ${it.bullets && it.bullets.length ? `<ul class="text-sm" style="margin:8px 0 0 0;padding-left:18px;">${it.bullets.map(b => `<li style="margin-bottom:4px;">${renderRichText(b, glossary)}</li>`).join('')}</ul>` : ''}
           </div>
@@ -1876,15 +1940,38 @@
 
       let metricsHtml = '';
       if (sec.metrics && sec.metrics.length) {
+        const mGridCls = (sec.metrics.length === 2 || sec.metrics.length === 4) ? 'grid-2' : 'grid-3';
         metricsHtml = `
-          <div class="grid-3">
-            ${sec.metrics.map(m => `
-              <div class="box-metric">
-                <div class="kicker k-metric">${escHtml(m.label)}</div>
-                <div style="font-size:1.25rem;font-weight:900;color:var(--c-metric-dark);margin:2px 0;">${escHtml(m.value)}</div>
-                <div class="text-xs muted">${renderRichText(m.note || '', glossary)}</div>
-              </div>
-            `).join('')}
+          <div class="rk-metrics-section">
+            <div class="rk-metrics-heading">
+              <span class="kicker k-metric" style="margin:0;">Síntesis numérica del subtema</span>
+              <span class="text-xs muted">Repasa estas cifras después de leer las tarjetas</span>
+            </div>
+            <div class="${mGridCls}">
+              ${sec.metrics.map(m => {
+                const linesHtml = Array.isArray(m.lines) && m.lines.length
+                  ? `<div class="rk-metric-lines">${m.lines.map(ln => `<div class="rk-metric-line">${renderRichText(ln, glossary)}</div>`).join('')}</div>`
+                  : '';
+                const valHtml = m.value
+                  ? `<div class="rk-metric-val">${renderRichText(m.value, glossary)}</div>`
+                  : '';
+                const unitReadHtml = m.unitRead
+                  ? `<div class="rk-metric-unit-read">${renderRichText(m.unitRead, glossary)}</div>`
+                  : '';
+                const noteHtml = m.note
+                  ? `<div class="text-xs muted">${renderRichText(m.note, glossary)}</div>`
+                  : '';
+                return `
+                  <div class="box-metric rk-metric-card">
+                    <div class="rk-metric-label">${renderRichText(m.label || '', glossary)}</div>
+                    ${valHtml}
+                    ${linesHtml}
+                    ${unitReadHtml}
+                    ${noteHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
         `;
       }
@@ -1897,13 +1984,13 @@
         <div class="row-between" style="gap:8px;align-items:flex-start;">
           <div>
             <span class="kicker k-concept">${escHtml(sec.kicker || 'Estructura y Fundamentos')}</span>
-            <h2>${escHtml(sec.title)}</h2>
+            <h2>${renderRichText(sec.title, glossary)}</h2>
             ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
           </div>
           ${readPillHtml}
         </div>
-        ${metricsHtml}
         <div class="${sec.columns === 2 ? 'grid-2' : 'stack-md'}">${itemsHtml}</div>
+        ${metricsHtml}
       `;
 
       // Actualización DOM directa (sin renderApp) para preservar scroll y no reiniciar widgets SVG del mismo paso
