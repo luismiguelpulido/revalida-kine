@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -2648,8 +2648,7 @@
           window.RK_CLOUD.seedLessonSrs(lesson, lesson.flashcards || []);
 
           session.examResult = { hits, total: qs.length, pct: Math.round((hits / qs.length) * 100), missedStems };
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          renderApp();
+          renderApp({ scrollToTop: true });
         };
       }
 
@@ -2820,11 +2819,17 @@
       hidePopover();
       if (isExamLocked()) closeGlossaryModal();
       persistProgress();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      renderApp();
+      renderApp({ scrollToTop: true, animate: true });
     }
 
-    function renderApp() {
+    function renderApp(opts) {
+      const options = opts || {};
+      const shouldScrollTop = Boolean(options.scrollToTop);
+      const shouldAnimate = Boolean(options.animate);
+      const savedScrollY = shouldScrollTop ? 0 : window.scrollY;
+      const prevTabsNav = document.getElementById('rk-tabs');
+      const savedTabsScrollX = prevTabsNav ? prevTabsNav.scrollLeft : 0;
+
       const curTab = tabs[session.activeTab] || tabs[0];
       if (curTab) session.visitedTabs.add(curTab.id);
       const st = window.RK_CLOUD.getState();
@@ -2901,7 +2906,7 @@
             }).join('')}
           </nav>
 
-          <section id="rk-stage" class="fade-in"></section>
+          <section id="rk-stage" class="${shouldAnimate ? 'fade-in' : ''}"></section>
 
           <div class="row-between" style="padding-top:8px;">
             <button type="button" class="btn" id="btn-prev-tab" ${session.activeTab === 0 ? 'disabled' : ''}>← Paso anterior</button>
@@ -2989,18 +2994,7 @@
         if (target < tabs.length) goToTab(target);
       };
 
-      // Centrar suavemente la pestaña activa dentro del stepper desplazable
-      const activeTabBtn = root.querySelector('#rk-tabs .nav-tab.active');
-      if (activeTabBtn && typeof activeTabBtn.scrollIntoView === 'function') {
-        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        activeTabBtn.scrollIntoView({
-          behavior: reduceMotion ? 'auto' : 'smooth',
-          inline: 'nearest',
-          block: 'nearest'
-        });
-      }
-
-      // Render active tab body
+      // Render active tab body primero (mantiene la altura del documento antes de restaurar scroll)
       const stage = document.getElementById('rk-stage');
       if (curTab.type === 'glossary') {
         renderGlossaryTab(stage);
@@ -3011,6 +3005,30 @@
       } else {
         const sec = lesson.sections[curTab.idx];
         if (sec) renderSectionBody(sec, stage);
+      }
+
+      // Ajustar SOLO el desplazamiento horizontal de #rk-tabs sin alterar el scroll vertical de la página
+      const tabsNav = document.getElementById('rk-tabs');
+      if (tabsNav) {
+        tabsNav.scrollLeft = savedTabsScrollX;
+        const activeTabBtn = tabsNav.querySelector('.nav-tab.active');
+        if (activeTabBtn) {
+          const navRect = tabsNav.getBoundingClientRect();
+          const btnRect = activeTabBtn.getBoundingClientRect();
+          if (btnRect.left < navRect.left) {
+            tabsNav.scrollLeft -= (navRect.left - btnRect.left) + 8;
+          } else if (btnRect.right > navRect.right) {
+            tabsNav.scrollLeft += (btnRect.right - navRect.right) + 8;
+          }
+        }
+      }
+
+      // Mantener la posición vertical exacta al responder dentro del mismo paso
+      if (shouldScrollTop) {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      } else {
+        window.scrollTo(0, savedScrollY);
       }
     }
 
