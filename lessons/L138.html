@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 138 — Captación y transporte de oxígeno (O₂)</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <style>
+    /* Widget L138 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .l138-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .l138-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .l138-grid { grid-template-columns: 1fr; }
+    }
+    .l138-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .l138-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .l138-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .l138-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .l138-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .l138-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .l138-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .l138-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .l138-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .l138-kpi-val {
+      font-size: 1.06rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .l138-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+    }
+    .l138-step-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .l138-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .l138-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .l138-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .l138-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .l138-table th,
+    .l138-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .l138-table th {
+      background: var(--bg-paper);
+      font-weight: 800;
+      color: var(--c-concept-dark);
+    }
+    .l138-table tr:last-child td { border-bottom: none; }
+    @media (pointer: coarse), (max-width: 900px) {
+      .l138-panel-bar .btn,
+      .l138-ctrl-group .btn { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L138",
+  "num": 138,
+  "blockId": "3.1",
+  "title": "Captación y transporte de oxígeno (O₂)",
+  "domain": "basico",
+  "duration": "40–45 min",
+  "glossary": {
+    "PIO2": {
+      "conceptId": "pio2__presion_inspirada_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PIO₂",
+      "short": "Presión Inspirada de Oxígeno (PIO₂)",
+      "term": "Presión Inspirada de Oxígeno (PIO₂)",
+      "simple": "Presión parcial ejercida por el oxígeno tras calentarse y saturarse de vapor en la vía aérea.",
+      "analogy": "Es la presión del aire exterior ya humedecido apenas entra al túnel nasal.",
+      "role": "Fija el primer peldaño fisiológico de la cascada del oxígeno al nivel del mar.",
+      "metric": "PIO₂ = FIO₂ × (PB − 47 mmHg) ≈ 149–150 mmHg al nivel del mar.",
+      "contrast": "No confundir con PAO₂ (presión dentro del alvéolo tras mezclarse con el CO₂)."
+    },
+    "PAO2": {
+      "conceptId": "pao2__presion_alveolar_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PAO₂",
+      "short": "Presión Alveolar de Oxígeno (PAO₂)",
+      "term": "Presión Alveolar de Oxígeno (PAO₂)",
+      "simple": "Presión parcial promedio de oxígeno dentro del compartimento alveolar en equilibrio ventilatorio-metabólico.",
+      "analogy": "Es el nivel de agua resultante en un estanque según cuánto entra y cuánto sale.",
+      "role": "Establece el gradiente de empuje para la difusión alvéolo-capilar y permite calcular PA-aO₂.",
+      "metric": "PAO₂ = PIO₂ − (PACO₂ / R) ≈ 100 mmHg (con PACO₂ 40 mmHg y R 0,8).",
+      "contrast": "No confundir con PaO₂ (con «a» minúscula: presión arterial medida en sangre)."
+    },
+    "PaO2": {
+      "conceptId": "pao2__presion_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PaO₂",
+      "short": "Presión Arterial de Oxígeno (PaO₂)",
+      "term": "Presión Arterial de Oxígeno (PaO₂)",
+      "simple": "Presión parcial ejercida por el oxígeno físicamente disuelto en el plasma de la sangre arterial.",
+      "analogy": "Es la presión que marcan los pasajeros libres nadando fuera del ferry en la autopista.",
+      "role": "Refleja la eficacia captadora pulmonar y determina cuánto oxígeno se une a la hemoglobina.",
+      "metric": "~95–100 mmHg al nivel del mar en un adulto sano.",
+      "contrast": "No confundir con PAO₂ (gas alveolar) ni con CaO₂ (contenido total unido + disuelto)."
+    },
+    "PAaO2": {
+      "conceptId": "pa_ao2__diferencia_alveolo_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PA-aO₂",
+      "short": "Diferencia Alvéolo-Arterial de Oxígeno (PA-aO₂)",
+      "term": "Diferencia Alvéolo-Arterial de Oxígeno (PA-aO₂)",
+      "simple": "Diferencia matemática entre la presión alveolar ideal de oxígeno y la presión arterial medida.",
+      "analogy": "Es la pequeña pérdida de presión entre el estanque superior y la salida de la cañería.",
+      "role": "Cuantifica la admisión venosa anatómica y la leve desigualdad ventilación-perfusión fisiológica.",
+      "metric": "PAO₂ − PaO₂ = 5–10 mmHg (10–15 mmHg según autor y edad en sujetos sanos).",
+      "contrast": "No confundir con la diferencia arteriovenosa (CaO₂ − CvO₂), que mide extracción tisular."
+    },
+    "LeyFick": {
+      "conceptId": "term__ley_de_difusion_de_fick",
+      "type": "termino",
+      "short": "Ley de Fick",
+      "term": "Ley de difusión de Fick",
+      "simple": "Relación física que define la velocidad de paso pasivo de un gas a través de una membrana tisular.",
+      "analogy": "Pasa más agua si el filtro es gigante y fino, y menos si es grueso.",
+      "role": "Explica por qué la delgada barrera hematogaseosa permite un equilibrio capilar ultrarrápido.",
+      "metric": "Vgas = (A · D · ΔP) / T; grosor de barrera 0,2–0,5 µm sobre 70–80 m² activos.",
+      "contrast": "No confundir con la Ley de Henry (regula cuánto gas se disuelve en el plasma)."
+    },
+    "DLCO": {
+      "conceptId": "dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono",
+      "type": "sigla",
+      "abbr": "DLCO",
+      "short": "Capacidad de Difusión de Monóxido de Carbono (DLCO)",
+      "term": "Capacidad de Difusión Pulmonar de Monóxido de Carbono (DLCO)",
+      "simple": "Volumen de monóxido de carbono transferido por minuto y por unidad de gradiente de presión.",
+      "analogy": "Mide la capacidad máxima de un puente usando autos que nunca esperan turno al cruzar.",
+      "role": "Evalúa la propiedad difusora pura de la membrana por estar limitada exclusivamente por difusión.",
+      "metric": "DLCO = VCO / PACO en mL/min/mmHg (mililitros por minuto por milímetro de mercurio).",
+      "contrast": "No confundir con PA-aO₂ (gradiente de presión entre alvéolo y sangre arterial)."
+    },
+    "VQ": {
+      "conceptId": "v_q__relacion_ventilacion_perfusion",
+      "type": "sigla",
+      "abbr": "V/Q",
+      "short": "Relación Ventilación-Perfusión (V/Q)",
+      "term": "Relación Ventilación-Perfusión (V/Q)",
+      "simple": "Cociente entre el flujo de aire fresco alveolar y el flujo sanguíneo capilar por minuto.",
+      "analogy": "Es la proporción entre clientes que llegan al restaurante y meseros disponibles por mesa.",
+      "role": "Determina la presión local de gases; en bipedestación varía desde bases hasta vértices.",
+      "metric": "VA / Q ≈ 0,8–1,0 global (~0,6 en bases hasta ~3,0 en vértices).",
+      "contrast": "No confundir con las Zonas de West (clasifican el flujo sanguíneo según PA, Pa y Pv)."
+    },
+    "LeyHenry": {
+      "conceptId": "term__ley_de_solubilidad_de_henry",
+      "type": "termino",
+      "short": "Ley de Henry",
+      "term": "Ley de solubilidad de Henry",
+      "simple": "Principio que vincula la cantidad de gas disuelto en un líquido con su presión parcial.",
+      "analogy": "A mayor presión sobre la botella, más gas carbónico queda disuelto dentro del líquido.",
+      "role": "Cuantifica la pequeña fracción de oxígeno disuelto libremente en plasma sin unión química.",
+      "metric": "0,003 mL O₂/dL/mmHg (mililitros de O₂ por decilitro de sangre por cada mmHg; 0,3 mL/dL a 100 mmHg).",
+      "contrast": "No confundir con la Ley de Fick (describe la velocidad de cruce por una membrana)."
+    },
+    "Hb": {
+      "conceptId": "hb__hemoglobina",
+      "type": "sigla",
+      "abbr": "Hb",
+      "short": "Hemoglobina (Hb)",
+      "term": "Hemoglobina (Hb)",
+      "simple": "Proteína tetramérica eritrocitaria con cuatro grupos hemo ferrosos que unen oxígeno de forma reversible.",
+      "analogy": "Es un camión de cuatro asientos cooperativos que carga en el pulmón y descarga en tejidos.",
+      "role": "Transporta más del 98% del oxígeno sanguíneo total multiplicando la capacidad plasmática.",
+      "metric": "~15 g/dL; 1,34 mL O₂/g Hb in vivo (1,39 mL O₂/g Hb teórico puro).",
+      "contrast": "No confundir con HbF (hemoglobina fetal, de mayor afinidad y curva desplazada a izquierda)."
+    },
+    "SaO2": {
+      "conceptId": "sao2__saturacion_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "SaO₂",
+      "short": "Saturación Arterial de Oxígeno (SaO₂)",
+      "term": "Saturación Arterial de Oxígeno (SaO₂)",
+      "simple": "Porcentaje de sitios de unión de la hemoglobina arterial ocupados por oxígeno respecto al máximo.",
+      "analogy": "Es el porcentaje de asientos ocupados respecto al cupo total del ferry.",
+      "role": "Indica qué fracción de la capacidad transportadora arterial está efectivamente cargada.",
+      "metric": "~97,4–97,5% (rango normal 94–97,5% en reposo).",
+      "contrast": "No confundir con CaO₂ (volumen total de O₂ en mL/dL, que depende también de los g/dL de Hb)."
+    },
+    "CaO2": {
+      "conceptId": "cao2__contenido_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "CaO₂",
+      "short": "Contenido Arterial de Oxígeno (CaO₂)",
+      "term": "Contenido Arterial de Oxígeno (CaO₂)",
+      "simple": "Volumen total de oxígeno (unido a hemoglobina más disuelto) en un decilitro de sangre arterial.",
+      "analogy": "Es el inventario total de pasajeros contando tanto los del ferry como los nadadores.",
+      "role": "Define la concentración real de oxígeno disponible por volumen sanguíneo para enviar a tejidos.",
+      "metric": "(Hb × 1,34 × SaO₂) + (0,003 × PaO₂) ≈ 19,8–20 mL O₂/dL (mililitros de O₂ por decilitro de sangre).",
+      "contrast": "No confundir con DO₂ (flujo total por minuto al multiplicar CaO₂ por el gasto cardíaco)."
+    },
+    "P50": {
+      "conceptId": "p50__presion_de_semisaturacion",
+      "type": "sigla",
+      "abbr": "P50",
+      "short": "Presión de semisaturación (P50)",
+      "term": "Presión de semisaturación (P50)",
+      "simple": "Presión parcial de oxígeno necesaria para alcanzar exactamente el 50% de saturación de la hemoglobina.",
+      "analogy": "Es el punto de equilibrio donde exactamente la mitad de los asientos queda ocupada.",
+      "role": "Mide la afinidad de la hemoglobina: sube si la curva va a derecha y baja si va a izquierda.",
+      "metric": "~27 mmHg en condiciones estándar (pH 7,40, PCO₂ 40 mmHg, 37 °C).",
+      "contrast": "No confundir con SaO₂ (porcentaje de saturación arterial real en reposo, ~97,5%)."
+    },
+    "DPG23": {
+      "conceptId": "2_3_dpg__2_3_difosfoglicerato",
+      "type": "sigla",
+      "abbr": "2,3-DPG",
+      "short": "2,3-difosfoglicerato (2,3-DPG)",
+      "term": "2,3-difosfoglicerato (2,3-DPG)",
+      "simple": "Fosfato orgánico dentro del eritrocito que se une a la desoxihemoglobina reduciendo su afinidad por oxígeno.",
+      "analogy": "Es una cuña molecular que mantiene abiertas las puertas de salida del camión en tejidos.",
+      "role": "Desplaza la curva a la derecha facilitando la descarga tisular en altitud o ejercicio prolongado.",
+      "metric": "Aumenta la P50 al estabilizar la forma desoxigenada de la Hb.",
+      "contrast": "No confundir con el efecto Bohr (modulación inmediata por pH y CO₂ en el capilar)."
+    },
+    "DO2": {
+      "conceptId": "do2__entrega_de_oxigeno",
+      "type": "sigla",
+      "abbr": "DO₂",
+      "short": "Entrega Sistémica de Oxígeno (DO₂)",
+      "term": "Entrega Sistémica de Oxígeno (DO₂)",
+      "simple": "Volumen total de oxígeno despachado por minuto hacia todos los tejidos del organismo.",
+      "analogy": "Es la flota total de camiones con oxígeno despachados desde el corazón cada minuto.",
+      "role": "Integra la captación pulmonar, la hemoglobina y el gasto cardíaco en una sola oferta global.",
+      "metric": "DO₂ = CaO₂ × Q ≈ 990–1.000 mL O₂/min (mililitros de O₂ por minuto; 550–650 mL/min/m² indexado).",
+      "contrast": "No confundir con VO₂ (oxígeno efectivamente consumido por los tejidos cada minuto)."
+    },
+    "ERO2": {
+      "conceptId": "ero2__tasa_de_extraccion_de_oxigeno",
+      "type": "sigla",
+      "abbr": "ERO₂",
+      "short": "Tasa de Extracción de Oxígeno (ERO₂)",
+      "term": "Tasa de Extracción de Oxígeno (ERO₂)",
+      "simple": "Fracción porcentual del oxígeno entregado que los tejidos efectivamente consumen en cada paso capilar.",
+      "analogy": "Es el porcentaje de paquetes efectivamente descargados frente al total enviado en la flota.",
+      "role": "Muestra la reserva venosa normal (~75%) disponible ante aumentos de demanda metabólica.",
+      "metric": "ERO₂ = VO₂ / DO₂ ≈ 25% en reposo (puede subir hasta 60–70% en demanda máxima).",
+      "contrast": "No confundir con SvO₂ (saturación remanente en sangre venosa mezclada, ~75%)."
+    },
+    "VO2": {
+      "conceptId": "vo2__consumo_de_oxigeno",
+      "type": "sigla",
+      "abbr": "VO₂",
+      "short": "Consumo de Oxígeno (VO₂)",
+      "term": "Consumo de Oxígeno (VO₂)",
+      "simple": "Cantidad de oxígeno efectivamente consumida por las células del organismo cada minuto.",
+      "analogy": "Es el gasto real de combustible que queman los motores celulares cada minuto.",
+      "role": "Permite calcular la tasa de extracción basal (ERO₂) al compararse con la entrega sistémica (DO₂).",
+      "metric": "~234–250 mL O₂/min en reposo adulto (se multiplica >10× en ejercicio intenso).",
+      "contrast": "No confundir con DO₂ (oferta total enviada por la sangre, ~1.000 mL O₂/min)."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de los tecnicismos: cómo baja, viaja y se entrega el oxígeno",
+      "intro": "Tres modelos mentales en lenguaje cotidiano para dominar el viaje completo del oxígeno antes de ver siglas y ecuaciones.",
+      "analogies": [
+        {
+          "title": "Una escalera de bajada y una pared de papel mojado",
+          "body": "El oxígeno no viaja hacia tus células por su cuenta; baja por una verdadera escalera de presiones desde el aire exterior hasta las centrales energéticas de cada célula, donde la presión es casi nula. A mitad de camino cruza la barrera entre el saco aéreo y el vaso sanguíneo pulmonar: una pared tan delgada que el glóbulo rojo alcanza el equilibrio en apenas un tercio de su rápido recorrido capilar, dejando una enorme reserva de tiempo cuando el corazón late más rápido.",
+          "analogy": "Es una cascada hidráulica que pierde altura peldaño a peldaño y atraviesa un peaje tan ancho y fino que todos los autos terminan de cruzar en el primer tercio del puente."
+        },
+        {
+          "title": "Un camión blindado frente a unos pocos pasajeros sueltos en el agua",
+          "body": "La sangre transporta el oxígeno de dos maneras muy distintas: una fracción diminuta viaja disuelta libremente en el líquido sanguíneo, mientras casi toda la carga viaja amarrada dentro de los glóbulos rojos sobre una proteína transportadora de cuatro asientos. Aunque la fracción suelta es minúscula, es la única que genera presión medible y determina cuántos asientos del camión se llenan; si solo dependiéramos del gas disuelto en el agua, moriríamos en segundos por falta de combustible.",
+          "analogy": "Son unos pocos nadadores libres junto a un gran ferry lleno de pasajeros: los nadadores marcan la presión en el agua, pero el ferry lleva casi toda la carga útil."
+        },
+        {
+          "title": "Un imán inteligente que cambia de agarre según el barrio",
+          "body": "Esa proteína transportadora tiene cuatro asientos cooperativos: cuando el primero atrapa una molécula de oxígeno, facilita que entren las siguientes, formando una curva en forma de letra ese. Gracias a una meseta alta, el camión sale casi lleno del pulmón aunque baje un poco la presión aérea; al llegar a músculos activos —más calientes, ácidos y cargados de dióxido de carbono— la proteína afloja su agarre automáticamente para soltar más oxígeno justo donde más se trabaja.",
+          "analogy": "Un gancho inteligente que aprieta firme en la estación pulmonar y se suelta al detectar calor, acidez y desechos metabólicos en el músculo en movimiento."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Por qué el oxígeno cruza normalmente desde el saco aéreo hacia el capilar sanguíneo en reposo mucho antes de terminar su recorrido?",
+          "options": [
+            "Porque las paredes celulares bombean activamente el gas usando energía metabólica.",
+            "Porque el gran gradiente de presión atraviesa una barrera extremadamente delgada.",
+            "Porque la sangre se detiene por completo dentro de cada vaso pulmonar."
+          ],
+          "correct": 1,
+          "exp": "La enorme área de intercambio, el grosor microscópico de la membrana y el gradiente de presión equilibran la sangre en un tercio del tránsito capilar."
+        },
+        {
+          "q": "¿Qué función cumple la pequeñísima fracción de oxígeno disuelta libremente en el plasma respecto a la fracción unida a la proteína transportadora?",
+          "options": [
+            "Transporta casi todo el volumen total hacia los músculos en ejercicio.",
+            "Impide que los glóbulos rojos liberen gas en los tejidos periféricos.",
+            "Genera la presión parcial que regula la carga sobre el transportador."
+          ],
+          "correct": 2,
+          "exp": "Solo el oxígeno físicamente disuelto ejerce presión parcial, determinando así el porcentaje de ocupación de la proteína transportadora."
+        },
+        {
+          "q": "¿Cómo responde la proteína transportadora de oxígeno cuando llega a un tejido muscular muy activo, cálido y con mayor acidez?",
+          "options": [
+            "Reduce su afinidad por el oxígeno facilitando la descarga tisular local.",
+            "Aumenta su afinidad por el oxígeno reteniendo toda su carga arterial.",
+            "Bloquea sus cuatro sitios de unión cerrando el paso hacia células."
+          ],
+          "correct": 0,
+          "exp": "El aumento de temperatura, acidez y dióxido de carbono en tejidos activos disminuye la afinidad del transportador para liberar más oxígeno."
+        }
+      ]
+    },
+    {
+      "id": "sec_cascada_difusion",
+      "tabLabel": "1. Cascada y Difusión",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Bloque Puente • De lo intuitivo a lo técnico",
+          "title": "Traducción rápida de Capa 0 al lenguaje fisiológico",
+          "intro": "Conecta cada imagen mental con las siglas y leyes físicas de los cuatro subtemas.",
+          "items": [
+            {
+              "tag": "Puente 1–6",
+              "tone": "intuition",
+              "title": "Mapa rápido de equivalencias",
+              "bullets": [
+                "**Escalera de presiones:** cascada del oxígeno y ecuación del gas alveolar ({{PIO2|PIO₂}} → {{PAO2|PAO₂}} → {{PaO2|PaO₂}}) (*cascada hidráulica hasta la turbina mitocondrial*).",
+                "**Pared de papel mojado y cruce veloz:** {{LeyFick|Ley de Fick}}, barrera hematogaseosa, {{DLCO}} y limitación por perfusión (*peaje tan ancho y fino que se cruza en el primer tercio*).",
+                "**Acoplamiento de aire y sangre por altura:** relación {{VQ|V/Q}}, zonas de West y {{PAaO2|PA-aO₂}} (*tres pisos donde la gravedad cambia las presiones de las cañerías*).",
+                "**Pasajeros sueltos vs. camión de cuatro asientos:** {{LeyHenry|Ley de Henry}}, {{Hb|hemoglobina (Hb)}}, {{SaO2|SaO₂}} y {{CaO2|CaO₂}} (*nadadores junto al ferry de cuatro asientos*).",
+                "**Imán inteligente y despacho total:** curva sigmoidea, {{P50}}, efecto Bohr, {{DPG23|2,3-DPG}}, {{DO2|DO₂}} y {{ERO2|ERO₂}} (*gancho que suelta carga ante calor y acidez muscular*)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Cascada de presiones y transferencia alvéolo-capilar",
+          "title": "Ecuación del gas alveolar, Ley de Fick y tiempo de tránsito capilar",
+          "items": [
+            {
+              "tag": "Concepto + Ecuación",
+              "tone": "concept",
+              "title": "La cascada del oxígeno y la ecuación del gas alveolar",
+              "bullets": [
+                "El aire seco al nivel del mar (20,93% de 760 mmHg) se calienta y satura de vapor de agua a 37 °C (**47 mmHg**), fijando la {{PIO2|Presión Inspirada de Oxígeno (PIO₂)}} en **149–150 mmHg**.",
+                "En el alvéolo se resta el dióxido de carbono alveolar (PACO₂ ~40 mmHg) dividido por el cociente respiratorio normal (**R = 0,8**): **PAO₂ = PIO₂ − (PACO₂ / R) ≈ 100 mmHg** (West, Plotnikow & Gogniat).",
+                "Tras la mezcla venosa fisiológica la {{PaO2|Presión Arterial de Oxígeno (PaO₂)}} alcanza **95–100 mmHg**, la presión venosa mezclada (PvO₂) cae a **40–45 mmHg** y la mitocondria puede llegar hasta **~1 mmHg** (West, Cruz Mena)."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Ley de Fick, barrera hematogaseosa y DLCO",
+              "bullets": [
+                "La transferencia pasiva obedece la {{LeyFick|Ley de difusión de Fick}}: **Vgas = (A · D · ΔP) / T**, proporcional al área (A), al coeficiente de difusión (D, directo a la solubilidad e inverso a la raíz cuadrada del peso molecular) y al gradiente (ΔP), e inversa al grosor (T) (West, Levitzky).",
+                "La barrera hematogaseosa (surfactante, epitelio alveolar tipo I, intersticio y endotelio capilar) mide apenas **0,2–0,5 µm** (Levitzky; ~1 µm en Plotnikow & Gogniat) sobre **70–80 m²** activos (hasta **140 m²** potencial); el CO₂ difunde **20–25 veces** más rápido que el O₂.",
+                "La {{DLCO|Capacidad de Difusión de Monóxido de Carbono (DLCO)}} mide la propiedad difusora pura de la membrana en **mL/min/mmHg** (*mililitros por minuto por milímetro de mercurio*: caudal transferido por cada unidad de gradiente)."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Tiempo de tránsito capilar: limitación por perfusión vs. difusión",
+              "bullets": [
+                "En reposo, cada eritrocito permanece **~0,75 s** en el capilar pulmonar, pero equilibra su presión con la {{PAO2}} en apenas **1/3 del recorrido (~0,25 s)**, dejando una enorme reserva (West, Levitzky).",
+                "En ejercicio intenso el tránsito cae a **~0,25 s**, pero el sujeto sano al nivel del mar conserva el equilibrio gracias al **reclutamiento capilar** que amplía la superficie de difusión.",
+                "Por eso, en reposo normal el O₂ (igual que el óxido nitroso) está **limitado por la perfusión**, no por la difusión; la limitación por difusión en sanos solo aparece en ejercicio intenso a gran altitud."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{PIO2|Presión Inspirada (PIO₂)}}",
+              "lines": [
+                "**Nivel del mar:** 149 a 150 mmHg",
+                "**Fórmula:** 0,2093 × (760 − 47 mmHg)"
+              ],
+              "note": "Primer peldaño tras saturar el aire seco con vapor de agua (47 mmHg a 37 °C)."
+            },
+            {
+              "label": "{{PAO2|Presión Alveolar (PAO₂)}}",
+              "lines": [
+                "**Reposo normal:** ~100 mmHg",
+                "**Fórmula:** PIO₂ − (PACO₂ / 0,8)"
+              ],
+              "note": "Desciende ~50 mmHg respecto a la PIO₂ por la adición continua de CO₂ alveolar (40 mmHg)."
+            },
+            {
+              "label": "Reserva de tiempo capilar",
+              "lines": [
+                "**Tránsito en reposo:** ~0,75 s",
+                "**Equilibrio completo:** ~0,25 s (1/3)"
+              ],
+              "unitRead": "**Barrera:** *0,2 a 0,5 µm* de grosor sobre *70 a 80 m²* activos (hasta *140 m²* en ejercicio).",
+              "note": "En condiciones normales, el oxígeno está limitado por la perfusión y no por la difusión."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_cascada_o2",
+          "title": "Ordena el recorrido del oxígeno desde el aire seco hasta el retorno venoso",
+          "steps": [
+            {
+              "label": "Humidificación en vía aérea superior ({{PIO2}} 149–150 mmHg)",
+              "detail": "El aire seco al nivel del mar se satura con vapor de agua (47 mmHg a 37 °C)."
+            },
+            {
+              "label": "Dilución en el compartimento alveolar ({{PAO2}} ~100 mmHg)",
+              "detail": "Al mezclarse con el CO₂ alveolar (40 mmHg) y cociente respiratorio 0,8, la PAO₂ baja a ~100 mmHg."
+            },
+            {
+              "label": "Difusión ultrarrápida alvéolo-capilar (~0,25 s)",
+              "detail": "Por {{LeyFick}}, cruza la barrera de 0,2–0,5 µm y se equilibra en un tercio del tránsito capilar (0,75 s)."
+            },
+            {
+              "label": "Mezcla venosa fisiológica y transporte arterial ({{CaO2}} ~20 mL O₂/dL)",
+              "detail": "Tras 2–4% de shunt anatómico, la sangre arterial ({{PaO2}} 95–100 mmHg, {{SaO2}} 97,5%) transporta >98% en {{Hb}}."
+            },
+            {
+              "label": "Descarga tisular por efecto Bohr y consumo mitocondrial (~1 mmHg)",
+              "detail": "Calor, menor pH y CO₂ desplazan la curva a la derecha liberando O₂ con una {{ERO2}} basal de ~25%."
+            },
+            {
+              "label": "Retorno venoso mezclado (PvO₂ 40–45 mmHg y SvO₂ ~75%)",
+              "detail": "La sangre regresa al corazón derecho con CvO₂ ~15,2 mL O₂/dL, conservando 75% de reserva."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_vq_west",
+      "tabLabel": "2. V/Q y Zonas de West",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Distribución regional normal y gradiente alvéolo-arterial",
+          "title": "Relación ventilación-perfusión (V/Q), Zonas de West y PA-aO₂ normal",
+          "items": [
+            {
+              "tag": "Concepto",
+              "tone": "concept",
+              "title": "Gradientes regionales normales de relación V/Q en bipedestación",
+              "bullets": [
+                "El pulmón sano global combina una ventilación alveolar de **~4.200 mL/min** con un flujo sanguíneo pulmonar de **~5.000 mL/min**, dando una {{VQ|relación V/Q}} promedio de **0,8–1,0** (VIII. Gases Sanguíneos).",
+                "En bipedestación, la gravedad aumenta tanto la ventilación como la perfusión hacia las bases, pero la **perfusión crece mucho más rápido** que la ventilación (Egan's, Cruz Mena).",
+                "Por eso la {{VQ}} varía desde **~0,6 en las bases** (mayor perfusión relativa) hasta **~3,0 en los vértices** (mayor ventilación relativa y {{PAO2}} apical más alta) (Bertrand & Sánchez, West)."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Las tres Zonas de West según PA, Pa y Pv",
+              "bullets": [
+                "**Zona 1 (PA > Pa > Pv):** la presión alveolar (PA) supera a la arterial pulmonar (Pa) y a la venosa (Pv), colapsando el capilar sin flujo; **no existe en condiciones normales de reposo** (West, Levitzky).",
+                "**Zona 2 (Pa > PA > Pv):** región media donde el capilar funciona como un resistor de Starling (*efecto cascada*), regido por la diferencia **Pa − PA** y creciendo linealmente hacia abajo (West, Levitzky).",
+                "**Zona 3 (Pa > Pv > PA):** región basal donde ambas presiones vasculares superan a PA; el flujo es continuo según **Pa − Pv** y aumenta por reclutamiento y distensión capilar (Levitzky)."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Diferencia alvéolo-arterial (PA-aO₂) fisiológica normal",
+              "bullets": [
+                "Al salir del capilar alveolar el equilibrio es casi perfecto (diferencia **<1 mmHg**), pero la {{PaO2}} arterial sistémica siempre resulta ligeramente menor que la {{PAO2}} ideal (Bertrand & Sánchez, West).",
+                "La {{PAaO2|Diferencia Alvéolo-Arterial de Oxígeno (PA-aO₂)}} normal es de **5–10 mmHg** (VIII. Gases Sanguíneos; **10–15 mmHg** según West, aumentando fisiológicamente con la edad).",
+                "Sus dos causas normales son el **cortocircuito anatómico** (**2–4%** del gasto cardíaco vía venas de Tebesio y circulación bronquial) y la leve **desigualdad regional V/Q** (~4 mmHg) (VIII. Gases Sanguíneos, West)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{VQ|Relación V/Q}} normal (erguido)",
+              "lines": [
+                "**Promedio global:** 0,8 a 1,0",
+                "**Bases pulmonares:** ~0,6",
+                "**Vértices pulmonares:** ~3,0"
+              ],
+              "note": "En bipedestación, la perfusión aumenta hacia las bases más rápido que la ventilación."
+            },
+            {
+              "label": "Zonas de West en reposo sano",
+              "lines": [
+                "**Zona 1 (PA > Pa > Pv):** ausente en reposo sano",
+                "**Zona 2 (Pa > PA > Pv):** flujo regido por Pa − PA",
+                "**Zona 3 (Pa > Pv > PA):** flujo regido por Pa − Pv"
+              ],
+              "note": "El flujo capilar crece hacia las bases por gradiente hidrostático, reclutamiento y distensión."
+            },
+            {
+              "label": "{{PAaO2|Diferencia PA-aO₂}} normal",
+              "lines": [
+                "**Adulto sano:** 5 a 10 mmHg (hasta 15 mmHg según autor/edad)",
+                "**Shunt anatómico normal:** 2 a 4% del gasto cardíaco"
+              ],
+              "note": "Obedece a venas de Tebesio + circulación bronquial y leve desigualdad V/Q (~4 mmHg)."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_l138",
+          "title": "Asocia cada ley o concepto fisiológico con su mecanismo exacto",
+          "pairs": [
+            {
+              "left": "{{LeyFick|Ley de difusión de Fick}}",
+              "right": "Regula la velocidad de difusión según área, grosor y gradiente de presión"
+            },
+            {
+              "left": "{{LeyHenry|Ley de solubilidad de Henry}}",
+              "right": "Determina la fracción disuelta en plasma (0,003 mL O₂/dL por mmHg)"
+            },
+            {
+              "left": "Zona 2 de West",
+              "right": "Flujo capilar gobernado por la diferencia entre presión arterial y alveolar"
+            },
+            {
+              "left": "Efecto Bohr",
+              "right": "Desplaza la curva a la derecha ante menor pH y mayor dióxido de carbono"
+            },
+            {
+              "left": "{{DO2|Entrega Sistémica de Oxígeno (DO₂)}}",
+              "right": "Producto del contenido arterial de oxígeno por el gasto cardíaco en reposo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_transporte_curva",
+      "tabLabel": "3. Transporte y Curva",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • O₂ disuelto vs. hemoglobina y afinidad dinámica",
+          "title": "Contenido arterial (CaO₂), curva sigmoidea, P50 y efecto Bohr",
+          "items": [
+            {
+              "tag": "Cifra / Regla + Discrepancia",
+              "tone": "metric",
+              "title": "Ley de Henry, hemoglobina (Hb), saturación (SaO₂) y CaO₂",
+              "bullets": [
+                "El O₂ físicamente disuelto obedece la {{LeyHenry|Ley de Henry}}: **0,003 mL O₂/dL/mmHg** (*mililitros de O₂ por decilitro de sangre por cada mmHg*). A {{PaO2}} de 100 mmHg aporta solo **0,3 mL O₂/dL**, pero es el **único que genera presión parcial**.",
+                "Más del **98%** viaja unido a la {{Hb|Hemoglobina (Hb)}} (**~15 g/dL**). **Discrepancia entre autores:** Levitzky, Egan's, Postiaux y Cruz Mena usan **1,34 mL O₂/g Hb** (*valor in vivo* por formas no funcionales como metahemoglobina, según nota de West), mientras West y Plotnikow & Gogniat usan **1,39 mL O₂/g Hb** (*teórico puro*).",
+                "Con {{SaO2|Saturación Arterial de Oxígeno (SaO₂)}} normal de **97,4–97,5%** (94–97,5%), el {{CaO2|Contenido Arterial de Oxígeno (CaO₂)}} es **(15 × 1,34 × 0,975) + (0,003 × 100) ≈ 19,8–20 mL O₂/dL** (*mililitros de O₂ por decilitro de sangre*)."
+              ]
+            },
+            {
+              "tag": "Concepto",
+              "tone": "concept",
+              "title": "Forma sigmoidea de la curva de disociación y P50",
+              "bullets": [
+                "La curva de disociación de la oxihemoglobina tiene forma sigmoidea por la **cooperatividad positiva** entre las 4 subunidades de {{Hb}} (Hb₄ + 4O₂ ⇌ Hb₄O₈): cada molécula unida facilita el ingreso de la siguiente (Levitzky).",
+                "Sobre **60–70 mmHg** forma una **meseta protectora** (a {{PaO2}} 70 mmHg la {{SaO2}} sigue en **~94,1%**), asegurando carga pulmonar estable; entre **40 y 10 mmHg** es muy empinada, permitiendo rápida descarga tisular (Levitzky, Postiaux).",
+                "La {{P50|Presión de semisaturación (P50)}} (presión de O₂ que satura el 50% de la Hb a pH 7,40, PCO₂ 40 mmHg y 37 °C) es de **~27 mmHg** (West, Levitzky)."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Desplazamiento de la curva: efecto Bohr, temperatura y 2,3-DPG",
+              "bullets": [
+                "**Hacia la derecha** (*menor afinidad, sube la {{P50}}, facilita descarga en tejidos*): ↑ temperatura, ↓ pH (↑ H⁺), ↑ PCO₂ (**efecto Bohr**) y ↑ {{DPG23|2,3-difosfoglicerato (2,3-DPG)}} (elevado en ejercicio prolongado o altitud) (Cruz Mena, West, Levitzky).",
+                "**Hacia la izquierda** (*mayor afinidad, baja la {{P50}}, facilita carga pulmonar*): ↓ temperatura, ↑ pH, ↓ PCO₂ (al eliminarse CO₂ en el capilar pulmonar), ↓ {{DPG23|2,3-DPG}} y la hemoglobina fetal (HbF) (Egan's, West)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Oxígeno disuelto ({{LeyHenry}})",
+              "lines": [
+                "**Coeficiente:** 0,003 mL O₂/dL/mmHg",
+                "**A PaO₂ 100 mmHg:** 0,3 mL O₂/dL (<2% total)"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros de oxígeno por decilitro de sangre por cada milímetro de mercurio*. Mide cuánto gas se disuelve libre en plasma.",
+              "note": "Fracción diminuta, pero es la única que genera la {{PaO2}} y regula la carga sobre la {{Hb}}."
+            },
+            {
+              "label": "{{CaO2|Contenido Arterial (CaO₂)}}",
+              "lines": [
+                "**Reposo normal:** 19,8 a 20 mL O₂/dL",
+                "**Unido a Hb (15 g/dL × 1,34):** ~19,6 mL O₂/dL (>98%)"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros de oxígeno por decilitro de sangre*. Mide la concentración total de O₂ en 100 mL de sangre arterial.",
+              "note": "Se usa 1,34 mL O₂/g Hb *in vivo* (1,39 teórico puro en West)."
+            },
+            {
+              "label": "{{SaO2|Saturación Arterial (SaO₂)}}",
+              "lines": [
+                "**A PaO₂ 95–100 mmHg:** 97,4 a 97,5% (rango 94–97,5%)",
+                "**Meseta (a PaO₂ 70 mmHg):** ~94,1%"
+              ],
+              "note": "La meseta sobre 60–70 mmHg protege la carga arterial ante leves caídas de presión."
+            },
+            {
+              "label": "{{P50|Presión de semisaturación (P50)}}",
+              "lines": [
+                "**Estándar (pH 7,40 · 37 °C):** ~27 mmHg",
+                "**Derecha (↑ P50):** ↑ T°, ↓ pH, ↑ PCO₂, ↑ {{DPG23}}"
+              ],
+              "note": "Mayor P50 significa menor afinidad y mayor facilidad para liberar oxígeno en tejidos activos."
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "id": "w_curva_cascada_o2",
+          "widgetId": "o2_cascade_curve_sim",
+          "kicker": "Simulador Interactivo • Curva de Oxihemoglobina + Cascada del O₂",
+          "title": "Explora la Cascada del O₂, el Efecto Bohr, 2,3-DPG y el Tránsito Capilar",
+          "intro": "Recorre cada peldaño de la cascada, manipula el efecto Bohr (pH/PCO₂), la temperatura y el 2,3-DPG para ver cómo se desplaza la P50, y compara el tránsito capilar en reposo frente a ejercicio intenso."
+        }
+      ]
+    },
+    {
+      "id": "sec_entrega_trampas",
+      "tabLabel": "4. Entrega, V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 4 • Oferta sistémica, consumo y reserva venosa",
+          "title": "Entrega sistémica (DO₂), extracción (ERO₂) y sangre venosa mezclada",
+          "items": [
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Entrega sistémica (DO₂) y consumo basal de oxígeno (VO₂)",
+              "bullets": [
+                "La {{DO2|Entrega Sistémica de Oxígeno (DO₂)}} multiplica el {{CaO2}} por el gasto cardíaco (Q): **DO₂ = CaO₂ × Q** (Plotnikow & Gogniat, Egan's).",
+                "En un adulto sano en reposo ({{CaO2}} ~20 mL/dL = 200 mL O₂/L y Q ~5,0 L/min), la {{DO2}} alcanza **~990–1.000 mL O₂/min** (*mililitros de oxígeno por minuto*; **550–650 mL/min/m²** indexado en Hough).",
+                "El {{VO2|Consumo de Oxígeno (VO₂)}} basal en reposo ronda **~234–250 mL O₂/min**, pudiendo multiplicarse más de **10 veces** en ejercicio intenso (Cruz Mena, Levitzky, Postiaux)."
+              ]
+            },
+            {
+              "tag": "Intuición + Reserva",
+              "tone": "intuition",
+              "title": "Diferencia arteriovenosa, extracción (ERO₂) y sangre venosa mezclada",
+              "bullets": [
+                "En los capilares sistémicos el O₂ difunde hacia las mitocondrias hasta dejar la sangre venosa mezclada en **PvO₂ 40–45 mmHg**, **SvO₂ ~75%** y **CvO₂ ~15,2 mL O₂/dL** (Levitzky, Plotnikow & Gogniat).",
+                "La diferencia arteriovenosa (**CaO₂ − CvO₂**) normal es de **3–5 mL O₂/dL** (~4,7–5 mL/dL), equivalente a una {{ERO2|Tasa de Extracción de Oxígeno (ERO₂)}} (**VO₂ / DO₂**) basal de **~25%**.",
+                "Esa extracción basal deja una **reserva venosa del 75%** capaz de elevar la extracción hasta **60–70%** en demanda máxima (variando por órgano: muy alta en miocardio y muy baja en piel) (Cruz Mena, Hough)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{DO2|Entrega Sistémica (DO₂)}}",
+              "lines": [
+                "**Reposo adulto:** ~990 a 1.000 mL O₂/min",
+                "**Indexada (Hough):** 550 a 650 mL/min/m²"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros de oxígeno por minuto*. Mide el flujo total de O₂ ofertado por la sangre cada minuto (200 mL/L × 5 L/min).",
+              "note": "Integra función pulmonar, hemoglobina y gasto cardíaco."
+            },
+            {
+              "label": "{{VO2|Consumo Basal (VO₂)}}",
+              "lines": [
+                "**Reposo adulto:** 234 a 250 mL O₂/min",
+                "**Ejercicio intenso:** puede aumentar >10 veces"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros de oxígeno por minuto*. Mide el oxígeno realmente utilizado por las células.",
+              "note": "Equivale a una diferencia arteriovenosa (CaO₂ − CvO₂) normal de 3 a 5 mL O₂/dL."
+            },
+            {
+              "label": "{{ERO2|Extracción (ERO₂)}} y reserva",
+              "lines": [
+                "**Extracción basal (ERO₂):** ~25% (hasta 60–70% máxima)",
+                "**Sangre venosa mezclada:** PvO₂ 40–45 mmHg · SvO₂ ~75%"
+              ],
+              "note": "Contenido venoso normal (CvO₂): ~15,2 mL O₂/dL."
+            }
+          ]
+        },
+        {
+          "type": "game_vf",
+          "id": "vf_l138",
+          "title": "Detector de trampas en captación y transporte de O₂ (Verdadero / Falso)",
+          "items": [
+            {
+              "statement": "En condiciones normales de reposo al nivel del mar, la transferencia de oxígeno a través de la barrera hematogaseosa está limitada por la difusión.",
+              "isTrue": false,
+              "exp": "Falso. La sangre se equilibra en ~0,25 s (un tercio del tránsito capilar de ~0,75 s), por lo que el oxígeno está limitado por la perfusión."
+            },
+            {
+              "statement": "En el pulmón sano erguido, la Zona 1 de West donde la presión alveolar supera a la arterial y venosa no existe en condiciones normales de reposo.",
+              "isTrue": true,
+              "exp": "Verdadero. En reposo normal la presión arterial pulmonar basta para perfundir los vértices; la Zona 1 solo aparece si cae la presión vascular o sube anormalmente la alveolar."
+            },
+            {
+              "statement": "Aunque el oxígeno físicamente disuelto representa menos del 2% del contenido arterial total, es el único que genera la {{PaO2|Presión Arterial de Oxígeno (PaO₂)}}.",
+              "isTrue": true,
+              "exp": "Verdadero. Solo las moléculas disueltas libres ejercen presión parcial (0,3 mL O₂/dL a 100 mmHg), determinando así la saturación de la hemoglobina."
+            },
+            {
+              "statement": "El aumento del {{DPG23|2,3-difosfoglicerato (2,3-DPG)}} dentro del glóbulo rojo desplaza la curva de disociación hacia la izquierda, dificultando la descarga tisular.",
+              "isTrue": false,
+              "exp": "Falso. El 2,3-DPG estabiliza la desoxihemoglobina, desplazando la curva hacia la derecha (mayor P50) y facilitando la liberación de oxígeno en los tejidos."
+            },
+            {
+              "statement": "La {{ERO2|Tasa de Extracción de Oxígeno (ERO₂)}} normal en reposo ronda el 25%, dejando cerca de un 75% de saturación en la sangre venosa mezclada.",
+              "isTrue": true,
+              "exp": "Verdadero. De ~990–1.000 mL O₂/min entregados en reposo, los tejidos consumen ~234–250 mL O₂/min, retornando la sangre venosa con SvO₂ ~75%."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_l138",
+          "title": "5 trampas clásicas de examen en fisiología del oxígeno",
+          "items": [
+            {
+              "myth": "La Presión Arterial de Oxígeno (PaO₂) mide la cantidad total de oxígeno que transporta la sangre hacia los tejidos.",
+              "reality": "La {{PaO2}} solo refleja la fracción mínima disuelta en plasma (**0,3 mL O₂/dL** a 100 mmHg); el {{CaO2}} integra además la gran carga unida a la {{Hb}} (**~19,8–20 mL O₂/dL**)."
+            },
+            {
+              "myth": "En bipedestación, la relación ventilación-perfusión (V/Q) es igual a 0,8 de manera uniforme en todo el pulmón.",
+              "reality": "Aunque el promedio global es **0,8–1,0**, la gravedad hace que la perfusión crezca más rápido que la ventilación hacia las bases, variando desde **~0,6** en las bases hasta **~3,0** en los vértices."
+            },
+            {
+              "myth": "Durante el ejercicio intenso al nivel del mar, el glóbulo rojo cruza demasiado rápido el capilar y no logra equilibrar su oxígeno.",
+              "reality": "Aunque el tiempo de tránsito cae de **~0,75 s** a **~0,25 s**, el **reclutamiento capilar** amplía el área de intercambio y conserva el equilibrio completo al nivel del mar."
+            },
+            {
+              "myth": "Desplazar la curva de disociación de la oxihemoglobina hacia la derecha empeora siempre la oxigenación tisular porque baja la afinidad.",
+              "reality": "Una menor afinidad en los capilares sistémicos (efecto Bohr, calor, {{DPG23|2,3-DPG}}) **favorece justamente la descarga** hacia las células activas, mientras la meseta alta protege la carga pulmonar."
+            },
+            {
+              "myth": "Toda la Diferencia Alvéolo-Arterial de Oxígeno (PA-aO₂) normal de 5–15 mmHg se debe a una barrera hematogaseosa gruesa.",
+              "reality": "El equilibrio al final del capilar alveolar es casi perfecto (**<1 mmHg**); la {{PAaO2}} normal obedece al **cortocircuito anatómico (2–4%)** por venas de Tebesio y circulación bronquial más leve desigualdad regional {{VQ}}."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Al calcular la {{PAO2|Presión Alveolar de Oxígeno (PAO₂)}} en un adulto sano que respira aire ambiental al nivel del mar (PIO₂ 150 mmHg, PACO₂ 40 mmHg y cociente respiratorio 0,8), ¿qué valor fisiológico se obtiene y por qué desciende respecto al aire inspirado húmedo?",
+      "hint": "Aplica la ecuación del gas alveolar considerando la dilución continua que produce el intercambio metabólico de dióxido de carbono.",
+      "options": [
+        "Alcanza 100 mmHg por la adición continua de dióxido de carbono alveolar.",
+        "Alcanza 140 mmHg porque el nitrógeno atmosférico desplaza por completo el oxígeno.",
+        "Alcanza 40 mmHg debido a la resistencia friccional de las vías respiratorias.",
+        "Alcanza 120 mmHg al condensarse el vapor de agua sobre la tráquea."
+      ],
+      "correct": 0,
+      "exp": "Según la ecuación del gas alveolar (PAO₂ = PIO₂ − PACO₂ / R), al restar 40 mmHg dividido por 0,8 (50 mmHg) a la PIO₂ de 150 mmHg, la PAO₂ resulta en ~100 mmHg (West, Plotnikow & Gogniat)."
+    },
+    {
+      "q": "De acuerdo con la {{LeyFick|Ley de difusión de Fick}} y las mediciones fisiológicas del tiempo de tránsito capilar pulmonar, ¿por qué en reposo normal el oxígeno está limitado por la perfusión y no por la difusión?",
+      "hint": "Compara el tiempo que demora la sangre en equilibrarse con el gas alveolar frente al tiempo total que permanece dentro del capilar.",
+      "options": [
+        "Porque la barrera hematogaseosa mide cinco micrómetros frenando todo cruce gaseoso.",
+        "Porque el oxígeno difunde veinticinco veces más rápido que el dióxido de carbono.",
+        "Porque la sangre equilibra su presión en un tercio del tránsito capilar.",
+        "Porque el plasma disuelve suficiente oxígeno sin requerir proteínas transportadoras eritrocitarias."
+      ],
+      "correct": 2,
+      "exp": "Gracias a una barrera de 0,2–0,5 µm y amplia superficie (70–80 m²), el eritrocito alcanza el equilibrio en ~0,25 s dentro de un tránsito total de ~0,75 s, dependiendo la captación neta del flujo sanguíneo (West, Levitzky)."
+    },
+    {
+      "q": "¿Cuál es el mecanismo físico que genera la forma sigmoidea característica de la curva de disociación de la oxihemoglobina?",
+      "hint": "Recuerda la estructura tetramérica de la molécula de hemoglobina (Hb) y cómo cambia su afinidad tras capturar la primera molécula de oxígeno.",
+      "options": [
+        "La solubilidad lineal del oxígeno disuelto libremente en el plasma sanguíneo arterial.",
+        "La cooperatividad positiva entre las cuatro subunidades hemo al unir oxígeno secuencialmente.",
+        "La concentración constante de vapor de agua dentro de los capilares pulmonares.",
+        "La diferencia gravitacional entre los vértices y las bases del pulmón sano."
+      ],
+      "correct": 1,
+      "exp": "La hemoglobina (Hb) posee cuatro grupos hemo con cooperatividad positiva: la unión de cada molécula de oxígeno facilita la unión de las siguientes, creando una curva sigmoidea con meseta protectora sobre 60–70 mmHg y caída empinada bajo 40 mmHg (Levitzky)."
+    },
+    {
+      "q": "Al comparar las tres Zonas de West en el pulmón sano de un adulto en bipedestación, ¿qué diferencia hemodinámica caracteriza a la Zona 2 frente a la Zona 3?",
+      "hint": "Contrasta qué presiones determinan el gradiente efectivo de perfusión capilar cuando la presión alveolar (PA) es intermedia o menor que la venosa (Pv).",
+      "options": [
+        "En la Zona 2 la presión alveolar supera la arterial colapsando capilares.",
+        "En ambas zonas el flujo sanguíneo depende exclusivamente de la presión venosa.",
+        "En la Zona 3 el flujo pulmonar cesa por completo durante la espiración.",
+        "En la Zona 2 manda la diferencia arterial-alveolar y en Zona 3 arterial-venosa."
+      ],
+      "correct": 3,
+      "exp": "En la Zona 2 (Pa > PA > Pv) el capilar opera como un resistor de Starling regido por Pa − PA, mientras en la Zona 3 basal (Pa > Pv > PA) ambas presiones vasculares superan a PA y el flujo continuo depende de Pa − Pv (West, Levitzky)."
+    },
+    {
+      "q": "En el adulto sano erguido, ¿cómo varían la {{VQ|relación ventilación-perfusión (V/Q)}} y la {{PAO2|presión alveolar de oxígeno (PAO₂)}} al comparar las bases con los vértices pulmonares?",
+      "hint": "Considera que tanto la ventilación como la perfusión aumentan hacia las bases por la gravedad, pero una de ellas cambia con mayor pendiente.",
+      "options": [
+        "Las bases presentan menor relación ventilación-perfusión porque la perfusión crece más rápido.",
+        "Los vértices presentan menor relación ventilación-perfusión por recibir mayor flujo sanguíneo basal.",
+        "Las bases presentan mayor presión alveolar de oxígeno por tener alvéolos estirados.",
+        "La relación ventilación-perfusión permanece exactamente idéntica en todas las regiones pulmonares verticales."
+      ],
+      "correct": 0,
+      "exp": "Hacia las bases, la perfusión aumenta más pronunciadamente que la ventilación; así, la relación V/Q pasa de ~3,0 en el vértice (mayor PAO₂) a ~0,6 en la base, promediando 0,8–1,0 globalmente (Bertrand & Sánchez, West)."
+    },
+    {
+      "q": "¿Qué explica fisiológicamente la existencia de una {{PAaO2|Diferencia Alvéolo-Arterial de Oxígeno (PA-aO₂)}} normal de 5–15 mmHg en el adulto sano en reposo?",
+      "hint": "Distingue las fuentes normales de sangre venosa no oxigenada y las variaciones regionales que ocurren tras el capilar alveolar.",
+      "options": [
+        "Una barrera hematogaseosa demasiado gruesa que impide el equilibrio en el vértice.",
+        "Un cortocircuito anatómico fisiológico sumado a leve desigualdad regional entre ventilación y perfusión.",
+        "La unión irreversible del oxígeno disuelto con el nitrógeno del plasma arterial.",
+        "La ausencia total de flujo sanguíneo capilar en la Zona 3 basal."
+      ],
+      "correct": 1,
+      "exp": "Aunque el equilibrio al final del capilar alveolar es casi completo (<1 mmHg), las venas de Tebesio y la circulación bronquial (2–4% del gasto cardíaco) junto con la leve desigualdad V/Q (~4 mmHg) generan una PA-aO₂ normal de 5–15 mmHg (West, VIII. Gases Sanguíneos)."
+    },
+    {
+      "q": "Al comparar el aporte del oxígeno disuelto frente al unido a la {{Hb|hemoglobina (Hb)}} en un adulto sano (Hb 15 g/dL, PaO₂ 100 mmHg, SaO₂ 97,5%), ¿qué relación cuantitativa es correcta?",
+      "hint": "Calcula por separado la fracción física según la Ley de Henry (0,003 mL O₂/dL por mmHg) y la fracción química usando 1,34 mL O₂/g Hb.",
+      "options": [
+        "El oxígeno disuelto aporta diez mililitros por decilitro del contenido arterial total.",
+        "La hemoglobina transporta menos de la mitad del contenido arterial total disponible.",
+        "Más del noventa y ocho por ciento viaja unido químicamente a la hemoglobina.",
+        "La presión arterial de oxígeno depende únicamente de los gramos de hemoglobina."
+      ],
+      "correct": 2,
+      "exp": "El oxígeno disuelto aporta apenas 0,3 mL O₂/dL (0,003 × 100), mientras la hemoglobina aporta ~19,6 mL O₂/dL (15 × 1,34 × 0,975), sumando un CaO₂ de ~19,8–20 mL O₂/dL donde más del 98% va unido a Hb (Levitzky, Cruz Mena)."
+    },
+    {
+      "q": "Durante una carrera prolongada en un adulto sano, sus músculos activos elevan la temperatura local, liberan dióxido de carbono (CO₂) y acidifican el medio capilar. ¿Cómo responde la curva de disociación de la oxihemoglobina en ese lecho?",
+      "hint": "Evalúa hacia qué lado se mueve la P50 por efecto Bohr y temperatura, y qué consecuencia funcional tiene sobre la entrega local.",
+      "options": [
+        "Se desplaza hacia la izquierda reduciendo la presión de semisaturación y reteniendo oxígeno.",
+        "Permanece inmóvil porque solo el descenso de temperatura modifica la afinidad química.",
+        "Se desplaza hacia la izquierda aumentando la saturación venosa de los músculos activos.",
+        "Se desplaza hacia la derecha elevando la presión de semisaturación y facilitando descarga."
+      ],
+      "correct": 3,
+      "exp": "El aumento de temperatura, de PCO₂ y la caída de pH (efecto Bohr) desplazan la curva hacia la derecha (sube la P50 por encima de ~27 mmHg), reduciendo la afinidad de la hemoglobina para liberar más oxígeno al tejido activo (West, Cruz Mena)."
+    },
+    {
+      "q": "En un sujeto sano en reposo con un {{CaO2|Contenido Arterial de Oxígeno (CaO₂)}} de 20 mL/dL, gasto cardíaco de 5,0 L/min y consumo basal ({{VO2}}) de 250 mL/min, ¿qué ocurre con la reserva venosa normal?",
+      "hint": "Compara la Entrega Sistémica de Oxígeno (DO₂) total por minuto con la fracción extraída en reposo y lo que regresa en sangre venosa mezclada.",
+      "options": [
+        "La entrega sistémica alcanza mil mililitros por minuto con veinticinco por ciento extraído.",
+        "La entrega sistémica alcanza doscientos cincuenta mililitros consumiendo toda la reserva arterial.",
+        "La sangre venosa mezclada retorna con veinticinco por ciento de saturación de oxígeno.",
+        "La diferencia arteriovenosa normal supera quince mililitros de oxígeno por cada decilitro."
+      ],
+      "correct": 0,
+      "exp": "Multiplicando 200 mL O₂/L por 5,0 L/min se obtiene una DO₂ de ~1.000 mL O₂/min; al consumirse 250 mL/min, la tasa de extracción (ERO₂) es ~25% (CaO₂ − CvO₂ ≈ 4,7–5 mL/dL), retornando la sangre venosa mezclada con SvO₂ ~75% (Egan's, Hough)."
+    },
+    {
+      "q": "Un deportista sano realiza ejercicio intenso al nivel del mar, acortando su tiempo de tránsito capilar pulmonar a ~0,25 s. ¿Por qué su {{PaO2|Presión Arterial de Oxígeno (PaO₂)}} logra mantenerse en valores normales?",
+      "hint": "Integra el tiempo mínimo necesario para el equilibrio alvéolo-capilar en reposo con la adaptación vascular pulmonar al aumento del gasto cardíaco.",
+      "options": [
+        "Porque el oxígeno se vuelve independiente del gradiente alvéolo-capilar durante el ejercicio.",
+        "Porque la sangre ya logra equilibrarse en un cuarto de segundo reclutando capilares.",
+        "Porque la hemoglobina fetal reemplaza a la adulta elevando la afinidad pulmonar.",
+        "Porque el grosor de la barrera hematogaseosa aumenta para retener más oxígeno."
+      ],
+      "correct": 1,
+      "exp": "En reposo el equilibrio se completa en ~0,25 s (un tercio del tránsito de 0,75 s); durante el ejercicio al nivel del mar, el reclutamiento capilar amplía el área de difusión permitiendo sostener el equilibrio completo en esos ~0,25 s (West, Levitzky)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Cuál es la ecuación del gas alveolar y qué valor normal arroja al nivel del mar?",
+      "back": "La Presión Alveolar de Oxígeno equivale a la Presión Inspirada de Oxígeno menos el cociente entre la Presión Alveolar de Dióxido de Carbono y el cociente respiratorio de 0,8, dando aproximadamente 100 mmHg"
+    },
+    {
+      "front": "¿Por qué en reposo normal al nivel del mar el oxígeno está limitado por la perfusión y no por la difusión?",
+      "back": "Porque gracias a una barrera de 0,2 a 0,5 micrómetros el eritrocito equilibra su presión en aproximadamente 0,25 segundos dentro de un tránsito capilar total de 0,75 segundos"
+    },
+    {
+      "front": "¿Qué diferencia hemodinámica existe entre la Zona 2 y la Zona 3 de West en el pulmón sano erguido?",
+      "back": "En la Zona 2 media la presión arterial pulmonar supera a la alveolar y esta a la venosa rigiéndose por la diferencia arterial alveolar, mientras en la Zona 3 basal ambas presiones vasculares superan a la alveolar"
+    },
+    {
+      "front": "¿Cómo varía la relación ventilación perfusión desde las bases hasta los vértices en el pulmón sano en bipedestación?",
+      "back": "Varía desde aproximadamente 0,6 en las bases donde la perfusión crece más rápido que la ventilación hasta aproximadamente 3,0 en los vértices, promediando 0,8 a 1,0"
+    },
+    {
+      "front": "¿Qué dos mecanismos fisiológicos explican la Diferencia Alvéolo Arterial de Oxígeno normal de 5 a 15 mmHg?",
+      "back": "El cortocircuito anatómico normal de 2 a 4 por ciento del gasto cardíaco vía venas de Tebesio y circulación bronquial sumado a una leve desigualdad regional entre ventilación y perfusión"
+    },
+    {
+      "front": "¿Qué fracción del oxígeno arterial viaja disuelta según la Ley de Henry y cuál es su rol funcional indispensable?",
+      "back": "Solo 0,003 mL por decilitro por cada mmHg formando 0,3 mL por decilitro a 100 mmHg, pero es la única fracción que genera presión parcial arterial y regula la saturación de la hemoglobina"
+    },
+    {
+      "front": "¿Cómo se calcula el Contenido Arterial de Oxígeno y cuál es su valor normal en reposo?",
+      "back": "Se suma el producto de hemoglobina por 1,34 y saturación arterial más 0,003 por la presión arterial de oxígeno, obteniendo aproximadamente 19,8 a 20 mL por decilitro"
+    },
+    {
+      "front": "¿Qué es la P50 estándar y qué factores fisiológicos desplazan la curva de la oxihemoglobina hacia la derecha?",
+      "back": "Es la presión de oxígeno de unos 27 mmHg que satura el 50 por ciento de la hemoglobina, desplazándose a la derecha por mayor temperatura, menor pH, mayor dióxido de carbono y mayor 2,3-difosfoglicerato"
+    },
+    {
+      "front": "¿Qué diferencia el comportamiento de la curva de la oxihemoglobina sobre 60 mmHg respecto al rango entre 40 y 10 mmHg?",
+      "back": "Sobre 60 a 70 mmHg forma una meseta protectora que asegura carga pulmonar estable y entre 40 y 10 mmHg es muy empinada para facilitar rápida descarga tisular"
+    },
+    {
+      "front": "¿Cuáles son los valores normales de entrega sistémica de oxígeno, consumo basal, tasa de extracción y sangre venosa mezclada en reposo?",
+      "back": "Entrega cercana a 1000 mL por minuto, consumo basal de 234 a 250 mL por minuto, extracción cercana al 25 por ciento y sangre venosa mezclada con presión de 40 a 45 mmHg y saturación del 75 por ciento"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.o2_cascade_curve_sim = function(mountEl, lesson, helpers) {
+      const state = {
+        mode: 'curve',        // 'curve' | 'cascade' | 'transit'
+        bohr: 'std',          // 'lung' | 'std' | 'tissue'
+        tempDpg: 'std',       // 'low' | 'std' | 'high'
+        stepIdx: 3,           // 0..5 en cascada
+        transit: 'rest',      // 'rest' | 'exercise'
+        showTable: false
+      };
+
+      const CASCADE_STEPS = [
+        {
+          id: 'pio2',
+          short: '1. Inspirado',
+          title: 'Aire inspirado húmedo (PIO₂)',
+          po2: 150,
+          po2Label: '149–150 mmHg',
+          pct: 100,
+          tone: 'concept',
+          formula: 'PIO₂ = 0,2093 × (760 − 47 mmHg)',
+          detail: 'Al calentarse a 37 °C y saturarse con vapor de agua (47 mmHg), el aire seco atmosférico fija el primer peldaño de la cascada al nivel del mar.'
+        },
+        {
+          id: 'pao2',
+          short: '2. Alvéolo',
+          title: 'Compartimento alveolar (PAO₂)',
+          po2: 100,
+          po2Label: '~100 mmHg',
+          pct: 67,
+          tone: 'concept',
+          formula: 'PAO₂ = PIO₂ − (PACO₂ / 0,8)',
+          detail: 'La entrada continua de CO₂ alveolar (40 mmHg) con cociente respiratorio de 0,8 reduce la presión parcial de O₂ en ~50 mmHg.'
+        },
+        {
+          id: 'cap',
+          short: '3. Capilar pulm.',
+          title: 'Final del capilar pulmonar',
+          po2: 99,
+          po2Label: '~99–100 mmHg (<1 mmHg de PAO₂)',
+          pct: 66,
+          tone: 'intuition',
+          formula: 'Vgas = (A · D · ΔP) / T (Ley de Fick)',
+          detail: 'Sobre una barrera de 0,2–0,5 µm y 70–80 m², la sangre alcanza el equilibrio en ~0,25 s (un tercio del tránsito de 0,75 s).'
+        },
+        {
+          id: 'art',
+          short: '4. Arteria',
+          title: 'Sangre arterial sistémica (PaO₂ y CaO₂)',
+          po2: 97,
+          po2Label: '95–100 mmHg · SaO₂ 97,4–97,5%',
+          pct: 64,
+          tone: 'metric',
+          formula: 'CaO₂ = (15 × 1,34 × 0,975) + (0,003 × 100) ≈ 19,8–20 mL O₂/dL',
+          detail: 'El cortocircuito anatómico normal (2–4% vía venas de Tebesio y circulación bronquial) más leve desigualdad V/Q generan una PA-aO₂ fisiológica de 5–10 mmHg (hasta 15 mmHg según autor/edad).'
+        },
+        {
+          id: 'tissue',
+          short: '5. Tejido / Mitoc.',
+          title: 'Capilar tisular y mitocondria',
+          po2: 20,
+          po2Label: 'Capilar ~40 mmHg → Mitocondria ~1 mmHg',
+          pct: 14,
+          tone: 'trap',
+          formula: 'DO₂ ≈ 990–1.000 mL O₂/min · VO₂ ≈ 234–250 mL O₂/min',
+          detail: 'El calor, la caída de pH y el aumento de CO₂ desplazan la curva hacia la derecha (efecto Bohr), liberando O₂ hacia las mitocondrias con una extracción (ERO₂) basal de ~25%.'
+        },
+        {
+          id: 'ven',
+          short: '6. Venosa mixta',
+          title: 'Sangre venosa mezclada (retorno)',
+          po2: 40,
+          po2Label: 'PvO₂ 40–45 mmHg · SvO₂ ~75%',
+          pct: 27,
+          tone: 'intuition',
+          formula: 'CvO₂ ≈ 15,2 mL O₂/dL · CaO₂ − CvO₂ ≈ 3–5 mL O₂/dL',
+          detail: 'La sangre regresa al corazón derecho conservando ~75% de saturación como reserva fisiológica para aumentar la extracción hasta 60–70% en demanda máxima.'
+        }
+      ];
+
+      const SUMMARY_ROWS = [
+        ['Aire inspirado húmedo (PIO₂)', '149–150 mmHg', '0,2093 × (760 − 47 mmHg)', 'West, Levitzky'],
+        ['Gas alveolar (PAO₂)', '~100 mmHg (PACO₂ 40, R 0,8)', 'PIO₂ − (PACO₂ / R)', 'Plotnikow & Gogniat, West'],
+        ['Tránsito y equilibrio capilar', '0,75 s total; equilibrio en ~0,25 s (1/3)', 'Ley de Fick (0,2–0,5 µm, 70–80 m²)', 'West, Levitzky'],
+        ['Relación V/Q normal', 'Global 0,8–1,0 (bases 0,6 a vértices 3,0)', 'Gradiente gravitacional de Q > V', 'VIII. Gases, Bertrand & Sánchez'],
+        ['Diferencia PA-aO₂ normal', '5–10 mmHg (10–15 mmHg según autor/edad)', 'Shunt anatómico 2–4% + leve desigualdad V/Q', 'VIII. Gases, West'],
+        ['Sangre arterial (PaO₂ y SaO₂)', 'PaO₂ 95–100 mmHg · SaO₂ 97,4–97,5%', 'Meseta protectora sobre 60–70 mmHg', 'Levitzky, Postiaux'],
+        ['Contenido arterial (CaO₂)', '~19,8–20 mL O₂/dL (0,3 disuelto + ~19,6 Hb)', '(Hb × 1,34 × SaO₂) + (0,003 × PaO₂)', 'Levitzky, Cruz Mena'],
+        ['P50 estándar (pH 7,40 · 37 °C)', '~27 mmHg', 'Derecha: ↑ T°, ↓ pH, ↑ PCO₂, ↑ 2,3-DPG', 'West, Levitzky'],
+        ['Entrega (DO₂) y consumo (VO₂)', 'DO₂ ~990–1.000 · VO₂ ~234–250 mL O₂/min', 'DO₂ = CaO₂ × Q (Q ~5 L/min)', 'Egan\'s, Levitzky'],
+        ['Sangre venosa mezclada y ERO₂', 'PvO₂ 40–45 mmHg · SvO₂ 75% · ERO₂ ~25%', 'CaO₂ − CvO₂ ≈ 3–5 mL O₂/dL (CvO₂ 15,2)', 'Plotnikow & Gogniat, Hough']
+      ];
+
+      // Modelo sigmoideo (Hill n=2,7) calibrado a P50=27 mmHg (PaO2 100 -> ~97,4%, PaO2 70 -> ~94,1%, PvO2 40 -> ~75%)
+      function satFromPo2(po2, p50) {
+        if (po2 <= 0) return 0;
+        const n = 2.7;
+        const pn = Math.pow(po2, n);
+        const p50n = Math.pow(p50, n);
+        return (pn / (pn + p50n)) * 100;
+      }
+
+      function computeP50() {
+        let p50 = 27;
+        if (state.bohr === 'lung') p50 -= 3.5;
+        else if (state.bohr === 'tissue') p50 += 4.5;
+        if (state.tempDpg === 'low') p50 -= 2.5;
+        else if (state.tempDpg === 'high') p50 += 3.5;
+        return Math.round(p50 * 10) / 10;
+      }
+
+      function buildCurvePath(p50) {
+        const pts = [];
+        for (let po2 = 0; po2 <= 105; po2 += 2.5) {
+          const s = satFromPo2(po2, p50);
+          const x = 40 + (po2 / 105) * 285;
+          const y = 160 - (s / 100) * 136;
+          pts.push(`${pts.length === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
+        return pts.join(' ');
+      }
+
+      function renderCurveMode() {
+        const p50 = computeP50();
+        const isRight = p50 > 27.2;
+        const isLeft = p50 < 26.8;
+        const shiftLabel = isRight
+          ? 'Desplazada a la derecha (↓ afinidad · ↑ descarga tisular)'
+          : isLeft
+          ? 'Desplazada a la izquierda (↑ afinidad · ↑ captación pulmonar)'
+          : 'Curva estándar (pH 7,40 · PCO₂ 40 mmHg · 37 °C)';
+
+        const sat100 = satFromPo2(100, p50);
+        const sat70 = satFromPo2(70, p50);
+        const sat40 = satFromPo2(40, p50);
+        const stdSat40 = satFromPo2(40, 27);
+        const extraUnload = Math.round((stdSat40 - sat40) * 10) / 10;
+
+        const stdPath = buildCurvePath(27);
+        const curPath = buildCurvePath(p50);
+
+        const xP50 = 40 + (p50 / 105) * 285;
+        const y50 = 160 - 0.5 * 136;
+        const x40 = 40 + (40 / 105) * 285;
+        const y40 = 160 - (sat40 / 100) * 136;
+        const x70 = 40 + (70 / 105) * 285;
+        const y70 = 160 - (sat70 / 100) * 136;
+        const strokeCol = isRight ? 'var(--c-trap)' : isLeft ? 'var(--c-concept)' : 'var(--c-active)';
+
+        return `
+          <div class="l138-grid">
+            <div class="l138-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-active" style="margin:0;">Curva de disociación de la oxihemoglobina</span>
+                <span class="pill ${isRight ? 'pill-trap' : isLeft ? 'pill-concept' : 'pill-active'}">P50: ${String(p50).replace('.', ',')} mmHg</span>
+              </div>
+              <svg viewBox="0 0 345 190" role="img" aria-label="Simulador de curva de disociación de la oxihemoglobina">
+                <rect x="38" y="18" width="289" height="144" rx="8" fill="var(--bg-card)" stroke="var(--border)" />
+                <!-- Zona empinada (10-40 mmHg) y meseta (>60 mmHg) -->
+                <rect x="${(40 + (10/105)*285).toFixed(1)}" y="20" width="${((30/105)*285).toFixed(1)}" height="140" fill="var(--c-trap-bg)" opacity="0.5" />
+                <rect x="${(40 + (60/105)*285).toFixed(1)}" y="20" width="${((45/105)*285).toFixed(1)}" height="140" fill="var(--c-intuition-bg)" opacity="0.5" />
+                <text x="${(40 + (25/105)*285).toFixed(1)}" y="33" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--c-trap-dark)">Descarga (10–40)</text>
+                <text x="${(40 + (82/105)*285).toFixed(1)}" y="33" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--c-intuition-dark)">Meseta (&gt;60 mmHg)</text>
+
+                <!-- Líneas guía 50% y 100% -->
+                <line x1="40" y1="${y50.toFixed(1)}" x2="325" y2="${y50.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3" />
+                <text x="34" y="${(y50 + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--text-muted)">50%</text>
+                <text x="34" y="28" text-anchor="end" font-size="9" fill="var(--text-muted)">100%</text>
+                <text x="34" y="162" text-anchor="end" font-size="9" fill="var(--text-muted)">0%</text>
+
+                <!-- Eje X PO2 -->
+                <text x="40" y="176" text-anchor="middle" font-size="9" fill="var(--text-muted)">0</text>
+                <text x="${x40.toFixed(1)}" y="176" text-anchor="middle" font-size="9" fill="var(--text-muted)">40</text>
+                <text x="${x70.toFixed(1)}" y="176" text-anchor="middle" font-size="9" fill="var(--text-muted)">70</text>
+                <text x="${(40 + (100/105)*285).toFixed(1)}" y="176" text-anchor="middle" font-size="9" fill="var(--text-muted)">100 mmHg</text>
+
+                <!-- Curva estándar de referencia (punteada) -->
+                <path d="${stdPath}" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.65" />
+                <!-- Curva activa -->
+                <path d="${curPath}" fill="none" stroke="${strokeCol}" stroke-width="3.2" stroke-linecap="round" />
+
+                <!-- Marcador P50 -->
+                <line x1="${xP50.toFixed(1)}" y1="${y50.toFixed(1)}" x2="${xP50.toFixed(1)}" y2="160" stroke="${strokeCol}" stroke-width="1.4" stroke-dasharray="3 2" />
+                <circle cx="${xP50.toFixed(1)}" cy="${y50.toFixed(1)}" r="4.5" fill="${strokeCol}" />
+                <!-- Marcador PvO2 40 y PaO2 70 -->
+                <circle cx="${x40.toFixed(1)}" cy="${y40.toFixed(1)}" r="4" fill="var(--c-metric)" stroke="var(--bg-card)" stroke-width="1.5" />
+                <circle cx="${x70.toFixed(1)}" cy="${y70.toFixed(1)}" r="4" fill="var(--c-intuition)" stroke="var(--bg-card)" stroke-width="1.5" />
+              </svg>
+              <div class="text-xs muted">Línea punteada gris = referencia estándar (P50 ~27 mmHg). Punto ámbar = saturación a 40 mmHg (tejido); punto verde = meseta a 70 mmHg.</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l138-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">1. Efecto Bohr (pH y PCO₂):</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.bohr === 'lung' ? 'btn-primary' : ''}" data-bohr="lung">Pulmón (↑ pH · ↓ CO₂)</button>
+                  <button type="button" class="btn btn-sm ${state.bohr === 'std' ? 'btn-dark' : ''}" data-bohr="std">Estándar (7,40 · 40)</button>
+                  <button type="button" class="btn btn-sm ${state.bohr === 'tissue' ? 'btn-danger' : ''}" data-bohr="tissue">Tejido activo (↓ pH · ↑ CO₂)</button>
+                </div>
+              </div>
+
+              <div class="l138-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">2. Temperatura y 2,3-DPG eritrocitario:</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.tempDpg === 'low' ? 'btn-primary' : ''}" data-td="low">↓ T° / ↓ 2,3-DPG</button>
+                  <button type="button" class="btn btn-sm ${state.tempDpg === 'std' ? 'btn-dark' : ''}" data-td="std">Normotermia (37 °C)</button>
+                  <button type="button" class="btn btn-sm ${state.tempDpg === 'high' ? 'btn-danger' : ''}" data-td="high">↑ T° / ↑ 2,3-DPG</button>
+                </div>
+              </div>
+
+              <div class="l138-kpi-grid">
+                <div class="l138-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">Meseta (PaO₂ 70 / 100)</div>
+                  <div class="l138-kpi-val">${sat70.toFixed(1).replace('.', ',')}% / ${sat100.toFixed(1).replace('.', ',')}%</div>
+                  <div class="text-xs muted">Carga pulmonar protegida.</div>
+                </div>
+                <div class="l138-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">En tejido (PO₂ 40 mmHg)</div>
+                  <div class="l138-kpi-val">Sat: ${sat40.toFixed(1).replace('.', ',')}%</div>
+                  <div class="text-xs muted">${extraUnload > 0.4 ? `+${String(extraUnload).replace('.', ',')}% extra descargado` : extraUnload < -0.4 ? `${String(Math.abs(extraUnload)).replace('.', ',')}% más retenido` : 'Referencia venosa (~75%)'}</div>
+                </div>
+              </div>
+
+              <div class="${isRight ? 'box-trap' : isLeft ? 'box-concept' : 'box-intuition'} text-xs">
+                <strong>Estado actual:</strong> ${helpers.escHtml(shiftLabel)}.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCascadeMode() {
+        const cur = CASCADE_STEPS[state.stepIdx] || CASCADE_STEPS[0];
+        return `
+          <div class="l138-grid">
+            <div class="l138-svg-box">
+              <span class="kicker k-concept" style="margin:0;">Peldaños de presión parcial (aire → mitocondria)</span>
+              <div class="stack-sm" style="margin-top:4px;">
+                ${CASCADE_STEPS.map((st, idx) => {
+                  const active = idx === state.stepIdx;
+                  const fillCol = st.tone === 'trap' ? 'var(--c-trap)' : st.tone === 'metric' ? 'var(--c-metric)' : st.tone === 'intuition' ? 'var(--c-intuition)' : 'var(--c-concept)';
+                  return `
+                    <button type="button" class="l138-kpi ${active ? `tone-${st.tone}` : ''}" data-cstep="${idx}" style="text-align:left;cursor:pointer;padding:8px 10px;border-width:${active ? '2px' : '1px'};">
+                      <div class="row-between text-xs" style="margin-bottom:4px;">
+                        <strong>${helpers.escHtml(st.short)}</strong>
+                        <span class="mono">${helpers.escHtml(st.po2Label)}</span>
+                      </div>
+                      <div class="l138-bar-track">
+                        <div class="l138-bar-fill" style="width:${st.pct}%;background:${fillCol};"></div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l138-kpi tone-${cur.tone}">
+                <div class="kicker k-${cur.tone}" style="margin:0;">Peldaño seleccionado</div>
+                <div class="l138-kpi-val">${helpers.escHtml(cur.title)}</div>
+                <div class="text-xs" style="font-weight:750;margin-top:4px;">Presión / saturación: ${helpers.escHtml(cur.po2Label)}</div>
+              </div>
+              <div class="l138-kpi">
+                <div class="kicker k-metric" style="margin:0;">Fórmula o cifra clave</div>
+                <div class="text-sm mono" style="font-weight:800;margin-top:4px;">${helpers.escHtml(cur.formula)}</div>
+              </div>
+              <div class="box-concept text-xs">
+                <strong>Qué ocurre aquí:</strong> ${helpers.escHtml(cur.detail)}
+              </div>
+              <div class="row-between">
+                <button type="button" class="btn btn-sm" id="l138-prev-step" ${state.stepIdx === 0 ? 'disabled' : ''}>← Peldaño anterior</button>
+                <button type="button" class="btn btn-sm btn-dark" id="l138-next-step" ${state.stepIdx === CASCADE_STEPS.length - 1 ? 'disabled' : ''}>Siguiente peldaño →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTransitMode() {
+        const isEx = state.transit === 'exercise';
+        const eqX = isEx ? 292 : 128;
+        const curveD = isEx
+          ? 'M 42 130 Q 115 48 292 42 L 315 42'
+          : 'M 42 130 Q 74 46 128 42 L 315 42';
+
+        return `
+          <div class="l138-grid">
+            <div class="l138-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-intuition" style="margin:0;">Equilibrio del eritrocito en el capilar pulmonar</span>
+                <span class="pill ${isEx ? 'pill-metric' : 'pill-intuition'}">${isEx ? 'Tránsito: ~0,25 s' : 'Tránsito: ~0,75 s'}</span>
+              </div>
+              <svg viewBox="0 0 345 170" role="img" aria-label="Tiempo de tránsito capilar pulmonar en reposo y ejercicio">
+                <rect x="38" y="18" width="286" height="122" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                <line x1="42" y1="42" x2="318" y2="42" stroke="var(--c-concept)" stroke-width="1.5" stroke-dasharray="4 3" />
+                <text x="180" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--c-concept-dark)">PAO₂ alveolar (~100 mmHg)</text>
+                <text x="34" y="45" text-anchor="end" font-size="8.5" fill="var(--text-muted)">100</text>
+                <text x="34" y="133" text-anchor="end" font-size="8.5" fill="var(--text-muted)">40</text>
+                <path d="${curveD}" fill="none" stroke="${isEx ? 'var(--c-metric)' : 'var(--c-intuition)'}" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="${eqX}" y1="42" x2="${eqX}" y2="140" stroke="var(--c-active)" stroke-width="1.5" stroke-dasharray="3 2" />
+                <circle cx="${eqX}" cy="42" r="4.5" fill="var(--c-active)" />
+                <text x="${eqX}" y="156" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--c-active-dark)">${isEx ? 'Equilibrio al final (~0,25 s)' : 'Equilibrio en 1/3 (~0,25 s)'}</text>
+                <text x="46" y="156" text-anchor="start" font-size="8.5" fill="var(--text-muted)">0 s (PvO₂ 40)</text>
+                <text x="320" y="156" text-anchor="end" font-size="8.5" fill="var(--text-muted)">${isEx ? '0,25 s' : '0,75 s'}</text>
+              </svg>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l138-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">Estado fisiológico (nivel del mar):</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${!isEx ? 'btn-success' : ''}" data-tr="rest">Reposo (0,75 s)</button>
+                  <button type="button" class="btn btn-sm ${isEx ? 'btn-active' : ''}" data-tr="exercise">Ejercicio intenso (0,25 s)</button>
+                </div>
+              </div>
+              <div class="l138-kpi-grid">
+                <div class="l138-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Superficie activa</div>
+                  <div class="l138-kpi-val">${isEx ? 'Hasta 140 m²' : '70–80 m²'}</div>
+                  <div class="text-xs muted">${isEx ? 'Reclutamiento capilar activo' : 'Capilares basales en reposo'}</div>
+                </div>
+                <div class="l138-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">Limitación normal</div>
+                  <div class="l138-kpi-val">Por perfusión</div>
+                  <div class="text-xs muted">PaO₂ arterial se mantiene normal.</div>
+                </div>
+              </div>
+              <div class="box-metric text-xs">
+                <strong>Regla clave:</strong> ${isEx ? 'Aunque el tiempo en el capilar cae a un tercio (~0,25 s), el reclutamiento capilar amplía el área de difusión y preserva el equilibrio completo al nivel del mar (solo aparece limitación por difusión en ejercicio intenso a gran altitud).' : 'El glóbulo rojo tarda apenas ~0,25 s en equilibrarse dentro de un tránsito de ~0,75 s; los otros 0,50 s son reserva de seguridad fisiológica (West, Levitzky).'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const bodyHtml = state.mode === 'curve'
+          ? renderCurveMode()
+          : state.mode === 'cascade'
+          ? renderCascadeMode()
+          : renderTransitMode();
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="l138-panel-bar">
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.mode === 'curve' ? 'btn-dark' : ''}" data-mode="curve">1. Curva Hb y Bohr</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'cascade' ? 'btn-dark' : ''}" data-mode="cascade">2. Cascada del O₂ (6)</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'transit' ? 'btn-dark' : ''}" data-mode="transit">3. Tránsito Capilar</button>
+              </div>
+              <button type="button" class="btn btn-sm ${state.showTable ? 'btn-active' : ''}" id="l138-toggle-table">${state.showTable ? '− Ocultar tabla' : '📊 Tabla de valores (10)'}</button>
+            </div>
+
+            ${bodyHtml}
+
+            ${state.showTable ? `
+              <div class="l138-table-wrap">
+                <table class="l138-table">
+                  <thead>
+                    <tr>
+                      <th>Etapa / Parámetro</th>
+                      <th>Valor normal en reposo</th>
+                      <th>Mecanismo o fórmula</th>
+                      <th>Fuente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${SUMMARY_ROWS.map(r => `
+                      <tr>
+                        <td><strong>${helpers.escHtml(r[0])}</strong></td>
+                        <td>${helpers.escHtml(r[1])}</td>
+                        <td>${helpers.escHtml(r[2])}</td>
+                        <td class="muted">${helpers.escHtml(r[3])}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => { state.mode = btn.dataset.mode; render(); };
+        });
+        mountEl.querySelectorAll('[data-bohr]').forEach(btn => {
+          btn.onclick = () => { state.bohr = btn.dataset.bohr; render(); };
+        });
+        mountEl.querySelectorAll('[data-td]').forEach(btn => {
+          btn.onclick = () => { state.tempDpg = btn.dataset.td; render(); };
+        });
+        mountEl.querySelectorAll('[data-cstep]').forEach(btn => {
+          btn.onclick = () => { state.stepIdx = Number(btn.dataset.cstep); render(); };
+        });
+        mountEl.querySelectorAll('[data-tr]').forEach(btn => {
+          btn.onclick = () => { state.transit = btn.dataset.tr; render(); };
+        });
+        const prevBtn = mountEl.querySelector('#l138-prev-step');
+        if (prevBtn) prevBtn.onclick = () => { if (state.stepIdx > 0) { state.stepIdx--; render(); } };
+        const nextBtn = mountEl.querySelector('#l138-next-step');
+        if (nextBtn) nextBtn.onclick = () => { if (state.stepIdx < CASCADE_STEPS.length - 1) { state.stepIdx++; render(); } };
+        const tblBtn = mountEl.querySelector('#l138-toggle-table');
+        if (tblBtn) tblBtn.onclick = () => { state.showTable = !state.showTable; render(); };
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
