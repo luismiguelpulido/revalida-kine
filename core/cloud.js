@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5.1, SYNC GITHUB GIST PRIVADO, RACHA,
+// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5.2, SYNC GITHUB GIST PRIVADO, RACHA,
 // MOTOR SRS ANKI CLÁSICO (1m/10m + LEARN AHEAD + FUZZ + INTERLEAVING +
 // LEECHES + UNDO + CUPO PARAMETRIZABLE + FILTRO MULTI-ALCANCE) Y GLOSARIO
 // CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS)
@@ -41,9 +41,65 @@
     return `${ny}-${nm}-${nd}`;
   }
 
-  // ---- HELPERS DE NORMALIZACIÓN Y CLAVE CANÓNICA DE GLOSARIO ----
+  // ---- HELPERS DE NORMALIZACIÓN Y CLAVE CANÓNICA DE GLOSARIO (v3.5.2 ANTI-DUPLICADOS) ----
+  const SUB_SUP_MAP = {
+    '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+    '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+    '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+    '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+    '⁺': '', '⁻': ''
+  };
+
+  // Mapa de alias canónicos para unificar variantes conocidas entre lecciones (L133–L226)
+  const CONCEPT_ID_ALIASES = {
+    // Ventilación colateral y desarrollo pulmonar (L133 <-> L137)
+    'term__comunicaciones_interalveolares': 'term__poros_de_kohn',
+    'term__poros_de_kohn_comunicaciones_interalveolares': 'term__poros_de_kohn',
+    'term__conexiones_bronquiolo_alveolares': 'term__canales_de_lambert',
+    'term__canales_de_lambert_conexiones_bronquiolo_alveolares': 'term__canales_de_lambert',
+    'term__neoalveolarizacion': 'term__alveolarizacion_posnatal',
+    'term__disanapsis': 'term__crecimiento_disanaptico',
+    // Mecánica y volúmenes (L136 <-> L137 <-> L144)
+    'rva__resistencia_de_la_via_aerea': 'raw__resistencia_de_la_via_aerea',
+    'rva__resistencia_de_las_vias_aereas': 'raw__resistencia_de_la_via_aerea',
+    'rva__resistencia_de_via_aerea': 'raw__resistencia_de_la_via_aerea',
+    'raw__resistencia_de_las_vias_aereas': 'raw__resistencia_de_la_via_aerea',
+    'raw__resistencia_de_via_aerea': 'raw__resistencia_de_la_via_aerea',
+    'cl__distensibilidad_pulmonar': 'cp__distensibilidad_pulmonar',
+    'cw__distensibilidad_toracica': 'ct__distensibilidad_toracica',
+    'vt__volumen_corriente': 'vc__volumen_corriente',
+    'vc__volumen_tidal': 'vc__volumen_corriente',
+    'vt__volumen_tidal': 'vc__volumen_corriente',
+    'frc__capacidad_residual_funcional': 'crf__capacidad_residual_funcional',
+    'tlc__capacidad_pulmonar_total': 'cpt__capacidad_pulmonar_total',
+    've__ventilacion_minuto': 'vmin__ventilacion_minuto',
+    // Gases, oxígeno, CO2, ácido-base y espirometría (L137–L161)
+    'vo__consumo_de_oxigeno': 'vo2__consumo_de_oxigeno',
+    'vco__produccion_de_dioxido_de_carbono': 'vco2__produccion_de_dioxido_de_carbono',
+    'pao__presion_arterial_de_oxigeno': 'pao2__presion_arterial_de_oxigeno',
+    'pao__presion_alveolar_de_oxigeno': 'pao2__presion_alveolar_de_oxigeno',
+    'paco__presion_arterial_de_dioxido_de_carbono': 'paco2__presion_arterial_de_dioxido_de_carbono',
+    'sao__saturacion_arterial_de_oxigeno': 'sao2__saturacion_arterial_de_oxigeno',
+    'spo__saturacion_periferica_de_oxigeno': 'spo2__saturacion_periferica_de_oxigeno',
+    'fio__fraccion_inspirada_de_oxigeno': 'fio2__fraccion_inspirada_de_oxigeno',
+    'cao__contenido_arterial_de_oxigeno': 'cao2__contenido_arterial_de_oxigeno',
+    'do__entrega_de_oxigeno': 'do2__entrega_de_oxigeno',
+    'do__transporte_de_oxigeno': 'do2__entrega_de_oxigeno',
+    'hco__bicarbonato': 'hco3__bicarbonato',
+    'fev1__volumen_espiratorio_forzado_en_el_primer_segundo': 'vef1__volumen_espiratorio_forzado_en_el_primer_segundo',
+    'fev__volumen_espiratorio_forzado_en_el_primer_segundo': 'vef1__volumen_espiratorio_forzado_en_el_primer_segundo',
+    'vef__volumen_espiratorio_forzado_en_el_primer_segundo': 'vef1__volumen_espiratorio_forzado_en_el_primer_segundo',
+    'fvc__capacidad_vital_forzada': 'cvf__capacidad_vital_forzada'
+  };
+
+  function normalizeSubscripts(str) {
+    return String(str || '').replace(/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, ch =>
+      Object.prototype.hasOwnProperty.call(SUB_SUP_MAP, ch) ? SUB_SUP_MAP[ch] : ch
+    );
+  }
+
   function stripAccents(str) {
-    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return normalizeSubscripts(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function slugify(str) {
@@ -60,6 +116,17 @@
       .replace(/[^a-z0-9_]+/g, '_')
       .replace(/_{3,}/g, '__')
       .replace(/^_+|_+$/g, '');
+  }
+
+  function resolveCanonicalConceptId(rawId) {
+    let cid = normalizeConceptId(rawId);
+    if (!cid) return '';
+    for (let i = 0; i < 3; i++) {
+      const aliased = CONCEPT_ID_ALIASES[cid];
+      if (!aliased || aliased === cid) break;
+      cid = aliased;
+    }
+    return cid;
   }
 
   function stripParens(str) {
@@ -89,13 +156,13 @@
     const e = entry || {};
     if (e.type === 'sigla' || e.type === 'termino') return e.type;
     if (e.abbr) return 'sigla';
-    const key = String(termKey || '').trim();
+    const key = normalizeSubscripts(String(termKey || '').trim());
     const term = String(e.term || '').trim();
     if (/^[A-Z0-9]{2,6}(?:_[A-Z0-9]{2,6})+$/.test(key)) return 'sigla';
     if (/^[A-Z0-9]{1,6}$/.test(key)) return 'sigla';
     if (/^P[a-zA-Z0-9]{1,4}$/.test(key) && /presi[oó]n/i.test(term)) return 'sigla';
-    if (/^(?:s?Ig[A-Z]|SpO2|FiO2|PaO2|PaCO2|SaO2|VO2|VCO2|FEV1|VEF1|CVF|FVC)$/.test(key)) return 'sigla';
-    if (key.length > 0 && key.length <= 6 && term.includes(`(${key})`)) return 'sigla';
+    if (/^(?:s?Ig[A-Z]|SpO2|FiO2|PaO2|PAO2|PaCO2|SaO2|CaO2|DO2|VO2|VCO2|HCO3|P50|FEV1|VEF1|CVF|FVC|VQ|VAQ)$/.test(key)) return 'sigla';
+    if (key.length > 0 && key.length <= 6 && (term.includes(`(${key})`) || term.includes(`(${String(termKey || '').trim()})`))) return 'sigla';
     return 'termino';
   }
 
@@ -105,36 +172,41 @@
     const type = inferGlossaryType(termKey, e);
     if (type !== 'sigla') return '';
     const key = String(termKey || '').trim();
-    if (key.includes('_') && /^[A-Z0-9_]+$/.test(key)) {
+    if (key.includes('_') && /^[A-Z0-9_]+$/.test(normalizeSubscripts(key))) {
       return key.replace(/_/g, ' / ');
     }
     return key;
   }
 
-  function makeGlossaryConceptId(termKey, entry) {
+  function computeDerivedConceptId(termKey, entry) {
     const e = entry || {};
-    if (e.conceptId) return normalizeConceptId(e.conceptId);
     const type = inferGlossaryType(termKey, e);
     const abbr = extractGlossaryAbbr(termKey, e);
     const baseName = stripParens(e.term || e.short || termKey || '');
     const baseSlug = slugify(baseName) || slugify(termKey);
     if (type === 'sigla' && abbr) {
-      return `${slugify(abbr)}__${baseSlug}`;
+      return resolveCanonicalConceptId(`${slugify(abbr)}__${baseSlug}`);
     }
-    return `term__${baseSlug}`;
+    return resolveCanonicalConceptId(`term__${baseSlug}`);
+  }
+
+  function makeGlossaryConceptId(termKey, entry) {
+    const e = entry || {};
+    if (e.conceptId) return resolveCanonicalConceptId(e.conceptId);
+    return computeDerivedConceptId(termKey, e);
   }
 
   function makeGlossaryStarId(a, b, c) {
     if (c && typeof c === 'object') return makeGlossaryConceptId(b, c);
     if (b && typeof b === 'object') return makeGlossaryConceptId(a, b);
-    if (typeof a === 'string' && !b) return a;
+    if (typeof a === 'string' && !b) return resolveCanonicalConceptId(a);
     return `${a}::${b}`;
   }
 
   function makeGlossarySrsId(a, b, c) {
     if (c && typeof c === 'object') return `gl_${makeGlossaryConceptId(b, c)}`;
     if (b && typeof b === 'object') return `gl_${makeGlossaryConceptId(a, b)}`;
-    const cid = String(a || '').replace(/^gl_/, '');
+    const cid = resolveCanonicalConceptId(String(a || '').replace(/^gl_/, ''));
     return `gl_${cid}`;
   }
 
@@ -370,25 +442,55 @@
     return (b.interval || 0) > (a.interval || 0) ? b : a;
   }
 
-  // Migración automática y no destructiva de estrellas/SRS v3.3/v3.4 -> esquema canónico
+  // Migración y fusión automática no destructiva de estrellas/SRS (v3.5.2 anti-duplicados)
   function migrateGlossaryData(st) {
     const rawStars = st.glossaryStars || {};
     const newStars = {};
     const legacyStarToConcept = {};
     const legacySrsToConcept = {};
+    const derivedSigCounts = {};
+
+    // Paso 1: detectar firmas estructurales repetidas (mismo tipo + sigla + nombre base sin paréntesis)
+    Object.keys(rawStars).forEach(key => {
+      const rec = rawStars[key];
+      if (!rec || typeof rec !== 'object') return;
+      const tKey = rec.termKey || (key.includes('::') ? key.split('::')[1] : key);
+      const sig = computeDerivedConceptId(tKey, rec);
+      if (sig) derivedSigCounts[sig] = (derivedSigCounts[sig] || 0) + 1;
+    });
 
     Object.keys(rawStars).forEach(key => {
       const rec = rawStars[key];
       if (!rec || typeof rec !== 'object') return;
       const tKey = rec.termKey || (key.includes('::') ? key.split('::')[1] : key);
       const rawCid = rec.conceptId ? normalizeConceptId(rec.conceptId) : '';
-      const cid = (rawCid && rawCid.includes('__')) ? rawCid : makeGlossaryConceptId(tKey, rec);
+      const resolvedRawCid = rawCid ? resolveCanonicalConceptId(rawCid) : '';
+      const derivedCid = computeDerivedConceptId(tKey, rec);
+
+      // Si hay 2+ fichas con la misma firma base (o si la clave ya pasó por alias), unificar bajo derivedCid / resolvedRawCid
+      let cid = (resolvedRawCid && resolvedRawCid.includes('__')) ? resolvedRawCid : derivedCid;
+      if (derivedCid && derivedSigCounts[derivedCid] > 1) {
+        cid = derivedCid;
+      }
 
       legacyStarToConcept[key] = cid;
       legacySrsToConcept[`gl_${key}`] = cid;
+      const normKey = normalizeConceptId(key);
+      if (normKey) {
+        legacyStarToConcept[normKey] = cid;
+        legacySrsToConcept[`gl_${normKey}`] = cid;
+      }
       if (rawCid) {
         legacyStarToConcept[rawCid] = cid;
         legacySrsToConcept[`gl_${rawCid}`] = cid;
+      }
+      if (resolvedRawCid) {
+        legacyStarToConcept[resolvedRawCid] = cid;
+        legacySrsToConcept[`gl_${resolvedRawCid}`] = cid;
+      }
+      if (derivedCid) {
+        legacyStarToConcept[derivedCid] = cid;
+        legacySrsToConcept[`gl_${derivedCid}`] = cid;
       }
       if (rec.lessonId && tKey) {
         legacyStarToConcept[`${rec.lessonId}::${tKey}`] = cid;
@@ -417,6 +519,8 @@
           contexts: {},
           starredAt: rec.starredAt || new Date().toISOString()
         };
+      } else if (rec.starredAt && (!newStars[cid].starredAt || rec.starredAt < newStars[cid].starredAt)) {
+        newStars[cid].starredAt = rec.starredAt;
       }
 
       if (rec.contexts && typeof rec.contexts === 'object') {
@@ -455,7 +559,7 @@
 
     st.glossaryStars = newStars;
 
-    // Migrar únicamente tarjetas SRS originadas en glosario (nunca toca Lxxx_fc_N)
+    // Migrar y fusionar tarjetas SRS originadas en glosario (nunca toca Lxxx_fc_N)
     const rawSrs = st.srs || {};
     const newSrs = {};
     Object.keys(rawSrs).forEach(cardId => {
@@ -468,13 +572,19 @@
       }
 
       const rawCardCid = card.conceptId ? normalizeConceptId(card.conceptId) : null;
-      let cid = (rawCardCid && newStars[rawCardCid]) ? rawCardCid : null;
+      const resolvedCardCid = rawCardCid ? resolveCanonicalConceptId(rawCardCid) : null;
+      let cid = (resolvedCardCid && newStars[resolvedCardCid]) ? resolvedCardCid : null;
+      if (!cid && rawCardCid && newStars[rawCardCid]) cid = rawCardCid;
+      if (!cid && resolvedCardCid && legacyStarToConcept[resolvedCardCid]) cid = legacyStarToConcept[resolvedCardCid];
       if (!cid && rawCardCid && legacyStarToConcept[rawCardCid]) cid = legacyStarToConcept[rawCardCid];
       if (!cid && card.starId && legacyStarToConcept[card.starId]) cid = legacyStarToConcept[card.starId];
       if (!cid && legacySrsToConcept[cardId]) cid = legacySrsToConcept[cardId];
       if (!cid && cardId.startsWith('gl_')) {
         const stripped = cardId.slice(3);
-        cid = newStars[stripped] ? stripped : (legacyStarToConcept[stripped] || null);
+        const resStripped = resolveCanonicalConceptId(stripped);
+        cid = newStars[resStripped]
+          ? resStripped
+          : (newStars[stripped] ? stripped : (legacyStarToConcept[resStripped] || legacyStarToConcept[stripped] || null));
       }
 
       if (cid && newStars[cid]) {
@@ -1326,7 +1436,9 @@
   function getGlossaryStar(conceptId) {
     if (!conceptId) return null;
     const st = getState();
-    return (st.glossaryStars && st.glossaryStars[conceptId]) || null;
+    const stars = st.glossaryStars || {};
+    const resolved = resolveCanonicalConceptId(conceptId);
+    return stars[resolved] || stars[conceptId] || null;
   }
 
   function isGlossaryStarred(lessonIdOrConceptId, termKey, entry) {
@@ -1339,9 +1451,10 @@
       return Boolean(stars[cid]);
     }
     if (!termKey) {
-      return Boolean(stars[lessonIdOrConceptId]);
+      const resolved = resolveCanonicalConceptId(lessonIdOrConceptId);
+      return Boolean(stars[resolved] || stars[lessonIdOrConceptId]);
     }
-    if (stars[lessonIdOrConceptId]) return true;
+    if (stars[lessonIdOrConceptId] || stars[resolveCanonicalConceptId(lessonIdOrConceptId)]) return true;
 
     const list = Object.values(stars);
     for (let i = 0; i < list.length; i++) {
@@ -1427,9 +1540,17 @@
 
   function syncGlossaryStarMetadata(lessonMeta, glossary) {
     if (!lessonMeta || !lessonMeta.id || !glossary) return false;
+    let rawStarCount = -1;
+    try {
+      const rawParsed = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+      if (rawParsed && rawParsed.glossaryStars && typeof rawParsed.glossaryStars === 'object') {
+        rawStarCount = Object.keys(rawParsed.glossaryStars).length;
+      }
+    } catch (e) {}
+
     const st = getState();
     const stars = st.glossaryStars || {};
-    let changed = false;
+    let changed = rawStarCount >= 0 && Object.keys(stars).length !== rawStarCount;
 
     Object.keys(glossary).forEach(termKey => {
       const entry = glossary[termKey];
@@ -1452,7 +1573,11 @@
     if (Array.isArray(lessonIdOrItems)) {
       const st = getState();
       list = lessonIdOrItems
-        .map(it => (typeof it === 'string' ? (st.glossaryStars && st.glossaryStars[it]) : it))
+        .map(it => {
+          if (typeof it !== 'string') return it;
+          const stars = st.glossaryStars || {};
+          return stars[it] || stars[resolveCanonicalConceptId(it)] || null;
+        })
         .filter(Boolean);
     } else {
       list = getGlossaryStars(lessonIdOrItems);
@@ -1631,6 +1756,7 @@
     getDueSrsCards,
     inferGlossaryType,
     extractGlossaryAbbr,
+    resolveCanonicalConceptId,
     makeGlossaryConceptId,
     makeGlossaryStarId,
     makeGlossarySrsId,
