@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6.3 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -1795,7 +1795,6 @@
             ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
           </div>
           <div class="stack-md">${analogiesHtml}</div>
-          <div class="text-xs muted">💡 Toca cualquier palabra subrayada en violeta para abrir el <strong>Glosario al toque</strong> (y marcar <strong>★ Me cuesta</strong> si quieres repasarla después).</div>
         </div>
       `;
 
@@ -1986,6 +1985,7 @@
             <span class="kicker k-concept">${escHtml(sec.kicker || 'Estructura y Fundamentos')}</span>
             <h2>${renderRichText(sec.title, glossary)}</h2>
             ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
+            ${hasGlossary && /puente/i.test(String(sec.kicker || '')) ? `<p class="text-xs muted" style="margin:6px 0 0 0;">💡 Toca cualquier palabra subrayada en violeta para abrir el <strong>Glosario al toque</strong> (y marcar <strong>★ Me cuesta</strong> si quieres repasarla después).</p>` : ''}
           </div>
           ${readPillHtml}
         </div>
