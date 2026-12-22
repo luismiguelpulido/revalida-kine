@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 139 — Eliminación de dióxido de carbono (CO₂)</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <style>
+    /* Widget L139 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .l139-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .l139-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .l139-grid { grid-template-columns: 1fr; }
+    }
+    .l139-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .l139-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .l139-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .l139-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .l139-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .l139-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .l139-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .l139-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .l139-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .l139-kpi.tone-active { background: var(--c-active-bg); border-color: var(--c-active-bd); }
+    .l139-kpi-val {
+      font-size: 1.06rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .l139-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+    }
+    .l139-range {
+      width: 100%;
+      accent-color: var(--c-active);
+      cursor: pointer;
+    }
+    .l139-bar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .l139-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .l139-stack-bar {
+      display: flex;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .l139-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .l139-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .l139-table th,
+    .l139-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .l139-table th {
+      background: var(--bg-paper);
+      font-weight: 800;
+      color: var(--c-concept-dark);
+    }
+    .l139-table tr:last-child td { border-bottom: none; }
+    @media (pointer: coarse), (max-width: 900px) {
+      .l139-panel-bar .btn,
+      .l139-ctrl-group .btn { min-height: 44px; }
+      .l139-range { min-height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L139",
+  "num": 139,
+  "blockId": "3.1",
+  "title": "Eliminación de dióxido de carbono (CO₂)",
+  "domain": "basico",
+  "duration": "40–45 min",
+  "glossary": {
+    "VCO2": {
+      "conceptId": "vco2__produccion_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "VCO₂",
+      "short": "Producción de dióxido de carbono (VCO₂)",
+      "term": "Producción de dióxido de carbono (VCO₂)",
+      "simple": "Volumen de dióxido de carbono generado por el metabolismo celular y eliminado por minuto.",
+      "analogy": "Es la cantidad de humo producida por minuto en los motores de una fábrica.",
+      "role": "Fija la carga metabólica que la ventilación alveolar debe depurar continuamente.",
+      "metric": "~200–250 mL/min en reposo (mililitros por minuto; ~13.000 mmol/día).",
+      "contrast": "No confundir con VA (aire fresco alveolar que expulsa ese gas)."
+    },
+    "VA": {
+      "conceptId": "va__ventilacion_alveolar",
+      "type": "sigla",
+      "abbr": "VA",
+      "short": "Ventilación alveolar (VA)",
+      "term": "Ventilación alveolar (VA)",
+      "simple": "Volumen de aire fresco por minuto que alcanza los alvéolos perfundidos y participa en intercambio.",
+      "analogy": "Es el caudal real de aire limpio que renueva las piezas de la casa cada minuto.",
+      "role": "Determina inversamente el nivel arterial de dióxido de carbono a metabolismo estable.",
+      "metric": "~4,0–4,3 L/min en reposo (litros por minuto); pendiente ante CO₂ ~2,5 L/min/mmHg.",
+      "contrast": "No confundir con VCO₂ (producción metabólica de CO₂) ni con la ventilación minuto total."
+    },
+    "PACO2": {
+      "conceptId": "paco2__presion_alveolar_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PACO₂",
+      "short": "PACO₂",
+      "term": "Presión alveolar de dióxido de carbono (PACO₂)",
+      "simple": "Presión parcial ejercida por el dióxido de carbono dentro del compartimento alveolar.",
+      "analogy": "Es la concentración de humo dentro de la habitación antes de salir por la ventana.",
+      "role": "Marca el extremo alveolar del gradiente capilar y equivale a la presión arterial sana.",
+      "metric": "~40 mmHg en reposo normal (rango 35–45 mmHg).",
+      "contrast": "No confundir con PaCO₂ (con «a» minúscula: presión arterial) ni con PAO₂ (oxígeno alveolar)."
+    },
+    "PaCO2": {
+      "conceptId": "paco2__presion_arterial_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PaCO₂",
+      "short": "PaCO₂",
+      "term": "Presión arterial de dióxido de carbono (PaCO₂)",
+      "simple": "Presión parcial del dióxido de carbono disuelto en la sangre arterial sistémica.",
+      "analogy": "Es el indicador de tiraje que mide qué tan eficaz fue la limpieza pulmonar.",
+      "role": "Constituye el índice más directo de eficacia ventilatoria y el componente respiratorio ácido-base.",
+      "metric": "35–45 mmHg (normal); PaCO₂ = (VCO₂ / VA) × 0,863.",
+      "contrast": "No confundir con PvCO₂ (sangre venosa mezclada: 45–46 mmHg) ni con PaO₂ (oxígeno arterial)."
+    },
+    "PvCO2": {
+      "conceptId": "pvco2__presion_venosa_mixta_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PvCO₂",
+      "short": "PvCO₂",
+      "term": "Presión venosa mixta de dióxido de carbono (PvCO₂)",
+      "simple": "Presión parcial de dióxido de carbono en la sangre venosa que retorna al pulmón.",
+      "analogy": "Es la presión del gas de desecho recogido en las tuberías de retorno al pulmón.",
+      "role": "Impulsa la difusión desde el capilar pulmonar hacia el alvéolo (45–46 vs. 40 mmHg).",
+      "metric": "45–46 mmHg en reposo normal.",
+      "contrast": "No confundir con PaCO₂ (arterial: 35–45 mmHg) ni con PvO₂ (oxígeno venoso mixto)."
+    },
+    "dCO2": {
+      "conceptId": "dco2__dioxido_de_carbono_disuelto",
+      "type": "sigla",
+      "abbr": "dCO₂",
+      "short": "dCO₂",
+      "term": "Dióxido de carbono disuelto (dCO₂)",
+      "simple": "Fracción de dióxido de carbono físicamente disuelta en el plasma y citosol eritrocitario.",
+      "analogy": "Son los pasajeros libres en el agua que presionan contra las paredes del tubo.",
+      "role": "Genera la presión parcial que dirige la difusión en tejidos y alvéolos.",
+      "metric": "0,03 × PaCO₂ (mmol/L); solubilidad 0,06 mL CO₂/100 mL/mmHg (~5% arterial).",
+      "contrast": "No confundir con HCO₃⁻ (principal forma química de transporte y reserva base)."
+    },
+    "H2CO3": {
+      "conceptId": "h2co3__acido_carbonico",
+      "type": "sigla",
+      "abbr": "H₂CO₃",
+      "short": "H₂CO₃",
+      "term": "Ácido carbónico (H₂CO₃)",
+      "simple": "Ácido volátil débil formado por la hidratación reversible del dióxido de carbono disuelto.",
+      "analogy": "Es el paso intermedio fugaz entre el gas disuelto y el bicarbonato estable.",
+      "role": "Conecta la ventilación pulmonar con la concentración plasmática de iones hidrógeno.",
+      "metric": "Razón dCO₂ / H₂CO₃ ≈ 800–1.000:1 en plasma; ~13.000 mmol/día eliminados.",
+      "contrast": "No confundir con HCO₃⁻ (anión base resultante de su disociación)."
+    },
+    "HCO3": {
+      "conceptId": "hco3__bicarbonato",
+      "type": "sigla",
+      "abbr": "HCO₃⁻",
+      "short": "HCO₃⁻",
+      "term": "Ion bicarbonato (HCO₃⁻)",
+      "simple": "Anión base resultante de la disociación del ácido carbónico, principal forma de transporte carbónico.",
+      "analogy": "Es la forma empaquetada y segura en que viaja casi todo el desecho carbónico.",
+      "role": "Transporta la mayor fracción carbónica y forma el numerador amortiguador ácido-base.",
+      "metric": "22–26 mEq/L (media 24 mEq/L); ~90% en sangre arterial total (West).",
+      "contrast": "No confundir con dCO₂ (gas físicamente disuelto que ejerce presión parcial)."
+    },
+    "AC": {
+      "conceptId": "ac__anhidrasa_carbonica",
+      "type": "sigla",
+      "abbr": "AC",
+      "short": "Anhidrasa carbónica (AC)",
+      "term": "Anhidrasa carbónica (AC)",
+      "simple": "Enzima intracelular del glóbulo rojo que cataliza velozmente la hidratación del dióxido de carbono.",
+      "analogy": "Es una máquina empaquetadora ultrarrápida presente solo dentro del camión rojo, no afuera.",
+      "role": "Acelera la formación de bicarbonato en tejidos y su reversión a gas en pulmones.",
+      "metric": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ (ausente en el plasma sanguíneo).",
+      "contrast": "No confundir con Hb-CO₂ (unión directa del CO₂ a la hemoglobina sin enzima)."
+    },
+    "HbCO2": {
+      "conceptId": "hb_co2__carbaminohemoglobina",
+      "type": "sigla",
+      "abbr": "Hb-CO₂",
+      "short": "Hb-CO₂",
+      "term": "Carbaminohemoglobina (Hb-CO₂)",
+      "simple": "Compuesto formado al unirse el dióxido de carbono a grupos amino libres de la hemoglobina.",
+      "analogy": "Son paquetes amarrados directamente al chasis del camión sin usar la máquina empaquetadora.",
+      "role": "Transporta la fracción proteica rápida sin enzimas; aumenta en sangre desoxigenada.",
+      "metric": "~5% arterial total (~30% del intercambio arteriovenoso en West; ~12% liberado en Egan's).",
+      "contrast": "No confundir con HHb (hemoglobina desoxigenada que amortigua iones hidrógeno H⁺)."
+    },
+    "HHb": {
+      "conceptId": "hhb__hemoglobina_reducida_protonada",
+      "type": "sigla",
+      "abbr": "HHb",
+      "short": "HHb",
+      "term": "Hemoglobina reducida protonada (HHb)",
+      "simple": "Hemoglobina desoxigenada que ha captado un ion hidrógeno actuando como amortiguador intracelular.",
+      "analogy": "Es el camión ya descargado de oxígeno que recoge los protones sobrantes sin acidificar.",
+      "role": "Permite la amortiguación isohídrica dentro del eritrocito al captar los protones liberados.",
+      "metric": "Protege el pH intraeritrocitario mientras el HCO₃⁻ sale al plasma.",
+      "contrast": "No confundir con Hb-CO₂ (unión química directa de CO₂ a grupos amino)."
+    },
+    "Hamburger": {
+      "conceptId": "term__desplazamiento_de_cloruro",
+      "type": "termino",
+      "short": "desplazamiento de cloruro",
+      "term": "Desplazamiento de cloruro (fenómeno de Hamburger)",
+      "simple": "Ingreso de cloruro al eritrocito en intercambio eléctrico por bicarbonato saliente hacia el plasma.",
+      "analogy": "Es un torniquete de puerta giratoria: sale un bicarbonato y entra un cloruro equivalente.",
+      "role": "Mantiene la neutralidad eléctrica eritrocitaria (Gibbs-Donnan) al transportar bicarbonato plasmático.",
+      "metric": "Relación 1:1 (HCO₃⁻ saliente / Cl⁻ entrante en tejidos; inverso en pulmones).",
+      "contrast": "No confundir con el efecto Haldane (mayor capacidad de carga de CO₂ al desoxigenarse)."
+    },
+    "EfectoHaldane": {
+      "conceptId": "term__efecto_haldane",
+      "type": "termino",
+      "short": "efecto Haldane",
+      "term": "Efecto Haldane",
+      "simple": "Aumento de la capacidad de la sangre para transportar dióxido de carbono al desoxigenarse la hemoglobina.",
+      "analogy": "Cuando el camión suelta oxígeno en el barrio, le sobra espacio y afinidad para cargar desecho.",
+      "role": "Facilita la carga carbónica en capilares tisulares y su descarga alveolar al oxigenarse.",
+      "metric": "Desplaza verticalmente la curva de disociación del CO₂ según saturación de O₂.",
+      "contrast": "No confundir con el efecto Bohr (modula la afinidad por el oxígeno según CO₂ y pH)."
+    },
+    "pH": {
+      "conceptId": "ph__potencial_de_hidrogeno",
+      "type": "sigla",
+      "abbr": "pH",
+      "short": "pH",
+      "term": "Potencial de hidrógeno (pH)",
+      "simple": "Expresión logarítmica negativa de la concentración de iones hidrógeno libres en líquidos corporales.",
+      "analogy": "Es el termómetro químico de acidez que mantiene las enzimas celulares en rango seguro.",
+      "role": "Refleja el equilibrio entre la regulación renal de bicarbonato y la ventilación pulmonar.",
+      "metric": "7,35–7,45 arterial normal (ideal 7,40; 35–45 nmol/L de H⁺).",
+      "contrast": "No confundir con PaCO₂ (uno de los dos componentes que determinan el pH)."
+    },
+    "HendersonHasselbalch": {
+      "conceptId": "term__ecuacion_de_henderson_hasselbalch",
+      "type": "termino",
+      "short": "ecuación de Henderson-Hasselbalch",
+      "term": "Ecuación de Henderson-Hasselbalch",
+      "simple": "Fórmula logarítmica que vincula el potencial de hidrógeno con la razón bicarbonato sobre CO₂ disuelto.",
+      "analogy": "Es la balanza matemática que predice la acidez comparando base renal contra gas pulmonar.",
+      "role": "Permite calcular cualquiera de las tres variables ácido-base conociendo las otras dos.",
+      "metric": "pH = 6,1 + log([HCO₃⁻] / [0,03 × PaCO₂]); normal 24 / 1,2 = 20:1 → pH 7,40.",
+      "contrast": "No confundir con la ecuación de ventilación alveolar (PaCO₂ = VCO₂ / VA × 0,863) ni con la del gas alveolar (PAO₂)."
+    },
+    "Hb": {
+      "conceptId": "hb__hemoglobina",
+      "type": "sigla",
+      "abbr": "Hb",
+      "short": "Hemoglobina (Hb)",
+      "term": "Hemoglobina (Hb)",
+      "simple": "Proteína tetramérica eritrocitaria que transporta oxígeno y actúa como tampón no bicarbonato clave.",
+      "analogy": "Es un camión de cuatro asientos que también ayuda a cargar desechos y protones.",
+      "role": "Aporta 35% de la amortiguación sanguínea total y modula los efectos Bohr y Haldane.",
+      "metric": "~15 g/dL; 35% del poder tampón total de la sangre (Egan's Tabla 14.1).",
+      "contrast": "No confundir con Hb-CO₂ (solo la fracción unida a sus grupos amino)."
+    },
+    "EfectoBohr": {
+      "conceptId": "term__efecto_bohr",
+      "type": "termino",
+      "short": "efecto Bohr",
+      "term": "Efecto Bohr",
+      "simple": "Disminución de la afinidad de la hemoglobina por el oxígeno cuando sube el CO₂ o baja el pH.",
+      "analogy": "Es como aflojar la pinza de un resorte cuando el ambiente se calienta y se vuelve ácido.",
+      "role": "Contrapartida del efecto Haldane: el CO₂ y H⁺ facilitan liberar oxígeno en tejidos activos.",
+      "metric": "Desplaza la curva del oxígeno hacia la derecha (aumenta P50 sobre ~27 mmHg).",
+      "contrast": "No confundir con el efecto Haldane (la desoxigenación facilita cargar más CO₂)."
+    },
+    "PvO2": {
+      "conceptId": "pvo2__presion_venosa_mixta_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PvO₂",
+      "short": "PvO₂",
+      "term": "Presión venosa mixta de oxígeno (PvO₂)",
+      "simple": "Presión parcial del oxígeno disuelto en la sangre venosa mezclada que regresa al corazón derecho.",
+      "analogy": "Es la presión con que vuelven los nadadores libres tras recorrer los tejidos.",
+      "role": "Caracteriza el estado de desoxigenación venosa donde aumenta la carga de CO₂ (Haldane).",
+      "metric": "40–45 mmHg en reposo normal.",
+      "contrast": "No confundir con PvCO₂ (presión venosa mixta de CO₂: 45–46 mmHg)."
+    },
+    "PaO2": {
+      "conceptId": "pao2__presion_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PaO₂",
+      "short": "PaO₂",
+      "term": "Presión arterial de oxígeno (PaO₂)",
+      "simple": "Presión parcial del oxígeno físicamente disuelto en el plasma arterial sistémico.",
+      "analogy": "Es la presión de los pasajeros libres nadando fuera del ferry en la arteria.",
+      "role": "Límite fisiológico a considerar: no puede reducirse la ventilación indefinidamente sin bajarla.",
+      "metric": "~95–100 mmHg al nivel del mar en adultos sanos.",
+      "contrast": "No confundir con PaCO₂ (dióxido de carbono arterial: 35–45 mmHg)."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de los tecnicismos: cómo sale, viaja y equilibra la acidez este gas de desecho",
+      "intro": "Tres imágenes cotidianas para comprender el recorrido inverso del dióxido de carbono antes de entrar a siglas, enzimas y fórmulas.",
+      "analogies": [
+        {
+          "title": "Una cascada al revés que vacía los desechos de la célula",
+          "body": "Mientras el oxígeno baja desde el aire exterior hacia las células, el dióxido de carbono hace el viaje contrario: nace dentro de las células que queman energía, sale hacia la sangre de retorno y corre hasta los sacos de aire pulmonares para ser exhalado. Como atraviesa las paredes pulmonares con enorme facilidad, la sangre que sale del pulmón queda prácticamente al mismo nivel que el aire de esos sacos, y su concentración depende de qué tanto aire fresco los renueva cada minuto.",
+          "analogy": "Es una chimenea donde el humo acumulado en la sala depende directamente de cuánto humo produce la estufa y qué tan abierto está el tiraje hacia afuera."
+        },
+        {
+          "title": "Un camión que convierte su carga en líquido salado para que quepa más",
+          "body": "Una pequeña parte de este gas viaja disuelta libremente en el líquido sanguíneo y otra se pega directo a proteínas de la sangre, pero la gran mayoría usa un atajo químico dentro de los glóbulos rojos: un acelerador natural lo transforma rápidamente en un compuesto químico estable. Para conservar el equilibrio eléctrico al expulsar ese compuesto hacia afuera, la célula deja entrar una partícula con carga negativa equivalente; además, al soltar oxígeno en los tejidos, el camión gana capacidad extra para cargar más desecho.",
+          "analogy": "Un camión de reparto que empaqueta el gas en cajas estables, usa un torniquete uno a uno al sacarlas y, tras descargar oxígeno en destino, aprovecha el espacio libre para traer envases vacíos."
+        },
+        {
+          "title": "Una válvula de escape instantánea para proteger la acidez de la sangre",
+          "body": "Cuando este gas se disuelve en agua forma un ácido débil que debe mantenerse en proporción exacta para que las proteínas del cuerpo trabajen bien. Como ese ácido puede volverse gas en fracciones de segundo y salir al exhalar, la respiración actúa como una válvula rápida: si sube la producción celular o aumenta la acidez, respirar más rápido y profundo expulsa el gas en minutos, mientras los riñones ajustan el compuesto protector mucho más despacio.",
+          "analogy": "Una balanza química de precisión con un brazo respiratorio ultrarrápido y un brazo renal mucho más lento que sostiene el equilibrio de fondo."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Qué ocurre con el nivel de este gas en la sangre arterial si una persona duplica su renovación de aire pulmonar manteniendo constante su metabolismo?",
+          "options": [
+            "Aumenta al doble porque ingresa más aire exterior al pulmón.",
+            "Disminuye a la mitad al eliminarse mayor cantidad de gas.",
+            "Permanece igual porque la proteína transportadora bloquea su salida pulmonar."
+          ],
+          "correct": 1,
+          "exp": "A producción metabólica constante, la cantidad de este gas en sangre varía en proporción inversa al aire fresco que renueva los sacos pulmonares."
+        },
+        {
+          "q": "¿Por qué los glóbulos rojos dejan entrar una partícula con carga negativa desde el líquido sanguíneo al transportar este desecho desde los tejidos?",
+          "options": [
+            "Para endurecer su pared externa antes de llegar a los vasos pulmonares.",
+            "Para acelerar la unión directa del oxígeno en los músculos activos.",
+            "Para mantener el equilibrio eléctrico al sacar el compuesto químico estable."
+          ],
+          "correct": 2,
+          "exp": "El intercambio uno a uno entre el compuesto que sale y la partícula negativa que entra preserva la neutralidad eléctrica de la célula."
+        },
+        {
+          "q": "¿Cuál es la ventaja principal de la respiración frente al riñón para estabilizar la acidez sanguínea ante cambios bruscos?",
+          "options": [
+            "Expulsa el ácido gaseoso en minutos cambiando el ritmo respiratorio.",
+            "Fabrica grandes reservas del compuesto protector nuevo dentro del pulmón.",
+            "Transforma los ácidos fijos del cuerpo en oxígeno dentro de la sangre."
+          ],
+          "correct": 0,
+          "exp": "Al estar unido a un gas que se exhala, la respiración regula la parte ácida en minutos, mientras los riñones ajustan la parte protectora en horas o días."
+        }
+      ]
+    },
+    {
+      "id": "sec_cascada_va",
+      "tabLabel": "1. Cascada y Ventilación",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Bloque Puente • De lo intuitivo a lo técnico",
+          "title": "Traducción rápida de Capa 0 al lenguaje fisiológico",
+          "intro": "Conecta cada imagen mental con las siglas, enzimas y ecuaciones que verás en esta lección.",
+          "items": [
+            {
+              "tag": "Puente 1–4",
+              "tone": "intuition",
+              "title": "Mapa rápido de equivalencias",
+              "bullets": [
+                "**Cascada al revés y renovación alveolar:** {{VCO2|VCO₂}}, {{VA|VA}} y {{PaCO2|PaCO₂}} (*chimenea cuyo humo depende de la estufa y del tiraje*).",
+                "**Acelerador natural y canje eléctrico en el glóbulo rojo:** {{AC|anhidrasa carbónica (AC)}}, {{HCO3|bicarbonato (HCO₃⁻)}} y {{Hamburger|desplazamiento de cloruro}} (*fábrica exprés y torniquete 1:1*).",
+                "**Soltar oxígeno ayuda a cargar desecho:** {{HbCO2|carbaminohemoglobina (Hb-CO₂)}} y {{EfectoHaldane|efecto Haldane}} (*camión que libera espacio para traer envases vacíos*).",
+                "**Válvula de escape para cuidar la acidez:** {{H2CO3|ácido carbónico (H₂CO₃)}}, {{pH}} y {{HendersonHasselbalch|ecuación de Henderson-Hasselbalch}} (*balanza con brazo pulmonar rápido y renal lento*)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Cascada inversa, difusión y ecuación de la ventilación alveolar",
+          "title": "Gradientes tisulares, solubilidad del CO₂ y control por ventilación alveolar",
+          "items": [
+            {
+              "tag": "Concepto",
+              "tone": "concept",
+              "title": "Cascada inversa y ausencia de gradiente alvéolo-arterial",
+              "bullets": [
+                "El CO₂ fluye en sentido opuesto al oxígeno: desde **46–60 mmHg** en las células metabólicas hacia **45–46 mmHg** en sangre venosa mezclada ({{PvCO2|PvCO₂}}), cayendo a **~40 mmHg** en el alvéolo ({{PACO2|PACO₂}}) y a **0,3–1 mmHg** en aire ambiental (**0,3 mmHg** exactos [0,04% de 760 mmHg] en Levitzky; redondeado a **~1 mmHg** en Egan's).",
+                "Como el CO₂ es **20–25 veces más soluble y difusible** que el oxígeno, su equilibrio alvéolo-capilar ocurre prácticamente al instante (~0,25 s) (Levitzky, VIII. Gases).",
+                "Por ello, en sujetos sanos **no existe gradiente alvéolo-arterial apreciable**: la {{PaCO2|PaCO₂}} arterial (**35–45 mmHg**) refleja fielmente la {{PACO2|PACO₂}} media (Cruz Mena, West)."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Ecuación de la ventilación alveolar (VA)",
+              "bullets": [
+                "En estado estable, la {{PaCO2|PaCO₂}} es directa a la {{VCO2|producción metabólica (VCO₂)}} (**~200–250 mL/min** en reposo) e inversa a la {{VA|ventilación alveolar (VA)}} (**~4,0–4,3 L/min**): **PaCO₂ = (VCO₂ / VA) × 0,863** (Egan's, Plotnikow & Gogniat).",
+                "El factor **0,863** armoniza unidades estándar secas de {{VCO2|VCO₂}} (**mL/min**, *mililitros por minuto*) con unidades corporales saturadas de {{VA|VA}} (**L/min**, *litros por minuto*) (Egan's).",
+                "A {{VCO2|VCO₂}} constante, si la {{VA|VA}} **se duplica**, la {{PaCO2|PaCO₂}} **cae a la mitad**; si la {{VA|VA}} **cae a la mitad**, la {{PaCO2|PaCO₂}} **se duplica** (West, Cruz Mena)."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Difusión sin limitación y lentitud por reservas corporales",
+              "bullets": [
+                "En condiciones normales de reposo o ejercicio, la eliminación pulmonar de CO₂ **nunca está limitada por difusión** (West, VIII. Gases).",
+                "Sin embargo, al cambiar bruscamente la {{VA|VA}}, la {{PaCO2|PaCO₂}} **tarda varios minutos** en estabilizarse porque las reservas corporales de CO₂ (almacenadas en sangre e intersticio) son mucho mayores que las de oxígeno (West).",
+                "Además, los quimiorreceptores ajustan la {{VA|VA}} con pendiente normal de **~2,5 L/min/mmHg** (*litros por minuto extra por cada mmHg de alza carbónica*), haciendo que en ejercicio intenso sano la {{PaCO2|PaCO₂}} varíe **<1 mmHg** (Cruz Mena, Levitzky)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{VCO2|Producción Basal (VCO₂)}}",
+              "lines": [
+                "**Reposo adulto:** 200 a 250 mL/min",
+                "**Referencia diaria:** ~13.000 mmol/día"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros por minuto* (caudal metabólico generado). El factor **0,863** la ajusta a la escala de VA.",
+              "note": "Equivale al numerador metabólico de la ecuación de ventilación alveolar."
+            },
+            {
+              "label": "{{VA|Ventilación Alveolar (VA)}}",
+              "lines": [
+                "**Reposo adulto:** 4,0 a 4,3 L/min",
+                "**Pendiente ante CO₂:** ~2,5 L/min/mmHg"
+              ],
+              "unitRead": "**Cómo se lee:** *litros por minuto*; la pendiente expresa *litros por minuto de ventilación extra por cada mmHg* de alza carbónica.",
+              "note": "Aire fresco efectivo que alcanza alvéolos perfundidos; acopla PaCO₂ en ejercicio (<1 mmHg de cambio)."
+            },
+            {
+              "label": "{{PaCO2|Presión Arterial (PaCO₂)}}",
+              "lines": [
+                "**Rango normal:** 35 a 45 mmHg",
+                "**Fórmula:** (VCO₂ / VA) × 0,863"
+              ],
+              "note": "Equivale a la {{PACO2|PACO₂}} media (~40 mmHg) porque no hay gradiente alvéolo-arterial apreciable."
+            },
+            {
+              "label": "{{PvCO2|Presión Venosa Mixta (PvCO₂)}}",
+              "lines": [
+                "**Retorno venoso:** 45 a 46 mmHg",
+                "**Célula / Aire seco:** 46–60 mmHg → 0,3 mmHg"
+              ],
+              "note": "Aire ambiental: **0,3 mmHg** exactos (0,04% de 760 mmHg, Levitzky) o **~1 mmHg** redondeado (Egan's)."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_l139_cascada",
+          "title": "Ordena la cascada inversa del CO₂ desde la célula hasta el aire ambiental",
+          "steps": [
+            {
+              "label": "Generación celular basal ({{VCO2|VCO₂}} 200–250 mL/min)",
+              "detail": "El metabolismo aeróbico eleva la presión parcial intracelular a ~46–60 mmHg."
+            },
+            {
+              "label": "Retorno venoso mezclado ({{PvCO2|PvCO₂}} 45–46 mmHg)",
+              "detail": "El gas difunde hacia los capilares sistémicos y retorna al pulmón listo para eliminarse."
+            },
+            {
+              "label": "Equilibrio instantáneo alvéolo-capilar (~0,25 s)",
+              "detail": "Al ser 20–25 veces más soluble y difusible que el oxígeno, iguala la {{PACO2|PACO₂}} (~40 mmHg) sin gradiente apreciable."
+            },
+            {
+              "label": "Depuración fijada por la {{VA|Ventilación alveolar (VA)}}",
+              "detail": "La {{PaCO2|PaCO₂}} (35–45 mmHg) queda regulada por (VCO₂ / VA) × 0,863 con VA basal de 4,0–4,3 L/min."
+            },
+            {
+              "label": "Exhalación hacia la atmósfera (0,3–1 mmHg)",
+              "detail": "El gas alveolar sale al exterior: 0,3 mmHg exactos en Levitzky o ~1 mmHg redondeado en Egan's."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_transporte_haldane",
+      "tabLabel": "2. Transporte y Haldane",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Tres formas de transporte sanguíneo, Hamburger y Haldane",
+          "title": "Anhidrasa carbónica, desplazamiento de cloruro y curva lineal del CO₂",
+          "items": [
+            {
+              "tag": "Cifra / Regla + Discrepancia",
+              "tone": "metric",
+              "title": "Tres formas de transporte y discrepancia de proporciones",
+              "bullets": [
+                "La sangre transporta **~45–55 mL/dL** totales (**~48 mL/dL** arterial a 40 mmHg y **~52,5 mL/dL** venosa a 45 mmHg; descarga neta de **4–5 mL/100 mL** en el pulmón) (Levitzky, Egan's). Cerca del **95%** ingresa al eritrocito y solo **~5%** permanece en plasma (VIII. Gases).",
+                "**Discrepancia documental:** En **sangre arterial total**, West reporta **~90%** como {{HCO3|bicarbonato (HCO₃⁻)}}, **~5%** como {{HbCO2|carbaminohemoglobina (Hb-CO₂)}} y **~5%** como {{dCO2|CO₂ disuelto (dCO₂)}}; en el **volumen neto intercambiado** (diferencia venosa-arterial), West señala **~60% / ~30% / ~10%** y Egan's resume del total liberado **~80% / ~12% / ~8%**.",
+                "La solubilidad física de {{dCO2|dCO₂}} es **0,06 mL CO₂/100 mL/mmHg** (*mililitros de CO₂ por 100 mL de sangre por cada mmHg*) o **0,03 mmol/L/mmHg** (*milimoles por litro por cada mmHg*) (Levitzky, VIII. Gases)."
+              ]
+            },
+            {
+              "tag": "Concepto",
+              "tone": "concept",
+              "title": "Anhidrasa carbónica (AC) y desplazamiento de cloruro",
+              "bullets": [
+                "El plasma **carece de {{AC|anhidrasa carbónica (AC)}}**, por lo que la hidratación a {{H2CO3|ácido carbónico (H₂CO₃)}} es lentísima (relación **dCO₂ / H₂CO₃ ≈ 800–1.000:1**) (VIII. Gases).",
+                "Dentro del eritrocito, la enzima {{AC|AC}} cataliza velozmente: **CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻** (West, Levitzky).",
+                "Los H⁺ son captados por la {{HHb|hemoglobina reducida protonada (HHb)}} y el {{HCO3|HCO₃⁻}} sale al plasma; para preservar la neutralidad eléctrica (Gibbs-Donnan), entra **Cl⁻ en relación 1:1** ({{Hamburger|desplazamiento de cloruro o fenómeno de Hamburger}}), atrayendo agua por ósmosis y aumentando levemente el volumen celular venoso (West, Levitzky)."
+              ]
+            },
+            {
+              "tag": "Intuición + Contraste",
+              "tone": "intuition",
+              "title": "Curva de disociación casi lineal y efecto Haldane",
+              "bullets": [
+                "A diferencia de la curva sigmoidea del oxígeno, la curva de disociación del CO₂ es **casi lineal y muy empinada** entre **40 y 50 mmHg**, permitiendo movilizar **~4,7 mL/100 mL** con solo **5–7 mmHg** de diferencia arteriovenosa (West, Cruz Mena).",
+                "El {{EfectoHaldane|efecto Haldane}} ocurre porque la {{Hb|hemoglobina (Hb)}} desoxigenada en los tejidos ({{PvO2|PvO₂}} ~40 mmHg) es un ácido más débil (acepta mejor H⁺ como {{HHb|HHb}}) y forma más {{HbCO2|Hb-CO₂}} que la oxihemoglobina (West, Levitzky).",
+                "Así, **soltar oxígeno aumenta la carga de CO₂** en los tejidos y **oxigenar la sangre en el pulmón** desplaza la curva hacia abajo facilitando su descarga alveolar (contraste directo con el {{EfectoBohr|efecto Bohr}}, donde CO₂ y H⁺ facilitan soltar oxígeno)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Contenido total de CO₂ en sangre",
+              "lines": [
+                "**Arterial (40 mmHg):** ~48 mL/dL",
+                "**Venosa (45 mmHg):** ~52,5 mL/dL",
+                "**Descarga neta:** 4 a 5 mL/100 mL"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros por decilitro* (= *mililitros por cada 100 mL de sangre*). ~95% pasa por el eritrocito.",
+              "note": "En la curva casi lineal (40–50 mmHg), 5–7 mmHg movilizan ~4,7 mL/100 mL."
+            },
+            {
+              "label": "Proporciones de transporte (discrepancia)",
+              "lines": [
+                "**Arterial total (West):** ~90% HCO₃⁻ · ~5% Hb-CO₂ · ~5% dCO₂",
+                "**Diferencia V–A (West):** ~60% HCO₃⁻ · ~30% Hb-CO₂ · ~10% dCO₂",
+                "**Total liberado (Egan's):** ~80% HCO₃⁻ · ~12% Hb-CO₂ · ~8% dCO₂"
+              ],
+              "note": "En todos los enfoques domina el bicarbonato como principal transportador."
+            },
+            {
+              "label": "Solubilidad de {{dCO2|dCO₂}}",
+              "lines": [
+                "**Volumétrica:** 0,06 mL CO₂/100 mL/mmHg",
+                "**Molar:** 0,03 mmol/L/mmHg"
+              ],
+              "unitRead": "**Cómo se lee:** *mililitros de CO₂ por 100 mL de sangre por cada mmHg* o *milimoles por litro por cada mmHg*.",
+              "note": "Determina el término físico 0,03 × PaCO₂ que ejerce la presión parcial."
+            },
+            {
+              "label": "{{Hamburger|Intercambio Hamburger}}",
+              "lines": [
+                "**Electroneutralidad:** 1 HCO₃⁻ : 1 Cl⁻",
+                "**Razón plasmática (sin AC):** dCO₂ / H₂CO₃ ≈ 800–1.000:1"
+              ],
+              "note": "Al entrar Cl⁻ en tejidos, atrae agua por ósmosis y aumenta levemente el volumen del eritrocito venoso."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_l139_transporte",
+          "title": "Asocia cada componente del transporte sanguíneo de CO₂ con su mecanismo",
+          "pairs": [
+            {
+              "left": "{{AC|Anhidrasa carbónica (AC)}}",
+              "right": "Enzima eritrocitaria que acelera la hidratación del CO₂ dentro del glóbulo rojo"
+            },
+            {
+              "left": "{{Hamburger|Desplazamiento de cloruro}}",
+              "right": "Ingreso celular de cloruro uno a uno al salir {{HCO3|bicarbonato}} al plasma"
+            },
+            {
+              "left": "{{HbCO2|Carbaminohemoglobina (Hb-CO₂)}}",
+              "right": "Unión directa del CO₂ a grupos amino libres de la {{Hb|hemoglobina}}"
+            },
+            {
+              "left": "{{EfectoHaldane|Efecto Haldane}}",
+              "right": "Desoxigenar la {{Hb|hemoglobina}} en tejidos aumenta su capacidad para transportar CO₂"
+            },
+            {
+              "left": "Curva de disociación del CO₂",
+              "right": "Trayectoria casi lineal entre 40 y 50 mmHg que moviliza ~4,7 mL/dL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_acidobase_sim",
+      "tabLabel": "3. Ácido-Base y Simulador",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Equilibrio ácido-base normal y Henderson-Hasselbalch",
+          "title": "Ácido volátil frente a fijos, sistema abierto bicarbonato y velocidad de respuesta",
+          "items": [
+            {
+              "tag": "Concepto",
+              "tone": "concept",
+              "title": "Ácido volátil frente a ácidos fijos y amortiguación isohídrica",
+              "bullets": [
+                "El organismo mantiene el {{pH|pH arterial}} entre **7,35 y 7,45** (ideal **7,40**, equivalente a **35–45 nmol/L** de iones H⁺) para resguardar la función enzimática (Egan's, VIII. Gases).",
+                "El metabolismo aeróbico produce **~13.000 mmol/día** de CO₂ que forman el único ácido volátil fisiológico ({{H2CO3|H₂CO₃}}), frente a apenas **50–70 mEq/día** de ácidos fijos (sulfúrico, fosfórico, láctico) (Egan's).",
+                "Por **amortiguación isohídrica**, la {{Hb|hemoglobina (Hb)}} dentro del eritrocito neutraliza los H⁺ en los tejidos y los devuelve en el pulmón para exhalar {{H2CO3|H₂CO₃}} tan rápido como se produce (Egan's)."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla",
+              "tone": "metric",
+              "title": "Sistema abierto bicarbonato y ecuación de Henderson-Hasselbalch",
+              "bullets": [
+                "El sistema tampón bicarbonato aporta **53%** de la amortiguación sanguínea total (**35%** plasmático y **18%** eritrocitario), frente a **47%** no bicarbonato (**35%** {{Hb|Hb}}, **7%** proteínas plasmáticas y **5%** fosfatos) (Egan's Tabla 14.1). Su potencia radica en ser un **sistema abierto** acoplado al pulmón.",
+                "La {{HendersonHasselbalch|ecuación de Henderson-Hasselbalch}} vincula las tres variables: **pH = 6,1 + log([HCO₃⁻] / [0,03 × PaCO₂])** (VIII. Gases, Egan's).",
+                "Con {{HCO3|HCO₃⁻}} de **24 mEq/L** (22–26 mEq/L) y {{PaCO2|PaCO₂}} de **40 mmHg** (**0,03 × 40 = 1,2 mmol/L** de {{dCO2|dCO₂}} disuelto en equilibrio con H₂CO₃, equivalente a 1,2 mEq/L en la razón), la proporción base/ácido es exactamente **20:1** (**6,1 + log 20 = 6,1 + 1,3 = 7,40**) (Cruz Mena, VIII. Gases)."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Respuesta pulmonar rápida frente a regulación renal lenta",
+              "bullets": [
+                "Aunque todos los tampones operan simultáneamente (principio isohídrico), el **pulmón regula el denominador** (**0,03 × PaCO₂**) momento a momento en cuestión de **minutos** (VIII. Gases, Cruz Mena).",
+                "En contraste, el **riñón regula el numerador** (**{{HCO3|HCO₃⁻}}**) mediante secreción tubular de protones y reabsorción de bicarbonato en un proceso lento de **horas a días** (West, Egan's).",
+                "Límite fisiológico: la ventilación no puede reducirse indefinidamente para retener CO₂ sin comprometer la {{PaO2|presión arterial de oxígeno (PaO₂)}} (Cruz Mena)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{pH|pH}} arterial normal",
+              "lines": [
+                "**Rango:** 7,35 a 7,45 (ideal 7,40)",
+                "**Concentración de H⁺:** 35 a 45 nmol/L"
+              ],
+              "unitRead": "**Cómo se lee:** *nanomoles por litro*. Escala diminuta de iones hidrógeno libres expresada de forma logarítmica en el pH.",
+              "note": "Normalidad exacta en razón base/ácido de **20:1** (pK 6,1 + log 20 = 7,40)."
+            },
+            {
+              "label": "{{HCO3|Ion bicarbonato (HCO₃⁻)}}",
+              "lines": [
+                "**Rango arterial:** 22 a 26 mEq/L (media 24 mEq/L)",
+                "**Tampón total:** 53% (35% plasma · 18% eritrocito)"
+              ],
+              "unitRead": "**Cómo se lee:** *miliequivalentes por litro*. Regulado por el riñón en horas a días.",
+              "note": "Tampones no bicarbonato (47%): Hb 35%, proteínas 7%, fosfatos 5%."
+            },
+            {
+              "label": "Ácido volátil diario ({{H2CO3|H₂CO₃}})",
+              "lines": [
+                "**Producción:** ~13.000 mmol/día",
+                "**En arteria (0,03 × 40):** 1,2 mmol/L (dCO₂ disuelto)"
+              ],
+              "unitRead": "**Cómo se lee:** *milimoles por día* y *milimoles por litro* (equivalente a 1,2 mEq/L en la razón 24 / 1,2 = 20:1).",
+              "note": "Eliminado de continuo por ventilación pulmonar en minutos."
+            },
+            {
+              "label": "Ácidos fijos diarios",
+              "lines": [
+                "**Producción:** 50 a 70 mEq/día",
+                "**Ejemplos:** sulfúrico, fosfórico y láctico"
+              ],
+              "unitRead": "**Cómo se lee:** *miliequivalentes por día* (medida diaria de carga ácida no volátil).",
+              "note": "Dependen exclusivamente del ajuste tubular renal (horas a días)."
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "id": "w_co2_integrado",
+          "widgetId": "co2_va_rbc_hh_sim",
+          "kicker": "Simulador Interactivo • Ventilación Alveolar, Eritrocito y Balanza Ácido-Base",
+          "title": "Explora la ecuación de VA, el fenómeno de Hamburger, Haldane y Henderson-Hasselbalch",
+          "intro": "Alterna entre las tres vistas para manipular la {{VA|ventilación alveolar}}, invertir el sentido del intercambio en el eritrocito según el lecho capilar y equilibrar la balanza {{HendersonHasselbalch|Henderson-Hasselbalch}} en fisiología normal."
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "vf_l139_integrador",
+          "title": "Detector de trampas integrador: eliminación de CO₂ y ácido-base normal (V / F)",
+          "items": [
+            {
+              "statement": "En reposo normal, la {{PaCO2|PaCO₂}} es prácticamente idéntica a la {{PACO2|PACO₂}} porque el CO₂ difunde 20–25 veces más rápido que el oxígeno.",
+              "isTrue": true,
+              "exp": "Verdadero. Su alta solubilidad y difusibilidad equilibran el capilar pulmonar sin dejar gradiente alvéolo-arterial apreciable en sujetos sanos."
+            },
+            {
+              "statement": "El {{dCO2|dióxido de carbono disuelto (dCO₂)}} constituye la mayor fracción del transporte total de CO₂ en la sangre arterial.",
+              "isTrue": false,
+              "exp": "Falso. La fracción disuelta aporta solo ~5% en sangre arterial total (~8–10% del intercambio neto). La forma predominante es el ion bicarbonato: ~90% en sangre arterial total (West), ~60% de la diferencia arteriovenosa (West) y ~80% del total liberado (Egan's)."
+            },
+            {
+              "statement": "Dentro del eritrocito, la {{HHb|hemoglobina reducida protonada (HHb)}} actúa como amortiguador captando los iones hidrógeno generados al hidratarse el CO₂.",
+              "isTrue": true,
+              "exp": "Verdadero. Esta amortiguación isohídrica evita cambios bruscos de acidez dentro del glóbulo rojo mientras se exporta bicarbonato al plasma."
+            },
+            {
+              "statement": "La {{HendersonHasselbalch|ecuación de Henderson-Hasselbalch}} mantiene un {{pH|pH}} arterial normal de 7,40 cuando la razón entre {{HCO3|HCO₃⁻}} y CO₂ disuelto en equilibrio con H₂CO₃ es 10:1.",
+              "isTrue": false,
+              "exp": "Falso. Con 24 mEq/L de HCO₃⁻ y 1,2 mmol/L (0,03 × 40 mmHg, equivalente a 1,2 mEq/L en la ecuación) de dCO₂ disuelto en equilibrio con H₂CO₃, la razón fisiológica normal es exactamente 20:1 (6,1 + log 20 = 7,40)."
+            },
+            {
+              "statement": "El sistema respiratorio regula el componente ácido volátil en minutos, mientras el riñón ajusta el {{HCO3|HCO₃⁻}} en horas a días.",
+              "isTrue": true,
+              "exp": "Verdadero. La ventilación modifica momento a momento la PaCO₂ pulmonar, mientras la reabsorción y secreción tubular renal operan de forma lenta."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_l139",
+          "title": "5 trampas clásicas de examen en fisiología del CO₂",
+          "items": [
+            {
+              "myth": "La PaCO₂ presenta un gradiente alvéolo-arterial normal de 5–15 mmHg, igual que el oxígeno.",
+              "reality": "El CO₂ es **20–25 veces más soluble y difusible** que el oxígeno; se equilibra al instante (~0,25 s) de modo que en sanos **{{PaCO2|PaCO₂}} equivale a {{PACO2|PACO₂}}** sin gradiente apreciable."
+            },
+            {
+              "myth": "Como la enzima anhidrasa carbónica está en el plasma, la mayor parte del bicarbonato se forma fuera del glóbulo rojo.",
+              "reality": "El plasma **carece de {{AC|AC}}** (razón dCO₂ / H₂CO₃ de **800–1.000:1**); casi todo el {{HCO3|HCO₃⁻}} se forma dentro del eritrocito y luego sale al plasma intercambiado 1:1 por Cl⁻."
+            },
+            {
+              "myth": "El efecto Haldane consiste en que el aumento de CO₂ reduce la afinidad de la hemoglobina por el oxígeno.",
+              "reality": "Eso corresponde al **{{EfectoBohr|efecto Bohr}}** (sobre el oxígeno). El **{{EfectoHaldane|efecto Haldane}}** describe que la **desoxigenación de la {{Hb|Hb}}** aumenta la capacidad sanguínea de transportar CO₂."
+            },
+            {
+              "myth": "Si se duplica bruscamente la VA, la PaCO₂ cae a la mitad en menos de diez segundos.",
+              "reality": "Aunque el equilibrio capilar es instantáneo, la {{PaCO2|PaCO₂}} **tarda varios minutos** en estabilizarse por las enormes reservas corporales de CO₂ almacenadas como {{HCO3|bicarbonato}} tisular."
+            },
+            {
+              "myth": "La mayor parte del CO₂ intercambiado en los tejidos viaja disuelto en plasma o unido como carbaminohemoglobina.",
+              "reality": "Aunque la {{HbCO2|Hb-CO₂}} aporta una fracción relevante del intercambio (**~12–30%** según fuente), la forma predominante arterial (**~90%**, West) y del intercambio neto (**~60%**, West; **~80%** liberado, Egan's) es el **{{HCO3|HCO₃⁻}}**."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "En un adulto sano con {{VCO2|producción de CO₂ (VCO₂)}} estable en reposo, si duplica voluntariamente su {{VA|ventilación alveolar (VA)}} hasta alcanzar un nuevo estado estable, ¿qué ocurre con su {{PaCO2|PaCO₂}}?",
+      "hint": "Aplica la relación matemática directa e inversa de la ecuación de la ventilación alveolar a metabolismo constante.",
+      "options": [
+        "Desciende a la mitad al aumentar la depuración alveolar.",
+        "Permanece idéntica porque el espacio muerto anatómico la bloquea.",
+        "Se duplica al ingresar mayor volumen de aire ambiental.",
+        "Cae inmediatamente a cero en menos de cinco segundos."
+      ],
+      "correct": 0,
+      "exp": "Según la ecuación PaCO₂ = (VCO₂ / VA) × 0,863, a VCO₂ constante la PaCO₂ es inversamente proporcional a VA, cayendo a la mitad al duplicarse VA (Egan's, West, Cruz Mena)."
+    },
+    {
+      "q": "¿Por qué en condiciones fisiológicas normales la eliminación pulmonar de CO₂ no presenta un gradiente alvéolo-arterial apreciable ni limitación por difusión?",
+      "hint": "Compara la solubilidad de este gas con la del oxígeno y su velocidad de equilibrio en el capilar pulmonar.",
+      "options": [
+        "Porque la presión venosa mixta de dióxido de carbono es siempre cero.",
+        "Porque el plasma contiene anhidrasa carbónica que acelera el paso alveolar.",
+        "Porque su alta solubilidad permite un equilibrio alvéolo-capilar casi instantáneo.",
+        "Porque la membrana alveolocapilar impide el retorno del gas al capilar."
+      ],
+      "correct": 2,
+      "exp": "Al ser 20–25 veces más soluble y difusible que el oxígeno, el CO₂ alcanza el equilibrio en ~0,25 s (sin limitación por difusión en sujetos sanos), haciendo que PaCO₂ iguale a PACO₂ (Levitzky, VIII. Gases)."
+    },
+    {
+      "q": "Durante el transporte sanguíneo de CO₂ desde los capilares sistémicos, ¿qué función cumple el {{Hamburger|desplazamiento de cloruro (fenómeno de Hamburger)}} en el glóbulo rojo?",
+      "hint": "Evalúa cómo compensa la membrana eritrocitaria la salida masiva de un anión hacia el plasma sanguíneo.",
+      "options": [
+        "Expulsa sodio hacia el plasma para frenar la anhidrasa carbónica intracelular.",
+        "Ingresa cloruro al eritrocito manteniendo la neutralidad eléctrica al salir bicarbonato.",
+        "Transforma el dióxido de carbono disuelto en ácido carbónico sin enzimas.",
+        "Impide el ingreso de agua por ósmosis hacia los eritrocitos venosos."
+      ],
+      "correct": 1,
+      "exp": "Al formarse HCO₃⁻ dentro del eritrocito vía AC, el anión difunde al plasma; para preservar el equilibrio eléctrico (Gibbs-Donnan), ingresa Cl⁻ en relación 1:1, atrayendo agua levemente (West, Levitzky)."
+    },
+    {
+      "q": "¿Cómo contribuye el {{EfectoHaldane|efecto Haldane}} al intercambio normal de CO₂ tanto en los tejidos periféricos como en los capilares pulmonares?",
+      "hint": "Relaciona el estado de oxigenación de la hemoglobina con su capacidad de captar protones y formar compuestos carbamino.",
+      "options": [
+        "La oxihemoglobina capta más protones aumentando el transporte de bicarbonato tisular.",
+        "El dióxido de carbono disuelto oxigena directamente la hemoglobina en los músculos.",
+        "La sangre completamente oxigenada retiene mayor cantidad de dióxido de carbono venoso.",
+        "La desoxigenación facilita cargar dióxido de carbono y la oxigenación descargarlo."
+      ],
+      "correct": 3,
+      "exp": "La hemoglobina desoxigenada en tejidos es un ácido más débil (acepta mejor H⁺ como HHb) y forma más Hb-CO₂; al oxigenarse en el pulmón, libera protones y CO₂, desplazando la curva hacia abajo para facilitar su exhalación (West, Egan's)."
+    },
+    {
+      "q": "Al comparar la curva de disociación del CO₂ con la del oxígeno en el rango fisiológico normal, ¿qué característica geométrica y funcional distingue a la del CO₂?",
+      "hint": "Recuerda la diferencia entre la meseta sigmoidea del oxígeno y la pendiente continua del CO₂ entre 40 y 50 mmHg.",
+      "options": [
+        "Es casi lineal y empinada, permitiendo gran intercambio con pequeño gradiente.",
+        "Presenta una meseta plana sobre cuarenta milímetros impidiendo descargas adicionales.",
+        "Tiene forma sigmoidea estricta que exige cien milímetros de gradiente arterial.",
+        "Se vuelve horizontal cuando la hemoglobina alcanza setenta por ciento de saturación."
+      ],
+      "correct": 0,
+      "exp": "En el rango fisiológico (40–50 mmHg), la curva del CO₂ es casi lineal y mucho más empinada que la del oxígeno, movilizando ~4,7 mL/dL con solo 5–7 mmHg de diferencia arteriovenosa (West, Cruz Mena)."
+    },
+    {
+      "q": "En un sujeto sano en reposo, ¿cuál es la proporción aproximada de las tres formas de transporte de CO₂ en la sangre arterial total según West?",
+      "hint": "Ordena de mayor a menor el aporte del bicarbonato, la forma carbamino y la fracción físicamente disuelta en arteria.",
+      "options": [
+        "Ochenta por ciento disuelto, diez por ciento bicarbonato y diez carbamino.",
+        "Cincuenta por ciento carbamino, cuarenta por ciento bicarbonato y diez disuelto.",
+        "Noventa por ciento bicarbonato, cinco por ciento carbamino y cinco disuelto.",
+        "Setenta por ciento disuelto, veinte por ciento carbamino y diez bicarbonato."
+      ],
+      "correct": 2,
+      "exp": "En sangre arterial total, West reporta ~90% como HCO₃⁻, ~5% como Hb-CO₂ y ~5% como dCO₂ (mientras en el intercambio arteriovenoso reporta ~60% / 30% / 10%, y Egan's ~80% / 12% / 8% del total liberado)."
+    },
+    {
+      "q": "¿Por qué el sistema tampón bicarbonato aporta más de la mitad (53%) de la amortiguación sanguínea total pese a tener un pK de 6,1 alejado del {{pH|pH}} arterial de 7,40?",
+      "hint": "Considera la diferencia entre un amortiguador cerrado en un tubo de ensayo y un sistema fisiológico acoplado a la ventilación y al riñón.",
+      "options": [
+        "Porque la anhidrasa carbónica plasmática convierte todos los ácidos fijos en gas.",
+        "Porque funciona como un sistema abierto regulado por pulmón y riñón.",
+        "Porque los fosfatos plasmáticos neutralizan el noventa por ciento de ácidos volátiles.",
+        "Porque el riñón elimina ácido carbónico gaseoso en cuestión de pocos segundos."
+      ],
+      "correct": 1,
+      "exp": "El sistema bicarbonato (53% total: 35% plasma y 18% eritrocito) es extraordinariamente eficaz por ser un sistema abierto: el pulmón elimina continuamente el componente volátil (PaCO₂) en minutos mientras el riñón regula HCO₃⁻ (Egan's)."
+    },
+    {
+      "q": "Aplicando la {{HendersonHasselbalch|ecuación de Henderson-Hasselbalch}} a una sangre arterial normal ({{pH|pH}} 7,40, {{HCO3|HCO₃⁻}} 24 mEq/L y {{PaCO2|PaCO₂}} 40 mmHg), ¿qué relación base/ácido se cumple?",
+      "hint": "Multiplica 40 mmHg por 0,03 mmol/L/mmHg para obtener el dCO₂ disuelto (equivalente a mEq/L en la razón) y divídelo bajo 24 mEq/L.",
+      "options": [
+        "Una relación de diez partes de bicarbonato por una de ácido.",
+        "Una relación de cuarenta partes de bicarbonato por una de ácido.",
+        "Una relación de uno a uno entre base y ácido volátil.",
+        "Una relación de veinte partes de bicarbonato por una de ácido."
+      ],
+      "correct": 3,
+      "exp": "Multiplicando 40 mmHg × 0,03 mmol/L/mmHg resulta 1,2 mmol/L de dCO₂ disuelto en equilibrio con H₂CO₃ (equivalente a 1,2 mEq/L en la ecuación); al dividir 24 / 1,2 se obtiene la razón fisiológica exacta de 20:1 (6,1 + log 20 = 7,40)."
+    },
+    {
+      "q": "Un adulto sano realiza ejercicio aeróbico moderado a intenso, aumentando notoriamente su {{VCO2|VCO₂}}. ¿Qué ocurre normalmente con su {{PaCO2|PaCO₂}} durante ese ejercicio?",
+      "hint": "Recuerda la alta sensibilidad de los quimiorreceptores para acoplar el aumento de ventilación alveolar al aumento metabólico.",
+      "options": [
+        "Permanece prácticamente constante variando menos de un milímetro de mercurio.",
+        "Aumenta al doble porque los pulmones no logran difundir más gas.",
+        "Cae a la mitad desde el inicio por falta de bicarbonato.",
+        "Iguala exactamente el valor de la presión ambiental de un milímetro."
+      ],
+      "correct": 0,
+      "exp": "Gracias al ajuste preciso de VA acoplado al metabolismo (pendiente normal ~2,5 L/min/mmHg ante el estímulo carbónico), en ejercicio intenso sano la PaCO₂ varía <1 mmHg (Cruz Mena, Levitzky)."
+    },
+    {
+      "q": "Al comparar los ácidos generados diariamente por el metabolismo normal y la velocidad de sus órganos reguladores, ¿qué enunciado es correcto?",
+      "hint": "Contrasta la carga diaria de ácido volátil frente a los ácidos fijos y el tiempo de respuesta pulmonar frente al renal.",
+      "options": [
+        "El metabolismo diario produce más ácidos fijos que ácido carbónico volátil.",
+        "El pulmón regula en minutos y el riñón en horas o días.",
+        "El riñón ajusta el bicarbonato plasmático en menos de sesenta segundos.",
+        "La hemoglobina plasmática libre elimina ácido carbónico sin participación ventilatoria."
+      ],
+      "correct": 1,
+      "exp": "El cuerpo genera ~13.000 mmol/día de ácido volátil (CO₂ / H₂CO₃) frente a solo 50–70 mEq/día de ácidos fijos; el pulmón ajusta la PaCO₂ en minutos, mientras el riñón regula HCO₃⁻ lentamente en horas a días (Egan's, West)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Cuál es la ecuación de la ventilación alveolar y qué ocurre con la Presión arterial de dióxido de carbono si se duplica la Ventilación alveolar a metabolismo constante?",
+      "back": "Equivale a Producción de dióxido de carbono dividido por Ventilación alveolar por 0,863, por lo que duplicar la Ventilación alveolar reduce la Presión arterial de dióxido de carbono a la mitad"
+    },
+    {
+      "front": "¿Por qué en sujetos sanos no existe un gradiente alvéolo arterial apreciable para el dióxido de carbono como sí ocurre con el oxígeno?",
+      "back": "Porque el dióxido de carbono es 20 a 25 veces más soluble y difusible que el oxígeno, equilibrándose al instante entre capilar y alvéolo"
+    },
+    {
+      "front": "¿En qué proporciones aproximadas se transporta el dióxido de carbono en la sangre arterial total según West?",
+      "back": "Aproximadamente 90 por ciento como Ion bicarbonato, 5 por ciento como Carbaminohemoglobina y 5 por ciento como Dióxido de carbono disuelto"
+    },
+    {
+      "front": "¿Por qué la mayor parte del bicarbonato sanguíneo se forma dentro del eritrocito y no en el plasma?",
+      "back": "Porque el plasma carece de la enzima Anhidrasa carbónica, mientras el glóbulo rojo la contiene en abundancia para hidratar rápidamente el dióxido de carbono"
+    },
+    {
+      "front": "¿Qué es el desplazamiento de cloruro o fenómeno de Hamburger y qué efecto osmótico produce en la sangre venosa?",
+      "back": "Es el ingreso de un ion cloruro al eritrocito por cada bicarbonato que sale al plasma manteniendo la neutralidad eléctrica, atrayendo agua y aumentando levemente el volumen celular venoso"
+    },
+    {
+      "front": "¿Qué es el Efecto Haldane y cómo favorece el intercambio gaseoso en tejidos y pulmones?",
+      "back": "Es el aumento de la capacidad sanguínea para transportar dióxido de carbono al desoxigenarse la hemoglobina, facilitando la carga en tejidos y la descarga al oxigenarse en el pulmón"
+    },
+    {
+      "front": "¿Qué diferencia geométrica y funcional existe entre la curva de disociación del dióxido de carbono y la del oxígeno?",
+      "back": "La del dióxido de carbono es casi lineal y empinada entre 40 y 50 mmHg permitiendo movilizar cerca de 4,7 mL por decilitro con un gradiente pequeño, frente a la curva sigmoidea con meseta del oxígeno"
+    },
+    {
+      "front": "¿Cuánto ácido volátil frente a ácidos fijos produce diariamente el metabolismo normal y qué sistema tampón domina en sangre?",
+      "back": "Produce unos 13000 milimoles por día de ácido volátil carbónico frente a 50 a 70 miliequivalentes por día de ácidos fijos, dominando el tampón bicarbonato con 53 por ciento de la amortiguación sanguínea"
+    },
+    {
+      "front": "¿Cuál es la Ecuación de Henderson Hasselbalch y qué razón base ácido mantiene un Potencial de hidrógeno normal de 7,40?",
+      "back": "Potencial de hidrógeno igual a 6,1 más el logaritmo de bicarbonato sobre 0,03 por Presión arterial de dióxido de carbono, cumpliéndose una razón normal de 20 a 1 con 24 mEq por litro y 1,2 mmol por litro de dióxido de carbono disuelto"
+    },
+    {
+      "front": "¿Por qué la Presión arterial de dióxido de carbono tarda varios minutos en estabilizarse tras un cambio brusco de Ventilación alveolar?",
+      "back": "Porque las reservas corporales de dióxido de carbono almacenadas en forma de bicarbonato tisular e intersticial son muy grandes en comparación con las reservas de oxígeno"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.co2_va_rbc_hh_sim = function(mountEl, lesson, helpers) {
+      const state = {
+        mode: 'va',             // 'va' | 'rbc' | 'hh'
+        va: 4.3,                // L/min (basal 4,0-4,3)
+        vco2: 200,              // mL/min (basal 200-250)
+        exerciseLocked: false,
+        bed: 'tissue',          // 'tissue' | 'lung'
+        propSource: 'west_art', // 'west_art' | 'west_diff' | 'egans'
+        hhPaCO2: 40,            // mmHg (20..60)
+        hhHCO3: 24,             // mEq/L (16..32)
+        showTable: false
+      };
+
+      const SUMMARY_ROWS = [
+        ['Producción basal (VCO₂)', '~200–250 mL/min', 'Metabolismo aeróbico celular', 'Levitzky, Egan\'s, Plotnikow'],
+        ['Ventilación alveolar (VA)', '~4,0–4,3 L/min', 'Pendiente ante CO₂ ~2,5 L/min/mmHg', 'West, Cruz Mena, Levitzky'],
+        ['Presión celular tisular', '46–60 mmHg', 'Punto de partida de la cascada inversa', 'Egan\'s, Levitzky'],
+        ['Presión venosa mixta (PvCO₂)', '45–46 mmHg', 'Impulsa difusión hacia el alvéolo', 'Egan\'s, Levitzky, VIII. Gases'],
+        ['Presión alveolar (PACO₂)', '~40 mmHg (35–45 mmHg)', 'Equilibrio instantáneo (20–25× más soluble que O₂)', 'VIII. Gases, West'],
+        ['Presión arterial (PaCO₂)', '35–45 mmHg (sin gradiente A–a)', 'PaCO₂ = (VCO₂ / VA) × 0,863', 'Egan\'s, West, Cruz Mena'],
+        ['PCO₂ aire ambiental seco', '0,3 mmHg (exacto) / ~1 mmHg (redondeo)', '0,04% de 760 mmHg (Levitzky) vs. redondeo (Egan\'s)', 'Levitzky, Egan\'s'],
+        ['Contenido arterial / venoso', '~48 mL/dL arterial · ~52,5 mL/dL venosa', 'Diferencia 4–5 mL/100 mL; ~95% pasa por eritrocito', 'Levitzky, Egan\'s, VIII. Gases'],
+        ['Proporciones de transporte', 'West art.: 90/5/5 · dif. V–A: 60/30/10 · Egan\'s: 80/12/8', 'HCO₃⁻ / Hb-CO₂ / dCO₂ (solub. 0,03 mmol/L/mmHg)', 'West Fig. 6-4, Egan\'s'],
+        ['Intercambio Hamburger', '1 HCO₃⁻ : 1 Cl⁻ (Gibbs-Donnan)', 'Plasma sin AC: dCO₂ / H₂CO₃ ≈ 800–1.000:1', 'West, Levitzky, VIII. Gases'],
+        ['Ácido volátil diario (H₂CO₃)', '~13.000 mmol/día', 'Eliminado en minutos por ventilación pulmonar', 'Egan\'s'],
+        ['Ácidos fijos diarios', '50–70 mEq/día', 'Sulfúrico, fosfórico y láctico (ajuste renal lento)', 'Egan\'s'],
+        ['Potencial de hidrógeno (pH)', '7,35–7,45 (ideal 7,40; 35–45 nmol/L H⁺)', 'pH = 6,1 + log([HCO₃⁻] / [0,03 × PaCO₂])', 'VIII. Gases, Cruz Mena, Egan\'s'],
+        ['Ion bicarbonato (HCO₃⁻)', '22–26 mEq/L (media 24 mEq/L)', '53% tampón total (35% plasma + 18% eritrocito)', 'Egan\'s Tabla 14.1, Cruz Mena']
+      ];
+
+      function fmtNum(v, dec) {
+        return Number(v).toFixed(dec).replace('.', ',');
+      }
+
+      function calcPaCO2(vco2, va) {
+        return (vco2 / va) * 0.863;
+      }
+
+      function buildVaVisualsHtml() {
+        const paco2 = calcPaCO2(state.vco2, state.va);
+        const inNorm = paco2 >= 35 && paco2 <= 45;
+        const statusTone = inNorm ? 'intuition' : paco2 < 35 ? 'concept' : 'trap';
+        const statusText = state.exerciseLocked
+          ? 'Ejercicio sano acoplado (ejemplo proporcional): los quimiorreceptores aumentan VA (~2,5 L/min/mmHg) manteniendo PaCO₂ estable (<1 mmHg de variación).'
+          : inNorm
+          ? 'Rango fisiológico normal (35–45 mmHg) en equilibrio metabólico-ventilatorio.'
+          : paco2 < 35
+          ? 'Depuración alveolar aumentada: al subir VA sobre la producción basal, la PaCO₂ desciende (toma varios minutos por las reservas tisulares de bicarbonato).'
+          : 'Depuración alveolar reducida: al caer VA frente a la producción, la PaCO₂ asciende (recuerda que reducirla indefinidamente bajaría también la PaO₂).';
+
+        const cascade = [
+          { lbl: 'Célula metabólica', val: '46–60 mmHg', pct: 100, col: 'var(--c-trap)' },
+          { lbl: 'Venosa mezclada (PvCO₂)', val: '45–46 mmHg', pct: 77, col: 'var(--c-metric)' },
+          { lbl: 'Alvéolo / Arteria (PaCO₂)', val: `~${fmtNum(paco2, 1)} mmHg`, pct: Math.min(100, (paco2 / 60) * 100), col: inNorm ? 'var(--c-intuition)' : 'var(--c-active)' },
+          { lbl: 'Aire ambiental seco', val: "0,3 mmHg (Levitzky) · ~1 (Egan's)", pct: 3, col: 'var(--c-concept)' }
+        ];
+
+        return {
+          pillCls: inNorm ? 'pill-intuition' : paco2 < 35 ? 'pill-concept' : 'pill-trap',
+          pillTxt: `PaCO₂: ${fmtNum(paco2, 1)} mmHg`,
+          cascadeHtml: cascade.map(c => `
+            <div class="l139-kpi" style="padding:8px 10px;">
+              <div class="row-between text-xs" style="margin-bottom:4px;">
+                <strong>${helpers.escHtml(c.lbl)}</strong>
+                <span class="mono">${helpers.escHtml(c.val)}</span>
+              </div>
+              <div class="l139-bar-track">
+                <div class="l139-bar-fill" style="width:${Math.max(2, c.pct).toFixed(1)}%;background:${c.col};"></div>
+              </div>
+            </div>
+          `).join(''),
+          formulaHtml: `(${state.vco2} / ${fmtNum(state.va, 2)}) × 0,863`,
+          vco2Note: `VCO₂ = ${state.vco2} mL/min`,
+          statusTone,
+          statusText
+        };
+      }
+
+      function updateVaDynamic() {
+        const v = buildVaVisualsHtml();
+        const pill = mountEl.querySelector('#l139-va-pill');
+        if (pill) { pill.className = `pill ${v.pillCls}`; pill.textContent = v.pillTxt; }
+        const lbl = mountEl.querySelector('#l139-va-val');
+        if (lbl) lbl.textContent = `${fmtNum(state.va, 2)} L/min`;
+        const casc = mountEl.querySelector('#l139-va-cascade');
+        if (casc) casc.innerHTML = v.cascadeHtml;
+        const frm = mountEl.querySelector('#l139-va-formula');
+        if (frm) frm.textContent = v.formulaHtml;
+        const vn = mountEl.querySelector('#l139-va-vco2');
+        if (vn) vn.textContent = v.vco2Note;
+        const box = mountEl.querySelector('#l139-va-status');
+        if (box) {
+          box.className = `box-${v.statusTone} text-xs`;
+          box.innerHTML = `<strong>Lectura fisiológica:</strong> ${helpers.escHtml(v.statusText)}`;
+        }
+        const resp = mountEl.querySelector('#l139-va-resp-kpi');
+        if (resp) resp.className = `l139-kpi tone-${v.statusTone}`;
+        const respK = mountEl.querySelector('#l139-va-resp-k');
+        if (respK) respK.className = `kicker k-${v.statusTone}`;
+      }
+
+      function renderVaMode() {
+        const v = buildVaVisualsHtml();
+        return `
+          <div class="l139-grid">
+            <div class="l139-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-concept" style="margin:0;">Cascada inversa del CO₂ (célula → aire)</span>
+                <span class="pill ${v.pillCls}" id="l139-va-pill">${v.pillTxt}</span>
+              </div>
+              <div class="stack-sm" style="margin-top:4px;" id="l139-va-cascade">${v.cascadeHtml}</div>
+              <div class="text-xs muted">Sin gradiente alvéolo-arterial apreciable en sanos: el CO₂ difunde 20–25 veces más rápido que el O₂ (~0,25 s).</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l139-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>1. Ventilación alveolar (VA):</strong>
+                  <span class="mono" style="font-weight:850;" id="l139-va-val">${fmtNum(state.va, 2)} L/min</span>
+                </div>
+                <input type="range" class="l139-range" id="l139-va-range" min="2.0" max="10.8" step="0.05" value="${state.va}" aria-label="Ventilación alveolar en litros por minuto" />
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${!state.exerciseLocked && Math.abs(state.va - 2.15) < 0.2 ? 'btn-danger' : ''}" data-vapreset="half">½ VA (2,15 L/min)</button>
+                  <button type="button" class="btn btn-sm ${!state.exerciseLocked && Math.abs(state.va - 4.3) < 0.2 && state.vco2 === 200 ? 'btn-success' : ''}" data-vapreset="basal">Basal (4,3 L/min)</button>
+                  <button type="button" class="btn btn-sm ${!state.exerciseLocked && Math.abs(state.va - 8.6) < 0.2 && state.vco2 === 200 ? 'btn-primary' : ''}" data-vapreset="double">2× VA (8,6 L/min)</button>
+                  <button type="button" class="btn btn-sm ${state.exerciseLocked ? 'btn-active' : ''}" data-vapreset="exercise">Ejercicio sano (acoplado)</button>
+                </div>
+              </div>
+
+              <div class="l139-kpi-grid">
+                <div class="l139-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Fórmula aplicada</div>
+                  <div class="text-xs mono" style="font-weight:850;margin-top:4px;" id="l139-va-formula">${v.formulaHtml}</div>
+                  <div class="text-xs muted" style="margin-top:2px;" id="l139-va-vco2">${v.vco2Note}</div>
+                </div>
+                <div class="l139-kpi tone-${v.statusTone}" id="l139-va-resp-kpi">
+                  <div class="kicker k-${v.statusTone}" style="margin:0;" id="l139-va-resp-k">Respuesta temporal</div>
+                  <div class="l139-kpi-val">Minutos</div>
+                  <div class="text-xs muted">Reservas de HCO₃⁻ tisular amortiguan cambios bruscos.</div>
+                </div>
+              </div>
+
+              <div class="box-${v.statusTone} text-xs" id="l139-va-status">
+                <strong>Lectura fisiológica:</strong> ${helpers.escHtml(v.statusText)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRbcMode() {
+        const isTissue = state.bed === 'tissue';
+        const propsMap = {
+          west_art: { hco3: 90, hbco2: 5, dco2: 5, note: 'A 40 mmHg (~48 mL/dL totales).' },
+          west_diff: { hco3: 60, hbco2: 30, dco2: 10, note: 'Proporción del CO₂ intercambiado entre vena y arteria.' },
+          egans: { hco3: 80, hbco2: 12, dco2: 8, note: 'Resumen de fracciones liberadas en el pulmón.' }
+        };
+        const pr = propsMap[state.propSource] || propsMap.west_art;
+
+        const rbcTitle = isTissue
+          ? 'Capilar tisular (PvO₂ 40 mmHg · desoxigenación)'
+          : 'Capilar pulmonar (PaO₂ 100 mmHg · oxigenación)';
+        const rbcRx = isTissue
+          ? 'CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻'
+          : 'H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O';
+        const clArrow = isTissue ? 'Cl⁻ entra ← plasma' : 'Cl⁻ sale → plasma';
+        const hco3Arrow = isTissue ? 'HCO₃⁻ sale → plasma' : 'HCO₃⁻ entra ← plasma';
+        const o2Note = isTissue ? 'O₂ sale → tejido (HHb capta H⁺)' : 'O₂ entra ← alvéolo (libera H⁺ y CO₂)';
+        const volNote = isTissue ? 'Leve aumento osmótico celular venoso' : 'Retorno a volumen arterial normal';
+
+        const yOff = isTissue ? -14 : 6;
+        const activeCurve = `M 42 ${134 + yOff} Q 160 ${92 + yOff} 305 ${54 + yOff}`;
+        const refDeox = 'M 42 120 Q 160 78 305 40';
+        const refOx = 'M 42 140 Q 160 98 305 60';
+
+        return `
+          <div class="l139-grid">
+            <div class="l139-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-active" style="margin:0;">${helpers.escHtml(rbcTitle)}</span>
+                <span class="pill ${isTissue ? 'pill-trap' : 'pill-intuition'}">${isTissue ? 'Carga de CO₂' : 'Descarga de CO₂'}</span>
+              </div>
+
+              <svg viewBox="0 0 345 148" role="img" aria-label="Esquema del eritrocito y desplazamiento de cloruro">
+                <rect x="6" y="8" width="333" height="132" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="18" y="24" font-size="9.5" font-weight="800" fill="var(--text-muted)">PLASMA (sin AC • dCO₂ / H₂CO₃ ≈ 800–1.000:1)</text>
+                <rect x="38" y="34" width="246" height="92" rx="34" fill="${isTissue ? 'var(--c-trap-bg)' : 'var(--c-intuition-bg)'}" stroke="${isTissue ? 'var(--c-trap)' : 'var(--c-intuition)'}" stroke-width="${isTissue ? '3.2' : '2.2'}" />
+                <text x="160" y="54" text-anchor="middle" font-size="9.3" font-weight="850" fill="var(--text)">ERITROCITO (~95% del transporte)</text>
+                <text x="160" y="72" text-anchor="middle" font-size="8.7" font-weight="800" fill="var(--c-active-dark)">AC: ${rbcRx}</text>
+                <text x="160" y="90" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--text)">${o2Note}</text>
+                <text x="160" y="108" text-anchor="middle" font-size="8.0" fill="var(--text-muted)">${volNote}</text>
+
+                <rect x="8" y="64" width="46" height="26" rx="7" fill="var(--bg-paper)" stroke="var(--c-concept)" />
+                <text x="31" y="80" text-anchor="middle" font-size="8.5" font-weight="850" fill="var(--c-concept-dark)">${isTissue ? 'CO₂ →' : '← CO₂'}</text>
+
+                <rect x="262" y="54" width="77" height="48" rx="8" fill="var(--bg-paper)" stroke="var(--c-metric)" />
+                <text x="300.5" y="71" text-anchor="middle" font-size="7.9" font-weight="850" fill="var(--c-metric-dark)">${hco3Arrow}</text>
+                <text x="300.5" y="87" text-anchor="middle" font-size="7.9" font-weight="850" fill="var(--c-concept-dark)">${clArrow}</text>
+              </svg>
+
+              <svg viewBox="0 0 345 148" role="img" aria-label="Curva de disociación casi lineal del CO2 y efecto Haldane">
+                <rect x="38" y="14" width="286" height="114" rx="8" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="180" y="29" text-anchor="middle" font-size="9" font-weight="800" fill="var(--c-active-dark)">Efecto Haldane: curva casi lineal (40–50 mmHg)</text>
+                <path d="${refDeox}" fill="none" stroke="var(--c-trap)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.5" />
+                <path d="${refOx}" fill="none" stroke="var(--c-intuition)" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.5" />
+                <path d="${activeCurve}" fill="none" stroke="${isTissue ? 'var(--c-trap)' : 'var(--c-intuition)'}" stroke-width="3.2" stroke-linecap="round" />
+                <text x="316" y="45" text-anchor="end" font-size="8.3" fill="var(--c-trap-dark)">Desoxig. (venosa)</text>
+                <text x="316" y="72" text-anchor="end" font-size="8.3" fill="var(--c-intuition-dark)">Oxigenada (art.)</text>
+                <text x="34" y="54" text-anchor="end" font-size="8.2" fill="var(--text-muted)">52,5</text>
+                <text x="34" y="114" text-anchor="end" font-size="8.2" fill="var(--text-muted)">48</text>
+                <text x="48" y="140" text-anchor="start" font-size="8.5" fill="var(--text-muted)">40 mmHg (arterial)</text>
+                <text x="318" y="140" text-anchor="end" font-size="8.5" fill="var(--text-muted)">45–46 mmHg (venosa)</text>
+              </svg>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l139-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">1. Selecciona el lecho capilar:</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${isTissue ? 'btn-danger' : ''}" data-bed="tissue">Capilar tisular (PvO₂ 40)</button>
+                  <button type="button" class="btn btn-sm ${!isTissue ? 'btn-success' : ''}" data-bed="lung">Capilar pulmonar (PaO₂ 100)</button>
+                </div>
+              </div>
+
+              <div class="l139-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">2. Proporciones según fuente (discrepancia):</div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.propSource === 'west_art' ? 'btn-dark' : ''}" data-ps="west_art">West arterial</button>
+                  <button type="button" class="btn btn-sm ${state.propSource === 'west_diff' ? 'btn-dark' : ''}" data-ps="west_diff">West dif. V–A</button>
+                  <button type="button" class="btn btn-sm ${state.propSource === 'egans' ? 'btn-dark' : ''}" data-ps="egans">Egan's liberado</button>
+                </div>
+                <div class="l139-stack-bar" aria-label="Distribución porcentual">
+                  <div style="width:${pr.hco3}%;background:var(--c-concept);" title="HCO₃⁻ ${pr.hco3}%"></div>
+                  <div style="width:${pr.hbco2}%;background:var(--c-active);" title="Hb-CO₂ ${pr.hbco2}%"></div>
+                  <div style="width:${pr.dco2}%;background:var(--c-metric);" title="dCO₂ ${pr.dco2}%"></div>
+                </div>
+                <div class="text-xs">
+                  <strong style="color:var(--c-concept-dark);">■ HCO₃⁻ ${pr.hco3}%</strong> ·
+                  <strong style="color:var(--c-active-dark);">■ Hb-CO₂ ${pr.hbco2}%</strong> ·
+                  <strong style="color:var(--c-metric-dark);">■ dCO₂ ${pr.dco2}%</strong>
+                </div>
+                <div class="text-xs muted">${helpers.escHtml(pr.note)}</div>
+              </div>
+
+              <div class="l139-kpi-grid">
+                <div class="l139-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Contenido en sangre</div>
+                  <div class="l139-kpi-val">${isTissue ? '~52,5 mL/dL' : '~48 mL/dL'}</div>
+                  <div class="text-xs muted">Descarga neta: 4–5 mL/100 mL.</div>
+                </div>
+                <div class="l139-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Solubilidad física</div>
+                  <div class="l139-kpi-val">0,03 mmol/L/mmHg</div>
+                  <div class="text-xs muted">0,06 mL CO₂/100 mL/mmHg.</div>
+                </div>
+              </div>
+
+              <div class="box-intuition text-xs">
+                <strong>Haldane vs. Bohr:</strong> ${isTissue ? 'Al soltar O₂ en los tejidos, la Hb desoxigenada capta mejor H⁺ (HHb) y forma más Hb-CO₂.' : 'Al unirse O₂ en el pulmón, la oxihemoglobina libera H⁺ y CO₂ facilitando la exhalación.'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildHhData() {
+        const denom = 0.03 * state.hhPaCO2;
+        const ratio = state.hhHCO3 / denom;
+        const ph = 6.1 + Math.log10(ratio);
+        const hNmol = Math.pow(10, 9 - ph);
+        const inNorm = ph >= 7.35 && ph <= 7.45;
+        const tone = inNorm ? 'intuition' : ph < 7.35 ? 'trap' : 'concept';
+        const stateMsg = inNorm
+          ? 'Rango fisiológico normal (7,35–7,45; ideal 7,40 cuando la razón es exactamente 20:1).'
+          : ph < 7.35
+          ? 'Desviación hacia mayor acidez (pH < 7,35): la razón HCO₃⁻ / dCO₂ cae bajo 20:1.'
+          : 'Desviación hacia mayor alcalinidad (pH > 7,45): la razón HCO₃⁻ / dCO₂ sube sobre 20:1.';
+        const deg = Math.max(-14, Math.min(14, (20 - ratio) * 0.9));
+        return { denom, ratio, ph, hNmol, inNorm, tone, stateMsg, deg };
+      }
+
+      function updateHhDynamic() {
+        const d = buildHhData();
+        const pill = mountEl.querySelector('#l139-hh-pill');
+        if (pill) {
+          pill.className = `pill ${d.inNorm ? 'pill-intuition' : d.ph < 7.35 ? 'pill-trap' : 'pill-concept'}`;
+          pill.textContent = `pH: ${fmtNum(d.ph, 2)} (${fmtNum(d.ratio, 1)}:1)`;
+        }
+        const beam = mountEl.querySelector('#l139-hh-beam');
+        if (beam) beam.setAttribute('transform', `rotate(${d.deg.toFixed(1)} 172 96)`);
+        const tLeft = mountEl.querySelector('#l139-hh-left-val');
+        if (tLeft) tLeft.textContent = `${fmtNum(state.hhHCO3, 0)} mEq/L`;
+        const tRight = mountEl.querySelector('#l139-hh-right-val');
+        if (tRight) tRight.textContent = `${fmtNum(d.denom, 2)} mmol/L`;
+        const eq = mountEl.querySelector('#l139-hh-eq');
+        if (eq) eq.textContent = `pH = 6,1 + log(${fmtNum(state.hhHCO3, 0)} / ${fmtNum(d.denom, 2)}) = ${fmtNum(d.ph, 2)}`;
+        const pv = mountEl.querySelector('#l139-hh-p-lbl');
+        if (pv) pv.textContent = `${state.hhPaCO2} mmHg`;
+        const hv = mountEl.querySelector('#l139-hh-h-lbl');
+        if (hv) hv.textContent = `${state.hhHCO3} mEq/L`;
+        const hKpi = mountEl.querySelector('#l139-hh-hn-kpi');
+        if (hKpi) hKpi.className = `l139-kpi tone-${d.tone}`;
+        const hK = mountEl.querySelector('#l139-hh-hn-k');
+        if (hK) hK.className = `kicker k-${d.tone}`;
+        const hVal = mountEl.querySelector('#l139-hh-hn-val');
+        if (hVal) hVal.textContent = `${fmtNum(d.hNmol, 0)} nmol/L`;
+        const msg = mountEl.querySelector('#l139-hh-msg');
+        if (msg) {
+          msg.className = `box-${d.tone} text-xs`;
+          msg.innerHTML = `<strong>Estado de la balanza:</strong> ${helpers.escHtml(d.stateMsg)}`;
+        }
+      }
+
+      function renderHhMode() {
+        const d = buildHhData();
+        return `
+          <div class="l139-grid">
+            <div class="l139-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-active" style="margin:0;">Balanza Henderson-Hasselbalch</span>
+                <span class="pill ${d.inNorm ? 'pill-intuition' : d.ph < 7.35 ? 'pill-trap' : 'pill-concept'}" id="l139-hh-pill">pH: ${fmtNum(d.ph, 2)} (${fmtNum(d.ratio, 1)}:1)</span>
+              </div>
+
+              <svg viewBox="0 0 345 158" role="img" aria-label="Balanza de ecuación Henderson-Hasselbalch">
+                <rect x="8" y="8" width="329" height="142" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+                <polygon points="154,132 190,132 172,96" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.5" />
+                <line x1="126" y1="132" x2="218" y2="132" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round" />
+
+                <g id="l139-hh-beam" transform="rotate(${d.deg.toFixed(1)} 172 96)">
+                  <line x1="54" y1="96" x2="290" y2="96" stroke="var(--text)" stroke-width="4" stroke-linecap="round" />
+                  <rect x="24" y="46" width="112" height="44" rx="10" fill="var(--c-concept-bg)" stroke="var(--c-concept)" stroke-width="2" />
+                  <text x="80" y="64" text-anchor="middle" font-size="9.5" font-weight="850" fill="var(--c-concept-dark)">HCO₃⁻ (riñón lento)</text>
+                  <text id="l139-hh-left-val" x="80" y="80" text-anchor="middle" font-size="11" font-weight="900" fill="var(--text)">${fmtNum(state.hhHCO3, 0)} mEq/L</text>
+                  <rect x="208" y="46" width="112" height="44" rx="10" fill="var(--c-metric-bg)" stroke="var(--c-metric)" stroke-width="2" />
+                  <text x="264" y="64" text-anchor="middle" font-size="9.5" font-weight="850" fill="var(--c-metric-dark)">0,03 × PaCO₂ (pulmón)</text>
+                  <text id="l139-hh-right-val" x="264" y="80" text-anchor="middle" font-size="11" font-weight="900" fill="var(--text)">${fmtNum(d.denom, 2)} mmol/L</text>
+                </g>
+                <circle cx="172" cy="96" r="5" fill="var(--c-active)" />
+                <text id="l139-hh-eq" x="172" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--c-active-dark)">pH = 6,1 + log(${fmtNum(state.hhHCO3, 0)} / ${fmtNum(d.denom, 2)}) = ${fmtNum(d.ph, 2)}</text>
+              </svg>
+
+              <div class="l139-ctrl-group" style="gap:4px;">
+                <div class="text-xs" style="font-weight:800;">Tampones sanguíneos (Egan's Tabla 14.1):</div>
+                <div class="l139-stack-bar">
+                  <div style="width:35%;background:var(--c-concept);" title="Bicarbonato plasmático 35%"></div>
+                  <div style="width:18%;background:var(--c-active);" title="Bicarbonato eritrocitario 18%"></div>
+                  <div style="width:35%;background:var(--c-intuition);" title="Hemoglobina 35%"></div>
+                  <div style="width:7%;background:var(--c-metric);" title="Proteínas 7%"></div>
+                  <div style="width:5%;background:var(--c-trap);" title="Fosfatos 5%"></div>
+                </div>
+                <div class="text-xs muted"><strong>53% bicarbonato</strong> (35% plasma + 18% eritrocito) · <strong>47% no bicarbonato</strong> (35% Hb + 7% prot. + 5% fosfatos).</div>
+              </div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="l139-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>1. PaCO₂ (pulmón — respuesta en minutos):</strong>
+                  <span class="mono" style="font-weight:850;" id="l139-hh-p-lbl">${state.hhPaCO2} mmHg</span>
+                </div>
+                <input type="range" class="l139-range" id="l139-hh-paco2" min="20" max="60" step="1" value="${state.hhPaCO2}" aria-label="Presión arterial de CO2 en mmHg" />
+              </div>
+
+              <div class="l139-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>2. HCO₃⁻ (riñón — respuesta en horas a días):</strong>
+                  <span class="mono" style="font-weight:850;" id="l139-hh-h-lbl">${state.hhHCO3} mEq/L</span>
+                </div>
+                <input type="range" class="l139-range" id="l139-hh-hco3" min="16" max="32" step="1" value="${state.hhHCO3}" aria-label="Ion bicarbonato en miliequivalentes por litro" />
+              </div>
+
+              <div class="l139-kpi-grid">
+                <div class="l139-kpi tone-${d.tone}" id="l139-hh-hn-kpi">
+                  <div class="kicker k-${d.tone}" style="margin:0;" id="l139-hh-hn-k">H⁺ libre estimado</div>
+                  <div class="l139-kpi-val" id="l139-hh-hn-val">${fmtNum(d.hNmol, 0)} nmol/L</div>
+                  <div class="text-xs muted">Normal: 35–45 nmol/L (pH 7,35–7,45).</div>
+                </div>
+                <div class="l139-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Carga ácida diaria</div>
+                  <div class="l139-kpi-val">~13.000 mmol/día</div>
+                  <div class="text-xs muted">Volátil vs. 50–70 mEq/día fijos.</div>
+                </div>
+              </div>
+
+              <div class="box-${d.tone} text-xs" id="l139-hh-msg">
+                <strong>Estado de la balanza:</strong> ${helpers.escHtml(d.stateMsg)}
+              </div>
+
+              <button type="button" class="btn btn-sm btn-dark" id="l139-hh-reset">Restablecer normal (24 / 1,2 = 20:1 → pH 7,40)</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const bodyHtml = state.mode === 'va'
+          ? renderVaMode()
+          : state.mode === 'rbc'
+          ? renderRbcMode()
+          : renderHhMode();
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="l139-panel-bar">
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.mode === 'va' ? 'btn-dark' : ''}" data-mode="va">1. Ecuación VA y PaCO₂</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'rbc' ? 'btn-dark' : ''}" data-mode="rbc">2. Eritrocito y Haldane</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'hh' ? 'btn-dark' : ''}" data-mode="hh">3. Balanza Ácido-Base</button>
+              </div>
+              <button type="button" class="btn btn-sm ${state.showTable ? 'btn-active' : ''}" id="l139-toggle-table">${state.showTable ? '− Ocultar tabla' : '📊 Tabla de valores (14)'}</button>
+            </div>
+
+            ${bodyHtml}
+
+            ${state.showTable ? `
+              <div class="l139-table-wrap">
+                <table class="l139-table">
+                  <thead>
+                    <tr>
+                      <th>Parámetro / Proceso</th>
+                      <th>Valor normal en reposo</th>
+                      <th>Mecanismo o fórmula</th>
+                      <th>Fuente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${SUMMARY_ROWS.map(r => `
+                      <tr>
+                        <td><strong>${helpers.escHtml(r[0])}</strong></td>
+                        <td>${helpers.escHtml(r[1])}</td>
+                        <td>${helpers.escHtml(r[2])}</td>
+                        <td class="muted">${helpers.escHtml(r[3])}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => { state.mode = btn.dataset.mode; render(); };
+        });
+        mountEl.querySelectorAll('[data-vapreset]').forEach(btn => {
+          btn.onclick = () => {
+            const p = btn.dataset.vapreset;
+            if (p === 'half') { state.vco2 = 200; state.va = 2.15; state.exerciseLocked = false; }
+            else if (p === 'basal') { state.vco2 = 200; state.va = 4.3; state.exerciseLocked = false; }
+            else if (p === 'double') { state.vco2 = 200; state.va = 8.6; state.exerciseLocked = false; }
+            else if (p === 'exercise') { state.vco2 = 500; state.va = 10.8; state.exerciseLocked = true; }
+            render();
+          };
+        });
+        const vaRange = mountEl.querySelector('#l139-va-range');
+        if (vaRange) {
+          vaRange.oninput = (e) => {
+            state.exerciseLocked = false;
+            state.vco2 = 200;
+            state.va = Number(e.target.value);
+            updateVaDynamic();
+          };
+        }
+        mountEl.querySelectorAll('[data-bed]').forEach(btn => {
+          btn.onclick = () => { state.bed = btn.dataset.bed; render(); };
+        });
+        mountEl.querySelectorAll('[data-ps]').forEach(btn => {
+          btn.onclick = () => { state.propSource = btn.dataset.ps; render(); };
+        });
+        const hhP = mountEl.querySelector('#l139-hh-paco2');
+        if (hhP) {
+          hhP.oninput = (e) => { state.hhPaCO2 = Number(e.target.value); updateHhDynamic(); };
+        }
+        const hhH = mountEl.querySelector('#l139-hh-hco3');
+        if (hhH) {
+          hhH.oninput = (e) => { state.hhHCO3 = Number(e.target.value); updateHhDynamic(); };
+        }
+        const hhRst = mountEl.querySelector('#l139-hh-reset');
+        if (hhRst) {
+          hhRst.onclick = () => { state.hhPaCO2 = 40; state.hhHCO3 = 24; render(); };
+        }
+        const tblBtn = mountEl.querySelector('#l139-toggle-table');
+        if (tblBtn) {
+          tblBtn.onclick = () => { state.showTable = !state.showTable; render(); };
+        }
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
