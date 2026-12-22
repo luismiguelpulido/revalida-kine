@@ -324,6 +324,53 @@
       "role": "Permite calcular la tasa de extracción basal (ERO₂) al compararse con la entrega sistémica (DO₂).",
       "metric": "~234–250 mL O₂/min en reposo adulto (se multiplica >10× en ejercicio intenso).",
       "contrast": "No confundir con DO₂ (oferta total enviada por la sangre, ~1.000 mL O₂/min)."
+    },
+    "EfectoBohr": {
+      "conceptId": "term__efecto_bohr",
+      "type": "termino",
+      "short": "efecto Bohr",
+      "term": "Efecto Bohr",
+      "simple": "Disminución de la afinidad de la hemoglobina por el oxígeno cuando sube el CO₂ o baja el pH.",
+      "analogy": "Es como aflojar la pinza de un resorte cuando el ambiente se calienta y se vuelve ácido.",
+      "role": "Favorece la descarga de oxígeno en tejidos metabólicamente activos.",
+      "metric": "Desplaza la curva a la derecha (aumenta la P50 por encima de ~27 mmHg).",
+      "contrast": "No confundir con el 2,3-DPG (adaptación metabólica más sostenida en altitud o ejercicio prolongado)."
+    },
+    "PACO2": {
+      "conceptId": "paco2__presion_alveolar_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PACO₂",
+      "short": "PACO₂",
+      "term": "Presión alveolar de dióxido de carbono (PACO₂)",
+      "simple": "Presión parcial ejercida por el dióxido de carbono dentro del compartimento alveolar.",
+      "analogy": "Es el vapor acumulado dentro de una olla que ocupa espacio y reduce el aire disponible.",
+      "role": "Determina la dilución del oxígeno en la ecuación del gas alveolar (PAO₂ = PIO₂ − PACO₂ / R).",
+      "metric": "~40 mmHg en reposo normal.",
+      "contrast": "No confundir con PaCO₂ (con «a» minúscula: presión arterial) ni con PAO₂ (oxígeno alveolar)."
+    },
+    "PvO2": {
+      "conceptId": "pvo2__presion_venosa_mixta_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PvO₂",
+      "short": "PvO₂",
+      "term": "Presión venosa mixta de oxígeno (PvO₂)",
+      "simple": "Presión parcial del oxígeno disuelto en la sangre venosa mezclada que regresa al corazón derecho.",
+      "analogy": "Es la presión con que vuelven los nadadores libres tras recorrer todos los barrios.",
+      "role": "Refleja el equilibrio global entre entrega sistémica (DO₂) y consumo tisular (VO₂).",
+      "metric": "40–45 mmHg en reposo normal (asociada a SvO₂ ~75%).",
+      "contrast": "No confundir con Pv (presión hidráulica venosa en las Zonas de West) ni con PaO₂ (arterial)."
+    },
+    "Pv": {
+      "conceptId": "pv__presion_venosa_pulmonar",
+      "type": "sigla",
+      "abbr": "Pv",
+      "short": "Pv",
+      "term": "Presión venosa pulmonar (Pv)",
+      "simple": "Presión sanguínea en el extremo venoso del capilar pulmonar.",
+      "analogy": "Es la presión de salida al final de una tubería de riego.",
+      "role": "Define, junto con Pa y PA, si el flujo capilar es continuo (Zona 3: Pa > Pv > PA).",
+      "metric": "Variable de referencia en las Zonas de West.",
+      "contrast": "No confundir con PvO₂ (presión parcial del gas oxígeno disuelto en sangre venosa mezclada)."
     }
   },
   "sections": [
@@ -403,7 +450,7 @@
                 "**Pared de papel mojado y cruce veloz:** {{LeyFick|Ley de Fick}}, barrera hematogaseosa, {{DLCO}} y limitación por perfusión (*peaje tan ancho y fino que se cruza en el primer tercio*).",
                 "**Acoplamiento de aire y sangre por altura:** relación {{VQ|V/Q}}, zonas de West y {{PAaO2|PA-aO₂}} (*tres pisos donde la gravedad cambia las presiones de las cañerías*).",
                 "**Pasajeros sueltos vs. camión de cuatro asientos:** {{LeyHenry|Ley de Henry}}, {{Hb|hemoglobina (Hb)}}, {{SaO2|SaO₂}} y {{CaO2|CaO₂}} (*nadadores junto al ferry de cuatro asientos*).",
-                "**Imán inteligente y despacho total:** curva sigmoidea, {{P50}}, efecto Bohr, {{DPG23|2,3-DPG}}, {{DO2|DO₂}} y {{ERO2|ERO₂}} (*gancho que suelta carga ante calor y acidez muscular*)."
+                "**Imán inteligente y despacho total:** curva sigmoidea, {{P50}}, {{EfectoBohr|efecto Bohr}}, {{DPG23|2,3-DPG}}, {{DO2|DO₂}} y {{ERO2|ERO₂}} (*gancho que suelta carga ante calor y acidez muscular*)."
               ]
             }
           ]
@@ -419,8 +466,8 @@
               "title": "La cascada del oxígeno y la ecuación del gas alveolar",
               "bullets": [
                 "El aire seco al nivel del mar (20,93% de 760 mmHg) se calienta y satura de vapor de agua a 37 °C (**47 mmHg**), fijando la {{PIO2|Presión Inspirada de Oxígeno (PIO₂)}} en **149–150 mmHg**.",
-                "En el alvéolo se resta el dióxido de carbono alveolar (PACO₂ ~40 mmHg) dividido por el cociente respiratorio normal (**R = 0,8**): **PAO₂ = PIO₂ − (PACO₂ / R) ≈ 100 mmHg** (West, Plotnikow & Gogniat).",
-                "Tras la mezcla venosa fisiológica la {{PaO2|Presión Arterial de Oxígeno (PaO₂)}} alcanza **95–100 mmHg**, la presión venosa mezclada (PvO₂) cae a **40–45 mmHg** y la mitocondria puede llegar hasta **~1 mmHg** (West, Cruz Mena)."
+                "En el alvéolo se resta el dióxido de carbono alveolar ({{PACO2|PACO₂}} ~40 mmHg) dividido por el cociente respiratorio normal (**R = 0,8**): **PAO₂ = PIO₂ − (PACO₂ / R) ≈ 100 mmHg** (West, Plotnikow & Gogniat).",
+                "Tras la mezcla venosa fisiológica la {{PaO2|Presión Arterial de Oxígeno (PaO₂)}} alcanza **95–100 mmHg**, la presión venosa mezclada ({{PvO2|PvO₂}}) cae a **40–45 mmHg** y la mitocondria puede llegar hasta **~1 mmHg** (West, Cruz Mena)."
               ]
             },
             {
@@ -457,7 +504,7 @@
               "label": "{{PAO2|Presión Alveolar (PAO₂)}}",
               "lines": [
                 "**Reposo normal:** ~100 mmHg",
-                "**Fórmula:** PIO₂ − (PACO₂ / 0,8)"
+                "**Fórmula:** PIO₂ − ({{PACO2|PACO₂}} / 0,8)"
               ],
               "note": "Desciende ~50 mmHg respecto a la PIO₂ por la adición continua de CO₂ alveolar (40 mmHg)."
             },
@@ -475,31 +522,31 @@
         {
           "type": "game_sequence",
           "id": "seq_cascada_o2",
-          "title": "Ordena el recorrido del oxígeno desde el aire seco hasta el retorno venoso",
+          "title": "Ordena el descenso de presiones del oxígeno (Cascada y Difusión)",
           "steps": [
             {
-              "label": "Humidificación en vía aérea superior ({{PIO2}} 149–150 mmHg)",
-              "detail": "El aire seco al nivel del mar se satura con vapor de agua (47 mmHg a 37 °C)."
+              "label": "Aire seco ambiental al nivel del mar (20,93% de 760 mmHg)",
+              "detail": "Representa el punto de partida atmosférico de la cascada de presiones antes de ingresar a la vía aérea."
             },
             {
-              "label": "Dilución en el compartimento alveolar ({{PAO2}} ~100 mmHg)",
-              "detail": "Al mezclarse con el CO₂ alveolar (40 mmHg) y cociente respiratorio 0,8, la PAO₂ baja a ~100 mmHg."
+              "label": "Humidificación en vía aérea superior ({{PIO2|PIO₂}} 149–150 mmHg)",
+              "detail": "Al calentarse a 37 °C y saturarse con vapor de agua (47 mmHg), el aire inspirado fija la {{PIO2|PIO₂}}."
             },
             {
-              "label": "Difusión ultrarrápida alvéolo-capilar (~0,25 s)",
-              "detail": "Por {{LeyFick}}, cruza la barrera de 0,2–0,5 µm y se equilibra en un tercio del tránsito capilar (0,75 s)."
+              "label": "Dilución en el compartimento alveolar ({{PAO2|PAO₂}} ~100 mmHg)",
+              "detail": "Al restar el cociente entre {{PACO2|PACO₂}} (~40 mmHg) y el cociente respiratorio (0,8), la {{PAO2|PAO₂}} baja a ~100 mmHg."
             },
             {
-              "label": "Mezcla venosa fisiológica y transporte arterial ({{CaO2}} ~20 mL O₂/dL)",
-              "detail": "Tras 2–4% de shunt anatómico, la sangre arterial ({{PaO2}} 95–100 mmHg, {{SaO2}} 97,5%) transporta >98% en {{Hb}}."
+              "label": "Difusión pasiva alvéolo-capilar (~0,25 s)",
+              "detail": "Por {{LeyFick|Ley de Fick}}, cruza la barrera de 0,2–0,5 µm y se equilibra en un tercio del tránsito capilar (0,75 s)."
             },
             {
-              "label": "Descarga tisular por efecto Bohr y consumo mitocondrial (~1 mmHg)",
-              "detail": "Calor, menor pH y CO₂ desplazan la curva a la derecha liberando O₂ con una {{ERO2}} basal de ~25%."
+              "label": "Salida hacia la circulación arterial ({{PaO2|PaO₂}} 95–100 mmHg)",
+              "detail": "Tras la mezcla venosa fisiológica, la sangre arterial mantiene una {{PaO2|PaO₂}} normal de 95–100 mmHg."
             },
             {
-              "label": "Retorno venoso mezclado (PvO₂ 40–45 mmHg y SvO₂ ~75%)",
-              "detail": "La sangre regresa al corazón derecho con CvO₂ ~15,2 mL O₂/dL, conservando 75% de reserva."
+              "label": "Descenso venoso mixto ({{PvO2|PvO₂}} 40–45 mmHg) hasta la mitocondria (~1 mmHg)",
+              "detail": "Tras entregar oxígeno a los tejidos, la presión cae a 40–45 mmHg en sangre venosa mezclada y hasta ~1 mmHg en la mitocondria."
             }
           ]
         }
@@ -530,9 +577,9 @@
               "tone": "metric",
               "title": "Las tres Zonas de West según PA, Pa y Pv",
               "bullets": [
-                "**Zona 1 (PA > Pa > Pv):** la presión alveolar (PA) supera a la arterial pulmonar (Pa) y a la venosa (Pv), colapsando el capilar sin flujo; **no existe en condiciones normales de reposo** (West, Levitzky).",
-                "**Zona 2 (Pa > PA > Pv):** región media donde el capilar funciona como un resistor de Starling (*efecto cascada*), regido por la diferencia **Pa − PA** y creciendo linealmente hacia abajo (West, Levitzky).",
-                "**Zona 3 (Pa > Pv > PA):** región basal donde ambas presiones vasculares superan a PA; el flujo es continuo según **Pa − Pv** y aumenta por reclutamiento y distensión capilar (Levitzky)."
+                "**Zona 1 (PA > Pa > {{Pv|Pv}}):** la presión alveolar (PA) supera a la arterial pulmonar (Pa) y a la venosa (Pv), colapsando el capilar sin flujo; **no existe en condiciones normales de reposo** (West, Levitzky).",
+                "**Zona 2 (Pa > PA > {{Pv|Pv}}):** región media donde el capilar funciona como un resistor de Starling (*efecto cascada*), regido por la diferencia **Pa − PA** y creciendo linealmente hacia abajo (West, Levitzky).",
+                "**Zona 3 (Pa > {{Pv|Pv}} > PA):** región basal donde ambas presiones vasculares superan a PA; el flujo es continuo según **Pa − Pv** y aumenta por reclutamiento y distensión capilar (Levitzky)."
               ]
             },
             {
@@ -559,9 +606,9 @@
             {
               "label": "Zonas de West en reposo sano",
               "lines": [
-                "**Zona 1 (PA > Pa > Pv):** ausente en reposo sano",
-                "**Zona 2 (Pa > PA > Pv):** flujo regido por Pa − PA",
-                "**Zona 3 (Pa > Pv > PA):** flujo regido por Pa − Pv"
+                "**Zona 1 (PA > Pa > {{Pv|Pv}}):** ausente en reposo sano",
+                "**Zona 2 (Pa > PA > {{Pv|Pv}}):** flujo regido por Pa − PA",
+                "**Zona 3 (Pa > {{Pv|Pv}} > PA):** flujo regido por Pa − Pv"
               ],
               "note": "El flujo capilar crece hacia las bases por gradiente hidrostático, reclutamiento y distensión."
             },
@@ -578,27 +625,27 @@
         {
           "type": "game_match",
           "id": "match_l138",
-          "title": "Asocia cada ley o concepto fisiológico con su mecanismo exacto",
+          "title": "Asocia cada ley o concepto de Cascada, Difusión y V/Q con su mecanismo",
           "pairs": [
+            {
+              "left": "{{PIO2|PIO₂}}",
+              "right": "Presión del aire inspirado tras calentarse y saturarse con vapor de agua (47 mmHg)"
+            },
+            {
+              "left": "{{PAO2|PAO₂}}",
+              "right": "Presión alveolar resultante tras restar el cociente entre {{PACO2}} y R"
+            },
             {
               "left": "{{LeyFick|Ley de difusión de Fick}}",
               "right": "Regula la velocidad de difusión según área, grosor y gradiente de presión"
             },
             {
-              "left": "{{LeyHenry|Ley de solubilidad de Henry}}",
-              "right": "Determina la fracción disuelta en plasma (0,003 mL O₂/dL por mmHg)"
+              "left": "{{VQ|Relación V/Q}}",
+              "right": "Cociente entre ventilación alveolar y perfusión (0,8–1,0 global; ~0,6 en bases)"
             },
             {
-              "left": "Zona 2 de West",
-              "right": "Flujo capilar gobernado por la diferencia entre presión arterial y alveolar"
-            },
-            {
-              "left": "Efecto Bohr",
-              "right": "Desplaza la curva a la derecha ante menor pH y mayor dióxido de carbono"
-            },
-            {
-              "left": "{{DO2|Entrega Sistémica de Oxígeno (DO₂)}}",
-              "right": "Producto del contenido arterial de oxígeno por el gasto cardíaco en reposo"
+              "left": "{{PAaO2|Diferencia PA-aO₂}}",
+              "right": "Gradiente normal (5–15 mmHg) explicado por cortocircuito anatómico y desigualdad V/Q"
             }
           ]
         }
@@ -639,7 +686,7 @@
               "tone": "trap",
               "title": "Desplazamiento de la curva: efecto Bohr, temperatura y 2,3-DPG",
               "bullets": [
-                "**Hacia la derecha** (*menor afinidad, sube la {{P50}}, facilita descarga en tejidos*): ↑ temperatura, ↓ pH (↑ H⁺), ↑ PCO₂ (**efecto Bohr**) y ↑ {{DPG23|2,3-difosfoglicerato (2,3-DPG)}} (elevado en ejercicio prolongado o altitud) (Cruz Mena, West, Levitzky).",
+                "**Hacia la derecha** (*menor afinidad, sube la {{P50}}, facilita descarga en tejidos*): ↑ temperatura, ↓ pH (↑ H⁺), ↑ PCO₂ (**{{EfectoBohr|efecto Bohr}}**) y ↑ {{DPG23|2,3-difosfoglicerato (2,3-DPG)}} (elevado en ejercicio prolongado o altitud) (Cruz Mena, West, Levitzky).",
                 "**Hacia la izquierda** (*mayor afinidad, baja la {{P50}}, facilita carga pulmonar*): ↓ temperatura, ↑ pH, ↓ PCO₂ (al eliminarse CO₂ en el capilar pulmonar), ↓ {{DPG23|2,3-DPG}} y la hemoglobina fetal (HbF) (Egan's, West)."
               ]
             }
@@ -687,7 +734,7 @@
           "widgetId": "o2_cascade_curve_sim",
           "kicker": "Simulador Interactivo • Curva de Oxihemoglobina + Cascada del O₂",
           "title": "Explora la Cascada del O₂, el Efecto Bohr, 2,3-DPG y el Tránsito Capilar",
-          "intro": "Recorre cada peldaño de la cascada, manipula el efecto Bohr (pH/PCO₂), la temperatura y el 2,3-DPG para ver cómo se desplaza la P50, y compara el tránsito capilar en reposo frente a ejercicio intenso."
+          "intro": "Recorre cada peldaño de la cascada, manipula el {{EfectoBohr|efecto Bohr}} (pH/PCO₂), la temperatura y el 2,3-DPG para ver cómo se desplaza la P50, y compara el tránsito capilar en reposo frente a ejercicio intenso."
         }
       ]
     },
@@ -716,7 +763,7 @@
               "tone": "intuition",
               "title": "Diferencia arteriovenosa, extracción (ERO₂) y sangre venosa mezclada",
               "bullets": [
-                "En los capilares sistémicos el O₂ difunde hacia las mitocondrias hasta dejar la sangre venosa mezclada en **PvO₂ 40–45 mmHg**, **SvO₂ ~75%** y **CvO₂ ~15,2 mL O₂/dL** (Levitzky, Plotnikow & Gogniat).",
+                "En los capilares sistémicos el O₂ difunde hacia las mitocondrias hasta dejar la sangre venosa mezclada en **{{PvO2|PvO₂}} 40–45 mmHg**, **SvO₂ ~75%** y **CvO₂ ~15,2 mL O₂/dL** (Levitzky, Plotnikow & Gogniat).",
                 "La diferencia arteriovenosa (**CaO₂ − CvO₂**) normal es de **3–5 mL O₂/dL** (~4,7–5 mL/dL), equivalente a una {{ERO2|Tasa de Extracción de Oxígeno (ERO₂)}} (**VO₂ / DO₂**) basal de **~25%**.",
                 "Esa extracción basal deja una **reserva venosa del 75%** capaz de elevar la extracción hasta **60–70%** en demanda máxima (variando por órgano: muy alta en miocardio y muy baja en piel) (Cruz Mena, Hough)."
               ]
@@ -745,7 +792,7 @@
               "label": "{{ERO2|Extracción (ERO₂)}} y reserva",
               "lines": [
                 "**Extracción basal (ERO₂):** ~25% (hasta 60–70% máxima)",
-                "**Sangre venosa mezclada:** PvO₂ 40–45 mmHg · SvO₂ ~75%"
+                "**Sangre venosa mezclada:** {{PvO2|PvO₂}} 40–45 mmHg · SvO₂ ~75%"
               ],
               "note": "Contenido venoso normal (CvO₂): ~15,2 mL O₂/dL."
             }
@@ -802,7 +849,7 @@
             },
             {
               "myth": "Desplazar la curva de disociación de la oxihemoglobina hacia la derecha empeora siempre la oxigenación tisular porque baja la afinidad.",
-              "reality": "Una menor afinidad en los capilares sistémicos (efecto Bohr, calor, {{DPG23|2,3-DPG}}) **favorece justamente la descarga** hacia las células activas, mientras la meseta alta protege la carga pulmonar."
+              "reality": "Una menor afinidad en los capilares sistémicos ({{EfectoBohr|efecto Bohr}}, calor, {{DPG23|2,3-DPG}}) **favorece justamente la descarga** hacia las células activas, mientras la meseta alta protege la carga pulmonar."
             },
             {
               "myth": "Toda la Diferencia Alvéolo-Arterial de Oxígeno (PA-aO₂) normal de 5–15 mmHg se debe a una barrera hematogaseosa gruesa.",
@@ -815,7 +862,7 @@
   ],
   "exam": [
     {
-      "q": "Al calcular la {{PAO2|Presión Alveolar de Oxígeno (PAO₂)}} en un adulto sano que respira aire ambiental al nivel del mar (PIO₂ 150 mmHg, PACO₂ 40 mmHg y cociente respiratorio 0,8), ¿qué valor fisiológico se obtiene y por qué desciende respecto al aire inspirado húmedo?",
+      "q": "Al calcular la {{PAO2|Presión Alveolar de Oxígeno (PAO₂)}} en un adulto sano que respira aire ambiental al nivel del mar (PIO₂ 150 mmHg, {{PACO2|PACO₂}} 40 mmHg y cociente respiratorio 0,8), ¿qué valor fisiológico se obtiene y por qué desciende respecto al aire inspirado húmedo?",
       "hint": "Aplica la ecuación del gas alveolar considerando la dilución continua que produce el intercambio metabólico de dióxido de carbono.",
       "options": [
         "Alcanza 100 mmHg por la adición continua de dióxido de carbono alveolar.",
