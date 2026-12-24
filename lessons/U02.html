@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base U02 — Presiones y Escalas de Gas (mmHg, cmH₂O, %, µm)</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <style>
+    /* Widget U02 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .u02-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .u02-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .u02-grid { grid-template-columns: 1fr; }
+    }
+    .u02-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .u02-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .u02-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .u02-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .u02-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .u02-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .u02-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .u02-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .u02-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .u02-kpi.tone-active { background: var(--c-active-bg); border-color: var(--c-active-bd); }
+    .u02-kpi-val {
+      font-size: 1.06rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .u02-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+    }
+    .u02-range {
+      width: 100%;
+      accent-color: var(--c-active);
+      cursor: pointer;
+    }
+    .u02-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .u02-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .u02-table th,
+    .u02-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .u02-table th {
+      background: var(--bg-paper);
+      font-weight: 800;
+      color: var(--c-concept-dark);
+    }
+    .u02-table tr:last-child td { border-bottom: none; }
+    @media (pointer: coarse), (max-width: 900px) {
+      .u02-panel-bar .btn,
+      .u02-ctrl-group .btn { min-height: 44px; }
+      .u02-range { min-height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "U02",
+  "num": 2,
+  "blockId": "0.0",
+  "title": "Presiones y Escalas de Gas (mmHg, cmH₂O, %, µm)",
+  "domain": "unidades",
+  "isFoundation": true,
+  "duration": "25–30 min",
+  "glossary": {
+    "MmHg": {
+      "conceptId": "mmhg__milimetro_de_mercurio",
+      "type": "sigla",
+      "abbr": "mmHg",
+      "short": "mmHg",
+      "term": "Milímetro de mercurio (mmHg)",
+      "simple": "Unidad de presión equivalente al empuje que sostiene una columna de un milímetro de mercurio líquido.",
+      "analogy": "Es una regla de empuje calibrada con metal líquido muy pesado, ideal para presiones medianas y altas.",
+      "role": "Se usa en presión atmosférica (760 mmHg), gases sanguíneos (PaO₂, PaCO₂) y presión arterial.",
+      "metric": "1 mmHg = 1,36 cmH₂O (densidad del mercurio = 13,6 g/mL).",
+      "contrast": "No confundir con cmH₂O (a igual presión física, el número en cmH₂O es 1,36 veces mayor)."
+    },
+    "CmH2O": {
+      "conceptId": "cmh2o__centimetro_de_agua",
+      "type": "sigla",
+      "abbr": "cmH₂O",
+      "short": "cmH₂O",
+      "term": "Centímetro de agua (cmH₂O)",
+      "simple": "Unidad de presión equivalente al empuje que sostiene una columna de un centímetro de agua pura.",
+      "analogy": "Es una lupa de presión hecha con agua liviana para leer cambios muy suaves sin decimales incómodos.",
+      "role": "Mide presiones suaves de la bomba respiratoria (pleura, alvéolos y distensibilidad en L136).",
+      "metric": "1 cmH₂O ≈ 0,735 mmHg; 1,36 cmH₂O = 1 mmHg (ej. −5 cmH₂O ≈ −3,7 mmHg).",
+      "contrast": "No confundir con mmHg (10 cmH₂O es menor presión que 10 mmHg)."
+    },
+    "PresionRelativa": {
+      "conceptId": "term__presion_relativa_manometrica",
+      "type": "termino",
+      "short": "presión relativa",
+      "term": "Presión relativa (referencia atmosférica = 0)",
+      "simple": "Forma de expresar la presión tomando la atmósfera ambiental como cero, usando signos (−) o (+) respecto a ella.",
+      "analogy": "Es como medir pisos en un edificio llamando '0' a la planta baja: el sótano es −1, no un vacío sin aire.",
+      "role": "Explica por qué la presión intrapleural (−5 cmH₂O) y la alveolar inspiratoria (−1 cmH₂O) llevan signo negativo.",
+      "metric": "0 cmH₂O = 760 mmHg absolutos al nivel del mar; −5 cmH₂O ≈ 756,3 mmHg absolutos.",
+      "contrast": "No confundir con vacío absoluto (presión negativa solo significa subatmosférica)."
+    },
+    "GradientePresion": {
+      "conceptId": "term__gradiente_de_presion",
+      "type": "termino",
+      "short": "gradiente de presión",
+      "term": "Gradiente de presión (ΔP)",
+      "simple": "Diferencia de presión entre dos puntos; define la dirección y la fuerza impulsora del movimiento de un gas.",
+      "analogy": "Es la inclinación de un tobogán: sin diferencia de altura entre el inicio y el final, no hay deslizamiento.",
+      "role": "Gobierna tanto el flujo aéreo en mecánica ventilatoria (cmH₂O) como la difusión alvéolo-capilar (mmHg).",
+      "metric": "ΔP = P₁ − P₂; todo gas fluye siempre desde mayor presión hacia menor presión.",
+      "contrast": "No confundir con una presión alta aislada (dos puntos a 100 mmHg tienen ΔP = 0 y flujo nulo)."
+    },
+    "PBar": {
+      "conceptId": "pb__presion_barometrica",
+      "type": "sigla",
+      "abbr": "PB",
+      "short": "PB",
+      "term": "Presión barométrica o atmosférica (PB)",
+      "simple": "Presión total que ejerce la columna completa de aire atmosférico sobre un lugar a determinada altitud.",
+      "analogy": "Es el peso total del océano de aire que descansa sobre nosotros; disminuye a medida que subes una montaña.",
+      "role": "Establece el techo total de presión a partir del cual se calculan las presiones parciales de los gases inspirados.",
+      "metric": "760 mmHg al nivel del mar (≈ 1.033 cmH₂O); ~715 mmHg en Santiago; ~550 mmHg en alta montaña.",
+      "contrast": "No confundir con FiO₂ (en altura baja PB, pero la proporción de O₂ sigue en 21%)."
+    },
+    "PresionParcial": {
+      "conceptId": "term__presion_parcial_de_un_gas",
+      "type": "termino",
+      "short": "presión parcial",
+      "term": "Presión parcial de un gas (Ley de Dalton)",
+      "simple": "Fracción de la presión total que aporta individualmente un gas dentro de una mezcla gaseosa.",
+      "analogy": "Si tres personas empujan una puerta, la presión parcial es la fuerza exacta que aporta una sola de ellas.",
+      "role": "Determina el empuje real para la difusión de O₂ y CO₂: los gases difunden por presión parcial, no por porcentaje.",
+      "metric": "Pgas = Fracción × Ptotal (en aire seco a 760 mmHg: PO₂ = 0,21 × 760 ≈ 159–160 mmHg).",
+      "contrast": "No confundir con porcentaje (%): el mismo 21% genera menos mmHg en altura porque cae PB."
+    },
+    "FiO2": {
+      "conceptId": "fio2__fraccion_inspirada_de_oxigeno",
+      "type": "sigla",
+      "abbr": "FiO₂",
+      "short": "FiO₂",
+      "term": "Fracción inspirada de oxígeno (FiO₂)",
+      "simple": "Proporción de oxígeno presente en el gas inspirado, expresada como porcentaje (21%) o decimal (0,21).",
+      "analogy": "Es la tajada de la torta que le toca al oxígeno, sin decir todavía qué tan grande es la torta entera.",
+      "role": "Multiplicada por (PB − PH₂O) permite calcular la presión inspirada de oxígeno (PIO₂) en L138.",
+      "metric": "Aire ambiente normal = 21% (0,21) constante tanto al nivel del mar como en la cordillera.",
+      "contrast": "No confundir con PIO₂ ni con PaO₂ (se miden en mmHg y sí disminuyen en altitud)."
+    },
+    "PH2O": {
+      "conceptId": "ph2o__presion_de_vapor_de_agua",
+      "type": "sigla",
+      "abbr": "PH₂O",
+      "short": "PH₂O",
+      "term": "Presión de vapor de agua (PH₂O)",
+      "simple": "Presión parcial que ejerce el vapor de agua cuando el aire inspirado se satura al 100% a temperatura corporal.",
+      "analogy": "Es el asiento fijo que reclama la humedad tibia dentro de la tráquea antes de repartir el resto a los otros gases.",
+      "role": "Se descuenta obligatoriamente de PB antes de multiplicar por FiO₂ para obtener PIO₂ en vías aéreas.",
+      "metric": "47 mmHg fijos a 37 °C (100% humedad relativa), independientes de la altitud.",
+      "contrast": "No confundir con cmH₂O (que es una unidad de presión, no la presión del vapor de agua)."
+    },
+    "PIO2": {
+      "conceptId": "pio2__presion_inspirada_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PIO₂",
+      "short": "PIO₂",
+      "term": "Presión inspirada de oxígeno traqueal (PIO₂)",
+      "simple": "Presión parcial real del oxígeno en la tráquea una vez que el aire se calentó y humidificó a 37 °C.",
+      "analogy": "Es el empuje neto con el que llega el oxígeno a la entrada de los bronquios tras descontar la humedad.",
+      "role": "Primer escalón interno de la cascada del oxígeno en L138, justo antes de llegar al alvéolo.",
+      "metric": "PIO₂ = FiO₂ × (PB − 47) = 0,21 × (760 − 47) ≈ 150 mmHg al nivel del mar.",
+      "contrast": "No confundir con la PO₂ de aire seco (~159 mmHg) ni con la PaO₂ arterial (95–100 mmHg)."
+    },
+    "PaO2": {
+      "conceptId": "pao2__presion_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PaO₂",
+      "short": "PaO₂",
+      "term": "Presión arterial de oxígeno (PaO₂)",
+      "simple": "Presión parcial del oxígeno disuelto en sangre arterial, expresada en milímetros de mercurio.",
+      "analogy": "Es la fuerza de empuje del oxígeno libre en sangre arterial que impulsa su paso hacia los tejidos.",
+      "role": "Parámetro central de oxigenación en mmHg dentro de la cascada del oxígeno (L138).",
+      "metric": "95–100 mmHg en adulto sano a nivel del mar (≈ 129–136 cmH₂O).",
+      "contrast": "No confundir con SaO₂ (porcentaje de hemoglobina saturada) ni con FiO₂ (fracción del aire inspirado)."
+    },
+    "PaCO2": {
+      "conceptId": "paco2__presion_arterial_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PaCO₂",
+      "short": "PaCO₂",
+      "term": "Presión arterial de dióxido de carbono (PaCO₂)",
+      "simple": "Presión parcial del dióxido de carbono disuelto en sangre arterial, medida en milímetros de mercurio.",
+      "analogy": "Es la presión del gas de desecho metabólico en la sangre frente al aire exterior casi libre de él.",
+      "role": "Refleja el equilibrio entre producción metabólica y ventilación alveolar (L139–L140).",
+      "metric": "35–45 mmHg arterial normal (media 40 mmHg; aire ambiental ≈ 0,3 mmHg).",
+      "contrast": "No confundir con HCO₃⁻ (base metabólica medida en mEq/L, no en mmHg)."
+    },
+    "Micrometro": {
+      "conceptId": "um__micrometro",
+      "type": "sigla",
+      "abbr": "µm",
+      "short": "µm",
+      "term": "Micrómetro o micra (µm)",
+      "simple": "Unidad de longitud microscópica igual a la milésima parte de un milímetro (una millonésima de metro).",
+      "analogy": "Es rebanar la rayita de un milímetro de una regla escolar en mil láminas iguales invisibles al ojo.",
+      "role": "Permite dimensionar la barrera alvéolo-capilar (0,2–0,5 µm), glóbulos rojos (~7–8 µm) y alvéolos (~200–300 µm).",
+      "metric": "1 mm = 1.000 µm = 10⁻³ m; 1 µm = 10⁻⁶ m.",
+      "contrast": "No confundir con mm (mil veces más grande) ni con µmol (cantidad química, no longitud)."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de los símbolos: tubos de agua frente a metal pesado, tortas y láminas diminutas",
+      "intro": "Tres imágenes de la vida diaria para entender de una vez por qué existen dos reglas de empuje, por qué un porcentaje no basta y qué tan delgada es la pared donde el aire pasa a la sangre.",
+      "analogies": [
+        {
+          "title": "Un mismo soplido levanta mucho el agua liviana, pero apenas mueve un metal líquido pesado",
+          "body": "Imagina dos mangueras transparentes paradas en vertical: una tiene agua común y la otra tiene un metal líquido casi catorce veces más pesado. Si aplicas el mismo soplido suave en ambas, el agua sube fácilmente un buen tramo, mientras el metal pesado apenas se levanta un par de rayitas. Por eso conviene usar agua cuando quieres leer empujes muy suaves del pecho, y usar el metal pesado cuando mides empujes grandes de la circulación sin necesitar un tubo gigante. Además, igual que llamamos planta cero al nivel de la calle en un edificio, a veces medimos el empuje tomando el aire exterior como cero: un número con signo menos no significa ausencia total de aire, solo un poquito menos de empuje que afuera.",
+          "analogy": "Es como pesar una carta en una balanza de cocina y un camión en una báscula industrial: la fuerza real es la misma, solo cambia la sensibilidad de la regla."
+        },
+        {
+          "title": "Una porción dice la proporción de la torta, pero el peso real depende del tamaño de la torta",
+          "body": "Supón que un ingrediente ocupa siempre la quinta parte de cada torta. Si viajas desde la playa hasta la cima de una montaña alta, la torta completa se vuelve más pequeña porque arriba hay menos aire apilado pesando sobre ti. Aunque la porción siga siendo exactamente la quinta parte, esa tajada pesa y empuja mucho menos en la montaña que a la orilla del mar. Además, cuando el aire entra al cuerpo y se humedece tibio, esa humedad ocupa un lugar fijo dentro del total y le quita un pequeño espacio al resto de los gases.",
+          "analogy": "Una quinta parte de una torta grande llena mucho más que una quinta parte de un pastelito pequeño, aunque la proporción sea idéntica."
+        },
+        {
+          "title": "Rebanar la rayita más chica de una regla escolar en mil láminas invisibles",
+          "body": "Mira la distancia de un milímetro en una regla escolar: apenas cabe la punta de un lápiz bien afilado. Ahora imagina cortar ese único milímetro en mil láminas iguales. La pared que separa el aire que respiras de la sangre que circula mide menos de media lámina de esas mil. Gracias a esa finura extrema, el aire útil cruza hacia la sangre en fracciones de segundo.",
+          "analogy": "Una hoja de papel común de cuaderno es cientos de veces más gruesa que la pared donde el aire pasa a la sangre."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "Si soplas con exactamente la misma fuerza dentro de un tubo con agua liviana y otro con un metal líquido muy pesado, ¿qué sucede?",
+          "options": [
+            "La columna de agua sube mucho más alto que el metal pesado.",
+            "La columna del metal pesado sube más alto porque pesa mucho más.",
+            "Ambas columnas alcanzan la misma altura exacta sin importar el líquido."
+          ],
+          "correct": 0,
+          "exp": "Como el agua es mucho más liviana, la misma fuerza la eleva bastante más alto que al líquido pesado."
+        },
+        {
+          "q": "Al subir a una montaña alta, ¿por qué una porción fija del aire empuja con menos fuerza real que a la orilla del mar?",
+          "options": [
+            "Porque en la montaña esa porción desaparece casi por completo.",
+            "Porque disminuye el peso total del aire apilado sobre nosotros.",
+            "Porque el aire frío duplica el tamaño físico de cada gota."
+          ],
+          "correct": 1,
+          "exp": "Aunque la proporción siga siendo exactamente la misma quinta parte, el total del aire que presiona desde arriba es menor en altura."
+        },
+        {
+          "q": "¿Por qué conviene usar una regla que parte un milímetro en mil tajadas al medir las paredes microscópicas del pulmón?",
+          "options": [
+            "Porque el pecho adulto entero mide menos de un milímetro.",
+            "Porque sirve para reemplazar los tubos de agua y metal.",
+            "Porque la pared entre el aire y la sangre es finísima."
+          ],
+          "correct": 2,
+          "exp": "Las estructuras microscópicas miden fracciones de una milésima de milímetro; usar una regla más fina evita escribir cadenas largas de ceros."
+        }
+      ]
+    },
+    {
+      "id": "transicion",
+      "tabLabel": "Transición",
+      "type": "transition",
+      "kicker": "Capa de Transición • Puente sin fórmulas hacia el vocabulario de presiones y escalas",
+      "title": "Cómo se llaman estas ideas en fisiología antes de ver los números exactos",
+      "intro": "Aquí conectas cada imagen de Capa 0 con sus siglas oficiales en prosa sencilla, todavía sin cálculos ni tablas densas.",
+      "bridges": [
+        {
+          "tag": "Puente 1 • Las dos reglas de presión",
+          "tone": "concept",
+          "title": "El metal pesado se llama mmHg y el agua liviana se llama cmH₂O",
+          "body": "En fisiología respiratoria no existe una sola regla de presión porque el cuerpo combina empujes grandes y empujes muy delicados. Los gases en la sangre y el peso de la atmósfera se miden en {{MmHg|milímetros de mercurio (mmHg)}}, mientras los movimientos suaves de la caja torácica y la pleura se miden en {{CmH2O|centímetros de agua (cmH₂O)}}. Como el agua es mucho más liviana que el mercurio, ante una misma fuerza real el número escrito en agua siempre se ve más grande que el escrito en mercurio.",
+          "preview": "Cuando veas el factor de conversión en el Subtema 1 (y presiones pleurales en L136), entenderás de golpe por qué pasar de {{MmHg|mmHg}} a {{CmH2O|cmH₂O}} agranda el número, y nunca más dudarás si multiplicar o dividir."
+        },
+        {
+          "tag": "Puente 2 • El cero en la planta baja",
+          "tone": "intuition",
+          "title": "Presión relativa y gradiente de presión: por qué aparecen signos negativos",
+          "body": "En mecánica ventilatoria resulta más cómodo llamar cero a la presión del aire ambiental y expresar las presiones del tórax como {{PresionRelativa|presión relativa}} (un poquito por debajo o por encima de afuera). Lo que realmente hace entrar o salir el aire no es qué tan alto es un número aislado, sino el {{GradientePresion|gradiente de presión}}: la diferencia entre un extremo y otro.",
+          "preview": "Cuando leas en el Subtema 1 que la pleura en reposo tiene signo negativo, sabrás que simplemente está un poco por debajo de la atmósfera exterior — y no que exista un vacío absoluto."
+        },
+        {
+          "tag": "Puente 3 • La torta del aire y la humedad interna",
+          "tone": "metric",
+          "title": "De la fracción porcentual (FiO₂) a la presión parcial y el espacio del vapor de agua",
+          "body": "La proporción de oxígeno del aire se llama {{FiO2|FiO₂}} (la tajada porcentual de la torta), mientras el peso total del aire atmosférico es la {{PBar|presión barométrica (PB)}}. Al combinar ambas nace la {{PresionParcial|presión parcial}}, que es el empuje real de cada gas por separado. Antes de que el aire llegue a los pulmones, las vías aéreas tibias lo llenan de humedad, creando una {{PH2O|presión de vapor de agua (PH₂O)}} fija que ocupa su propio lugar y deja la {{PIO2|presión inspirada de oxígeno (PIO₂)}} lista para bajar hacia la sangre arterial ({{PaO2|PaO₂}}).",
+          "preview": "Cuando veas la ecuación de la Ley de Dalton en el Subtema 2 (y la cascada del oxígeno en L138), tendrás claro por qué en la cordillera el porcentaje no cambia pero el empuje real sí cae, y por qué siempre se descuenta el vapor de agua."
+        },
+        {
+          "tag": "Puente 4 • La regla microscópica",
+          "tone": "active",
+          "title": "La milésima parte de un milímetro se escribe µm (micrómetro)",
+          "body": "Esa lámina invisible obtenida al cortar un milímetro en mil pedazos se llama {{Micrometro|micrómetro (µm)}} o micra. Es la unidad exclusiva de longitud microscópica que usan los libros de fisiología para describir el grosor de las membranas celulares y el tamaño de las células sanguíneas.",
+          "preview": "Cuando compares espesores en el Subtema 3 (y en L133 / L138), distinguirás al instante {{Micrometro|µm}} (tamaño físico) de `µmol` (cantidad química vista en U01) y verás cuán delgada es la barrera frente a un glóbulo rojo."
+        }
+      ],
+      "quickCheckTitle": "Micro-check de transición: confirma que conectaste los nombres con su función",
+      "quickCheck": [
+        {
+          "q": "Si mides exactamente el mismo empuje físico con las dos escalas de presión respiratoria, ¿cuál entregará un número mayor?",
+          "options": [
+            "La escala en cmH₂O porque el agua es mucho más liviana.",
+            "La escala en mmHg porque el mercurio sube mucho más alto.",
+            "Ambas escalas entregan exactamente el mismo valor numérico en litros."
+          ],
+          "correct": 0,
+          "exp": "Al ser el agua mucho menos densa que el mercurio, el mismo empuje levanta una columna de agua más alta y produce un número mayor en cmH₂O."
+        },
+        {
+          "q": "¿Qué explica que una persona en alta montaña reciba menos empuje real de oxígeno aunque la {{FiO2|FiO₂}} ambiental siga igual?",
+          "options": [
+            "Que la humedad ambiental se convierte en mercurio dentro del tórax.",
+            "Que al caer la PB total también cae la presión parcial.",
+            "Que los pulmones dejan de generar un gradiente de presión interno."
+          ],
+          "correct": 1,
+          "exp": "La presión parcial depende tanto de la fracción (FiO₂) como de la presión barométrica total (PB); si baja PB, baja el empuje real."
+        },
+        {
+          "q": "¿Qué tipo de magnitud física mide la unidad {{Micrometro|µm}} en los textos de fisiología respiratoria?",
+          "options": [
+            "Mide la cantidad química de partículas disueltas en un litro.",
+            "Mide la presión parcial ejercida por el vapor de agua.",
+            "Mide longitudes y espesores microscópicos mucho menores que un milímetro."
+          ],
+          "correct": 2,
+          "exp": "El micrómetro (µm) es una unidad de longitud microscópica (1/1.000 de milímetro), no de concentración química ni de presión."
+        }
+      ]
+    },
+    {
+      "id": "sec_mmhg_cmh2o",
+      "tabLabel": "1. mmHg y cmH₂O",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Escalas de presión, factor 1,36 y presión absoluta vs. relativa",
+          "title": "Cómo dominar mmHg, cmH₂O y los signos negativos de la mecánica ventilatoria",
+          "items": [
+            {
+              "tag": "Escala de gases y circulación",
+              "tone": "concept",
+              "title": "Por qué se usa mmHg en gases sanguíneos y cmH₂O en mecánica ventilatoria",
+              "bullets": [
+                "Un **{{MmHg|milímetro de mercurio (mmHg)}}** mide la fuerza que sostiene 1 mm de mercurio líquido (densidad **13,6 g/mL**). Al ser muy denso, resulta compacto para presiones grandes: la **{{PBar|PB}}** al nivel del mar vale **760 mmHg**, la **{{PaO2|PaO₂}}** normal vale **95–100 mmHg** y la **{{PaCO2|PaCO₂}}** vale **35–45 mmHg**.",
+                "Un **{{CmH2O|centímetro de agua (cmH₂O)}}** mide la fuerza que sostiene 1 cm de agua pura (densidad **1,0 g/mL**). Al ser una unidad más pequeña, amplifica los cambios suaves de la bomba respiratoria (`L136`) para que sean fáciles de leer sin decimales diminutos.",
+                "En ambos sistemas, el aire o el gas solo se desplaza si existe un **{{GradientePresion|gradiente de presión (ΔP = P₁ − P₂)}}**, viajando siempre desde donde la presión es mayor hacia donde es menor."
+              ]
+            },
+            {
+              "tag": "Regla de conversión exacta",
+              "tone": "metric",
+              "title": "De dónde sale el factor 1,36 y cómo evitar equivocarte al convertir",
+              "bullets": [
+                "El mercurio es **13,6 veces** más pesado que el agua, pero comparamos **milímetros** de mercurio con **centímetros** de agua (**1 cm = 10 mm**). Al dividir **13,6 ÷ 10** obtenemos la constante exacta: **1,36**.",
+                "De **{{MmHg|mmHg}} a {{CmH2O|cmH₂O}}**, multiplica por **1,36** (**1 mmHg = 1,36 cmH₂O**; ej. **10 mmHg = 13,6 cmH₂O** y **100 mmHg = 136 cmH₂O**).",
+                "De **{{CmH2O|cmH₂O}} a {{MmHg|mmHg}}**, divide por **1,36** (equivalente a multiplicar por **0,735**; ej. **13,6 cmH₂O = 10 mmHg** y **5 cmH₂O ≈ 3,7 mmHg**). Regla de control: el valor numérico en **cmH₂O siempre es ~36% mayor** que en **mmHg**."
+              ]
+            },
+            {
+              "tag": "Trampa despejada de L136",
+              "tone": "intuition",
+              "title": "Presión absoluta frente a presión relativa (por qué la pleura marca −5 cmH₂O)",
+              "bullets": [
+                "La **presión absoluta** cuenta desde el vacío total (por ejemplo, **760 mmHg** o **1.033 cmH₂O** al nivel del mar).",
+                "En mecánica ventilatoria (`L136`) usamos **{{PresionRelativa|presión relativa}}**, fijando la atmósfera en **0 cmH₂O**: así una presión **negativa** solo significa *subatmosférica* (menor que afuera) y una **positiva** significa *supraatmosférica* (mayor que afuera).",
+                "Por eso, la presión intrapleural de reposo (**−5 cmH₂O** ≈ **−3,7 mmHg**) corresponde en realidad a **756,3 mmHg absolutos**, y la caída alveolar inspiratoria de **−1 cmH₂O** (≈ **−0,7 mmHg**) basta para crear un {{GradientePresion|gradiente}} que hace entrar aire desde la boca (`0 cmH₂O`)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Paso {{MmHg|mmHg}} → {{CmH2O|cmH₂O}}",
+              "lines": [
+                "**Fórmula:** cmH₂O = mmHg × 1,36",
+                "**Referencias:** 10 mmHg = 13,6 cmH₂O · 100 mmHg = 136 cmH₂O"
+              ],
+              "unitRead": "**Cómo se lee:** *un milímetro de mercurio equivale exactamente a uno coma treinta y seis centímetros de agua*.",
+              "note": "El número en cmH₂O siempre es más grande que el de mmHg para la misma presión."
+            },
+            {
+              "label": "Paso {{CmH2O|cmH₂O}} → {{MmHg|mmHg}}",
+              "lines": [
+                "**Fórmula:** mmHg = cmH₂O ÷ 1,36 (o × 0,735)",
+                "**Referencias:** −5 cmH₂O ≈ −3,7 mmHg · −1 cmH₂O ≈ −0,74 mmHg"
+              ],
+              "unitRead": "**Cómo se lee:** *un centímetro de agua equivale aproximadamente a cero coma setenta y cuatro milímetros de mercurio*.",
+              "note": "Útil al comparar presiones torácicas con presiones capilares pulmonares."
+            },
+            {
+              "label": "{{PBar|Presión barométrica (PB)}} basal",
+              "lines": [
+                "**Absoluta (nivel del mar):** 760 mmHg (≈ 1.033 cmH₂O)",
+                "**Relativa (mecánica):** 0 cmH₂O (punto de referencia)"
+              ],
+              "note": "Sirve como techo absoluto de los gases y como 'cero' en mecánica ventilatoria."
+            },
+            {
+              "label": "{{PresionRelativa|Presión relativa}} pleural (L136)",
+              "lines": [
+                "**Reposo normal:** −5 cmH₂O (subatmosférica)",
+                "**Equivalente absoluto:** ~756,3 mmHg (nunca es vacío)"
+              ],
+              "note": "Un ΔP suave de solo −1 cmH₂O en el alvéolo basta para iniciar la inspiración tranquila."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_u02_presiones",
+          "title": "Empareja cada escala o concepto de presión con su lectura exacta (Subtema 1)",
+          "pairs": [
+            {
+              "left": "{{MmHg|mmHg}} (densidad 13,6)",
+              "right": "Unidad compacta usada en presión barométrica y gases sanguíneos"
+            },
+            {
+              "left": "{{CmH2O|cmH₂O}} (densidad 1,0)",
+              "right": "Unidad fina que amplifica cambios suaves en mecánica ventilatoria"
+            },
+            {
+              "left": "Factor 1,36",
+              "right": "Multiplicador para pasar de {{MmHg|mmHg}} a {{CmH2O|cmH₂O}} (13,6 ÷ 10)"
+            },
+            {
+              "left": "−5 cmH₂O ({{PresionRelativa|presión relativa}})",
+              "right": "Presión subatmosférica pleural equivalente a ~−3,7 mmHg (756,3 absolutos)"
+            },
+            {
+              "left": "{{GradientePresion|Gradiente de presión (ΔP)}}",
+              "right": "Diferencia entre dos puntos que impulsa el flujo de mayor a menor presión"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_dalton_ph2o",
+      "tabLabel": "2. %, Dalton y PH₂O",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Fracción porcentual (FiO₂), Ley de Dalton y vapor de agua (PH₂O)",
+          "title": "Cómo pasar de porcentaje (%) a presión parcial en mmHg sin olvidar los 47 mmHg",
+          "items": [
+            {
+              "tag": "Concepto + Fórmula",
+              "tone": "concept",
+              "title": "Ley de Dalton: por qué el porcentaje (%) solo no alcanza para medir empuje",
+              "bullets": [
+                "El aire seco que respiramos contiene **21% de O₂** (**{{FiO2|FiO₂}} = 0,21**), ~78% de nitrógeno y ~0,04% de CO₂. Ese porcentaje indica solo la *proporción* de moléculas en la mezcla, pero no su fuerza real.",
+                "La **{{PresionParcial|Ley de Dalton}}** establece que la presión total es la suma de las presiones individuales, y cada gas aporta según su fracción: **Pgas = Fracción × {{PBar|PB}}**.",
+                "En aire seco al nivel del mar (**PB = 760 mmHg**): **PO₂ = 0,21 × 760 ≈ 159–160 mmHg**, mientras el CO₂ ambiental (**0,04%**) ejerce apenas **~0,3 mmHg** (frente a **40 mmHg** en sangre arterial)."
+              ]
+            },
+            {
+              "tag": "Regla obligatoria a 37 °C",
+              "tone": "trap",
+              "title": "El descuento fijo del vapor de agua: PH₂O = 47 mmHg en la tráquea",
+              "bullets": [
+                "Al cruzar las vías aéreas superiores, el aire inspirado se calienta a **37 °C** y se satura al **100% con vapor de agua**. En esas condiciones fisiológicas, el vapor de agua ejerce siempre **{{PH2O|PH₂O}} = 47 mmHg**, sin importar a qué altitud estés.",
+                "Ese vapor ocupa 47 mmHg del total disponible, dejando **PB − 47 mmHg** para el resto de los gases (**760 − 47 = 713 mmHg** al nivel del mar).",
+                "Por eso en `L138` la **{{PIO2|presión inspirada de oxígeno (PIO₂)}}** en la tráquea siempre se calcula como **`PIO₂ = FiO₂ × (PB − 47)`**: al nivel del mar resulta **`0,21 × 713 ≈ 150 mmHg`** (cae ~10 mmHg respecto al aire seco)."
+              ]
+            },
+            {
+              "tag": "Efecto de la altitud",
+              "tone": "metric",
+              "title": "Misma FiO₂ (21%), distinta PIO₂: nivel del mar, Santiago y alta montaña",
+              "bullets": [
+                "Al subir en altitud, la composición del aire **no cambia**: la **{{FiO2|FiO₂}} sigue siendo exactamente 21% (0,21)** en la playa, en Santiago o en la cordillera.",
+                "Lo que cae es la **{{PBar|PB}}**, y además los **47 mmHg** de vapor de agua a 37 °C siguen descontándose íntegros: en Santiago (**~715 mmHg**), `PIO₂ = 0,21 × (715 − 47) ≈ 140 mmHg`; en alta montaña (**550 mmHg**), `PIO₂ = 0,21 × (550 − 47) ≈ 106 mmHg`.",
+                "Esta caída progresiva desde **159 mmHg** (aire seco) → **150 mmHg** (tráquea húmeda) → **95–100 mmHg** ({{PaO2|PaO₂}} arterial) es la base numérica de la cascada del oxígeno (`L138`)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{FiO2|FiO₂}} ambiental normal",
+              "lines": [
+                "**Proporción:** 21% (decimal 0,21)",
+                "**En altitud:** permanece constante en 21%"
+              ],
+              "unitRead": "**Cómo se lee:** *fracción inspirada de oxígeno de cero coma veintiuno (veintiuno por ciento del aire)*.",
+              "note": "Nunca lleva mmHg; por sí sola no dice el empuje real sin multiplicar por presión."
+            },
+            {
+              "label": "{{PH2O|Vapor de agua (PH₂O)}} a 37 °C",
+              "lines": [
+                "**Valor fijo corporal:** 47 mmHg (100% humedad)",
+                "**Efecto en PB:** 760 − 47 = 713 mmHg disponibles"
+              ],
+              "unitRead": "**Cómo se lee:** *cuarenta y siete milímetros de mercurio fijos a treinta y siete grados Celsius*.",
+              "note": "Se resta siempre de PB antes de multiplicar por FiO₂, incluso en alta montaña."
+            },
+            {
+              "label": "{{PIO2|PIO₂}} traqueal húmeda",
+              "lines": [
+                "**Fórmula:** FiO₂ × (PB − 47)",
+                "**Nivel mar / Santiago / Altura:** ~150 / ~140 / ~106 mmHg"
+              ],
+              "note": "Baja ~10 mmHg respecto al aire seco (159 mmHg) solo por humidificarse en vías aéreas."
+            },
+            {
+              "label": "Gases arteriales ({{PaO2|PaO₂}} y {{PaCO2|PaCO₂}})",
+              "lines": [
+                "**{{PaO2|PaO₂}} normal:** 95–100 mmHg (nivel del mar)",
+                "**{{PaCO2|PaCO₂}} normal:** 35–45 mmHg (aire exterior ≈ 0,3)"
+              ],
+              "note": "El enorme gradiente de CO₂ (40 vs. 0,3 mmHg) facilita su eliminación pulmonar (L139)."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_u02_cascada",
+          "title": "Ordena estas 5 presiones en mmHg de MAYOR (arriba) a MENOR (abajo) (Subtemas 1–2)",
+          "steps": [
+            {
+              "label": "760 mmHg — {{PBar|Presión barométrica (PB)}} total al nivel del mar",
+              "detail": "Techo total que ejerce la atmósfera seca completa sobre el nivel del mar."
+            },
+            {
+              "label": "159 mmHg — {{PresionParcial|Presión parcial}} de O₂ en aire atmosférico seco",
+              "detail": "Se obtiene con 0,21 × 760 mmHg antes de entrar y saturarse de vapor en la vía aérea."
+            },
+            {
+              "label": "150 mmHg — {{PIO2|Presión inspirada de O₂ (PIO₂)}} en tráquea húmeda",
+              "detail": "Se obtiene con 0,21 × (760 − 47) tras descontar los 47 mmHg de PH₂O a 37 °C."
+            },
+            {
+              "label": "100 mmHg — {{PaO2|Presión arterial de oxígeno (PaO₂)}} normal",
+              "detail": "Empuje del oxígeno disuelto en sangre arterial (95–100 mmHg al nivel del mar)."
+            },
+            {
+              "label": "40 mmHg — {{PaCO2|Presión arterial de CO₂ (PaCO₂)}} normal",
+              "detail": "Valor arterial medio (35–45 mmHg), muy superior al ~0,3 mmHg del aire ambiental."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_um_sim",
+      "tabLabel": "3. Escala µm y Lab",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Longitudes microscópicas (µm) y dimensiones de la difusión pulmonar",
+          "title": "Cómo leer micrómetros (µm) sin confundirlos con milímetros ni con micromoles",
+          "items": [
+            {
+              "tag": "Definición y contraste",
+              "tone": "concept",
+              "title": "Qué mide el micrómetro (µm): un escalón de 1.000 bajo el milímetro",
+              "bullets": [
+                "Un **{{Micrometro|micrómetro (µm)}}** —también llamado *micra*— equivale exactamente a la **milésima parte de un milímetro**: **1 mm = 1.000 µm** (**1 µm = 10⁻⁶ m**).",
+                "No confundas nunca el prefijo **micro- (µ)** según la letra que lo acompaña: **µm** (*micrómetro*) mide **longitud o espesor**, mientras **µmol** (*micromol*, visto en `U01`) mide **cantidad química de partículas**.",
+                "En histología y fisiología respiratoria, usar `µm` evita escribir números incómodos como `0,0003 mm` para el grosor de una membrana."
+              ]
+            },
+            {
+              "tag": "Referencias reales de L133 y L138",
+              "tone": "intuition",
+              "title": "Comparativa de tamaños pulmonares: barrera, glóbulo rojo y alvéolo",
+              "bullets": [
+                "La **barrera alvéolo-capilar** mide apenas **0,2 a 0,5 µm** de espesor (`L133` y `L138`): es el tabique ultradelgado por donde difunden O₂ y CO₂.",
+                "Un **glóbulo rojo (eritrocito)** mide **~7 a 8 µm** de diámetro (unas **15 a 25 veces** más grueso que la barrera) y circula casi en fila india rozando esa pared.",
+                "Un **alvéolo adulto** mide **~200 a 300 µm** (**0,2 a 0,3 mm**), es decir, cerca de un cuarto de milímetro — pero dentro de un solo milímetro (`1.000 µm`) cabrían **2.000 a 5.000 barreras** apiladas."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Escalón {{Micrometro|micrómetro (µm)}}",
+              "lines": [
+                "**Equivalencia:** 1 mm = 1.000 µm (1 µm = 10⁻⁶ m)",
+                "**No confundir:** µm = longitud · µmol = cantidad química"
+              ],
+              "unitRead": "**Cómo se lee:** *mil micrómetros forman un milímetro exacto*.",
+              "note": "Cada salto de milímetro a micrómetro multiplica por 1.000."
+            },
+            {
+              "label": "Barrera alvéolo-capilar (L133 / L138)",
+              "lines": [
+                "**Espesor normal:** 0,2 a 0,5 µm",
+                "**En milímetros:** 0,0002 a 0,0005 mm"
+              ],
+              "unitRead": "**Cómo se lee:** *cero coma dos a cero coma cinco micrómetros*.",
+              "note": "Su finura extrema permite que la difusión gaseosa se complete en ~0,25 s."
+            },
+            {
+              "label": "Glóbulo rojo vs. Alvéolo",
+              "lines": [
+                "**Glóbulo rojo:** ~7–8 µm (~20× la barrera)",
+                "**Alvéolo adulto:** ~200–300 µm (0,2–0,3 mm)"
+              ],
+              "note": "Poner las tres medidas en µm permite visualizar de inmediato la arquitectura alveolar."
+            }
+          ]
+        },
+        {
+          "type": "custom_widget",
+          "id": "w_u02_press",
+          "widgetId": "u02_pressure_sim",
+          "kicker": "Laboratorio Interactivo U02 • Conversor Bidireccional, Dalton y Zoom µm",
+          "title": "Convierte mmHg ↔ cmH₂O (incluyendo presiones negativas), calcula PIO₂ en altitud y compara µm",
+          "intro": "Mueve los controles en tiempo real y abre la **Tabla de equivalencias** cuando quieras consolidar todas las cifras de `U02`."
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "vf_u02_integrador",
+          "title": "Detector de trampas integrador: presiones, Dalton y micrómetros (V / F)",
+          "items": [
+            {
+              "statement": "Una presión de 10 {{MmHg|mmHg}} equivale exactamente a 13,6 {{CmH2O|cmH₂O}} porque el mercurio es 13,6 veces más denso que el agua.",
+              "isTrue": true,
+              "exp": "Verdadero. Como 1 mmHg = 1,36 cmH₂O, multiplicar 10 × 1,36 da exactamente 13,6 cmH₂O."
+            },
+            {
+              "statement": "Que la presión intrapleural en reposo marque −5 {{CmH2O|cmH₂O}} significa que dentro de la pleura existe un vacío absoluto sin presión.",
+              "isTrue": false,
+              "exp": "Falso. Es una presión relativa respecto a la atmósfera (0 cmH₂O): −5 cmH₂O equivale a ~−3,7 mmHg por debajo de 760 mmHg (~756,3 mmHg absolutos)."
+            },
+            {
+              "statement": "Al subir a una ciudad de gran altitud, la {{FiO2|FiO₂}} del aire ambiente disminuye desde 21% hasta cerca de 14%.",
+              "isTrue": false,
+              "exp": "Falso. La FiO₂ del aire ambiente sigue siendo 21% (0,21) a cualquier altitud; lo que cae es la presión barométrica (PB) y la presión parcial de O₂ en mmHg."
+            },
+            {
+              "statement": "Para calcular la {{PIO2|PIO₂}} en la tráquea a 37 °C, primero se descuentan 47 mmHg de {{PH2O|PH₂O}} a la {{PBar|PB}} y luego se multiplica por 0,21.",
+              "isTrue": true,
+              "exp": "Verdadero. Al nivel del mar: PIO₂ = 0,21 × (760 − 47) = 0,21 × 713 ≈ 150 mmHg."
+            },
+            {
+              "statement": "La barrera alvéolo-capilar (0,2–0,5 {{Micrometro|µm}}) es aproximadamente veinte veces más delgada que un glóbulo rojo (~7–8 µm).",
+              "isTrue": true,
+              "exp": "Verdadero. Dividiendo ~7,5 µm entre ~0,3–0,4 µm resulta unas 15 a 25 veces más fina que un eritrocito."
+            },
+            {
+              "statement": "Para una misma fuerza física de presión, el número expresado en {{CmH2O|cmH₂O}} siempre resulta menor que el expresado en {{MmHg|mmHg}}.",
+              "isTrue": false,
+              "exp": "Falso. Al ser el agua mucho menos densa que el mercurio, una misma presión levanta una columna más alta de agua: el número en cmH₂O siempre es 1,36 veces mayor."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_u02",
+          "title": "5 trampas clásicas de examen en presiones y escalas de gas",
+          "items": [
+            {
+              "myth": "Creer que 10 cmH₂O representa una presión mayor que 10 mmHg.",
+              "reality": "Al revés: **10 {{MmHg|mmHg}} = 13,6 {{CmH2O|cmH₂O}}**, mientras **10 cmH₂O ≈ 7,35 mmHg**. Cada unidad de mmHg vale 1,36 veces más."
+            },
+            {
+              "myth": "Pensar que −5 cmH₂O en la pleura significa presión negativa absoluta o ausencia total de presión.",
+              "reality": "Es **{{PresionRelativa|presión relativa}}** respecto a la atmósfera (`0 cmH₂O`): equivale a **~756,3 mmHg absolutos** (3,7 mmHg por debajo de 760 mmHg)."
+            },
+            {
+              "myth": "Confundir FiO₂ (%) con presión parcial (mmHg) al analizar la altura.",
+              "reality": "En la montaña la **{{FiO2|FiO₂}} sigue siendo 21%**, pero como cae la **{{PBar|PB}}**, baja la **{{PresionParcial|presión parcial}}** en mmHg que impulsa la difusión."
+            },
+            {
+              "myth": "Calcular la PIO₂ traqueal multiplicando 0,21 × 760 = 159 mmHg sin descontar la humedad.",
+              "reality": "En la tráquea tibia (37 °C) el aire está saturado al 100% con vapor de agua (**{{PH2O|PH₂O}} = 47 mmHg**): **`PIO₂ = 0,21 × (760 − 47) ≈ 150 mmHg`**."
+            },
+            {
+              "myth": "Mezclar µm (micrómetro) con µmol (micromol) o con mm (milímetro).",
+              "reality": "**{{Micrometro|µm}}** mide **longitud microscópica** (**1 mm = 1.000 µm**); **µmol** mide cantidad química de partículas (`U01`)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Una lectura de mecánica ventilatoria marca exactamente 13,6 {{CmH2O|cmH₂O}}. ¿A cuántos {{MmHg|mmHg}} equivale esa misma presión?",
+      "hint": "Recuerda que el mercurio es 13,6 veces más denso que el agua y 1 mmHg = 1,36 cmH₂O.",
+      "options": [
+        "Equivale exactamente a diez milímetros de mercurio de presión.",
+        "Equivale exactamente a ciento treinta y seis milímetros exactos.",
+        "Equivale exactamente a uno coma treinta y seis milímetros.",
+        "Equivale exactamente a dieciocho coma cinco milímetros de mercurio."
+      ],
+      "correct": 0,
+      "exp": "Para pasar de cmH₂O a mmHg se divide por 1,36: 13,6 ÷ 1,36 = 10 mmHg."
+    },
+    {
+      "q": "¿Por qué las presiones de la bomba respiratoria (como −5 cmH₂O en la pleura) se expresan en {{CmH2O|cmH₂O}} y no en {{MmHg|mmHg}}?",
+      "hint": "Compara el tamaño del número al medir cambios suaves en un líquido liviano frente a uno muy denso.",
+      "options": [
+        "Porque el agua pesa catorce veces más que el mercurio líquido.",
+        "Porque al ser una unidad más fina muestra cambios suaves claramente.",
+        "Porque los milímetros de mercurio solo miden presiones de agua tibia.",
+        "Porque los centímetros de agua ignoran siempre la presión atmosférica local."
+      ],
+      "correct": 1,
+      "exp": "Al ser el agua 13,6 veces menos densa que el mercurio, los pequeños cambios toracopulmonares (−5 o −1 cmH₂O) arrojan números más cómodos de leer."
+    },
+    {
+      "q": "Una {{PaO2|presión arterial de oxígeno (PaO₂)}} normal es de 100 {{MmHg|mmHg}}. ¿A cuántos {{CmH2O|cmH₂O}} equivale esa misma presión?",
+      "hint": "Multiplica los mmHg por el factor exacto 1,36; recuerda que en agua el número siempre crece.",
+      "options": [
+        "Equivale a setenta y tres coma cinco centímetros de agua.",
+        "Equivale exactamente a cien centímetros de agua sin ningún cambio.",
+        "Equivale exactamente a ciento treinta y seis centímetros de agua.",
+        "Equivale aproximadamente a diez centímetros de agua en el manómetro."
+      ],
+      "correct": 2,
+      "exp": "Multiplicando por 1,36: 100 mmHg × 1,36 = 136 cmH₂O."
+    },
+    {
+      "q": "En fisiología respiratoria, ¿qué significa exactamente que la presión intrapleural en reposo sea de −5 {{CmH2O|cmH₂O}} ({{PresionRelativa|presión relativa}})?",
+      "hint": "Identifica cuál es el valor de referencia que se fija en 0 cmH₂O en mecánica ventilatoria.",
+      "options": [
+        "Que no existe ninguna molécula de aire ni presión en pleura.",
+        "Que supera en cinco milímetros de mercurio a la presión arterial.",
+        "Que impide por completo el ingreso de aire hacia los bronquios.",
+        "Que está cinco centímetros de agua por debajo de la atmosférica."
+      ],
+      "correct": 3,
+      "exp": "En mecánica ventilatoria la presión atmosférica se toma como 0 cmH₂O; −5 cmH₂O significa 5 cmH₂O subatmosféricos (~756,3 mmHg absolutos)."
+    },
+    {
+      "q": "Al subir desde el nivel del mar (760 mmHg) hacia una ciudad de altura (550 mmHg), ¿qué ocurre con la {{FiO2|FiO₂}} y la {{PresionParcial|presión parcial}} de O₂?",
+      "hint": "Separa la proporción porcentual del gas dentro del aire del empuje real que depende de PB.",
+      "options": [
+        "El porcentaje sigue en veintiuno pero la presión parcial desciende.",
+        "Baja el porcentaje de oxígeno pero la presión parcial aumenta.",
+        "Bajan simultáneamente tanto el porcentaje de oxígeno como su presión.",
+        "Ambos valores permanecen completamente constantes en cualquier altitud del planeta."
+      ],
+      "correct": 0,
+      "exp": "El aire mantiene 21% de O₂ (FiO₂ 0,21) a cualquier altitud, pero al disminuir PB baja el producto FiO₂ × PB."
+    },
+    {
+      "q": "Al nivel del mar ({{PBar|PB}} = 760 mmHg), ¿por qué la {{PIO2|PIO₂}} en la tráquea es ~150 mmHg y no 159 mmHg?",
+      "hint": "Recuerda qué gas ocupa una presión fija al saturarse al 100% el aire tibio a 37 °C.",
+      "options": [
+        "Porque la nariz retiene casi la mitad del oxígeno atmosférico.",
+        "Porque el vapor de agua tibio ocupa cuarenta y siete milímetros.",
+        "Porque la presión barométrica cae a quinientos dentro de la tráquea.",
+        "Porque el dióxido de carbono ambiental ocupa cuarenta y siete milímetros."
+      ],
+      "correct": 1,
+      "exp": "A 37 °C y 100% de humedad, PH₂O = 47 mmHg fijos: PIO₂ = 0,21 × (760 − 47) = 0,21 × 713 ≈ 150 mmHg."
+    },
+    {
+      "q": "En una ciudad con {{PBar|PB}} = 715 mmHg (como Santiago), ¿qué operación calcula correctamente la {{PIO2|PIO₂}} traqueal respirando aire ambiente?",
+      "hint": "Primero descuenta PH₂O a 37 °C y después aplica la fracción inspirada de oxígeno.",
+      "options": [
+        "Multiplicar cero coma veintiuno por setecientos quince y sumar cuarenta.",
+        "Dividir setecientos quince entre uno coma treinta y seis directo.",
+        "Multiplicar cero coma veintiuno por setecientos quince menos cuarenta y siete.",
+        "Restar veintiuno a setecientos quince y dividir entre cuarenta y siete."
+      ],
+      "correct": 2,
+      "exp": "PIO₂ = FiO₂ × (PB − PH₂O) = 0,21 × (715 − 47) = 0,21 × 668 ≈ 140,3 mmHg."
+    },
+    {
+      "q": "¿Qué condición física es estrictamente necesaria para que exista flujo de aire o difusión de un gas entre dos compartimentos?",
+      "hint": "Piensa qué pasa si el punto A y el punto B tienen exactamente la misma presión alta.",
+      "options": [
+        "Que ambos compartimentos mantengan exactamente cien milímetros de mercurio iguales.",
+        "Que la temperatura del gas descienda por debajo de cero grados.",
+        "Que la presión se mida exclusivamente en centímetros de agua pura.",
+        "Que exista un gradiente de presión entre un punto y otro."
+      ],
+      "correct": 3,
+      "exp": "Sin un gradiente de presión (ΔP = P₁ − P₂ ≠ 0) el flujo neto es cero; todo gas se mueve siempre de mayor a menor presión."
+    },
+    {
+      "q": "La barrera alvéolo-capilar mide 0,2–0,5 {{Micrometro|µm}} y un glóbulo rojo mide ~7,5 µm. ¿Cuántos micrómetros hay en 1 mm y cómo se comparan ambos?",
+      "hint": "Recuerda que 1 mm = 1.000 µm y compara 0,3 µm frente a 7,5 µm.",
+      "options": [
+        "Un milímetro tiene cien micrómetros y la barrera supera al eritrocito.",
+        "Un milímetro tiene mil micrómetros y la barrera es mucho menor.",
+        "Un milímetro tiene diez micrómetros y ambos miden exactamente igual.",
+        "Un milímetro tiene un millón de micrómetros y miden cien."
+      ],
+      "correct": 1,
+      "exp": "1 mm equivale exactamente a 1.000 µm, y la barrera (0,2–0,5 µm) es unas 15 a 25 veces más fina que un glóbulo rojo (~7–8 µm)."
+    },
+    {
+      "q": "Un apunte mezcla las unidades `µm` y `µmol`. ¿Cómo distingues correctamente qué mide cada una en fisiología respiratoria?",
+      "hint": "Fíjate en la letra base que sigue al prefijo micro- (µ): metro (m) frente a mol.",
+      "options": [
+        "Ambas miden longitud microscópica dentro de la barrera alvéolo capilar.",
+        "Micrómetro mide presión parcial de gas y micromol mide espesor.",
+        "Ambas miden cantidad química de partículas disueltas en un litro.",
+        "Micrómetro mide longitud microscópica y micromol mide cantidad química."
+      ],
+      "correct": 3,
+      "exp": "El prefijo micro- (10⁻⁶) solo achica la unidad base: µm mide longitud (milésima de milímetro) y µmol mide cantidad de sustancia química."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿A cuántos centímetros de agua (cmH2O) equivale exactamente 1 milímetro de mercurio (mmHg) y de dónde sale ese número?",
+      "back": "1 mmHg equivale a 1,36 cmH2O porque el mercurio es 13,6 veces más denso que el agua y un centímetro contiene 10 milímetros (13,6 dividido por 10)"
+    },
+    {
+      "front": "¿Cómo se convierte una presión de mmHg a cmH2O y de cmH2O a mmHg?",
+      "back": "De mmHg a cmH2O se multiplica por 1,36 y de cmH2O a mmHg se divide por 1,36 (o se multiplica por 0,735), por lo que en cmH2O el número siempre es mayor"
+    },
+    {
+      "front": "¿Qué áreas respiratorias usan mmHg y cuáles usan cmH2O?",
+      "back": "mmHg se usa para presión barométrica, gases sanguíneos (PaO2 y PaCO2) y circulación, mientras cmH2O se usa para presiones suaves de mecánica ventilatoria y pleura"
+    },
+    {
+      "front": "¿Qué significa una presión intrapleural normal de menos 5 cmH2O en presión relativa y cuál es su equivalente absoluto aproximado?",
+      "back": "Significa 5 cmH2O por debajo de la presión atmosférica (tomada como 0), equivalentes a unos menos 3,7 mmHg o 756,3 mmHg absolutos (no es vacío)"
+    },
+    {
+      "front": "¿Qué exige físicamente un gas para fluir por las vías aéreas o difundir por la membrana alvéolo capilar?",
+      "back": "Un gradiente de presión (delta P igual a P1 menos P2): todo gas se mueve siempre desde la zona de mayor presión hacia la de menor presión"
+    },
+    {
+      "front": "¿Qué ocurre con la FiO2 ambiental (21 por ciento) y con la presión parcial de oxígeno al subir a gran altura?",
+      "back": "La FiO2 ambiental se mantiene constante en 21 por ciento a cualquier altitud, pero la presión parcial de oxígeno cae porque disminuye la presión barométrica total"
+    },
+    {
+      "front": "¿Cuál es la fórmula exacta para calcular la presión inspirada de oxígeno traqueal (PIO2) a 37 grados Celsius?",
+      "back": "PIO2 igual a FiO2 por la resta entre presión barométrica y 47 mmHg de presión de vapor de agua (al nivel del mar: 0,21 por 713 igual a unos 150 mmHg)"
+    },
+    {
+      "front": "¿Cuánto vale la presión inspirada de oxígeno traqueal (PIO2) al nivel del mar (760 mmHg), en Santiago (~715 mmHg) y en alta montaña (550 mmHg)?",
+      "back": "Al nivel del mar unos 150 mmHg, en Santiago unos 140 mmHg y en alta montaña (550 mmHg) unos 106 mmHg, descontando siempre 47 mmHg de vapor de agua"
+    },
+    {
+      "front": "¿Cuántos micrómetros (µm) caben en 1 milímetro y cómo se diferencia µm de µmol?",
+      "back": "1 milímetro equivale a 1.000 micrómetros (µm mide longitud microscópica de 10 elevado a menos 6 metros), mientras µmol mide cantidad química de partículas"
+    },
+    {
+      "front": "¿Qué dimensiones normales en micrómetros tienen la barrera alvéolo capilar, un glóbulo rojo y un alvéolo adulto?",
+      "back": "La barrera mide 0,2 a 0,5 micrómetros, un glóbulo rojo 7 a 8 micrómetros (unas 20 veces más grueso) y un alvéolo adulto 200 a 300 micrómetros (0,2 a 0,3 mm)"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.u02_pressure_sim = function(mountEl, lesson, helpers) {
+      const state = {
+        mode: 'conv',        // 'conv' | 'dalton' | 'micro'
+        mmhg: -3.68,         // -10..100 mmHg (inicia en pleura: -5,0 cmH2O)
+        pb: 760,             // 500..760 mmHg
+        humid: true,         // restar 47 mmHg de PH2O
+        microKey: 'barrier', // 'barrier' | 'rbc' | 'alveolus' | 'mm'
+        showTable: false
+      };
+
+      const SUMMARY_ROWS = [
+        ['1 mmHg → cmH₂O', '1,36 cmH₂O', 'Multiplicar por 1,36 (mercurio 13,6× más denso que agua)'],
+        ['1 cmH₂O → mmHg', '0,735 mmHg', 'Dividir por 1,36 (en cmH₂O el número siempre es mayor)'],
+        ['Presión barométrica (PB)', '760 mmHg (≈ 1.033 cmH₂O)', 'Nivel del mar; equivale a 0 cmH₂O en presión relativa'],
+        ['Presión pleural en reposo', '−5 cmH₂O (≈ −3,7 mmHg)', 'Subatmosférica = ~756,3 mmHg absolutos (no es vacío)'],
+        ['FiO₂ ambiental', '21% (0,21)', 'Constante en playa, Santiago y alta montaña'],
+        ['Vapor de agua (PH₂O)', '47 mmHg fijos (37 °C)', 'Se resta siempre de PB antes de multiplicar por FiO₂'],
+        ['PIO₂ traqueal (nivel del mar)', '~150 mmHg', '0,21 × (760 − 47) = 0,21 × 713 (vs. 159 mmHg aire seco)'],
+        ['PIO₂ en Santiago / Altura', '~140 mmHg / ~106 mmHg', 'Con PB ≈ 715 mmHg (Santiago) y PB = 550 mmHg (altura)'],
+        ['PaO₂ / PaCO₂ arterial normal', '95–100 / 35–45 mmHg', 'Aire ambiente: PO₂ seco ~159 mmHg; PCO₂ ≈ 0,3 mmHg'],
+        ['Escala microscópica (µm)', '1 mm = 1.000 µm', 'Barrera 0,2–0,5 µm · Eritrocito ~7–8 µm · Alvéolo ~200–300 µm']
+      ];
+
+      const MICRO_ITEMS = {
+        barrier: {
+          title: 'Barrera alvéolo-capilar',
+          short: 'Barrera (0,2–0,5 µm)',
+          um: '0,2–0,5 µm',
+          mm: '0,0003 mm (promedio)',
+          ratio: '1× (base)',
+          w: 18,
+          tone: 'trap',
+          desc: 'Tabique ultradelgado por donde difunden O₂ y CO₂ (L133 y L138). Es unas 15 a 25 veces más fina que un glóbulo rojo.'
+        },
+        rbc: {
+          title: 'Glóbulo rojo (eritrocito)',
+          short: 'Glóbulo rojo (~7–8 µm)',
+          um: '~7–8 µm',
+          mm: '0,0075 mm',
+          ratio: '~25× la barrera',
+          w: 76,
+          tone: 'metric',
+          desc: 'Circula casi en fila india por el capilar pulmonar, rozando la barrera de 0,2–0,5 µm para oxigenarse en ~0,25 segundos.'
+        },
+        alveolus: {
+          title: 'Alvéolo pulmonar adulto',
+          short: 'Alvéolo (~200–300 µm)',
+          um: '~200–300 µm',
+          mm: '0,25 mm',
+          ratio: '~830× la barrera',
+          w: 174,
+          tone: 'intuition',
+          desc: 'Cámara aérea microscópica (~¼ de milímetro). Millones de alvéolos juntos suman una superficie de intercambio de ~70–80 m².'
+        },
+        mm: {
+          title: '1 milímetro de regla escolar',
+          short: '1 milímetro (1.000 µm)',
+          um: '1.000 µm',
+          mm: '1,00 mm',
+          ratio: '~3.300× la barrera',
+          w: 296,
+          tone: 'concept',
+          desc: 'La rayita más pequeña de una regla común equivale a mil micrómetros: dentro de 1 mm cabrían entre 2.000 y 5.000 barreras.'
+        }
+      };
+
+      function fmtNum(v, dec) {
+        const n = Number(v);
+        const clean = Math.abs(n) < 0.005 ? 0 : n;
+        return clean.toFixed(dec).replace('.', ',').replace('-', '−');
+      }
+
+      function computeConvGeom(mmhg) {
+        const cm = mmhg * 1.36;
+        const absMmhg = 760 + mmhg;
+        const zeroY = 104;
+        const scaleUp = 74 / 136;
+        const scaleDn = 24 / 15;
+
+        function barBox(valInCmScale) {
+          if (valInCmScale >= 0) {
+            const h = Math.max(2, Math.min(76, valInCmScale * scaleUp));
+            return { y: zeroY - h, h };
+          } else {
+            const h = Math.max(3, Math.min(28, Math.abs(valInCmScale) * scaleDn));
+            return { y: zeroY, h };
+          }
+        }
+
+        const bHg = barBox(mmhg);
+        const bW = barBox(cm);
+        const isNeg = mmhg < -0.05;
+        const tone = isNeg ? 'active' : mmhg <= 15 ? 'intuition' : 'concept';
+        const contextNote = isNeg
+          ? `Presión subatmosférica (relativa negativa): está ${fmtNum(Math.abs(cm), 1)} cmH₂O por debajo de la atmósfera, equivalente a ${fmtNum(absMmhg, 1)} mmHg absolutos.`
+          : mmhg <= 15
+          ? `Presión positiva suave: el número en cmH₂O (${fmtNum(cm, 1)}) siempre supera al de mmHg (${fmtNum(mmhg, 1)}) en un 36%.`
+          : `Presión mediana/alta (típica de gases sanguíneos): en mmHg (${fmtNum(mmhg, 1)}) se lee más compacta que en cmH₂O (${fmtNum(cm, 1)}).`;
+        return { cm, absMmhg, zeroY, bHg, bW, isNeg, tone, contextNote };
+      }
+
+      function updateConvDynamic() {
+        const g = computeConvGeom(state.mmhg);
+        const pill = mountEl.querySelector('#u02-cv-pill');
+        if (pill) {
+          pill.className = `pill pill-${g.tone}`;
+          pill.textContent = `${fmtNum(state.mmhg, 1)} mmHg = ${fmtNum(g.cm, 1)} cmH₂O`;
+        }
+        const lMm = mountEl.querySelector('#u02-cv-lbl-mm');
+        if (lMm) lMm.textContent = `${fmtNum(state.mmhg, 1)} mmHg`;
+        const lCm = mountEl.querySelector('#u02-cv-lbl-cm');
+        if (lCm) lCm.textContent = `${fmtNum(g.cm, 1)} cmH₂O`;
+        const rMm = mountEl.querySelector('#u02-cv-range-mm');
+        if (rMm && document.activeElement !== rMm) rMm.value = String(state.mmhg.toFixed(2));
+        const rCm = mountEl.querySelector('#u02-cv-range-cm');
+        if (rCm && document.activeElement !== rCm) rCm.value = String(g.cm.toFixed(1));
+
+        const k1 = mountEl.querySelector('#u02-cv-k1');
+        if (k1) k1.textContent = `${fmtNum(state.mmhg, 1)} mmHg`;
+        const k1s = mountEl.querySelector('#u02-cv-k1s');
+        if (k1s) k1s.textContent = `Absoluta: ~${fmtNum(g.absMmhg, 1)} mmHg`;
+        const k2 = mountEl.querySelector('#u02-cv-k2');
+        if (k2) k2.textContent = `${fmtNum(g.cm, 1)} cmH₂O`;
+        const k2s = mountEl.querySelector('#u02-cv-k2s');
+        if (k2s) k2s.textContent = `${fmtNum(state.mmhg, 1)} × 1,36`;
+
+        const rHg = mountEl.querySelector('#u02-bar-hg');
+        const rW = mountEl.querySelector('#u02-bar-w');
+        const tHg = mountEl.querySelector('#u02-txt-hg');
+        const tW = mountEl.querySelector('#u02-txt-w');
+        if (rHg && rW) {
+          rHg.setAttribute('y', g.bHg.y.toFixed(1));
+          rHg.setAttribute('height', g.bHg.h.toFixed(1));
+          rHg.setAttribute('fill', g.isNeg ? 'var(--c-active)' : 'var(--c-concept)');
+          rW.setAttribute('y', g.bW.y.toFixed(1));
+          rW.setAttribute('height', g.bW.h.toFixed(1));
+          rW.setAttribute('fill', g.isNeg ? 'var(--c-active)' : 'var(--c-intuition)');
+          if (tHg) tHg.textContent = `${fmtNum(state.mmhg, 1)} mmHg`;
+          if (tW) tW.textContent = `${fmtNum(g.cm, 1)} cmH₂O`;
+        }
+        const msg = mountEl.querySelector('#u02-cv-msg');
+        if (msg) {
+          msg.className = `box-${g.tone} text-xs`;
+          msg.innerHTML = `<strong>Lectura física:</strong> ${helpers.escHtml(g.contextNote)}`;
+        }
+      }
+
+      function renderConvMode() {
+        const g = computeConvGeom(state.mmhg);
+        return `
+          <div class="u02-grid">
+            <div class="u02-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-${g.tone}" style="margin:0;">Conversor bidireccional (incluye subatmosféricas)</span>
+                <span class="pill pill-${g.tone}" id="u02-cv-pill">${fmtNum(state.mmhg, 1)} mmHg = ${fmtNum(g.cm, 1)} cmH₂O</span>
+              </div>
+
+              <svg viewBox="0 0 345 162" role="img" aria-label="Comparación visual de columna de mercurio y columna de agua respecto a la atmósfera">
+                <rect x="6" y="6" width="333" height="150" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="108" y="21" text-anchor="middle" font-size="8.8" font-weight="850" fill="var(--c-concept-dark)">Mercurio (denso: 13,6)</text>
+                <text x="252" y="21" text-anchor="middle" font-size="8.8" font-weight="850" fill="var(--c-intuition-dark)">Agua (liviana: 1,0)</text>
+
+                <rect x="76" y="28" width="64" height="106" rx="7" fill="var(--bg-subtle)" stroke="var(--border)" />
+                <rect x="220" y="28" width="64" height="106" rx="7" fill="var(--bg-subtle)" stroke="var(--border)" />
+
+                <line x1="18" y1="${g.zeroY}" x2="328" y2="${g.zeroY}" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 3" />
+                <text x="22" y="${g.zeroY - 4}" font-size="7.6" font-weight="800" fill="var(--text-muted)">Atm = 0</text>
+                <text x="22" y="${g.zeroY + 11}" font-size="7.2" fill="var(--text-muted)">(−) subatm.</text>
+
+                <rect id="u02-bar-hg" x="76" y="${g.bHg.y.toFixed(1)}" width="64" height="${g.bHg.h.toFixed(1)}" rx="4" fill="${g.isNeg ? 'var(--c-active)' : 'var(--c-concept)'}" />
+                <rect id="u02-bar-w" x="220" y="${g.bW.y.toFixed(1)}" width="64" height="${g.bW.h.toFixed(1)}" rx="4" fill="${g.isNeg ? 'var(--c-active)' : 'var(--c-intuition)'}" />
+
+                <text id="u02-txt-hg" x="108" y="148" text-anchor="middle" font-size="9" font-weight="850" fill="var(--c-concept-dark)">${fmtNum(state.mmhg, 1)} mmHg</text>
+                <text id="u02-txt-w" x="252" y="148" text-anchor="middle" font-size="9" font-weight="850" fill="var(--c-intuition-dark)">${fmtNum(g.cm, 1)} cmH₂O</text>
+              </svg>
+
+              <div class="text-xs muted">Arriba de la línea punteada = presión positiva; debajo = presión subatmosférica (como pleura −5 cmH₂O).</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u02-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>Deslizador en mmHg:</strong>
+                  <span class="mono" style="font-weight:850;" id="u02-cv-lbl-mm">${fmtNum(state.mmhg, 1)} mmHg</span>
+                </div>
+                <input type="range" class="u02-range" id="u02-cv-range-mm" min="-10" max="100" step="0.5" value="${state.mmhg.toFixed(2)}" aria-label="Presión en milímetros de mercurio" />
+
+                <div class="row-between text-xs">
+                  <strong>Deslizador en cmH₂O (sincronizado):</strong>
+                  <span class="mono" style="font-weight:850;" id="u02-cv-lbl-cm">${fmtNum(g.cm, 1)} cmH₂O</span>
+                </div>
+                <input type="range" class="u02-range" id="u02-cv-range-cm" min="-13.6" max="136" step="0.5" value="${g.cm.toFixed(1)}" aria-label="Presión en centímetros de agua" />
+
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm" data-cpre="-3.68">Pleura (−5 cmH₂O)</button>
+                  <button type="button" class="btn btn-sm" data-cpre="-0.74">Alvéolo (−1 cmH₂O)</button>
+                  <button type="button" class="btn btn-sm" data-cpre="10">10 mmHg → 13,6</button>
+                  <button type="button" class="btn btn-sm" data-cpre="40">PaCO₂ (40)</button>
+                  <button type="button" class="btn btn-sm" data-cpre="100">PaO₂ (100)</button>
+                </div>
+              </div>
+
+              <div class="u02-kpi-grid">
+                <div class="u02-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">En mmHg (÷ 1,36)</div>
+                  <div class="u02-kpi-val" id="u02-cv-k1">${fmtNum(state.mmhg, 1)} mmHg</div>
+                  <div class="text-xs muted" id="u02-cv-k1s">Absoluta: ~${fmtNum(g.absMmhg, 1)} mmHg</div>
+                </div>
+                <div class="u02-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">En cmH₂O (× 1,36)</div>
+                  <div class="u02-kpi-val" id="u02-cv-k2">${fmtNum(g.cm, 1)} cmH₂O</div>
+                  <div class="text-xs mono muted" id="u02-cv-k2s">${fmtNum(state.mmhg, 1)} × 1,36</div>
+                </div>
+              </div>
+
+              <div class="box-${g.tone} text-xs" id="u02-cv-msg">
+                <strong>Lectura física:</strong> ${helpers.escHtml(g.contextNote)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateDaltonDynamic() {
+        const effPb = state.humid ? (state.pb - 47) : state.pb;
+        const po2 = effPb * 0.21;
+        const pOther = effPb - po2;
+
+        const pill = mountEl.querySelector('#u02-dl-pill');
+        if (pill) pill.textContent = `${state.humid ? 'PIO₂ húmeda' : 'PO₂ seca'}: ${fmtNum(po2, 1)} mmHg`;
+        const lbl = mountEl.querySelector('#u02-dl-lbl');
+        if (lbl) lbl.textContent = `${state.pb} mmHg`;
+        const k1 = mountEl.querySelector('#u02-dl-k1');
+        if (k1) k1.textContent = `${fmtNum(po2, 1)} mmHg`;
+        const k1s = mountEl.querySelector('#u02-dl-k1s');
+        if (k1s) k1s.textContent = state.humid ? `0,21 × (${state.pb} − 47) = ${fmtNum(po2, 1)}` : `0,21 × ${state.pb} = ${fmtNum(po2, 1)}`;
+
+        const barW = 296;
+        const totalW = barW * (state.pb / 760);
+        const wH2O = state.humid ? (47 / state.pb) * totalW : 0;
+        const wO2 = (po2 / state.pb) * totalW;
+        const wN2 = Math.max(0, totalW - wH2O - wO2);
+
+        const rO2 = mountEl.querySelector('#u02-dl-o2');
+        const rH2O = mountEl.querySelector('#u02-dl-h2o');
+        const rN2 = mountEl.querySelector('#u02-dl-n2');
+        const tTot = mountEl.querySelector('#u02-dl-tot');
+        if (rO2 && rH2O && rN2) {
+          rO2.setAttribute('x', '24'); rO2.setAttribute('width', wO2.toFixed(1));
+          rH2O.setAttribute('x', (24 + wO2).toFixed(1)); rH2O.setAttribute('width', wH2O.toFixed(1));
+          rN2.setAttribute('x', (24 + wO2 + wH2O).toFixed(1)); rN2.setAttribute('width', wN2.toFixed(1));
+          if (tTot) tTot.textContent = `PB ${state.pb} mmHg → O₂ ${fmtNum(po2, 1)} mmHg${state.humid ? ' · PH₂O 47' : ' · seco'} · N₂/otros ${fmtNum(pOther, 0)}`;
+        }
+      }
+
+      function renderDaltonMode() {
+        const effPb = state.humid ? (state.pb - 47) : state.pb;
+        const po2 = effPb * 0.21;
+        const pOther = effPb - po2;
+        const barW = 296;
+        const totalW = barW * (state.pb / 760);
+        const wH2O = state.humid ? (47 / state.pb) * totalW : 0;
+        const wO2 = (po2 / state.pb) * totalW;
+        const wN2 = Math.max(0, totalW - wH2O - wO2);
+
+        return `
+          <div class="u02-grid">
+            <div class="u02-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-active" style="margin:0;">Ley de Dalton: FiO₂ (21%) → PO₂ (mmHg)</span>
+                <span class="pill pill-active" id="u02-dl-pill">${state.humid ? 'PIO₂ húmeda' : 'PO₂ seca'}: ${fmtNum(po2, 1)} mmHg</span>
+              </div>
+
+              <svg viewBox="0 0 345 148" role="img" aria-label="Descomposición de presión barométrica en presión parcial de oxígeno y vapor de agua">
+                <rect x="6" y="6" width="333" height="136" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                <text x="172" y="25" text-anchor="middle" font-size="9" font-weight="850" fill="var(--text)">Ancho de barra = PB total • Franja azul = 21% de O₂</text>
+
+                <rect x="24" y="42" width="296" height="36" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" stroke-dasharray="4 3" />
+                <rect id="u02-dl-o2" x="24" y="42" width="${wO2.toFixed(1)}" height="36" rx="6" fill="var(--c-concept)" />
+                <rect id="u02-dl-h2o" x="${(24 + wO2).toFixed(1)}" y="42" width="${wH2O.toFixed(1)}" height="36" fill="var(--c-metric)" />
+                <rect id="u02-dl-n2" x="${(24 + wO2 + wH2O).toFixed(1)}" y="42" width="${wN2.toFixed(1)}" height="36" rx="6" fill="var(--c-intuition)" opacity="0.55" />
+
+                <text id="u02-dl-tot" x="172" y="102" text-anchor="middle" font-size="8.6" font-weight="850" fill="var(--text)">PB ${state.pb} mmHg → O₂ ${fmtNum(po2, 1)} mmHg${state.humid ? ' · PH₂O 47' : ' · seco'} · N₂/otros ${fmtNum(pOther, 0)}</text>
+                <text x="172" y="122" text-anchor="middle" font-size="8" fill="var(--text-muted)">Azul: O₂ (21%) • Ámbar: vapor PH₂O (47 mmHg a 37 °C) • Verde: N₂ y trazas</text>
+              </svg>
+
+              <div class="text-xs muted">Al bajar <strong>PB</strong> (subir altura), el <strong>21% no cambia</strong>, pero la barra entera se acorta y la <strong>PIO₂ cae</strong>.</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u02-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>Presión barométrica (PB):</strong>
+                  <span class="mono" style="font-weight:850;" id="u02-dl-lbl">${state.pb} mmHg</span>
+                </div>
+                <input type="range" class="u02-range" id="u02-dl-range" min="500" max="760" step="5" value="${state.pb}" aria-label="Presión barométrica en milímetros de mercurio" />
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.pb === 760 ? 'btn-primary' : ''}" data-pb="760">Nivel mar (760)</button>
+                  <button type="button" class="btn btn-sm ${state.pb === 715 ? 'btn-primary' : ''}" data-pb="715">Santiago (~715)</button>
+                  <button type="button" class="btn btn-sm ${state.pb === 550 ? 'btn-primary' : ''}" data-pb="550">Altura (550)</button>
+                </div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${!state.humid ? 'btn-dark' : ''}" data-hum="0">Aire seco (sin −47)</button>
+                  <button type="button" class="btn btn-sm ${state.humid ? 'btn-active' : ''}" data-hum="1">Tráquea húmeda (−47 mmHg)</button>
+                </div>
+              </div>
+
+              <div class="u02-kpi-grid">
+                <div class="u02-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Presión parcial de O₂</div>
+                  <div class="u02-kpi-val" id="u02-dl-k1">${fmtNum(po2, 1)} mmHg</div>
+                  <div class="text-xs mono muted" id="u02-dl-k1s">${state.humid ? `0,21 × (${state.pb} − 47) = ${fmtNum(po2, 1)}` : `0,21 × ${state.pb} = ${fmtNum(po2, 1)}`}</div>
+                </div>
+                <div class="u02-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">Fracción inspirada</div>
+                  <div class="u02-kpi-val">21% (FiO₂ 0,21)</div>
+                  <div class="text-xs muted">Constante a toda altitud</div>
+                </div>
+              </div>
+
+              <div class="box-trap text-xs">
+                <strong>Descuento obligatorio (L138):</strong> el aire humidificado a 37 °C siempre resta <strong>47 mmHg</strong> de PH₂O antes de multiplicar por FiO₂.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMicroMode() {
+        const cur = MICRO_ITEMS[state.microKey] || MICRO_ITEMS.barrier;
+        const order = ['barrier', 'rbc', 'alveolus', 'mm'];
+
+        return `
+          <div class="u02-grid">
+            <div class="u02-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-${cur.tone}" style="margin:0;">Escala microscópica (1 mm = 1.000 µm)</span>
+                <span class="pill pill-${cur.tone}">${helpers.escHtml(cur.um)}</span>
+              </div>
+
+              <svg viewBox="0 0 345 178" role="img" aria-label="Comparación de escalas en micrómetros dentro del pulmón">
+                <rect x="6" y="6" width="333" height="166" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                ${order.map((k, i) => {
+                  const it = MICRO_ITEMS[k];
+                  const topY = 18 + i * 38;
+                  const active = k === state.microKey;
+                  const col = k === 'barrier' ? 'var(--c-trap)' : k === 'rbc' ? 'var(--c-metric)' : k === 'alveolus' ? 'var(--c-intuition)' : 'var(--c-concept)';
+                  return `
+                    <text x="18" y="${topY + 10}" font-size="8.6" font-weight="${active ? '850' : '700'}" fill="${active ? 'var(--text)' : 'var(--text-muted)'}">${it.short}</text>
+                    <text x="326" y="${topY + 10}" text-anchor="end" font-size="8.2" font-weight="800" fill="${active ? col : 'var(--text-muted)'}">${it.ratio}</text>
+                    <rect x="18" y="${topY + 15}" width="308" height="14" rx="5" fill="var(--bg-subtle)" stroke="var(--border)" />
+                    <rect x="18" y="${topY + 15}" width="${it.w}" height="14" rx="5" fill="${col}" opacity="${active ? '1' : '0.38'}" />
+                  `;
+                }).join('')}
+              </svg>
+
+              <div class="text-xs muted"><em>Barras en escala logarítmica ilustrativa para visualizar juntas la barrera (0,3 µm) y 1 mm (1.000 µm).</em></div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u02-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">Inspecciona cada estructura pulmonar en µm:</div>
+                <div class="row" style="gap:6px;">
+                  ${order.map(k => `
+                    <button type="button" class="btn btn-sm ${state.microKey === k ? 'btn-active' : ''}" data-mk="${k}">${MICRO_ITEMS[k].um}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="u02-kpi-grid">
+                <div class="u02-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Tamaño en µm / mm</div>
+                  <div class="u02-kpi-val">${helpers.escHtml(cur.um)}</div>
+                  <div class="text-xs muted">${helpers.escHtml(cur.mm)}</div>
+                </div>
+                <div class="u02-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Respecto a la barrera</div>
+                  <div class="u02-kpi-val">${helpers.escHtml(cur.ratio)}</div>
+                  <div class="text-xs muted">1 mm = 1.000 µm</div>
+                </div>
+              </div>
+
+              <div class="box-${cur.tone} text-xs">
+                <strong>${helpers.escHtml(cur.title)}:</strong> ${helpers.escHtml(cur.desc)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const bodyHtml = state.mode === 'conv'
+          ? renderConvMode()
+          : state.mode === 'dalton'
+          ? renderDaltonMode()
+          : renderMicroMode();
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="u02-panel-bar">
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.mode === 'conv' ? 'btn-dark' : ''}" data-mode="conv">1. mmHg ↔ cmH₂O</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'dalton' ? 'btn-dark' : ''}" data-mode="dalton">2. Dalton (% → mmHg)</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'micro' ? 'btn-dark' : ''}" data-mode="micro">3. Zoom en µm</button>
+              </div>
+              <button type="button" class="btn btn-sm ${state.showTable ? 'btn-active' : ''}" id="u02-toggle-table">${state.showTable ? '− Ocultar tabla' : '📊 Tabla equivalencias (10)'}</button>
+            </div>
+
+            ${bodyHtml}
+
+            ${state.showTable ? `
+              <div class="u02-table-wrap">
+                <table class="u02-table">
+                  <thead>
+                    <tr>
+                      <th>Concepto / Escala</th>
+                      <th>Valor / Equivalencia</th>
+                      <th>Regla clave</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${SUMMARY_ROWS.map(r => `
+                      <tr>
+                        <td><strong>${helpers.escHtml(r[0])}</strong></td>
+                        <td class="mono">${helpers.escHtml(r[1])}</td>
+                        <td class="muted">${helpers.escHtml(r[2])}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => { state.mode = btn.dataset.mode; render(); };
+        });
+        const rMm = mountEl.querySelector('#u02-cv-range-mm');
+        if (rMm) rMm.oninput = (e) => { state.mmhg = Number(e.target.value); updateConvDynamic(); };
+        const rCm = mountEl.querySelector('#u02-cv-range-cm');
+        if (rCm) rCm.oninput = (e) => { state.mmhg = Number(e.target.value) / 1.36; updateConvDynamic(); };
+        mountEl.querySelectorAll('[data-cpre]').forEach(btn => {
+          btn.onclick = () => { state.mmhg = Number(btn.dataset.cpre); render(); };
+        });
+        const rDl = mountEl.querySelector('#u02-dl-range');
+        if (rDl) rDl.oninput = (e) => { state.pb = Number(e.target.value); updateDaltonDynamic(); };
+        mountEl.querySelectorAll('[data-pb]').forEach(btn => {
+          btn.onclick = () => { state.pb = Number(btn.dataset.pb); render(); };
+        });
+        mountEl.querySelectorAll('[data-hum]').forEach(btn => {
+          btn.onclick = () => { state.humid = btn.dataset.hum === '1'; render(); };
+        });
+        mountEl.querySelectorAll('[data-mk]').forEach(btn => {
+          btn.onclick = () => { state.microKey = btn.dataset.mk; render(); };
+        });
+        const tblBtn = mountEl.querySelector('#u02-toggle-table');
+        if (tblBtn) tblBtn.onclick = () => { state.showTable = !state.showTable; render(); };
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
