@@ -1966,13 +1966,73 @@ window.RK_SYLLABUS = [
   }
 ];
 
-window.RK_getAllLessons = function() {
+// ============================================================================
+// BLOQUE 0.0 • BASE TRANSVERSAL DE UNIDADES (OPCIONAL — FUERA DE LAS 226 OFICIALES)
+// Nomenclatura independiente: lessons/U01.html .. lessons/U04.html
+// ============================================================================
+window.RK_FOUNDATIONS = [
+  {
+    "id": "a0",
+    "code": "0",
+    "icon": "📐",
+    "isFoundation": true,
+    "shortTitle": "Base de Unidades",
+    "title": "Base Transversal de Unidades y Magnitudes en Fisiología",
+    "blocks": [
+      {
+        "id": "0.0",
+        "title": "Base de Unidades y Magnitudes (Transversal — fuera del temario oficial)",
+        "lessons": [
+          {
+            "num": 1,
+            "id": "U01",
+            "file": "lessons/U01.html",
+            "title": "Cantidad vs. Concentración (mol, mmol/L, nmol/L, mEq/L)",
+            "domain": "unidades",
+            "isFoundation": true,
+            "subgroup": null
+          },
+          {
+            "num": 2,
+            "id": "U02",
+            "file": "lessons/U02.html",
+            "title": "Presiones y Escalas de Gas (mmHg, cmH₂O, %, µm)",
+            "domain": "unidades",
+            "isFoundation": true,
+            "subgroup": null
+          },
+          {
+            "num": 3,
+            "id": "U03",
+            "file": "lessons/U03.html",
+            "title": "Flujos, Volúmenes y Contenido (mL/dL, mL/min, L/min, L/min/mmHg, mL/min/mmHg)",
+            "domain": "unidades",
+            "isFoundation": true,
+            "subgroup": null
+          },
+          {
+            "num": 4,
+            "id": "U04",
+            "file": "lessons/U04.html",
+            "title": "Escala Logarítmica y Razones (pH, log, V/Q, P50, R)",
+            "domain": "unidades",
+            "isFoundation": true,
+            "subgroup": null
+          }
+        ]
+      }
+    ]
+  }
+];
+
+function rkFlattenAreas(areas) {
   const out = [];
-  window.RK_SYLLABUS.forEach(area => {
-    area.blocks.forEach(block => {
-      block.lessons.forEach(les => {
+  (areas || []).forEach(area => {
+    (area.blocks || []).forEach(block => {
+      (block.lessons || []).forEach(les => {
         out.push({
           ...les,
+          isFoundation: Boolean(les.isFoundation || area.isFoundation),
           areaId: area.id,
           areaCode: area.code,
           areaTitle: area.shortTitle,
@@ -1985,8 +2045,23 @@ window.RK_getAllLessons = function() {
     });
   });
   return out;
+}
+
+// Devuelve exclusivamente las 226 lecciones oficiales del temario U. de Chile
+window.RK_getAllLessons = function() {
+  return rkFlattenAreas(window.RK_SYLLABUS);
+};
+
+// Devuelve las clases opcionales de Base de Unidades (U01–U04)
+window.RK_getFoundationLessons = function() {
+  return rkFlattenAreas(window.RK_FOUNDATIONS);
+};
+
+// Catálogo completo (Base de Unidades + 226 oficiales) para Glosario Global, SRS y búsqueda
+window.RK_getAllCatalogLessons = function() {
+  return [...window.RK_getFoundationLessons(), ...window.RK_getAllLessons()];
 };
 
 window.RK_findLesson = function(id) {
-  return window.RK_getAllLessons().find(l => l.id === id) || null;
+  return window.RK_getAllCatalogLessons().find(l => l.id === id) || null;
 };

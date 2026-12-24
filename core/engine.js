@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.0 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -545,10 +545,7 @@
         return rawLabel ? rawLabel.trim() : (entry ? (entry.short || entry.term || key) : key);
       })
       .replace(/\*\*(.+?)\*\*/g, '$1')
-      .replace(/(^|[^*])\*([^*\s
-](?:[^*
-]*[^*\s
-])?)\*(?!\*)/g, '$1$2')
+      .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1$2')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -564,6 +561,14 @@
     const glossary = lesson.glossary || {};
     const glossaryKeys = Object.keys(glossary);
     const hasGlossary = glossaryKeys.length > 0;
+    const isFoundationLesson = Boolean(lesson.isFoundation || /^U\d+$/i.test(String(lesson.id || '')));
+    const lessonShortTag = isFoundationLesson ? `Base ${lesson.id}` : `Lección #${lesson.num}`;
+    const lessonHeaderTag = isFoundationLesson ? `Base ${lesson.id} • ${lesson.blockId}` : `Lección ${lesson.num} • ${lesson.blockId}`;
+    const lessonDomainPill = lesson.domain === 'unidades'
+      ? { cls: 'pill-active', label: 'Base de Unidades' }
+      : lesson.domain === 'basico'
+      ? { cls: 'pill-intuition', label: 'Ciencia básica' }
+      : { cls: 'pill-metric', label: 'Enfoque clínico' };
     const lessonMeta = {
       id: lesson.id,
       num: lesson.num,
@@ -1616,7 +1621,7 @@
           <div class="rk-gmodal-head">
             <div class="row-between" style="gap:8px;">
               <div>
-                <span class="kicker k-active" style="margin:0;">Consulta rápida • Lección #${lesson.num}</span>
+                <span class="kicker k-active" style="margin:0;">Consulta rápida • ${escHtml(lessonShortTag)}</span>
                 <h3 style="margin:2px 0 0 0;">Glosario y Siglas del Módulo</h3>
               </div>
               <button type="button" class="btn btn-sm" id="rk-gm-close">✕ Cerrar</button>
@@ -3341,8 +3346,8 @@
               <a href="../index.html" class="btn btn-sm" id="btn-back-portal">← Portal</a>
               <div>
                 <div class="row" style="gap:6px;">
-                  <span class="pill pill-concept mono">Lección ${lesson.num} • ${escHtml(lesson.blockId)}</span>
-                  <span class="pill ${lesson.domain === 'basico' ? 'pill-intuition' : 'pill-metric'}">${lesson.domain === 'basico' ? 'Ciencia básica' : 'Enfoque clínico'}</span>
+                  <span class="pill ${isFoundationLesson ? 'pill-active' : 'pill-concept'} mono">${escHtml(lessonHeaderTag)}</span>
+                  <span class="pill ${lessonDomainPill.cls}">${escHtml(lessonDomainPill.label)}</span>
                   <span class="pill pill-neutral">⏱ ${escHtml(lesson.duration || '30–45 min')}</span>
                 </div>
                 <div class="brand-title" style="margin-top:3px;">${escHtml(lesson.title)}</div>
