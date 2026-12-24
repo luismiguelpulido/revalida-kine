@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base U01 — Cantidad vs. Concentración (mol, mmol/L, nmol/L, mEq/L)</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <style>
+    /* Widget U01 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .u01-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .u01-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .u01-grid { grid-template-columns: 1fr; }
+    }
+    .u01-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .u01-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .u01-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .u01-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .u01-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .u01-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .u01-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .u01-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .u01-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .u01-kpi.tone-active { background: var(--c-active-bg); border-color: var(--c-active-bd); }
+    .u01-kpi-val {
+      font-size: 1.06rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .u01-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+    }
+    .u01-range {
+      width: 100%;
+      accent-color: var(--c-active);
+      cursor: pointer;
+    }
+    .u01-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .u01-chip-grid { grid-template-columns: 1fr; }
+    }
+    .u01-ex-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .u01-ex-btn:hover { border-color: var(--c-active); background: var(--bg-subtle); }
+    .u01-ex-btn.is-active {
+      border-color: var(--c-active);
+      background: var(--c-active-bg);
+      color: var(--c-active-dark);
+    }
+    @media (pointer: coarse), (max-width: 900px) {
+      .u01-panel-bar .btn,
+      .u01-ctrl-group .btn,
+      .u01-ex-btn { min-height: 44px; }
+      .u01-range { min-height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "U01",
+  "num": 1,
+  "blockId": "0.0",
+  "title": "Cantidad vs. Concentración (mol, mmol/L, nmol/L, mEq/L)",
+  "domain": "unidades",
+  "isFoundation": true,
+  "duration": "20–25 min",
+  "glossary": {
+    "Mol": {
+      "conceptId": "mol__unidad_de_cantidad_de_sustancia",
+      "type": "termino",
+      "short": "mol",
+      "term": "Mol (cantidad de sustancia)",
+      "simple": "Paquete estándar que agrupa una cantidad fija gigantesca de partículas para poder contarlas sin escribir ceros interminables.",
+      "analogy": "Es como comprar huevos por docena o papel por resma, pero en versión química gigante.",
+      "role": "Permite contar partículas químicas reales sin importar si una molécula pesa más o menos que otra.",
+      "metric": "1 mol = 1.000 mmol = 1.000.000 µmol = 1.000.000.000 nmol (6,02 × 10²³ partículas).",
+      "contrast": "No confundir con gramos (masa) ni con mol/L (concentración dentro de un volumen)."
+    },
+    "Mmol": {
+      "conceptId": "mmol__milimol",
+      "type": "sigla",
+      "abbr": "mmol",
+      "short": "mmol",
+      "term": "Milimol (mmol)",
+      "simple": "Milésima parte de un mol; es la unidad habitual para cantidades grandes de gases o solutos corporales.",
+      "analogy": "Si el mol fuera un metro, el milimol sería un milímetro: exactamente mil veces más pequeño.",
+      "role": "Expresa producción diaria de gases (como CO₂ en mmol/día) o concentraciones frecuentes en sangre (mmol/L).",
+      "metric": "1 mmol = 0,001 mol (10⁻³ mol); 1 mol = 1.000 mmol.",
+      "contrast": "No confundir con nmol (un millón de veces más pequeño que 1 mmol)."
+    },
+    "Nmol": {
+      "conceptId": "nmol__nanomol",
+      "type": "sigla",
+      "abbr": "nmol",
+      "short": "nmol",
+      "term": "Nanomol (nmol)",
+      "simple": "Milmillonésima parte de un mol; sirve para medir partículas extremadamente escasas en los líquidos corporales.",
+      "analogy": "Es como contar unas pocas gotas sueltas repartidas dentro de una piscina olímpica entera.",
+      "role": "Mide concentraciones diminutas como los iones hidrógeno libres en sangre arterial (40 nmol/L).",
+      "metric": "1 nmol = 10⁻⁹ mol; 1 mmol contiene 1.000.000 de nmol.",
+      "contrast": "No confundir con mmol (un milimol es un millón de veces más grande que un nanomol)."
+    },
+    "MmolL": {
+      "conceptId": "mmol_l__milimol_por_litro",
+      "type": "sigla",
+      "abbr": "mmol/L",
+      "short": "mmol/L",
+      "term": "Milimoles por litro (mmol/L)",
+      "simple": "Concentración molar que indica cuántos milimoles de una sustancia están disueltos en cada litro de líquido.",
+      "analogy": "Es decir cuántas cucharaditas de sal hay por cada jarra de un litro de agua.",
+      "role": "Indica cuán concentrado está un soluto en plasma (ej. HCO₃⁻ 24 mmol/L o Na⁺ 140 mmol/L).",
+      "metric": "1 mmol/L = 1.000.000 nmol/L; en iones con carga ±1 coincide numéricamente con mEq/L.",
+      "contrast": "No confundir con mmol/día (cantidad total producida o eliminada en 24 horas)."
+    },
+    "NmolL": {
+      "conceptId": "nmol_l__nanomol_por_litro",
+      "type": "sigla",
+      "abbr": "nmol/L",
+      "short": "nmol/L",
+      "term": "Nanomoles por litro (nmol/L)",
+      "simple": "Concentración que cuenta milmillonésimas de mol disueltas en cada litro de sangre o líquido corporal.",
+      "analogy": "Es medir cuántas chispas microscópicas flotan en una jarra de un litro.",
+      "role": "Cuantifica la acidez química real de la sangre arterial (40 nmol/L equivalen a pH 7,40).",
+      "metric": "40 nmol/L = 0,00004 mmol/L = 4,0 × 10⁻⁸ mol/L.",
+      "contrast": "No confundir con mmol/L (24 mmol/L de HCO₃⁻ son 600.000 veces más partículas que 40 nmol/L de H⁺)."
+    },
+    "MEqL": {
+      "conceptId": "meq_l__miliequivalente_por_litro",
+      "type": "sigla",
+      "abbr": "mEq/L",
+      "short": "mEq/L",
+      "term": "Miliequivalentes por litro (mEq/L)",
+      "simple": "Concentración de cargas eléctricas químicas reactivas disueltas en un litro de solución.",
+      "analogy": "En vez de contar camiones, cuenta cuántos asientos con carga eléctrica trae cada camión por litro.",
+      "role": "Permite sumar y equilibrar cationes y aniones sanguíneos (Na⁺, Cl⁻, HCO₃⁻, BE y Brecha Aniónica).",
+      "metric": "mEq/L = mmol/L × |valencia| (para carga ±1: 1 mmol/L = 1 mEq/L; para carga ±2: 1 mmol/L = 2 mEq/L).",
+      "contrast": "No confundir con mmol/L en iones de valencia 2 como Ca²⁺ o Mg²⁺ (donde mEq/L es el doble)."
+    },
+    "Valencia": {
+      "conceptId": "term__valencia_ionica",
+      "type": "termino",
+      "short": "valencia",
+      "term": "Valencia eléctrica de un ion",
+      "simple": "Número de cargas eléctricas positivas o negativas que lleva cada partícula iónica al reaccionar en agua.",
+      "analogy": "Es cuántas manos libres tiene cada partícula para engancharse con cargas opuestas.",
+      "role": "Define el factor por el cual se multiplica mmol/L para obtener mEq/L.",
+      "metric": "Monovalentes (|z| = 1): Na⁺, K⁺, Cl⁻, HCO₃⁻, H⁺. Divalentes (|z| = 2): Ca²⁺, Mg²⁺.",
+      "contrast": "No confundir con el signo (+ o −): para pasar de mmol/L a mEq/L siempre se multiplica por el valor absoluto."
+    },
+    "CantidadTotal": {
+      "conceptId": "term__cantidad_total_vs_concentracion",
+      "type": "termino",
+      "short": "cantidad total",
+      "term": "Cantidad total (carga absoluta)",
+      "simple": "Total de sustancia producida, contenida o eliminada sin dividir por litros de líquido (ej. mmol o mmol/día).",
+      "analogy": "Es saber cuántos paquetes salieron de la fábrica en todo el día, sin importar el tamaño del depósito.",
+      "role": "Distingue cargas diarias (13.000 mmol/día de CO₂ o <100 mEq/día de ácidos fijos) de concentraciones en sangre.",
+      "metric": "Lleva solo unidad de conteo (mmol, mEq) o conteo por tiempo (mmol/día, mEq/día), nunca '/L'.",
+      "contrast": "No confundir con concentración (siempre lleva '/L' o '/dL' en el denominador)."
+    },
+    "Concentracion": {
+      "conceptId": "term__concentracion_en_solucion",
+      "type": "termino",
+      "short": "concentración",
+      "term": "Concentración en solución",
+      "simple": "Relación entre la cantidad de partículas o cargas disueltas y el volumen de líquido que las contiene.",
+      "analogy": "Es qué tan salada sabe la sopa: depende tanto de la sal agregada como del agua en la olla.",
+      "role": "Explica por qué toda unidad terminada en '/L' mide densidad química por litro, no carga total corporal.",
+      "metric": "Concentración = Cantidad / Volumen (ej. mmol/L, nmol/L, mEq/L).",
+      "contrast": "No confundir con cantidad total (si agregas agua sin quitar soluto, la cantidad sigue igual pero la concentración baja)."
+    },
+    "HPlus": {
+      "conceptId": "h__concentracion_de_iones_hidrogeno",
+      "type": "sigla",
+      "abbr": "[H⁺]",
+      "short": "[H⁺]",
+      "term": "Concentración de iones hidrógeno ([H⁺])",
+      "simple": "Cantidad de protones libres disueltos en un litro de sangre, expresada en nanomoles por litro.",
+      "analogy": "Son las chispas ácidas diminutas que flotan en la sangre y exigen medirse en escala nano.",
+      "role": "Ejemplo clásico de concentración en nmol/L: 40 nmol/L en sangre arterial normal (L140).",
+      "metric": "40 nmol/L arterial normal (equivale a 0,00004 mmol/L y a pH 7,40).",
+      "contrast": "No confundir con pH (escala logarítmica inversa que se verá en detalle en U04)."
+    },
+    "HCO3": {
+      "conceptId": "hco3__bicarbonato",
+      "type": "sigla",
+      "abbr": "HCO₃⁻",
+      "short": "HCO₃⁻",
+      "term": "Ion bicarbonato (HCO₃⁻)",
+      "simple": "Ion monovalente negativo (carga −1) que actúa como principal base amortiguadora plasmática.",
+      "analogy": "Es una ficha con una sola carga negativa cuya lectura en mmol/L y en mEq/L da el mismo número.",
+      "role": "Ejemplo real en L139–L140 donde 24 mmol/L equivalen exactamente a 24 mEq/L por tener valencia 1.",
+      "metric": "22–26 mEq/L (media 24 mEq/L = 24 mmol/L = 24.000.000 nmol/L).",
+      "contrast": "No confundir su magnitud (mili) con la de [H⁺] (nano): hay 600.000 veces más HCO₃⁻ que H⁺."
+    },
+    "AG": {
+      "conceptId": "ag__brecha_anionica",
+      "type": "sigla",
+      "abbr": "AG",
+      "short": "AG",
+      "term": "Brecha aniónica (AG)",
+      "simple": "Diferencia en cargas reactivas por litro entre el sodio medido y la suma de cloruro y bicarbonato.",
+      "analogy": "Es el saldo faltante en una balanza de cargas donde el lado positivo siempre debe empatar con el negativo.",
+      "role": "Demuestra por qué la electroneutralidad sanguínea se calcula en mEq/L: Na⁺ − (Cl⁻ + HCO₃⁻).",
+      "metric": "140 − (105 + 24) = 11 mEq/L (rango normal 10–12 mEq/L; L140).",
+      "contrast": "No se calcula en gramos ni en volumen, sino en cargas por litro (mEq/L)."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de los símbolos: contar paquetes, medir qué tan salada está el agua y contar enganches",
+      "intro": "Tres ideas de cocina y vida diaria para dejar de ver las unidades como letras raras y leerlas al instante.",
+      "analogies": [
+        {
+          "title": "Contar paquetes fijos y achicar la regla en saltos de mil",
+          "body": "En una panadería nadie cuenta granos de harina uno por uno: se agrupan en sacos estándar. En el cuerpo humano hay sustancias muy abundantes y otras tan diminutas que harían falta nueve ceros después de la coma para escribirlas. Por eso se usan paquetes estándar que se van dividiendo en saltos de mil en mil: un paquete entero, su milésima parte, su millonésima parte y su milmillonésima parte.",
+          "analogy": "Es como cambiar de billetes grandes a monedas cada vez más pequeñas en escalones de mil para no escribir listas eternas de ceros."
+        },
+        {
+          "title": "Cuánta sal echaste no es lo mismo que qué tan salada quedó la sopa",
+          "body": "Si echas dos cucharadas de sal en una taza de agua, queda incomible; si echas exactamente las mismas dos cucharadas en una olla gigante de diez litros, casi ni se siente. La cantidad total de sal fue idéntica en ambos casos, pero lo que siente tu lengua es cuánta sal hay repartida en cada litro de líquido.",
+          "analogy": "La cuenta total mira cuánto producto entró en todo el día; la medida por litro mira qué tan apretado quedó ese producto dentro de cada jarra."
+        },
+        {
+          "title": "A veces importa contar camiones y otras veces contar cuántas manos tienen para engancharse",
+          "body": "Imagina que quieres equilibrar una fila de enchufes positivos con una fila de enchufes negativos. Si cada enchufe tiene una sola clavija, contar enchufes y contar clavijas da exactamente el mismo número. Pero si un enchufe especial trae dos clavijas juntas, un solo enchufe vale por dos a la hora de equilibrar las conexiones.",
+          "analogy": "Cuando cada pieza tiene un solo enganche, contar piezas o contar enganches da igual; cuando trae dos enganches, cada pieza cuenta doble."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "Si disuelves dos cucharadas de sal en un vaso pequeño y luego agregas más agua sin sacar sal, ¿qué cambió?",
+          "options": [
+            "Bajó qué tan salada está el agua, pero la sal total sigue igual.",
+            "Desapareció la mitad de la sal total dentro del vaso al echar agua.",
+            "Aumentó la sal total y también qué tan salada se siente el agua."
+          ],
+          "correct": 0,
+          "exp": "Agregar líquido diluye el contenido por cada litro (se siente menos salado), pero la cantidad total de sal que echaste no se perdió."
+        },
+        {
+          "q": "¿Para qué sirve achicar una unidad en saltos de mil en mil al medir sustancias del cuerpo?",
+          "options": [
+            "Para cambiar el tamaño real de las partículas dentro de la sangre.",
+            "Para expresar cantidades diminutas con números cómodos sin llenar la hoja de ceros.",
+            "Para transformar automáticamente cualquier líquido en gas dentro de los pulmones."
+          ],
+          "correct": 1,
+          "exp": "Los saltos de mil en mil solo cambian la lupa con la que escribimos el número, evitando decimales larguísimos en sustancias muy escasas."
+        },
+        {
+          "q": "Para equilibrar diez enchufes simples de una clavija usando enchufes dobles de dos clavijas cada uno, ¿cuántos enchufes dobles necesitas?",
+          "options": [
+            "Necesitas veinte enchufes dobles porque cada uno vale solo la mitad.",
+            "Necesitas diez enchufes dobles porque las clavijas no alteran la cuenta.",
+            "Necesitas cinco enchufes dobles porque cada pieza aporta dos enganches completos."
+          ],
+          "correct": 2,
+          "exp": "Cinco piezas de dos clavijas suman diez enganches totales, equilibrando exactamente a diez piezas de una sola clavija."
+        }
+      ]
+    },
+    {
+      "id": "transicion",
+      "tabLabel": "Transición",
+      "type": "transition",
+      "kicker": "Capa de Transición • De lo cotidiano a las unidades reales de fisiología",
+      "title": "Cómo traducir las 3 ideas anteriores a mol, mmol/L, nmol/L y mEq/L",
+      "intro": "Antes de ver reglas y números, conecta cada idea de Capa 0 con su símbolo oficial y descubre exactamente dónde te va a servir en tus lecciones de fisiología.",
+      "bridges": [
+        {
+          "tag": "Puente 1 • El paquete y la lupa",
+          "tone": "concept",
+          "title": "Del paquete fijo al mol, y de los saltos de mil a mili- y nano-",
+          "body": "En química y fisiología, ese paquete gigante de partículas se llama {{Mol|mol}}. Como en el cuerpo casi nunca manejamos moles enteros, usamos sus versiones achicadas en escalones de mil: un {{Mmol|milimol (mmol)}} es la milésima parte de un mol, y un {{Nmol|nanomol (nmol)}} es la milmillonésima parte. No son sustancias distintas: son la misma cuenta mirada con una lupa normal o con un microscopio extremo.",
+          "preview": "Cuando veas **40 nmol/L** de {{HPlus|[H⁺]}} frente a **24 mmol/L** de {{HCO3|HCO₃⁻}} en el Subtema 1 (y en L140), entenderás al tiro por qué el 40 NO es más grande que el 24: en realidad hay **600.000 veces menos** protones libres que bicarbonato."
+        },
+        {
+          "tag": "Puente 2 • La barra diagonal (/)",
+          "tone": "intuition",
+          "title": "La barra '/L' separa qué tan concentrado está algo de cuánto se produce al día",
+          "body": "Cada vez que una unidad termina en **/L** (como {{MmolL|mmol/L}} o {{NmolL|nmol/L}}), estás mirando una {{Concentracion|concentración}}: cuántas partículas hay repartidas en cada litro de sangre. En cambio, cuando no tiene '/L' y dice **/día** (como *mmol/día* o *mEq/día*), estás mirando una {{CantidadTotal|cantidad total}} que el cuerpo fabricó o eliminó a lo largo de 24 horas.",
+          "preview": "Cuando veas **13.000–24.000 mmol/día** de CO₂ eliminado por los pulmones junto a **24 mEq/L** de {{HCO3|HCO₃⁻}} en sangre (en L139 y L140), no los mezclarás: el primero es la producción diaria total y el segundo es la concentración en cada litro."
+        },
+        {
+          "tag": "Puente 3 • Contar cargas en vez de piezas",
+          "tone": "metric",
+          "title": "Por qué aparece mEq/L en los gases arteriales y electrolitos",
+          "body": "Las partículas disueltas en la sangre llevan carga eléctrica (+ o −) y deben empatar en cantidad de cargas para mantener la sangre eléctricamente neutra. El {{MEqL|miliequivalente por litro (mEq/L)}} cuenta esas **cargas reactivas** multiplicando los milimoles por la {{Valencia|valencia}} del ion. Si el ion tiene carga 1 (como Na⁺, Cl⁻ o {{HCO3|HCO₃⁻}}), el número en mmol/L y en mEq/L es idéntico; si tiene carga 2 (como Ca²⁺), los mEq/L son el doble.",
+          "preview": "Cuando veas la {{AG|Brecha Aniónica (AG)}} (**Na⁺ − [Cl⁻ + HCO₃⁻] = 11 mEq/L**) en el Subtema 2 y en L140, te hará sentido inmediato por qué se restan **mEq/L**: estás cuadrando una balanza de cargas positivas contra cargas negativas."
+        }
+      ],
+      "quickCheckTitle": "Micro-check rápido: confirma que el mapa de símbolos quedó claro",
+      "quickCheck": [
+        {
+          "q": "Si lees que un soluto sanguíneo está en 40 {{NmolL|nmol/L}} y otro en 24 {{MmolL|mmol/L}}, ¿cuál está más concentrado?",
+          "options": [
+            "El de 24 mmol/L porque cada milimol equivale a un millón de nanomoles.",
+            "El de 40 nmol/L porque cuarenta es un número mayor que veinticuatro.",
+            "Ambos están igual de concentrados porque los dos se dividen por litro."
+          ],
+          "correct": 0,
+          "exp": "El prefijo manda sobre el número: 24 mmol/L equivalen a 24.000.000 nmol/L, muchísimo más que 40 nmol/L."
+        },
+        {
+          "q": "¿Qué pista visual en la unidad te avisa al instante si estás leyendo una {{Concentracion|concentración}} y no una carga diaria total?",
+          "options": [
+            "Que aparece escrita la palabra día en el denominador de la unidad.",
+            "Que termina en barra litro (/L) indicando cantidad repartida por volumen.",
+            "Que siempre usa el prefijo nano delante de cualquier sustancia química."
+          ],
+          "correct": 1,
+          "exp": "Toda unidad dividida por volumen (/L o /dL) mide concentración; las unidades con /día miden cantidad total producida o eliminada en 24 horas."
+        },
+        {
+          "q": "¿En qué caso el valor numérico en {{MEqL|mEq/L}} es exactamente el doble que en {{MmolL|mmol/L}}?",
+          "options": [
+            "En todos los iones que tengan signo negativo como el cloruro.",
+            "En cualquier gas que se elimine por los pulmones cada minuto.",
+            "En iones de valencia dos donde cada partícula aporta dos cargas eléctricas."
+          ],
+          "correct": 2,
+          "exp": "Como mEq/L = mmol/L × |valencia|, los iones divalentes (como Ca²⁺ o Mg²⁺) duplican su valor al expresarse en mEq/L."
+        }
+      ]
+    },
+    {
+      "id": "sec_mol_prefijos",
+      "tabLabel": "1. Mol y Prefijos",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Conteo químico, escalones decimales y cantidad vs. concentración",
+          "title": "Cómo leer mol, mmol/L y nmol/L sin perder la noción de tamaño",
+          "items": [
+            {
+              "tag": "Concepto base",
+              "tone": "concept",
+              "title": "Por qué fisiología cuenta en moles y no solo en gramos",
+              "bullets": [
+                "Un **{{Mol|mol}}** siempre contiene exactamente el mismo número de partículas (**6,02 × 10²³**), sin importar qué sustancia sea. En las reacciones químicas del cuerpo (como **H⁺ + HCO₃⁻ ⇌ H₂CO₃**), las moléculas reaccionan **una a una**, no gramo a gramo.",
+                "Un mol de bicarbonato pesa ~61 gramos, mientras un mol de protones (H⁺) pesa ~1 gramo: si midieras en gramos parecerían cantidades desparejas aunque tengan el **mismo número de partículas** listas para reaccionar.",
+                "Por eso los gases, electrolitos y ácidos se expresan en **submúltiplos del mol**."
+              ]
+            },
+            {
+              "tag": "Regla de escalones (×1.000)",
+              "tone": "metric",
+              "title": "La escalera de prefijos: mol → mmol → µmol → nmol",
+              "bullets": [
+                "Cada escalón hacia abajo divide la unidad por **1.000** (mueve la coma 3 lugares): **1 mol = 1.000 {{Mmol|mmol}} = 1.000.000 µmol = 1.000.000.000 {{Nmol|nmol}}**.",
+                "Esto explica la gran trampa de `L140`: **1 {{MmolL|mmol/L}}** equivale a **1.000.000 {{NmolL|nmol/L}}**. Por eso, el {{HCO3|HCO₃⁻}} arterial normal (**24 mmol/L** = **24.000.000 nmol/L**) es **600.000 veces más concentrado** que el {{HPlus|[H⁺]}} arterial normal (**40 nmol/L** = **0,00004 mmol/L**).",
+                "Precisamente porque **40 nmol/L** es un número minúsculo (**4,0 × 10⁻⁸ mol/L**), en clínica se comprime en la escala de **pH 7,40** (que dominarás en `U04`)."
+              ]
+            },
+            {
+              "tag": "Distinción clave",
+              "tone": "intuition",
+              "title": "Cantidad total (mmol o mmol/día) frente a concentración (mmol/L o nmol/L)",
+              "bullets": [
+                "La **{{CantidadTotal|cantidad total}}** te dice *cuánto* entró, hay o salió en total, sin dividir por litros: por ejemplo, el metabolismo produce **13.000–24.000 mmol/día** de CO₂ volátil (`L140`).",
+                "La **{{Concentracion|concentración}}** divide esa cantidad por el volumen de líquido (**Cantidad ÷ Volumen**), llevando siempre **/L** al final: por ejemplo, **24 mmol/L** de {{HCO3|HCO₃⁻}} o **40 nmol/L** de {{HPlus|[H⁺]}} en cada litro de sangre.",
+                "Regla de oro para leer cualquier ficha: si ves **/L**, pregúntate *¿qué tan apretado está en un litro?*; si ves **/día**, pregúntate *¿cuánto fabrica o bota el órgano en 24 horas?*"
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Escalón {{Mmol|milimol (mmol)}}",
+              "lines": [
+                "**Equivalencia:** 1 mol = 1.000 mmol (10⁻³ mol)",
+                "**Ejemplo real:** 13.000–24.000 mmol/día de CO₂"
+              ],
+              "unitRead": "**Cómo se lee:** *milimoles por día* (cantidad total diaria de ácido volátil eliminado por el pulmón).",
+              "note": "Unidad habitual para solutos abundantes (Na⁺, Cl⁻, HCO₃⁻) y cargas metabólicas diarias."
+            },
+            {
+              "label": "Escalón {{Nmol|nanomol (nmol)}}",
+              "lines": [
+                "**Equivalencia:** 1 mmol = 1.000.000 nmol (10⁻⁹ mol)",
+                "**Ejemplo real:** 40 nmol/L de {{HPlus|[H⁺]}} arterial"
+              ],
+              "unitRead": "**Cómo se lee:** *nanomoles por litro* (milmillonésimas de mol de protones libres en cada litro de sangre).",
+              "note": "Equivale a 0,00004 mmol/L (4,0 × 10⁻⁸ mol/L)."
+            },
+            {
+              "label": "Brecha de escala en sangre",
+              "lines": [
+                "**{{HCO3|HCO₃⁻}} normal:** 24 mmol/L = 24.000.000 nmol/L",
+                "**{{HPlus|[H⁺]}} normal:** 40 nmol/L (600.000 veces menor)"
+              ],
+              "note": "Nunca compares el número 24 con el número 40 sin convertir primero al mismo prefijo."
+            },
+            {
+              "label": "Regla visual: Cantidad vs. {{Concentracion|Concentración}}",
+              "lines": [
+                "**Con '/L':** densidad por litro (ej. mmol/L, nmol/L)",
+                "**Con '/día':** flujo o carga total en 24 h (ej. mmol/día)"
+              ],
+              "note": "Añadir agua baja la concentración (/L), pero no cambia la cantidad total disuelta."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_u01_escalas",
+          "title": "Ordena estas 5 concentraciones de MAYOR (arriba) a MENOR (abajo)",
+          "steps": [
+            {
+              "label": "1 mol/L (concentración molar entera de referencia)",
+              "detail": "Equivale a 1.000 mmol/L o 1.000.000.000 nmol/L (la mayor de la lista)."
+            },
+            {
+              "label": "140 mmol/L (sodio plasmático normal por litro)",
+              "detail": "Equivale a 0,14 mol/L o 140.000.000 nmol/L."
+            },
+            {
+              "label": "24 mmol/L (bicarbonato plasmático normal por litro)",
+              "detail": "Equivale a 24.000 µmol/L o 24.000.000 nmol/L."
+            },
+            {
+              "label": "1 µmol/L (una millonésima de mol por litro)",
+              "detail": "Equivale a 0,001 mmol/L o 1.000 nmol/L."
+            },
+            {
+              "label": "40 nmol/L (concentración arterial normal de [H⁺])",
+              "detail": "Equivale a 0,04 µmol/L o 0,00004 mmol/L (la más diminuta)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_carga_meq",
+      "tabLabel": "2. Carga y mEq/L",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Equivalentes químicos, valencia y balance de cargas",
+          "title": "De partículas (mmol/L) a cargas eléctricas reactivas (mEq/L)",
+          "items": [
+            {
+              "tag": "Concepto + Fórmula",
+              "tone": "metric",
+              "title": "Qué agrega mEq/L respecto a mmol/L: la valencia eléctrica",
+              "bullets": [
+                "Un **{{MEqL|miliequivalente por litro (mEq/L)}}** no cuenta cuántas partículas hay, sino cuántas **cargas eléctricas reactivas** (positivas o negativas) están disponibles en cada litro de sangre.",
+                "La conversión usa una sola multiplicación: **mEq/L = mmol/L × |{{Valencia|valencia}}|**, tomando siempre el valor absoluto de la carga (sin importar si es `+` o `−`).",
+                "En gases y equilibrio ácido-base, **Na⁺ (+1)**, **K⁺ (+1)**, **Cl⁻ (−1)**, **{{HCO3|HCO₃⁻}} (−1)** y **{{HPlus|H⁺}} (+1)** son todos **monovalentes (valencia 1)**: por eso **24 mmol/L de HCO₃⁻ son exactamente 24 mEq/L**."
+              ]
+            },
+            {
+              "tag": "Trampa clave",
+              "tone": "trap",
+              "title": "Cuándo mmol/L y mEq/L NO coinciden: iones divalentes (valencia 2)",
+              "bullets": [
+                "Cuando un ion lleva **dos cargas eléctricas** por partícula, como el **calcio (Ca²⁺)** o el **magnesio (Mg²⁺)**, cada milimol aporta **dos miliequivalentes** de carga positiva.",
+                "Ejemplo práctico: **1 mmol/L de Ca²⁺ = 2 mEq/L** (y **2,5 mmol/L de Ca²⁺ = 5 mEq/L**). Si asumieras que `mmol/L` y `mEq/L` son siempre sinónimos, cometerías un error del doble en iones divalentes.",
+                "Regla rápida: mira el exponente del ion (`+` / `−` → multiplica por **1**; `²⁺` / `²⁻` → multiplica por **2**)."
+              ]
+            },
+            {
+              "tag": "Aplicación en L140",
+              "tone": "concept",
+              "title": "Por qué la electroneutralidad, el Exceso de Base y la Brecha Aniónica usan mEq/L",
+              "bullets": [
+                "La sangre debe mantener **electroneutralidad**: el total de cargas positivas por litro debe empatar con el total de cargas negativas por litro.",
+                "Por eso la **{{AG|Brecha Aniónica (AG)}}** suma y resta **mEq/L**: con **Na⁺ 140 mEq/L**, **Cl⁻ 105 mEq/L** y **{{HCO3|HCO₃⁻}} 24 mEq/L**, la resta **140 − (105 + 24) = 11 mEq/L** revela las **11 cargas negativas por litro** que aportan aniones no medidos (como albúmina).",
+                "De igual modo, en `L140`, el **Exceso de Base (BE: 0 ± 2 mEq/L)** mide cargas titulables por litro, mientras los **ácidos fijos excretados (<100 mEq/día)** y el **HCO₃⁻ nuevo renal (~70 mEq/día)** miden **cargas totales por día**."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Fórmula de conversión a {{MEqL|mEq/L}}",
+              "lines": [
+                "**Regla:** mEq/L = mmol/L × |valencia|",
+                "**Inversa:** mmol/L = mEq/L ÷ |valencia|"
+              ],
+              "unitRead": "**Cómo se lee:** *miliequivalentes por litro* (cantidad de cargas químicas reactivas por litro de solución).",
+              "note": "El signo (+ o −) indica si es catión o anión, nunca vuelve negativo el número de mEq/L."
+            },
+            {
+              "label": "Iones monovalentes (|z| = 1)",
+              "lines": [
+                "**Ejemplos:** Na⁺, K⁺, Cl⁻, {{HCO3|HCO₃⁻}}, {{HPlus|H⁺}}",
+                "**Equivalencia:** 1 mmol/L = 1 mEq/L"
+              ],
+              "note": "Por eso en L140 verás HCO₃⁻ escrito indistintamente como 24 mmol/L o 24 mEq/L."
+            },
+            {
+              "label": "Iones divalentes (|z| = 2)",
+              "lines": [
+                "**Ejemplos:** Ca²⁺, Mg²⁺",
+                "**Equivalencia:** 1 mmol/L = 2 mEq/L"
+              ],
+              "note": "Cada molécula aporta 2 cargas eléctricas: 2,5 mmol/L de Ca²⁺ equivalen a 5 mEq/L."
+            },
+            {
+              "label": "Balance de cargas ({{AG|AG}} en L140)",
+              "lines": [
+                "**Cálculo:** 140 − (105 + 24) = 11 mEq/L",
+                "**Carga diaria renal:** <100 mEq/día de ácidos fijos"
+              ],
+              "unitRead": "**Contraste:** *mEq/L* = cargas en cada litro de sangre; *mEq/día* = cargas totales excretadas en 24 horas.",
+              "note": "Las cargas positivas y negativas plasmáticas siempre suman igual por electroneutralidad."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_u01_unidades",
+          "title": "Empareja cada unidad con su lectura exacta y ejemplo fisiológico",
+          "pairs": [
+            {
+              "left": "{{Mol|mol}}",
+              "right": "Paquete fijo de 6,02 × 10²³ partículas (base del conteo químico)"
+            },
+            {
+              "left": "{{MmolL|mmol/L}}",
+              "right": "Milésimas de mol disueltas en cada litro (ej. Na⁺ 140 o HCO₃⁻ 24)"
+            },
+            {
+              "left": "{{NmolL|nmol/L}}",
+              "right": "Milmillonésimas de mol por litro (ej. [H⁺] arterial 40)"
+            },
+            {
+              "left": "{{MEqL|mEq/L}}",
+              "right": "Cargas eléctricas reactivas por litro (mmol/L × |valencia|)"
+            },
+            {
+              "left": "mmol/día y mEq/día",
+              "right": "{{CantidadTotal|Cantidad total}} producida o excretada en 24 horas (no es concentración)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_simulador",
+      "tabLabel": "3. Laboratorio U01",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "custom_widget",
+          "id": "w_u01_units",
+          "widgetId": "u01_units_sim",
+          "kicker": "Laboratorio Interactivo • Escalas, Valencia y Traductor Real de L140",
+          "title": "Visualiza el salto mili vs. nano, convierte mmol/L ↔ mEq/L y traduce cifras reales",
+          "intro": "Recorre las 3 herramientas para fijar sin memorización ciega la diferencia entre {{MmolL|mmol/L}}, {{NmolL|nmol/L}}, {{MEqL|mEq/L}} y cargas diarias."
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "vf_u01_integrador",
+          "title": "Detector de trampas en unidades de cantidad y concentración (V / F)",
+          "items": [
+            {
+              "statement": "Un valor de 40 {{NmolL|nmol/L}} representa una concentración mucho mayor que 24 {{MmolL|mmol/L}} porque cuarenta supera a veinticuatro.",
+              "isTrue": false,
+              "exp": "Falso. 1 mmol/L equivale a 1.000.000 nmol/L; por eso 24 mmol/L (24.000.000 nmol/L) es 600.000 veces más concentrado que 40 nmol/L."
+            },
+            {
+              "statement": "Para el {{HCO3|ion bicarbonato (HCO₃⁻)}} y el sodio (Na⁺), el valor numérico en {{MmolL|mmol/L}} coincide exactamente con el valor en {{MEqL|mEq/L}}.",
+              "isTrue": true,
+              "exp": "Verdadero. Ambos tienen valencia eléctrica igual a 1 (|z| = 1), por lo que multiplicar por 1 deja intacto el número."
+            },
+            {
+              "statement": "En el calcio iónico (Ca²⁺), una concentración de 2 mmol/L equivale a 4 {{MEqL|mEq/L}} de carga eléctrica positiva.",
+              "isTrue": true,
+              "exp": "Verdadero. Como el Ca²⁺ es divalente (|valencia| = 2), cada milimol aporta dos miliequivalentes: 2 × 2 = 4 mEq/L."
+            },
+            {
+              "statement": "La cifra de 13.000 mmol/día de dióxido de carbono indica una concentración arterial por cada litro de sangre.",
+              "isTrue": false,
+              "exp": "Falso. Al estar dividida por día y no por litro, mide cantidad total diaria eliminada por los pulmones, no concentración."
+            },
+            {
+              "statement": "Si agregas agua pura a un recipiente con soluto disuelto sin sacar partículas, la {{Concentracion|concentración}} baja pero la {{CantidadTotal|cantidad total}} permanece igual.",
+              "isTrue": true,
+              "exp": "Verdadero. Como Concentración = Cantidad ÷ Volumen, aumentar el volumen del líquido reduce las partículas por litro sin destruir las partículas totales."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_u01",
+          "title": "5 trampas frecuentes al leer unidades químicas en fisiología",
+          "items": [
+            {
+              "myth": "Comparar los números sin mirar el prefijo: creer que 40 nmol/L de [H⁺] está en un orden parecido a 24 mmol/L de HCO₃⁻.",
+              "reality": "Entre **mili (10⁻³)** y **nano (10⁻⁹)** hay un factor de **1.000.000**. En sangre arterial hay **600.000 veces más** {{HCO3|HCO₃⁻}} que {{HPlus|H⁺}} libre."
+            },
+            {
+              "myth": "Asumir que mmol/L y mEq/L son siempre sinónimos para cualquier electrolito.",
+              "reality": "Solo coinciden en iones **monovalentes** (Na⁺, K⁺, Cl⁻, HCO₃⁻, H⁺). En iones **divalentes** como **Ca²⁺** o **Mg²⁺**, **mEq/L = 2 × mmol/L**."
+            },
+            {
+              "myth": "Pensar que un anión negativo (como Cl⁻ o HCO₃⁻) debe escribirse con signo menos en mEq/L.",
+              "reality": "Siempre se usa el **valor absoluto** de la {{Valencia|valencia}} (**|z|**): **24 mmol/L de HCO₃⁻ = 24 mEq/L** de cargas negativas (no −24 mEq/L)."
+            },
+            {
+              "myth": "Confundir mEq/día (o mmol/día) con mEq/L (o mmol/L).",
+              "reality": "**/día** mide **{{CantidadTotal|cantidad total}}** producida o excretada en 24 horas (<100 mEq/día de ácidos fijos); **/L** mide **{{Concentracion|concentración}}** en cada litro de sangre (24 mEq/L de HCO₃⁻)."
+            },
+            {
+              "myth": "Creer que 1 mol de una molécula pesada tiene más partículas que 1 mol de una molécula liviana.",
+              "reality": "Un **{{Mol|mol}}** siempre tiene las mismas **6,02 × 10²³ partículas**; lo único que cambia entre sustancias es su masa en gramos."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "¿Por qué en fisiología respiratoria y ácido-base las sustancias disueltas se cuantifican en submúltiplos del {{Mol|mol}} en lugar de usar solo gramos?",
+      "hint": "Piensa en cómo se combinan dos sustancias dentro de una ecuación química como H⁺ + HCO₃⁻.",
+      "options": [
+        "Porque las moléculas reaccionan por cantidad de partículas y no por peso.",
+        "Porque todas las moléculas biológicas pesan exactamente lo mismo en gramos.",
+        "Porque el mol elimina la necesidad de medir el volumen del plasma.",
+        "Porque los gases sanguíneos carecen totalmente de masa cuando están disueltos."
+      ],
+      "correct": 0,
+      "exp": "Un mol agrupa siempre el mismo número de partículas (6,02 × 10²³). Como las reacciones químicas ocurren molécula a molécula, contar en moles refleja las proporciones reactivas reales sin distorsión por peso."
+    },
+    {
+      "q": "En sangre arterial normal hay 24 {{MmolL|mmol/L}} de {{HCO3|HCO₃⁻}} y 40 {{NmolL|nmol/L}} de {{HPlus|[H⁺]}}. ¿Cómo se comparan ambas concentraciones reales?",
+      "hint": "Convierte 1 mmol a nmol recordando que hay dos saltos de mil (mili → micro → nano).",
+      "options": [
+        "La concentración de protones es casi el doble que la de bicarbonato.",
+        "La concentración de bicarbonato es seiscientas mil veces mayor que la ácida.",
+        "Ambas concentraciones son idénticas al equilibrarse en el plasma arterial normal.",
+        "La concentración de bicarbonato es apenas mil veces mayor que la ácida."
+      ],
+      "correct": 1,
+      "exp": "Como 1 mmol = 1.000.000 nmol, 24 mmol/L equivalen a 24.000.000 nmol/L; al dividir 24.000.000 entre 40 resulta exactamente 600.000 veces más bicarbonato que [H⁺]."
+    },
+    {
+      "q": "¿A cuántos {{NmolL|nmol/L}} equivale exactamente una concentración de 0,001 {{MmolL|mmol/L}} (es decir, 1 µmol/L)?",
+      "hint": "Recuerda que cada escalón de la escalera métrica (mmol → µmol → nmol) multiplica por mil.",
+      "options": [
+        "Equivale a diez nanomoles por cada litro de solución arterial.",
+        "Equivale a cien nanomoles por cada litro de solución arterial.",
+        "Equivale a mil nanomoles por cada litro de solución arterial.",
+        "Equivale a un millón de nanomoles por cada litro arterial."
+      ],
+      "correct": 2,
+      "exp": "Entre micromol (µmol) y nanomol (nmol) hay un escalón de 1.000: 0,001 mmol/L = 1 µmol/L = 1.000 nmol/L."
+    },
+    {
+      "q": "Si en un reporte fisiológico lees «13.000 mmol/día de CO₂» junto a «24 mEq/L de {{HCO3|HCO₃⁻}}», ¿qué distingue la naturaleza de ambas cifras?",
+      "hint": "Fíjate en lo que está después de la barra diagonal (/) en cada unidad.",
+      "options": [
+        "La primera mide concentración plasmática y la segunda mide producción diaria.",
+        "Ambas miden exactamente la concentración disuelta en un litro de sangre.",
+        "Ambas miden únicamente el peso en gramos de los gases espirados.",
+        "La primera mide cantidad diaria total y la segunda mide concentración."
+      ],
+      "correct": 3,
+      "exp": "La barra '/día' indica una cantidad total producida o eliminada en 24 horas (carga absoluta), mientras '/L' indica una concentración repartida por cada litro de líquido."
+    },
+    {
+      "q": "Una muestra plasmática contiene 2,5 {{MmolL|mmol/L}} de calcio iónico (Ca²⁺, {{Valencia|valencia}} +2). ¿Cuál es su concentración expresada en {{MEqL|mEq/L}}?",
+      "hint": "Aplica la fórmula mEq/L = mmol/L × |valencia| considerando que el calcio aporta dos cargas por partícula.",
+      "options": [
+        "Equivale a cinco miliequivalentes por cada litro de plasma sanguíneo.",
+        "Equivale a dos coma cinco miliequivalentes por litro de plasma.",
+        "Equivale a uno coma veinticinco miliequivalentes por litro de plasma.",
+        "Equivale a veinticinco miliequivalentes por cada litro de plasma sanguíneo."
+      ],
+      "correct": 0,
+      "exp": "Al ser un ion divalente (|valencia| = 2), cada milimol aporta dos cargas eléctricas: 2,5 mmol/L × 2 = 5 mEq/L."
+    },
+    {
+      "q": "¿Por qué el {{HCO3|bicarbonato (HCO₃⁻)}} arterial normal se expresa indistintamente como 24 {{MmolL|mmol/L}} o 24 {{MEqL|mEq/L}} sin cambiar el número?",
+      "hint": "Observa cuántas cargas eléctricas (superíndice) posee cada ion de bicarbonato.",
+      "options": [
+        "Porque el bicarbonato carece de carga eléctrica cuando circula en plasma.",
+        "Porque posee valencia uno y aporta una carga por cada partícula.",
+        "Porque todos los aniones plasmáticos duplican su volumen dentro del eritrocito.",
+        "Porque los miliequivalentes y milimoles son idénticos en todos los minerales."
+      ],
+      "correct": 1,
+      "exp": "El ion HCO₃⁻ es monovalente (|z| = 1): cada partícula aporta exactamente 1 carga negativa, por lo que mmol/L × 1 = mEq/L."
+    },
+    {
+      "q": "Si un recipiente contiene 20 mmol de soluto en 1 litro y agregas 1 litro de agua pura sin quitar soluto, ¿qué ocurre con la {{CantidadTotal|cantidad total}} y la {{Concentracion|concentración}}?",
+      "hint": "Separa cuántas partículas existen dentro del recipiente de cuántas quedan en cada litro tras duplicar el volumen.",
+      "options": [
+        "La cantidad baja a diez milimoles y la concentración sigue igual.",
+        "Ambas se duplican al sumarse un litro adicional de agua pura.",
+        "La cantidad sigue en veinte milimoles y la concentración baja a diez.",
+        "Ambas se reducen exactamente a la mitad al diluirse la solución."
+      ],
+      "correct": 2,
+      "exp": "No se agregaron ni retiraron partículas, por lo que la cantidad total sigue en 20 mmol; al repartirse en 2 litros, la concentración cae a 20 ÷ 2 = 10 mmol/L."
+    },
+    {
+      "q": "¿Por qué la {{AG|Brecha Aniónica (AG)}} = Na⁺ − (Cl⁻ + HCO₃⁻) se calcula en {{MEqL|mEq/L}} (140 − [105 + 24] = 11 mEq/L) y no en gramos por litro?",
+      "hint": "Recuerda qué principio físico-químico exige igualar el total de cationes con el total de aniones en el plasma.",
+      "options": [
+        "Porque el sodio y el cloruro no pueden pesarse en laboratorio.",
+        "Porque la unidad miliequivalente mide únicamente la presión parcial de gases.",
+        "Porque los gramos solo sirven para medir protones en escala nano.",
+        "Porque la electroneutralidad exige equilibrar cargas eléctricas positivas contra negativas."
+      ],
+      "correct": 3,
+      "exp": "El principio de electroneutralidad iguala cargas positivas y negativas por litro; el mEq/L traduce cada ion a su aporte exacto de carga eléctrica reactiva."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Qué mide un mol en química y por qué fisiología prefiere contar en moles antes que en gramos?",
+      "back": "Un mol agrupa siempre 6,02 por 10 elevado a 23 partículas y permite comparar proporciones reales de reacción molécula a molécula sin distorsión por peso"
+    },
+    {
+      "front": "¿Cuántos milimoles (mmol), micromoles (µmol) y nanomoles (nmol) hay dentro de 1 mol?",
+      "back": "1 mol equivale a 1.000 mmol, a 1.000.000 µmol y a 1.000.000.000 nmol, bajando siempre en escalones de 1.000"
+    },
+    {
+      "front": "¿Cuántos nanomoles por litro (nmol/L) caben en 1 milimol por litro (mmol/L)?",
+      "back": "1 mmol/L equivale a 1.000.000 nmol/L porque hay dos saltos de 1.000 (de mili a micro y de micro a nano)"
+    },
+    {
+      "front": "¿Cuántas veces más concentrado está el bicarbonato arterial (24 mmol/L) respecto a los iones hidrógeno libres (40 nmol/L)?",
+      "back": "El bicarbonato es 600.000 veces más concentrado porque 24 mmol/L equivalen a 24.000.000 nmol/L frente a solo 40 nmol/L de H+"
+    },
+    {
+      "front": "¿Cómo distingues de inmediato si una unidad fisiológica expresa concentración o cantidad total diaria?",
+      "back": "La concentración siempre divide por volumen (termina en /L o /dL), mientras la cantidad diaria divide por tiempo (/día) o no divide por volumen"
+    },
+    {
+      "front": "¿Qué ocurre con la cantidad total y con la concentración si duplicas el agua de una solución sin añadir ni quitar soluto?",
+      "back": "La cantidad total de soluto permanece idéntica, pero la concentración por litro cae exactamente a la mitad"
+    },
+    {
+      "front": "¿Qué mide el miliequivalente por litro (mEq/L) y cuál es su fórmula de conversión desde mmol/L?",
+      "back": "Mide la concentración de cargas eléctricas reactivas por litro y se calcula multiplicando mmol/L por el valor absoluto de la valencia del ion"
+    },
+    {
+      "front": "¿En qué iones sanguíneos coinciden numéricamente mmol/L y mEq/L, y en cuáles el valor en mEq/L es el doble?",
+      "back": "Coinciden en iones monovalentes de carga 1 (Na+, K+, Cl-, HCO3-, H+) y se duplica en iones divalentes de carga 2 como Ca2+ y Mg2+"
+    },
+    {
+      "front": "¿A cuántos mEq/L equivale una concentración de 2,5 mmol/L de calcio iónico (Ca2+)?",
+      "back": "Equivale a 5 mEq/L porque el calcio tiene valencia 2 y cada milimol aporta dos cargas positivas (2,5 por 2)"
+    },
+    {
+      "front": "¿Por qué la Brecha Aniónica (Na+ menos la suma de Cl- y HCO3-) se calcula en mEq/L?",
+      "back": "Porque aplica el principio de electroneutralidad plasmática, que exige equilibrar el total de cargas positivas por litro contra las cargas negativas por litro"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.u01_units_sim = function(mountEl, lesson, helpers) {
+      const state = {
+        mode: 'scale',       // 'scale' | 'valence' | 'decoder'
+        scaleStep: 'nano',   // 'mol' | 'mili' | 'micro' | 'nano'
+        ionKey: 'HCO3',      // 'Na' | 'Cl' | 'HCO3' | 'Ca' | 'Mg'
+        mmolVal: 24,
+        decoderIdx: 0
+      };
+
+      const SCALE_STEPS = {
+        mol: {
+          label: '1 mol/L (base)',
+          factor: '10⁰ mol/L',
+          perMol: '1 mol',
+          inNmol: '1.000.000.000 nmol/L',
+          tone: 'concept',
+          ex: 'Referencia química entera (demasiado grande para solutos normales en sangre).',
+          note: 'Un mol siempre contiene 6,02 × 10²³ partículas. En el cuerpo humano bajamos varios escalones de 1.000.'
+        },
+        mili: {
+          label: '1 mmol/L (milésima)',
+          factor: '10⁻³ mol/L (÷ 1.000)',
+          perMol: '1.000 mmol = 1 mol',
+          inNmol: '1.000.000 nmol/L',
+          tone: 'intuition',
+          ex: 'Na⁺ 140 mmol/L • Cl⁻ 105 mmol/L • HCO₃⁻ 24 mmol/L (L140).',
+          note: 'Es el escalón cotidiano de los electrolitos sanguíneos. Cada 1 mmol/L guarda un millón de nmol/L.'
+        },
+        micro: {
+          label: '1 µmol/L (millonésima)',
+          factor: '10⁻⁶ mol/L (÷ 1.000.000)',
+          perMol: '1.000.000 µmol = 1 mol',
+          inNmol: '1.000 nmol/L',
+          tone: 'metric',
+          ex: 'Escalón intermedio entre mili y nano (1 µmol/L = 0,001 mmol/L = 1.000 nmol/L).',
+          note: 'Sirve de puente mental: de mili a micro multiplicas por 1.000, y de micro a nano otra vez por 1.000.'
+        },
+        nano: {
+          label: '40 nmol/L ([H⁺] normal)',
+          factor: '4,0 × 10⁻⁸ mol/L (10⁻⁹)',
+          perMol: '1.000.000.000 nmol = 1 mol',
+          inNmol: '40 nmol/L = 0,00004 mmol/L',
+          tone: 'trap',
+          ex: '[H⁺] arterial normal = 40 nmol/L (pH 7,40) → 600.000 veces menor que HCO₃⁻ (24 mmol/L).',
+          note: 'Aquí está la clave de L140: 40 nmol/L es tan diminuto que por eso se usa la escala pH para leerlo cómodo.'
+        }
+      };
+
+      const IONS = {
+        Na:   { symbol: 'Na⁺',   name: 'Sodio',       z: 1, sign: '+', min: 130, max: 150, step: 1,   def: 140, norm: '135–145 mEq/L', tone: 'concept' },
+        Cl:   { symbol: 'Cl⁻',   name: 'Cloruro',     z: 1, sign: '−', min: 95,  max: 112, step: 1,   def: 105, norm: '98–108 mEq/L',  tone: 'intuition' },
+        HCO3: { symbol: 'HCO₃⁻', name: 'Bicarbonato', z: 1, sign: '−', min: 16,  max: 32,  step: 1,   def: 24,  norm: '22–26 mEq/L',   tone: 'metric' },
+        Ca:   { symbol: 'Ca²⁺',  name: 'Calcio',      z: 2, sign: '+', min: 1.0, max: 3.5, step: 0.5, def: 2.5, norm: '2,2–2,6 mmol/L (4,4–5,2 mEq/L)', tone: 'active' },
+        Mg:   { symbol: 'Mg²⁺',  name: 'Magnesio',    z: 2, sign: '+', min: 0.5, max: 2.0, step: 0.5, def: 1.0, norm: '0,7–1,1 mmol/L (1,4–2,2 mEq/L)', tone: 'trap' }
+      };
+
+      const DECODER_CASES = [
+        {
+          raw: '40 nmol/L',
+          ctx: '[H⁺] arterial normal (L140)',
+          kind: 'Concentración (lleva /L)',
+          prefix: 'nano (10⁻⁹ = milmillonésima)',
+          counts: 'Partículas (protones libres H⁺)',
+          read: 'Cuarenta milmillonésimas de mol de protones libres disueltos en cada litro de sangre arterial.',
+          tip: 'Equivale a 0,00004 mmol/L (600.000 veces menos que el HCO₃⁻) y corresponde a pH 7,40.'
+        },
+        {
+          raw: '24 mEq/L',
+          ctx: 'HCO₃⁻ arterial normal (L139–L140)',
+          kind: 'Concentración (lleva /L)',
+          prefix: 'mili (10⁻³ = milésima)',
+          counts: 'Cargas eléctricas negativas (valencia 1)',
+          read: 'Veinticuatro miliequivalentes de carga negativa de bicarbonato en cada litro de plasma.',
+          tip: 'Como HCO₃⁻ tiene valencia 1, 24 mEq/L es numéricamente idéntico a 24 mmol/L.'
+        },
+        {
+          raw: '140 mEq/L',
+          ctx: 'Na⁺ plasmático normal (L140)',
+          kind: 'Concentración (lleva /L)',
+          prefix: 'mili (10⁻³ = milésima)',
+          counts: 'Cargas eléctricas positivas (valencia 1)',
+          read: 'Ciento cuarenta miliequivalentes de carga positiva de sodio por cada litro de plasma.',
+          tip: 'Principal catión medido para cuadrar la electroneutralidad en la Brecha Aniónica.'
+        },
+        {
+          raw: '11 mEq/L',
+          ctx: 'Brecha Aniónica normal (L140)',
+          kind: 'Concentración de cargas (lleva /L)',
+          prefix: 'mili (10⁻³ = milésima)',
+          counts: 'Cargas negativas no medidas (albúmina y otros)',
+          read: 'Once miliequivalentes por litro de aniones no medidos de rutina que equilibran las cargas del plasma.',
+          tip: 'Sale de restar cargas por litro: 140 − (105 + 24) = 11 mEq/L (rango normal 10–12 mEq/L).'
+        },
+        {
+          raw: '13.000 mmol/día',
+          ctx: 'CO₂ volátil metabólico (L140)',
+          kind: 'Cantidad total diaria (lleva /día)',
+          prefix: 'mili (10⁻³ = milésima)',
+          counts: 'Moléculas totales de CO₂ en 24 horas',
+          read: 'Trece mil milimoles (13 moles enteros) de dióxido de carbono producidos y eliminados en todo un día.',
+          tip: 'NO es una concentración por litro: es la producción total de 24 horas expulsada por los pulmones.'
+        },
+        {
+          raw: '<100 mEq/día',
+          ctx: 'Ácidos fijos renales diarios (L140)',
+          kind: 'Cantidad total diaria (lleva /día)',
+          prefix: 'mili (10⁻³ = milésima)',
+          counts: 'Cargas ácidas fijas totales en 24 horas',
+          read: 'Menos de cien miliequivalentes diarios de carga ácida no volátil que el riñón debe excretar cada día.',
+          tip: 'Contrasta esta cifra (<100 mEq/día) con la gigantesca carga volátil pulmonar (13.000–24.000 mmol/día).'
+        }
+      ];
+
+      function fmtNum(v) {
+        const s = Number.isInteger(v) ? String(v) : Number(v).toFixed(1);
+        return s.replace('.', ',');
+      }
+
+      function renderScaleMode() {
+        const st = SCALE_STEPS[state.scaleStep] || SCALE_STEPS.nano;
+        const stepOrder = ['mol', 'mili', 'micro', 'nano'];
+        const rows = [
+          { id: 'mol',   title: '1 mol/L',    sub: '10⁰',    w: 240, col: 'var(--c-concept)' },
+          { id: 'mili',  title: '1 mmol/L',   sub: '÷1.000', w: 175, col: 'var(--c-intuition)' },
+          { id: 'micro', title: '1 µmol/L',   sub: '÷10⁶',   w: 110, col: 'var(--c-metric)' },
+          { id: 'nano',  title: '40 nmol/L',  sub: '÷10⁹',   w: 42,  col: 'var(--c-trap)' }
+        ];
+
+        return `
+          <div class="u01-grid">
+            <div class="u01-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-${st.tone}" style="margin:0;">Escalera decimal (saltos de ×1.000)</span>
+                <span class="pill pill-${st.tone}">${helpers.escHtml(st.label)}</span>
+              </div>
+
+              <svg viewBox="0 0 345 156" role="img" aria-label="Escalera comparativa de mol, mmol, micromol y nanomol">
+                <rect x="6" y="6" width="333" height="144" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                ${rows.map((r, i) => {
+                  const y = 20 + i * 31;
+                  const active = r.id === state.scaleStep;
+                  return `
+                    <rect x="16" y="${y}" width="${r.w}" height="22" rx="6" fill="${r.col}" opacity="${active ? '1' : '0.32'}" />
+                    <text x="24" y="${y + 14.5}" font-size="9" font-weight="850" fill="#FFFFFF">${r.title}</text>
+                    <text x="${16 + r.w + 8}" y="${y + 14.5}" font-size="8.6" font-weight="${active ? '850' : '650'}" fill="${active ? 'var(--text)' : 'var(--text-muted)'}">${r.sub}${active ? ' ◀ seleccionado' : ''}</text>
+                  `;
+                }).join('')}
+              </svg>
+
+              <div class="text-xs muted"><strong>Regla visual:</strong> cada escalón hacia abajo es <strong>1.000 veces más pequeño</strong>. De <strong>mmol/L</strong> a <strong>nmol/L</strong> hay 2 escalones (= <strong>1.000.000×</strong>).</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u01-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">Haz zoom en cada escalón métrico:</div>
+                <div class="row" style="gap:6px;">
+                  ${stepOrder.map(k => `
+                    <button type="button" class="btn btn-sm ${state.scaleStep === k ? 'btn-active' : ''}" data-sstep="${k}">${k === 'mol' ? 'mol/L' : k === 'mili' ? 'mmol/L' : k === 'micro' ? 'µmol/L' : 'nmol/L ([H⁺])'}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="u01-kpi-grid">
+                <div class="u01-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Factor frente a 1 mol</div>
+                  <div class="u01-kpi-val">${helpers.escHtml(st.factor)}</div>
+                  <div class="text-xs muted">${helpers.escHtml(st.perMol)}</div>
+                </div>
+                <div class="u01-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">En nanomoles por litro</div>
+                  <div class="u01-kpi-val">${helpers.escHtml(st.inNmol)}</div>
+                  <div class="text-xs muted">Misma unidad para comparar sin engaño</div>
+                </div>
+              </div>
+
+              <div class="box-${st.tone} text-xs">
+                <strong>Aplicación fisiológica:</strong> ${helpers.escHtml(st.ex)}<br/>
+                <span class="muted">${helpers.escHtml(st.note)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildValenceSvgInner(ion, mmol) {
+        const meq = mmol * ion.z;
+        const sampleCount = ion.z === 2 ? 4 : 5;
+        const pillColor = ion.sign === '+' ? 'var(--c-concept)' : 'var(--c-metric)';
+        const pillBg = ion.sign === '+' ? 'var(--c-concept-bg)' : 'var(--c-metric-bg)';
+        const pillDark = ion.sign === '+' ? 'var(--c-concept-dark)' : 'var(--c-metric-dark)';
+        let nodes = '';
+        for (let i = 0; i < sampleCount; i++) {
+          const x = 22 + i * 62;
+          nodes += `
+            <rect x="${x}" y="42" width="52" height="36" rx="10" fill="${pillBg}" stroke="${pillColor}" stroke-width="1.8" />
+            <text x="${x + 26}" y="64" text-anchor="middle" font-size="11" font-weight="900" fill="${pillDark}">${ion.symbol}</text>
+          `;
+          if (ion.z === 1) {
+            nodes += `
+              <circle cx="${x + 26}" cy="96" r="10" fill="${pillColor}" />
+              <text x="${x + 26}" y="100" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">${ion.sign}1</text>
+            `;
+          } else {
+            nodes += `
+              <circle cx="${x + 14}" cy="96" r="9.5" fill="${pillColor}" />
+              <text x="${x + 14}" y="100" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">${ion.sign}1</text>
+              <circle cx="${x + 38}" cy="96" r="9.5" fill="${pillColor}" />
+              <text x="${x + 38}" y="100" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">${ion.sign}1</text>
+            `;
+          }
+        }
+        return `
+          <rect x="6" y="6" width="333" height="138" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+          <text x="172" y="25" text-anchor="middle" font-size="9.5" font-weight="850" fill="${pillDark}">Cada partícula de ${ion.symbol} aporta ${ion.z} carga${ion.z > 1 ? 's' : ''} (${ion.sign}${ion.z})</text>
+          ${nodes}
+          <text x="172" y="131" text-anchor="middle" font-size="9.2" font-weight="850" fill="var(--text)">${fmtNum(mmol)} mmol/L × ${ion.z} = ${fmtNum(meq)} mEq/L</text>
+        `;
+      }
+
+      function updateValenceDynamic() {
+        const ion = IONS[state.ionKey] || IONS.HCO3;
+        const meq = state.mmolVal * ion.z;
+        const pill = mountEl.querySelector('#u01-val-pill');
+        if (pill) pill.textContent = `${fmtNum(state.mmolVal)} mmol/L → ${fmtNum(meq)} mEq/L`;
+        const lbl = mountEl.querySelector('#u01-val-mlbl');
+        if (lbl) lbl.textContent = `${fmtNum(state.mmolVal)} mmol/L`;
+        const k1 = mountEl.querySelector('#u01-val-k1');
+        if (k1) k1.textContent = `${fmtNum(state.mmolVal)} mmol/L`;
+        const k2 = mountEl.querySelector('#u01-val-k2');
+        if (k2) k2.textContent = `${fmtNum(meq)} mEq/L`;
+        const k2s = mountEl.querySelector('#u01-val-k2s');
+        if (k2s) k2s.textContent = `${fmtNum(state.mmolVal)} × |${ion.sign}${ion.z}| = ${fmtNum(meq)}`;
+        const svg = mountEl.querySelector('#u01-val-svg');
+        if (svg) svg.innerHTML = buildValenceSvgInner(ion, state.mmolVal);
+      }
+
+      function renderValenceMode() {
+        const ion = IONS[state.ionKey] || IONS.HCO3;
+        const meq = state.mmolVal * ion.z;
+
+        return `
+          <div class="u01-grid">
+            <div class="u01-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-${ion.tone}" style="margin:0;">Moléculas vs. Cargas (${ion.name})</span>
+                <span class="pill pill-${ion.tone}" id="u01-val-pill">${fmtNum(state.mmolVal)} mmol/L → ${fmtNum(meq)} mEq/L</span>
+              </div>
+
+              <svg id="u01-val-svg" viewBox="0 0 345 150" role="img" aria-label="Conversión de milimoles por litro a miliequivalentes por litro según valencia">
+                ${buildValenceSvgInner(ion, state.mmolVal)}
+              </svg>
+
+              <div class="text-xs muted">Rango fisiológico de referencia para <strong>${ion.symbol}</strong>: <strong>${helpers.escHtml(ion.norm)}</strong>.</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u01-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">1. Elige un ion real (observa su valencia):</div>
+                <div class="row" style="gap:6px;">
+                  ${Object.keys(IONS).map(k => {
+                    const it = IONS[k];
+                    return `<button type="button" class="btn btn-sm ${state.ionKey === k ? 'btn-active' : ''}" data-ion="${k}">${it.symbol} (z=${it.z})</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="u01-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>2. Concentración en mmol/L:</strong>
+                  <span class="mono" style="font-weight:850;" id="u01-val-mlbl">${fmtNum(state.mmolVal)} mmol/L</span>
+                </div>
+                <input type="range" class="u01-range" id="u01-val-range" min="${ion.min}" max="${ion.max}" step="${ion.step}" value="${state.mmolVal}" aria-label="Concentración en milimoles por litro" />
+              </div>
+
+              <div class="u01-kpi-grid">
+                <div class="u01-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Conteo de partículas</div>
+                  <div class="u01-kpi-val" id="u01-val-k1">${fmtNum(state.mmolVal)} mmol/L</div>
+                  <div class="text-xs muted">Milimoles disueltos por litro</div>
+                </div>
+                <div class="u01-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">Conteo de cargas (|z| = ${ion.z})</div>
+                  <div class="u01-kpi-val" id="u01-val-k2">${fmtNum(meq)} mEq/L</div>
+                  <div class="text-xs mono muted" id="u01-val-k2s">${fmtNum(state.mmolVal)} × |${ion.sign}${ion.z}| = ${fmtNum(meq)}</div>
+                </div>
+              </div>
+
+              <div class="box-${ion.z === 2 ? 'trap' : 'intuition'} text-xs">
+                <strong>${ion.z === 2 ? 'Ion divalente (carga 2):' : 'Ion monovalente (carga 1):'}</strong>
+                ${ion.z === 2
+                  ? `Cada partícula de ${ion.symbol} trae 2 cargas eléctricas: por eso los mEq/L son exactamente el DOBLE que los mmol/L.`
+                  : `Cada partícula de ${ion.symbol} trae 1 sola carga eléctrica: por eso el número en mmol/L y en mEq/L es idéntico.`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDecoderMode() {
+        const cur = DECODER_CASES[state.decoderIdx] || DECODER_CASES[0];
+        return `
+          <div class="u01-grid">
+            <div class="u01-ctrl-group" style="justify-content:space-between;">
+              <div>
+                <div class="kicker k-active" style="margin:0 0 6px 0;">Toca una cifra real de L139–L140 para desarmarla</div>
+                <div class="u01-chip-grid">
+                  ${DECODER_CASES.map((c, idx) => `
+                    <button type="button" class="u01-ex-btn ${state.decoderIdx === idx ? 'is-active' : ''}" data-dec="${idx}">
+                      <span class="mono" style="font-weight:900;font-size:14px;">${helpers.escHtml(c.raw)}</span>
+                      <span class="text-xs muted">${helpers.escHtml(c.ctx)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="text-xs muted" style="margin-top:8px;">Consejo: primero mira lo que va <strong>después de la barra (/)</strong> para saber si es por litro o por día; luego revisa el prefijo.</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u01-kpi tone-active">
+                <div class="kicker k-active" style="margin:0;">Cifra seleccionada • ${helpers.escHtml(cur.ctx)}</div>
+                <div class="u01-kpi-val mono" style="font-size:1.3rem;">${helpers.escHtml(cur.raw)}</div>
+              </div>
+
+              <div class="u01-kpi-grid">
+                <div class="u01-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">1. ¿Qué tipo de medida es?</div>
+                  <div class="text-xs" style="font-weight:800;margin-top:3px;">${helpers.escHtml(cur.kind)}</div>
+                </div>
+                <div class="u01-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">2. Prefijo de escala</div>
+                  <div class="text-xs" style="font-weight:800;margin-top:3px;">${helpers.escHtml(cur.prefix)}</div>
+                </div>
+              </div>
+
+              <div class="u01-kpi tone-intuition">
+                <div class="kicker k-intuition" style="margin:0;">3. ¿Qué cuenta?</div>
+                <div class="text-xs" style="font-weight:800;margin-top:3px;">${helpers.escHtml(cur.counts)}</div>
+              </div>
+
+              <div class="box-concept text-xs">
+                <strong>Lectura en español claro:</strong> ${helpers.escHtml(cur.read)}<br/>
+                <span class="muted" style="display:block;margin-top:4px;"><strong>Conexión directa:</strong> ${helpers.escHtml(cur.tip)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const bodyHtml = state.mode === 'scale'
+          ? renderScaleMode()
+          : state.mode === 'valence'
+          ? renderValenceMode()
+          : renderDecoderMode();
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="u01-panel-bar">
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.mode === 'scale' ? 'btn-dark' : ''}" data-mode="scale">1. Zoom mol → nmol</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'valence' ? 'btn-dark' : ''}" data-mode="valence">2. Conversor mmol/L ↔ mEq/L</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'decoder' ? 'btn-dark' : ''}" data-mode="decoder">3. Traductor L140 (6)</button>
+              </div>
+              <span class="pill pill-active">Práctica interactiva U01</span>
+            </div>
+
+            ${bodyHtml}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => { state.mode = btn.dataset.mode; render(); };
+        });
+        mountEl.querySelectorAll('[data-sstep]').forEach(btn => {
+          btn.onclick = () => { state.scaleStep = btn.dataset.sstep; render(); };
+        });
+        mountEl.querySelectorAll('[data-ion]').forEach(btn => {
+          btn.onclick = () => {
+            state.ionKey = btn.dataset.ion;
+            state.mmolVal = IONS[state.ionKey].def;
+            render();
+          };
+        });
+        const rVal = mountEl.querySelector('#u01-val-range');
+        if (rVal) {
+          rVal.oninput = (e) => {
+            state.mmolVal = Number(e.target.value);
+            updateValenceDynamic();
+          };
+        }
+        mountEl.querySelectorAll('[data-dec]').forEach(btn => {
+          btn.onclick = () => { state.decoderIdx = Number(btn.dataset.dec); render(); };
+        });
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
