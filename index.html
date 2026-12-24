@@ -603,8 +603,9 @@
         <div class="stack-sm">
           <label class="text-xs" style="font-weight:800;">Alcance / Temas</label>
           <select class="select" id="sim-scope">
-            <option value="all">Todas las lecciones publicadas</option>
+            <option value="all">Todas las lecciones oficiales publicadas</option>
             <option value="errors">Solo Banco de Errores</option>
+            <option value="a0">📐 Base de Unidades (U01–U04)</option>
             <option value="a1">Área 1: Desempeño Profesional</option>
             <option value="a2">Área 2: Músculo-Esquelética</option>
             <option value="a3">Área 3: Cuidados Respiratorios</option>
@@ -772,9 +773,15 @@
 <script src="core/cloud.js"></script>
 <script>
 (function() {
-  const allLessons = window.RK_getAllLessons();
+  const allLessons = window.RK_getAllLessons(); // 226 lecciones oficiales U. de Chile
+  const foundationAreas = Array.isArray(window.RK_FOUNDATIONS) ? window.RK_FOUNDATIONS : [];
+  const foundationLessons = typeof window.RK_getFoundationLessons === 'function' ? window.RK_getFoundationLessons() : [];
+  const catalogLessons = typeof window.RK_getAllCatalogLessons === 'function'
+    ? window.RK_getAllCatalogLessons()
+    : [...foundationLessons, ...allLessons];
+  const catalogAreas = [...foundationAreas, ...window.RK_SYLLABUS];
   const GLOSS_CACHE_KEY = 'rk_v3_glossary_cache_v1';
-  const PUBLISHED_CACHE_KEY = 'rk_v3_published_cache_v2';
+  const PUBLISHED_CACHE_KEY = 'rk_v3_published_cache_v3';
 
   let publishedIds = new Set();
   let publishedShas = {}; // { L133: 'git-blob-sha', ... }
@@ -785,7 +792,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(PORTAL_PREFS_KEY) || 'null');
       if (!raw || typeof raw !== 'object') return { activeArea: 'all', statusFilter: 'all', blockExpandedOverrides: {}, glossViewMode: 'cards' };
-      const areaOk = raw.activeArea === 'all' || window.RK_SYLLABUS.some(a => a.id === raw.activeArea);
+      const areaOk = raw.activeArea === 'all' || catalogAreas.some(a => a.id === raw.activeArea);
       const statusOk = VALID_STATUS_FILTERS.has(raw.statusFilter);
       const overrides = (raw.blockExpandedOverrides && typeof raw.blockExpandedOverrides === 'object')
         ? raw.blockExpandedOverrides
@@ -860,6 +867,29 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function stripRichTokens(text, glossary) {
+    if (!text) return '';
+    return String(text)
+      .replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, rawKey, rawLabel) => {
+        const key = rawKey.trim();
+        const entry = glossary && glossary[key];
+        return rawLabel ? rawLabel.trim() : (entry ? (entry.short || entry.term || key) : key);
+      })
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1$2')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function isFoundationId(id) {
+    return /^U\d+$/i.test(String(id || ''));
+  }
+
+  function formatModuleBadge(lessonId, lessonNum) {
+    if (isFoundationId(lessonId)) return `Base ${lessonId}`;
+    return `Lección #${lessonNum}`;
+  }
+
   function normalizeCompare(str) {
     return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   }
@@ -912,9 +942,9 @@
           const items = await res.json();
           if (Array.isArray(items)) {
             items.forEach(it => {
-              const m = /^L(\d{3})\.html$/i.exec(it.name);
+              const m = /^(L\d{3}|U\d{2})\.html$/i.exec(it.name);
               if (m) {
-                const lid = `L${m[1]}`;
+                const lid = m[1].toUpperCase();
                 found.add(lid);
                 if (it.sha) shas[lid] = it.sha;
               }
@@ -1086,7 +1116,7 @@
     const recInfo = resolveNextRecommendedLesson(st);
     let targetBlockId = recInfo.lesson ? recInfo.lesson.blockId : null;
     if (activeArea !== 'all') {
-      const areaObj = window.RK_SYLLABUS.find(a => a.id === activeArea);
+      const areaObj = catalogAreas.find(a => a.id === activeArea);
       if (areaObj) {
         const areaBlocks = areaObj.blocks;
         const activeInArea = areaBlocks.find(b =>
@@ -1097,8 +1127,14 @@
     }
 
     let foundBlock = null;
-    window.RK_SYLLABUS.forEach(a => {
-      a.blocks.forEach(b => { if (b.id === targetBlockId) foundBlock = b; });
+    let foundBlockIsFoundation = false;
+    catalogAreas.forEach(a => {
+      a.blocks.forEach(b => {
+        if (b.id === targetBlockId) {
+          foundBlock = b;
+          foundBlockIsFoundation = Boolean(a.isFoundation);
+        }
+      });
     });
 
     if (!foundBlock) {
@@ -1123,7 +1159,7 @@
     strip.innerHTML = `
       <div class="row-between" style="gap:8px;">
         <div>
-          <span class="kicker k-concept" style="margin:0;">Bloque activo • Bloque ${escHtml(foundBlock.id)}</span>
+          <span class="kicker ${foundBlockIsFoundation ? 'k-active' : 'k-concept'}" style="margin:0;">${foundBlockIsFoundation ? 'Bloque opcional • Bloque ' : 'Bloque activo • Bloque '}${escHtml(foundBlock.id)}</span>
           <div style="font-size:13.5px;font-weight:800;">${escHtml(foundBlock.title)}</div>
         </div>
         <div class="row" style="gap:6px;">
@@ -1173,7 +1209,11 @@
     document.getElementById('prog-headline').textContent = `${mastered} de ${allLessons.length} lecciones dominadas (${pctMastered}%)`;
     document.getElementById('stat-mastered').textContent = `Dominadas: ${mastered}`;
     document.getElementById('stat-progress').textContent = `En proceso: ${inProg}`;
-    document.getElementById('stat-live').textContent = `Publicadas: ${publishedIds.size}`;
+    const officialLiveCount = allLessons.filter(l => publishedIds.has(l.id)).length;
+    const foundLiveCount = foundationLessons.filter(l => publishedIds.has(l.id)).length;
+    document.getElementById('stat-live').textContent = foundLiveCount > 0
+      ? `Publicadas: ${officialLiveCount} (+${foundLiveCount} base)`
+      : `Publicadas: ${officialLiveCount}`;
     document.getElementById('bar-mastered').style.width = `${pctMastered}%`;
     document.getElementById('bar-progress').style.width = `${pctProg}%`;
     renderActiveBlockProgress(st, mastered, daysLeft);
@@ -1187,15 +1227,20 @@
   // ---- VISTA 1: TEMARIO ----
   function renderAreaPills() {
     const wrap = document.getElementById('area-pills');
-    const pills = [{ id: 'all', label: `Todas (${allLessons.length})` }];
+    const pills = [{ id: 'all', label: `Todas (${allLessons.length})`, isFoundation: false }];
+    foundationAreas.forEach(a => {
+      const cnt = a.blocks.reduce((acc, b) => acc + b.lessons.length, 0);
+      pills.push({ id: a.id, label: `${a.icon} ${a.code}. ${a.shortTitle} (${cnt} · base)`, isFoundation: true });
+    });
     window.RK_SYLLABUS.forEach(a => {
       const cnt = a.blocks.reduce((acc, b) => acc + b.lessons.length, 0);
       const weightPct = Math.round((cnt / allLessons.length) * 100);
-      pills.push({ id: a.id, label: `${a.icon} ${a.code}. ${a.shortTitle} (${cnt} · ${weightPct}%)` });
+      pills.push({ id: a.id, label: `${a.icon} ${a.code}. ${a.shortTitle} (${cnt} · ${weightPct}%)`, isFoundation: false });
     });
-    wrap.innerHTML = pills.map(p =>
-      `<button type="button" class="btn btn-sm ${activeArea === p.id ? 'btn-dark' : ''}" data-area="${p.id}">${escHtml(p.label)}</button>`
-    ).join('');
+    wrap.innerHTML = pills.map(p => {
+      const activeCls = activeArea === p.id ? (p.isFoundation ? 'btn-active' : 'btn-dark') : '';
+      return `<button type="button" class="btn btn-sm ${activeCls}" data-area="${p.id}">${escHtml(p.label)}</button>`;
+    }).join('');
     wrap.querySelectorAll('[data-area]').forEach(b => {
       b.onclick = () => { activeArea = b.dataset.area; savePortalPrefs(); renderHeaderStats(); renderSyllabus(); renderAreaPills(); };
     });
@@ -1212,7 +1257,7 @@
     const visibleBlockStates = [];
     lastVisibleBlockIds = [];
 
-    window.RK_SYLLABUS.forEach(area => {
+    catalogAreas.forEach(area => {
       if (activeArea !== 'all' && area.id !== activeArea) return;
 
       const areaEl = document.createElement('div');
@@ -1251,7 +1296,9 @@
         });
         const hasActiveContent = (blkLive > 0 || blkInProg > 0 || blkMastered > 0);
         const hasOverride = Object.prototype.hasOwnProperty.call(blockExpandedOverrides, block.id);
-        const isOpen = forceExpand ? true : (hasOverride ? Boolean(blockExpandedOverrides[block.id]) : hasActiveContent);
+        const isOpen = forceExpand || (area.isFoundation && activeArea === area.id)
+          ? true
+          : (hasOverride ? Boolean(blockExpandedOverrides[block.id]) : hasActiveContent);
         visibleBlockStates.push({ id: block.id, isOpen });
 
         const blkPill = blkMastered > 0
@@ -1287,15 +1334,19 @@
 
           const timeLabel = rec.timeSpentSec >= 60 ? `<span class="text-xs muted">• ⏱ ${Math.round(rec.timeSpentSec / 60)} min</span>` : '';
 
+          const isFoundLes = Boolean(les.isFoundation || area.isFoundation);
+          const badgeTxt = isFoundLes ? les.id : `#${les.num}`;
+          const badgeCls = isLive ? (isFoundLes ? 'pill-active' : 'pill-concept') : 'pill-neutral';
+          const domainTxt = les.domain === 'unidades' ? 'Base de Unidades' : (les.domain === 'basico' ? 'Ciencia básica' : 'Clínico');
           return `${subHeader}
             <div class="lesson-row ${isLive ? 'is-live' : 'is-pending'}">
               <div style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:220px;">
-                <span class="pill ${isLive ? 'pill-concept' : 'pill-neutral'} mono" style="margin-top:2px;">#${les.num}</span>
+                <span class="pill ${badgeCls} mono" style="margin-top:2px;">${escHtml(badgeTxt)}</span>
                 <div>
                   <div style="font-weight:750;font-size:14px;line-height:1.35;">${escHtml(les.title)}</div>
                   <div class="row" style="gap:6px;margin-top:4px;">
                     <span class="text-xs muted mono">${les.id}</span>
-                    <span class="text-xs muted">• ${les.domain === 'basico' ? 'Ciencia básica' : 'Clínico'}</span>
+                    <span class="text-xs muted">• ${domainTxt}</span>
                     ${timeLabel}
                   </div>
                 </div>
@@ -1311,12 +1362,12 @@
           <div class="card stack-sm">
             <button type="button" class="block-acc-header" data-toggle-block="${escHtml(block.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
               <div>
-                <span class="kicker k-concept">Bloque ${escHtml(block.id)}</span>
+                <span class="kicker ${area.isFoundation ? 'k-active' : 'k-concept'}">Bloque ${escHtml(block.id)}${area.isFoundation ? ' • Opcional' : ''}</span>
                 <h3>${escHtml(block.title)}</h3>
               </div>
               <div class="row" style="gap:6px;">
                 ${blkPill}
-                <span class="pill pill-neutral">${filtered.length} lecc.</span>
+                <span class="pill pill-neutral">${filtered.length} ${area.isFoundation ? 'clases' : 'lecc.'}</span>
                 <span class="block-acc-chevron">${isOpen ? '▾' : '▸'}</span>
               </div>
             </button>
@@ -1328,13 +1379,19 @@
       if (areaMatches > 0) {
         const areaTotal = area.blocks.reduce((acc, b) => acc + b.lessons.length, 0);
         const areaPct = Math.round((areaTotal / allLessons.length) * 100);
+        const areaHeading = area.isFoundation
+          ? escHtml(area.title)
+          : `Área ${area.code}: ${escHtml(area.title)}`;
+        const areaRightPill = area.isFoundation
+          ? `<span class="pill pill-active" title="Clases de refuerzo transversal que no suman ni alteran el contador oficial de ${allLessons.length} lecciones">Opcional • Fuera de las ${allLessons.length} oficiales (${areaTotal} clases)</span>`
+          : `<span class="pill pill-neutral" title="Peso aproximado de esta área en el temario oficial de ${allLessons.length} lecciones">Peso: ${areaPct}% (${areaTotal}/${allLessons.length})</span>`;
         areaEl.innerHTML = `
           <div class="row-between" style="padding:4px 2px;gap:8px;flex-wrap:wrap;">
             <div class="row" style="gap:8px;align-items:center;">
               <span style="font-size:1.25rem;">${area.icon}</span>
-              <h2>Área ${area.code}: ${escHtml(area.title)}</h2>
+              <h2>${areaHeading}</h2>
             </div>
-            <span class="pill pill-neutral" title="Peso aproximado de esta área en el temario oficial de ${allLessons.length} lecciones">Peso: ${areaPct}% (${areaTotal}/${allLessons.length})</span>
+            ${areaRightPill}
           </div>
           ${blocksHtml.join('')}
         `;
@@ -1371,21 +1428,32 @@
   function openPendingModal(lessonId) {
     const les = window.RK_findLesson(lessonId);
     if (!les) return;
-    document.getElementById('pend-badge').textContent = `Lección #${les.num} • Bloque ${les.blockId}`;
+    const isFound = Boolean(les.isFoundation || isFoundationId(les.id));
+    document.getElementById('pend-badge').textContent = isFound
+      ? `Base ${les.id} • Bloque ${les.blockId}`
+      : `Lección #${les.num} • Bloque ${les.blockId}`;
     document.getElementById('pend-title').textContent = les.title;
     document.getElementById('pend-file').textContent = les.file;
-    const scopeNote = les.domain === 'basico'
-      ? 'Ciencia básica (mantener foco estrictamente en anatomía/fisiología normal; sin patología ni protocolos clínicos)'
-      : 'Área clínica/profesional (incluir fisiopatología, criterios, normativa chilena y banderas rojas según corresponda)';
-    const promptTxt = `Genera la PASADA 1 de la Lección #${les.num} (${les.id} — Bloque ${les.blockId}): "${les.title}".\nTipo de lección: ${scopeNote}.`;
+    let promptTxt = '';
+    const copyBtn = document.getElementById('btn-copy-pend');
+    if (isFound) {
+      promptTxt = `Genera la clase de Base de Unidades ${les.id} (Bloque ${les.blockId}): "${les.title}".\nEstructura: Capa 0 + Capa de Transición + práctica interactiva + examen corto con ? No lo sé (sin NotebookLM).`;
+      copyBtn.textContent = 'Copiar pedido para Gemini';
+    } else {
+      const scopeNote = les.domain === 'basico'
+        ? 'Ciencia básica (mantener foco estrictamente en anatomía/fisiología normal; sin patología ni protocolos clínicos)'
+        : 'Área clínica/profesional (incluir fisiopatología, criterios, normativa chilena y banderas rojas según corresponda)';
+      promptTxt = `Genera la PASADA 1 de la Lección #${les.num} (${les.id} — Bloque ${les.blockId}): "${les.title}".\nTipo de lección: ${scopeNote}.`;
+      copyBtn.textContent = 'Copiar pedido para NotebookLM';
+    }
     document.getElementById('pend-prompt').textContent = promptTxt;
     document.getElementById('modal-pending').classList.remove('hidden');
 
-    const copyBtn = document.getElementById('btn-copy-pend');
+    const baseBtnLabel = copyBtn.textContent;
     copyBtn.onclick = () => {
       navigator.clipboard.writeText(promptTxt).then(() => {
         copyBtn.textContent = '✓ ¡Copiado!';
-        setTimeout(() => copyBtn.textContent = 'Copiar pedido para NotebookLM', 1800);
+        setTimeout(() => copyBtn.textContent = baseBtnLabel, 1800);
       });
     };
   }
@@ -1934,7 +2002,7 @@
              <span class="pill pill-active">📖 Glosario ★</span>
              <span class="pill pill-metric mono">${escHtml(glossLessonsLabel)}</span>
            </div>`
-        : `<span class="pill pill-concept">📚 Lección #${card.lessonNum} • ${escHtml(card.lessonTitle)}</span>`;
+        : `<span class="pill ${isFoundationId(card.lessonId) ? 'pill-active' : 'pill-concept'}">${isFoundationId(card.lessonId) ? '📐' : '📚'} ${escHtml(formatModuleBadge(card.lessonId, card.lessonNum))} • ${escHtml(card.lessonTitle)}</span>`;
 
       const leechHtml = card.isLeech
         ? (primaryLessonObj && publishedIds.has(primaryLessonObj.id)
@@ -2042,10 +2110,10 @@
       errList.innerHTML = errs.slice(0, 15).map(e => `
         <div class="box-trap" style="padding:12px 14px;">
           <div class="row-between">
-            <span class="pill pill-trap">Lección #${e.lessonNum} • ${e.misses} fallo(s)</span>
+            <span class="pill pill-trap">${escHtml(formatModuleBadge(e.lessonId, e.lessonNum))} • ${e.misses} fallo(s)${e.reason === 'idk' ? ' • No lo sé' : ''}</span>
             <span class="text-xs muted">${escHtml(e.lastMissed || '')}</span>
           </div>
-          <div class="text-sm" style="font-weight:750;margin-top:6px;">${escHtml(e.q)}</div>
+          <div class="text-sm" style="font-weight:750;margin-top:6px;">${escHtml(stripRichTokens(e.q))}</div>
         </div>
       `).join('');
     }
@@ -2061,7 +2129,8 @@
       }));
     }
 
-    const targets = allLessons.filter(l => {
+    const poolSource = scope === 'a0' ? foundationLessons : allLessons;
+    const targets = poolSource.filter(l => {
       if (!publishedIds.has(l.id)) return false;
       if (scope !== 'all' && l.areaId !== scope) return false;
       return true;
@@ -2077,9 +2146,13 @@
         const scriptEl = doc.getElementById('lesson-data');
         if (!scriptEl) return;
         const data = JSON.parse(scriptEl.textContent);
+        const g = data.glossary || {};
         (data.exam || []).forEach((q, idx) => {
           pool.push({
             ...q,
+            q: stripRichTokens(q.q, g),
+            options: (q.options || []).map(o => stripRichTokens(o, g)),
+            exp: stripRichTokens(q.exp, g),
             lessonId: les.id,
             lessonNum: les.num,
             lessonTitle: les.title,
@@ -2214,7 +2287,7 @@
             return `
               <div class="card-sm" style="border:1.5px solid var(--border);background:var(--bg-paper);">
                 <div class="row-between" style="margin-bottom:6px;">
-                  <span class="pill pill-concept">P${qIdx + 1} • Lección #${q.lessonNum}</span>
+                  <span class="pill ${isFoundationId(q.lessonId) ? 'pill-active' : 'pill-concept'}">P${qIdx + 1} • ${escHtml(formatModuleBadge(q.lessonId, q.lessonNum))}</span>
                   <span class="text-xs muted">${escHtml(q.lessonTitle)}</span>
                 </div>
                 <div style="font-weight:750;font-size:14.5px;margin-bottom:10px;">${escHtml(q.q)}</div>
@@ -2285,7 +2358,7 @@
 
   function buildGlobalMasterEntries(cacheObj) {
     const map = {};
-    const targets = allLessons.filter(l => publishedIds.has(l.id));
+    const targets = catalogLessons.filter(l => publishedIds.has(l.id));
 
     targets.forEach(les => {
       const cached = cacheObj.lessons[les.id];
@@ -2427,7 +2500,7 @@
     glossLoading = true;
     const statusEl = document.getElementById('gloss-status-msg');
     const cache = readGlossaryCache();
-    const targets = allLessons.filter(l => publishedIds.has(l.id));
+    const targets = catalogLessons.filter(l => publishedIds.has(l.id));
 
     // Limpiar entradas obsoletas de lecciones eliminadas
     Object.keys(cache.lessons).forEach(lid => {
@@ -2504,13 +2577,13 @@
     const prevLes = glossLessonFilter;
 
     areaSel.innerHTML = `<option value="all">Todas las áreas</option>` +
-      window.RK_SYLLABUS.map(a => `<option value="${a.id}">${a.icon} Área ${a.code}: ${escHtml(a.shortTitle)}</option>`).join('');
+      catalogAreas.map(a => `<option value="${a.id}">${a.icon} ${a.isFoundation ? escHtml(a.shortTitle) : `Área ${a.code}: ${escHtml(a.shortTitle)}`}</option>`).join('');
     areaSel.value = Array.from(areaSel.options).some(o => o.value === prevArea) ? prevArea : 'all';
     glossAreaFilter = areaSel.value;
 
-    const pubLessons = allLessons.filter(l => publishedIds.has(l.id));
-    lesSel.innerHTML = `<option value="all">Todas las lecciones publicadas (${pubLessons.length})</option>` +
-      pubLessons.map(l => `<option value="${l.id}">#${l.num} (${l.id}) — ${escHtml(l.title)}</option>`).join('');
+    const pubLessons = catalogLessons.filter(l => publishedIds.has(l.id));
+    lesSel.innerHTML = `<option value="all">Todos los módulos publicados (${pubLessons.length})</option>` +
+      pubLessons.map(l => `<option value="${l.id}">${l.isFoundation ? `${l.id}` : `#${l.num} (${l.id})`} — ${escHtml(l.title)}</option>`).join('');
     lesSel.value = Array.from(lesSel.options).some(o => o.value === prevLes) ? prevLes : 'all';
     glossLessonFilter = lesSel.value;
   }
