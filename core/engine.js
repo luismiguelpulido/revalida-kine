@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.6.3 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.0 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -237,7 +237,7 @@
         display: flex;
       }
       .rk-focus-bar-inner {
-        max-width: 840px;
+        max-width: min(1240px, 94vw);
         width: 100%;
         margin: 0 auto;
         display: flex;
@@ -253,8 +253,18 @@
         display: none !important;
       }
       .rk-focus-mode main.container {
-        max-width: 840px;
+        max-width: min(1240px, 94vw);
+        width: 100%;
         margin-top: 12px !important;
+      }
+      @media (max-width: 900px) {
+        .rk-focus-bar {
+          padding: 8px 12px;
+        }
+        .rk-focus-bar-inner,
+        .rk-focus-mode main.container {
+          max-width: 100%;
+        }
       }
 
       /* Sprint Timer silencioso de 20 min */
@@ -370,6 +380,39 @@
         border-color: var(--c-trap);
         color: var(--c-trap-dark);
       }
+      .rk-exam-dot.is-idk {
+        background: var(--c-metric-bg);
+        border-color: var(--c-metric);
+        color: var(--c-metric-dark);
+      }
+      .rk-idk-btn {
+        border-color: var(--c-metric-bd);
+        background: var(--c-metric-bg);
+        color: var(--c-metric-dark);
+      }
+      .rk-idk-btn:hover:not(:disabled) {
+        border-color: var(--c-metric);
+        background: var(--c-metric-bg);
+        filter: brightness(0.96);
+      }
+      .rk-idk-btn.is-active {
+        border-color: var(--c-metric);
+        background: var(--c-metric);
+        color: #FFFFFF;
+      }
+      [data-theme="dark"] .rk-idk-btn.is-active {
+        color: #16181D;
+      }
+      .rk-transition-preview {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg-card);
+        border: 1px dashed var(--c-active-bd);
+        border-left: 3.5px solid var(--c-active);
+        font-size: 13px;
+        line-height: 1.5;
+      }
       .rk-exam-dot.is-current {
         box-shadow: 0 0 0 2.5px var(--c-active);
         border-color: var(--c-active);
@@ -458,6 +501,7 @@
         }
         .rk-focus-bar .btn,
         .rk-tabs-stepper .nav-tab,
+        .rk-idk-btn,
         #btn-sprint-timer,
         #btn-sprint-reset,
         #btn-toggle-focus {
@@ -490,6 +534,23 @@
       return `<button type="button" class="gloss-term" data-term="${escHtml(key)}">${label}</button>`;
     });
     return html;
+  }
+
+  function stripRichTokens(text, glossary) {
+    if (!text) return '';
+    return String(text)
+      .replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, rawKey, rawLabel) => {
+        const key = rawKey.trim();
+        const entry = glossary && glossary[key];
+        return rawLabel ? rawLabel.trim() : (entry ? (entry.short || entry.term || key) : key);
+      })
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/(^|[^*])\*([^*\s
+](?:[^*
+]*[^*\s
+])?)\*(?!\*)/g, '$1$2')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function initLessonApp() {
@@ -637,6 +698,7 @@
         });
       } else {
         const defKey = sec.type === 'capa0' ? 'capa0'
+          : sec.type === 'transition' ? 'transition'
           : sec.type === 'game_sequence' ? 'seq'
           : sec.type === 'game_match' ? 'match'
           : sec.type === 'game_vf' ? 'vf'
@@ -682,6 +744,7 @@
       capa0Order: {},       // { secKey: [ { ...q, origIdx, shuffledOptions } ] }
       capa0Answers: {},     // { qIdx: shuffledOptIdx }
       capa0Submitted: false,
+      transitionState: {},  // { secKey: { order: [...], answers: {}, submitted: false } }
       examMode: 'practica', // 'practica' | 'examen'
       examOrder: [],
       examAnswers: {},
@@ -709,7 +772,7 @@
       examView: 'single', // 'single' | 'list'
       examCurrentIdx: 0,
       examCheckedQs: {},
-      examReviewFilter: 'all', // 'all' | 'missed'
+      examReviewFilter: 'all', // 'all' | 'missed' | 'idk'
       _unsubSync: null
     };
 
@@ -764,12 +827,24 @@
         };
       }
 
+      const transitions = {};
+      Object.keys(session.transitionState).forEach(k => {
+        const ts = session.transitionState[k];
+        if (!ts) return;
+        transitions[k] = {
+          orders: (ts.order || []).map(q => (q.shuffledOptions || []).map(o => o.origIdx)),
+          answers: { ...(ts.answers || {}) },
+          submitted: !!ts.submitted
+        };
+      });
+
       return {
         capa0: {
           orders: capa0Orders,
           answers: { ...session.capa0Answers },
           submitted: !!session.capa0Submitted
         },
+        transitions,
         games,
         exam: examDraft,
         visitedTabs: Array.from(session.visitedTabs),
@@ -984,6 +1059,18 @@
         if (hasQs) return session.capa0Submitted || Boolean(rec.capa0Passed);
         return session.visitedTabs.has(tab.id) && (session.activeTab > tab.idx || hasVisitedLater);
       }
+      if (tab.type === 'transition') {
+        const sec = lesson.sections[tab.idx];
+        const key = (sec && (sec._key || sec.id)) || 'transition';
+        const qList = sec && (sec.quickCheck || sec.filterQuestions);
+        if (Array.isArray(qList) && qList.length > 0) {
+          const ts = session.transitionState[key];
+          return Boolean(ts && ts.submitted);
+        }
+        const tKeys = getConceptItemKeysInSection(sec);
+        if (tKeys.length > 0 && tKeys.every(k => session.readItems.has(k))) return true;
+        return session.visitedTabs.has(tab.id) && (session.activeTab > tab.idx || hasVisitedLater);
+      }
       if (tab.type === 'glossary') {
         return session.visitedTabs.has(tab.id) && (session.activeTab !== tab.idx || session.examSubmitted);
       }
@@ -1014,6 +1101,10 @@
         if (blk && blk.type === 'concepts' && Array.isArray(blk.items)) {
           const base = blk._key || blk.id || 'con';
           blk.items.forEach((_, idx) => keys.push(`${base}_${idx}`));
+        } else if (blk && blk.type === 'transition') {
+          const list = blk.bridges || blk.items || [];
+          const base = blk._key || blk.id || 'trans';
+          list.forEach((_, idx) => keys.push(`${base}_b_${idx}`));
         }
       });
       return keys;
@@ -1091,6 +1182,26 @@
       });
     }
 
+    // Preparar orden aleatorizado de opciones para Micro-check de Capa de Transición
+    function prepareTransitionCheck(key, questions, savedState) {
+      const order = (questions || []).map((q, origIdx) => {
+        const indexedOpts = (q.options || []).map((text, idx) => ({ text, isCorrect: idx === q.correct, origIdx: idx }));
+        const savedOrd = savedState && Array.isArray(savedState.orders) && savedState.orders[origIdx];
+        let shuffled;
+        if (Array.isArray(savedOrd) && savedOrd.length === indexedOpts.length && savedOrd.every(i => indexedOpts[i])) {
+          shuffled = savedOrd.map(i => indexedOpts[i]);
+        } else {
+          shuffled = window.RK_CLOUD.fisherYates(indexedOpts);
+        }
+        return { ...q, origIdx, shuffledOptions: shuffled };
+      });
+      session.transitionState[key] = {
+        order,
+        answers: savedState && savedState.answers ? { ...savedState.answers } : {},
+        submitted: Boolean(savedState && savedState.submitted)
+      };
+    }
+
     // Preparar orden aleatorizado de opciones para Examen Nivel B (Fisher-Yates)
     function prepareExamAttempt(savedExam) {
       const qs = (lesson.exam || []).map((q, origIdx) => {
@@ -1160,6 +1271,18 @@
         });
         session.capa0Answers = { ...(draft.capa0.answers || {}) };
         session.capa0Submitted = !!draft.capa0.submitted;
+      }
+
+      // 1b. Capa de Transición
+      if (draft.transitions && typeof draft.transitions === 'object') {
+        Object.keys(draft.transitions).forEach(k => {
+          const blk = blockRegistry[k];
+          const saved = draft.transitions[k];
+          const qs = blk && (blk.quickCheck || blk.filterQuestions);
+          if (blk && blk.type === 'transition' && Array.isArray(qs) && qs.length) {
+            prepareTransitionCheck(k, qs, saved);
+          }
+        });
       }
 
       // 2. Micro-juegos
@@ -1621,6 +1744,17 @@
         }
         return;
       }
+      if (e.key === '0') {
+        if (!session.examCheckedQs[qIdx] && qObj) {
+          e.preventDefault();
+          userInteractedLocally = true;
+          session.examAnswers[qIdx] = 'idk';
+          session.examCheckedQs[qIdx] = true;
+          persistProgress();
+          renderApp();
+        }
+        return;
+      }
       if (['1', '2', '3', '4'].includes(e.key)) {
         const optIdx = Number(e.key) - 1;
         if (!session.examCheckedQs[qIdx] && qObj && qObj.shuffledOptions && qObj.shuffledOptions[optIdx]) {
@@ -1634,9 +1768,9 @@
       }
       if (e.key === 'Enter') {
         if (tag === 'BUTTON' || tag === 'A') return;
-        const hasAns = session.examAnswers[qIdx] !== undefined;
+        const hasOptAns = typeof session.examAnswers[qIdx] === 'number';
         const isChecked = Boolean(session.examCheckedQs[qIdx]);
-        if (hasAns && !isChecked) {
+        if (hasOptAns && !isChecked) {
           e.preventDefault();
           userInteractedLocally = true;
           session.examCheckedQs[qIdx] = true;
@@ -1662,6 +1796,8 @@
     function renderSectionBody(sec, container) {
       if (sec.type === 'capa0') {
         renderCapa0(sec, container);
+      } else if (sec.type === 'transition') {
+        renderTransition(sec, container);
       } else if (sec.type === 'concepts') {
         renderConcepts(sec, container);
       } else if (sec.type === 'custom_widget') {
@@ -1765,6 +1901,200 @@
           renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
         };
       });
+    }
+
+    function renderTransition(sec, container) {
+      const key = sec._key || sec.id || 'transition';
+      const bridges = sec.bridges || sec.items || [];
+      const rawQs = sec.quickCheck || sec.filterQuestions || [];
+      if (rawQs.length && !session.transitionState[key]) {
+        prepareTransitionCheck(key, rawQs);
+      }
+      const ts = session.transitionState[key] || { order: [], answers: {}, submitted: false };
+      const qs = ts.order || [];
+      const itemKeys = bridges.map((_, idx) => `${key}_b_${idx}`);
+      const readCount = itemKeys.filter(k => session.readItems.has(k)).length;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'stack-lg';
+
+      const mainCard = document.createElement('div');
+      mainCard.className = 'card stack-md';
+
+      const bridgesHtml = bridges.map((b, idx) => {
+        const itemKey = itemKeys[idx];
+        const isRead = session.readItems.has(itemKey);
+        const tone = b.tone === 'intuition' ? 'box-intuition'
+          : b.tone === 'metric' ? 'box-metric'
+          : b.tone === 'active' ? 'box-active'
+          : 'box-concept';
+        const kTone = b.tone === 'intuition' ? 'k-intuition'
+          : b.tone === 'metric' ? 'k-metric'
+          : b.tone === 'active' ? 'k-active'
+          : 'k-concept';
+        const previewText = b.preview || b.anticipate || b.callout || '';
+        return `
+          <div class="${tone} rk-concept-item ${isRead ? 'is-read' : ''}" data-concept-card="${escHtml(itemKey)}">
+            <div class="row-between" style="gap:8px;align-items:flex-start;margin-bottom:4px;">
+              <div><div class="kicker ${kTone}" style="margin:0;">${escHtml(b.tag || `Puente ${idx + 1}`)}</div></div>
+              <button type="button" class="rk-read-toggle ${isRead ? 'is-read' : ''}" data-trans-read="${escHtml(itemKey)}" aria-pressed="${isRead ? 'true' : 'false'}" title="${isRead ? 'Desmarcar' : 'Marcar como entendido'}">${isRead ? '✓ Entendido' : '○ Entendido'}</button>
+            </div>
+            <h3 style="margin-bottom:6px;">${renderRichText(b.title || '', glossary)}</h3>
+            ${b.body ? `<p class="text-sm" style="margin:0;line-height:1.6;">${renderRichText(b.body, glossary)}</p>` : ''}
+            ${b.bullets && b.bullets.length ? `<ul class="text-sm" style="margin:8px 0 0 0;padding-left:18px;">${b.bullets.map(bl => `<li style="margin-bottom:4px;">${renderRichText(bl, glossary)}</li>`).join('')}</ul>` : ''}
+            ${previewText ? `<div class="rk-transition-preview"><strong>🔭 Para lo que viene:</strong> ${renderRichText(previewText, glossary)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const readPillHtml = bridges.length > 0
+        ? `<span class="pill ${readCount === bridges.length ? 'pill-intuition' : 'pill-neutral'}" data-trans-pill>Entendidos: ${readCount}/${bridges.length}</span>`
+        : '';
+
+      mainCard.innerHTML = `
+        <div class="row-between" style="gap:8px;align-items:flex-start;">
+          <div>
+            <span class="kicker k-active">${escHtml(sec.kicker || 'Capa de Transición • De lo cotidiano a lo técnico')}</span>
+            <h2>${renderRichText(sec.title || 'Puente guiado al vocabulario del módulo', glossary)}</h2>
+            ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
+            ${hasGlossary ? `<p class="text-xs muted" style="margin:6px 0 0 0;">💡 Toca cualquier palabra subrayada en violeta para abrir su ficha rápida en el <strong>Glosario al toque</strong> sin perder el hilo.</p>` : ''}
+          </div>
+          ${readPillHtml}
+        </div>
+        <div class="stack-md">${bridgesHtml}</div>
+      `;
+
+      mainCard.querySelectorAll('[data-trans-read]').forEach(btn => {
+        btn.onclick = () => {
+          userInteractedLocally = true;
+          const rk = btn.dataset.transRead;
+          const nowRead = !session.readItems.has(rk);
+          if (nowRead) session.readItems.add(rk);
+          else session.readItems.delete(rk);
+
+          btn.classList.toggle('is-read', nowRead);
+          btn.setAttribute('aria-pressed', nowRead ? 'true' : 'false');
+          btn.textContent = nowRead ? '✓ Entendido' : '○ Entendido';
+          btn.title = nowRead ? 'Desmarcar' : 'Marcar como entendido';
+
+          const itemCard = btn.closest('.rk-concept-item');
+          if (itemCard) itemCard.classList.toggle('is-read', nowRead);
+
+          const pill = mainCard.querySelector('[data-trans-pill]');
+          if (pill) {
+            const cnt = itemKeys.filter(k => session.readItems.has(k)).length;
+            pill.textContent = `Entendidos: ${cnt}/${bridges.length}`;
+            pill.className = `pill ${cnt === bridges.length ? 'pill-intuition' : 'pill-neutral'}`;
+          }
+
+          persistProgress();
+          updateStepperProgressDOM();
+        };
+      });
+
+      wrap.appendChild(mainCard);
+
+      if (qs.length) {
+        const checkCard = document.createElement('div');
+        checkCard.className = 'card stack-md';
+        checkCard.innerHTML = `
+          <div class="row-between">
+            <div>
+              <span class="kicker k-active">Micro-check de transición</span>
+              <h3>${escHtml(sec.quickCheckTitle || 'Comprueba que conectaste los términos antes de entrar al detalle')}</h3>
+            </div>
+            <span class="pill pill-active">${qs.length} ${qs.length === 1 ? 'pregunta' : 'preguntas'}</span>
+          </div>
+          <div id="rk-trans-qs" class="stack-md"></div>
+          <div id="rk-trans-actions" class="row-between" aria-live="polite"></div>
+        `;
+        wrap.appendChild(checkCard);
+
+        const qList = checkCard.querySelector('#rk-trans-qs');
+        qs.forEach((q, idx) => {
+          const picked = ts.answers[idx];
+          const qDiv = document.createElement('div');
+          qDiv.className = 'card-sm';
+          qDiv.style.border = '1px solid var(--border)';
+          qDiv.style.background = 'var(--bg-paper)';
+          qDiv.innerHTML = `
+            <div style="font-weight:750;font-size:14px;margin-bottom:10px;">${idx + 1}. ${renderRichText(q.q, glossary)}</div>
+            <div class="stack-sm">
+              ${q.shuffledOptions.map((opt, sIdx) => {
+                let cls = 'option-btn';
+                if (ts.submitted) {
+                  if (opt.isCorrect) cls += ' is-correct';
+                  else if (picked === sIdx) cls += ' is-wrong';
+                } else if (picked === sIdx) {
+                  cls += ' selected';
+                }
+                return `<button type="button" class="${cls}" data-trq="${idx}" data-tro="${sIdx}" ${ts.submitted ? 'disabled' : ''}>
+                  <span class="opt-letter">${String.fromCharCode(65 + sIdx)}</span>
+                  <span>${renderRichText(opt.text, glossary)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            ${ts.submitted && q.exp ? `<div class="text-xs" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Explicación:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
+          `;
+          qList.appendChild(qDiv);
+        });
+
+        const act = checkCard.querySelector('#rk-trans-actions');
+        if (!ts.submitted) {
+          const answeredCount = Object.keys(ts.answers).length;
+          act.innerHTML = `
+            <span class="text-xs muted">Respondidas: ${answeredCount}/${qs.length}</span>
+            <button type="button" class="btn btn-success" id="rk-trans-check" ${answeredCount < qs.length ? 'disabled' : ''}>Verificar transición</button>
+          `;
+        } else {
+          const hits = qs.filter((q, idx) => {
+            const chosen = q.shuffledOptions[ts.answers[idx]];
+            return chosen && chosen.isCorrect;
+          }).length;
+          act.innerHTML = `
+            <span class="pill ${hits === qs.length ? 'pill-intuition' : 'pill-metric'}">Micro-check: ${hits}/${qs.length}</span>
+            <div class="row">
+              <button type="button" class="btn btn-sm" id="rk-trans-retry">Reintentar</button>
+              <button type="button" class="btn btn-primary btn-sm" id="rk-trans-next">Ir al Subtema 1 →</button>
+            </div>
+          `;
+        }
+
+        checkCard.querySelectorAll('[data-trq]').forEach(btn => {
+          btn.onclick = () => {
+            userInteractedLocally = true;
+            ts.answers[Number(btn.dataset.trq)] = Number(btn.dataset.tro);
+            persistProgress();
+            renderApp();
+          };
+        });
+        const chkBtn = checkCard.querySelector('#rk-trans-check');
+        if (chkBtn) {
+          chkBtn.onclick = () => {
+            userInteractedLocally = true;
+            ts.submitted = true;
+            persistProgress();
+            renderApp();
+          };
+        }
+        const retBtn = checkCard.querySelector('#rk-trans-retry');
+        if (retBtn) {
+          retBtn.onclick = () => {
+            userInteractedLocally = true;
+            prepareTransitionCheck(key, rawQs);
+            persistProgress();
+            renderApp();
+          };
+        }
+        const nxtBtn = checkCard.querySelector('#rk-trans-next');
+        if (nxtBtn) {
+          nxtBtn.onclick = () => {
+            goToTab(Math.min(tabs.length - 1, session.activeTab + 1));
+          };
+        }
+      }
+
+      container.appendChild(wrap);
     }
 
     function renderCapa0(sec, container) {
@@ -2422,7 +2752,8 @@
         session.examCurrentIdx = Math.max(0, Math.min(qs.length - 1, session.examCurrentIdx));
       }
 
-      const missedCount = session.examResult ? Math.max(0, session.examResult.total - session.examResult.hits) : 0;
+      const idkCount = session.examResult ? (session.examResult.idkCount || 0) : 0;
+      const wrongCount = session.examResult ? Math.max(0, (session.examResult.total - session.examResult.hits) - idkCount) : 0;
 
       const card = document.createElement('div');
       card.className = 'card stack-md';
@@ -2436,13 +2767,14 @@
 
       const examModeDisabled = session.examSubmitted || hasCheckedQs;
       const examModeTitle = hasCheckedQs && !session.examSubmitted
-        ? 'Ya comprobaste preguntas en Modo Práctica; inicia un nuevo intento para usar Modo Examen'
+        ? 'Ya comprobaste o revelaste preguntas en Modo Práctica; inicia un nuevo intento para usar Modo Examen'
         : 'Sin pistas, sin glosario y vista completa tipo examen oficial';
 
-      const reviewFilterHtml = (session.examSubmitted && missedCount > 0)
+      const reviewFilterHtml = (session.examSubmitted && (wrongCount > 0 || idkCount > 0))
         ? `<div class="row" style="gap:6px;flex-wrap:wrap;">
              <button type="button" class="btn btn-sm ${session.examReviewFilter === 'all' ? 'btn-dark' : ''}" id="exam-rev-all">Ver todas (${qs.length})</button>
-             <button type="button" class="btn btn-sm ${session.examReviewFilter === 'missed' ? 'btn-danger' : ''}" id="exam-rev-missed">Solo falladas (${missedCount})</button>
+             ${wrongCount > 0 ? `<button type="button" class="btn btn-sm ${session.examReviewFilter === 'missed' ? 'btn-danger' : ''}" id="exam-rev-missed">Solo falladas (${wrongCount})</button>` : ''}
+             ${idkCount > 0 ? `<button type="button" class="btn btn-sm rk-idk-btn ${session.examReviewFilter === 'idk' ? 'is-active' : ''}" id="exam-rev-idk">Solo "No lo sé" (${idkCount})</button>` : ''}
            </div>`
         : '';
 
@@ -2450,17 +2782,20 @@
         ? `<div class="rk-exam-nav" aria-label="Navegador de preguntas">
              ${qs.map((q, i) => {
                const ans = session.examAnswers[i];
+               const isIdk = ans === 'idk';
                const hasAns = ans !== undefined;
                const isChk = Boolean(session.examCheckedQs[i]);
                let dotCls = 'rk-exam-dot';
-               if (isChk) {
-                 const chosen = hasAns ? q.shuffledOptions[ans] : null;
+               if (isIdk) {
+                 dotCls += ' is-idk';
+               } else if (isChk) {
+                 const chosen = (typeof ans === 'number') ? q.shuffledOptions[ans] : null;
                  dotCls += (chosen && chosen.isCorrect) ? ' is-ok' : ' is-bad';
                } else if (hasAns) {
                  dotCls += ' is-answered';
                }
                if (i === session.examCurrentIdx) dotCls += ' is-current';
-               return `<button type="button" class="${dotCls}" data-exam-jump="${i}" ${i === session.examCurrentIdx ? 'aria-current="step"' : ''} title="Ir a pregunta ${i + 1}">${i + 1}</button>`;
+               return `<button type="button" class="${dotCls}" data-exam-jump="${i}" ${i === session.examCurrentIdx ? 'aria-current="step"' : ''} title="Ir a pregunta ${i + 1}${isIdk ? ' (No lo sé)' : ''}">${i + 1}</button>`;
              }).join('')}
            </div>`
         : '';
@@ -2483,8 +2818,12 @@
             <div class="row-between" style="gap:10px;">
               <div>
                 <div class="kicker ${session.examResult.pct >= 80 ? 'k-intuition' : 'k-metric'}">${session.examResult.pct >= 80 ? '¡Módulo dominado!' : 'En consolidación'}</div>
-                <div style="font-size:1.25rem;font-weight:900;">Nota: ${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)</div>
-                <div class="text-xs muted">Tus tarjetas clave quedaron programadas en "Repaso de Hoy (SRS)" y los errores pasaron al Banco de Errores.</div>
+                <div class="row" style="gap:8px;align-items:center;">
+                  <span style="font-size:1.25rem;font-weight:900;">Nota: ${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)</span>
+                  ${idkCount > 0 ? `<span class="pill pill-metric">? No lo sé: ${idkCount}</span>` : ''}
+                  ${wrongCount > 0 ? `<span class="pill pill-trap">✕ Falladas: ${wrongCount}</span>` : ''}
+                </div>
+                <div class="text-xs muted">Tus tarjetas clave quedaron programadas en "Repaso de Hoy (SRS)"; los fallos y preguntas "No lo sé" pasaron al Banco de Errores.</div>
               </div>
               <button type="button" class="btn btn-dark" id="exam-retry">Nuevo intento (re-mezclar)</button>
             </div>
@@ -2502,7 +2841,7 @@
               ${(answeredCount === qs.length || session.examCurrentIdx === qs.length - 1) ? `<button type="button" class="btn btn-primary" id="exam-submit" ${answeredCount < qs.length ? 'disabled' : ''}>Finalizar y corregir</button>` : ''}
             </div>
           </div>
-          <div class="text-xs muted" style="text-align:center;">Atajos PC (1 a 1): <code>1–4</code> elegir • <code>Enter</code> comprobar / avanzar • <code>←</code> / <code>→</code> navegar</div>
+          <div class="text-xs muted" style="text-align:center;">Atajos PC (1 a 1): <code>1–4</code> elegir • <code>0</code> No lo sé • <code>Enter</code> comprobar / avanzar • <code>←</code> / <code>→</code> navegar</div>
         ` : `
           <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
             <span class="text-sm muted">Respondidas: <strong>${answeredCount}/${qs.length}</strong></span>
@@ -2517,29 +2856,38 @@
         indicesToRender = [session.examCurrentIdx];
       } else if (session.examSubmitted && session.examReviewFilter === 'missed') {
         indicesToRender = indicesToRender.filter(idx => {
-          const chosen = qs[idx].shuffledOptions[session.examAnswers[idx]];
+          const ans = session.examAnswers[idx];
+          if (ans === 'idk') return false;
+          const chosen = (typeof ans === 'number') ? qs[idx].shuffledOptions[ans] : null;
           return !(chosen && chosen.isCorrect);
         });
+      } else if (session.examSubmitted && session.examReviewFilter === 'idk') {
+        indicesToRender = indicesToRender.filter(idx => session.examAnswers[idx] === 'idk');
       }
 
       indicesToRender.forEach(qIdx => {
         const q = qs[qIdx];
         const pickedIdx = session.examAnswers[qIdx];
+        const isIdk = pickedIdx === 'idk';
         const showHint = session.examHints[qIdx];
         const isQChecked = Boolean(session.examCheckedQs[qIdx]);
         const revealQ = session.examSubmitted || (session.examMode === 'practica' && isQChecked);
-        const chosenOpt = pickedIdx !== undefined ? q.shuffledOptions[pickedIdx] : null;
+        const chosenOpt = (typeof pickedIdx === 'number') ? q.shuffledOptions[pickedIdx] : null;
         const isQCorrect = Boolean(chosenOpt && chosenOpt.isCorrect);
+
+        const statusBadgeHtml = revealQ
+          ? `<span class="pill ${isQCorrect ? 'pill-intuition' : isIdk ? 'pill-metric' : 'pill-trap'}">${isQCorrect ? '✓ Correcta' : isIdk ? '? No lo sé' : '✕ Incorrecta'}</span>`
+          : (isIdk ? `<span class="pill pill-metric">? Marcada "No lo sé"</span>` : '');
 
         const qBox = document.createElement('div');
         qBox.className = 'card-sm';
-        qBox.style.border = '1.5px solid var(--border)';
+        qBox.style.border = `1.5px solid ${isIdk ? 'var(--c-metric)' : 'var(--border)'}`;
         qBox.style.background = 'var(--bg-paper)';
         qBox.innerHTML = `
           <div class="row-between" style="margin-bottom:8px;gap:8px;">
             <div class="row" style="gap:6px;align-items:center;">
               <span class="pill pill-concept">Pregunta ${qIdx + 1}</span>
-              ${revealQ ? `<span class="pill ${isQCorrect ? 'pill-intuition' : 'pill-trap'}">${isQCorrect ? '✓ Correcta' : '✕ Incorrecta'}</span>` : ''}
+              ${statusBadgeHtml}
             </div>
             ${session.examMode === 'practica' && q.hint && !revealQ ? `<button type="button" class="btn btn-sm" data-hint="${qIdx}">${showHint ? 'Ocultar pista' : '💡 Ver pista'}</button>` : ''}
           </div>
@@ -2561,9 +2909,18 @@
             }).join('')}
           </div>
           ${session.examMode === 'practica' && !session.examSubmitted && !isQChecked ? `
-            <div class="row-between" style="margin-top:10px;gap:8px;">
-              <span class="text-xs muted">${pickedIdx !== undefined ? 'Opción elegida. Puedes comprobar ahora o seguir.' : 'Elige una alternativa para habilitar la comprobación.'}</span>
-              <button type="button" class="btn btn-sm btn-success" ${isSingleView ? 'id="exam-check-one"' : ''} data-check-q="${qIdx}" ${pickedIdx === undefined ? 'disabled' : ''}>✓ Comprobar esta pregunta</button>
+            <div class="row-between" style="margin-top:10px;gap:8px;flex-wrap:wrap;">
+              <span class="text-xs muted">${typeof pickedIdx === 'number' ? 'Opción elegida. Puedes comprobar ahora o seguir.' : 'Elige una alternativa o pulsa "? No lo sé" para no adivinar.'}</span>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm rk-idk-btn" data-idk-q="${qIdx}" title="Sin adivinar: revela el fundamento y la registra aparte como No lo sé">? No lo sé</button>
+                <button type="button" class="btn btn-sm btn-success" ${isSingleView ? 'id="exam-check-one"' : ''} data-check-q="${qIdx}" ${typeof pickedIdx !== 'number' ? 'disabled' : ''}>✓ Comprobar esta pregunta</button>
+              </div>
+            </div>
+          ` : ''}
+          ${session.examMode === 'examen' && !session.examSubmitted ? `
+            <div class="row-between" style="margin-top:10px;gap:8px;flex-wrap:wrap;">
+              <span class="text-xs muted">${isIdk ? 'Marcada como "No lo sé" (sin revelar respuesta hasta finalizar).' : typeof pickedIdx === 'number' ? 'Alternativa seleccionada.' : 'Sin responder todavía.'}</span>
+              <button type="button" class="btn btn-sm rk-idk-btn ${isIdk ? 'is-active' : ''}" data-idk-q="${qIdx}" title="Marcar sin adivinar (no suma puntaje y se reporta aparte)">${isIdk ? '✓ Marcada: No lo sé' : '? No lo sé'}</button>
             </div>
           ` : ''}
           ${revealQ ? `<div class="text-xs" aria-live="polite" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><strong>Fundamento:</strong> ${renderRichText(q.exp, glossary)}</div>` : ''}
@@ -2658,6 +3015,13 @@
           renderApp();
         };
       }
+      const revIdkBtn = card.querySelector('#exam-rev-idk');
+      if (revIdkBtn) {
+        revIdkBtn.onclick = () => {
+          session.examReviewFilter = 'idk';
+          renderApp();
+        };
+      }
 
       card.querySelectorAll('[data-hint]').forEach(btn => {
         btn.onclick = () => {
@@ -2681,9 +3045,26 @@
       card.querySelectorAll('[data-check-q]').forEach(btn => {
         btn.onclick = () => {
           const qi = Number(btn.dataset.checkQ);
-          if (session.examAnswers[qi] === undefined) return;
+          if (typeof session.examAnswers[qi] !== 'number') return;
           userInteractedLocally = true;
           session.examCheckedQs[qi] = true;
+          persistProgress();
+          renderApp();
+        };
+      });
+      card.querySelectorAll('[data-idk-q]').forEach(btn => {
+        btn.onclick = () => {
+          const qi = Number(btn.dataset.idkQ);
+          if (session.examSubmitted) return;
+          if (session.examMode === 'practica' && session.examCheckedQs[qi]) return;
+          userInteractedLocally = true;
+          if (session.examMode === 'practica') {
+            session.examAnswers[qi] = 'idk';
+            session.examCheckedQs[qi] = true;
+          } else {
+            if (session.examAnswers[qi] === 'idk') delete session.examAnswers[qi];
+            else session.examAnswers[qi] = 'idk';
+          }
           persistProgress();
           renderApp();
         };
@@ -2694,28 +3075,40 @@
         subBtn.onclick = () => {
           userInteractedLocally = true;
           let hits = 0;
+          let resIdkCount = 0;
           const missedStems = [];
+          const idkStems = [];
           session.examSubmitted = true;
           session.examReviewFilter = 'all';
 
           persistProgress((rec, st) => {
             qs.forEach((q, qIdx) => {
-              const chosen = q.shuffledOptions[session.examAnswers[qIdx]];
+              const rawAns = session.examAnswers[qIdx];
+              const isIdk = rawAns === 'idk';
+              const chosen = (typeof rawAns === 'number') ? q.shuffledOptions[rawAns] : null;
               const qKey = `${lesson.id}_q${q.origIdx}`;
+              const cleanQ = stripRichTokens(q.q, glossary);
+              const shortQ = cleanQ.length > 95 ? `${cleanQ.slice(0, 95).trim()}...` : cleanQ;
               if (chosen && chosen.isCorrect) {
                 hits++;
                 if (st.wrongBank[qKey]) delete st.wrongBank[qKey];
               } else {
-                missedStems.push(`P${q.origIdx + 1}: ${q.q.slice(0, 90)}...`);
+                if (isIdk) {
+                  resIdkCount++;
+                  idkStems.push(`P${q.origIdx + 1}: ${shortQ}`);
+                } else {
+                  missedStems.push(`P${q.origIdx + 1}: ${shortQ}`);
+                }
                 st.wrongBank[qKey] = {
                   id: qKey,
                   lessonId: lesson.id,
                   lessonNum: lesson.num,
                   lessonTitle: lesson.title,
-                  q: q.q,
-                  options: q.options,
+                  q: cleanQ,
+                  options: (q.options || []).map(o => stripRichTokens(o, glossary)),
                   correct: q.correct,
-                  exp: q.exp,
+                  exp: stripRichTokens(q.exp, glossary),
+                  reason: isIdk ? 'idk' : 'wrong',
                   misses: ((st.wrongBank[qKey] && st.wrongBank[qKey].misses) || 0) + 1,
                   lastMissed: window.RK_CLOUD.todayISO()
                 };
@@ -2727,6 +3120,7 @@
             rec.bestPct = bestPct;
             rec.bestScore = `${hits}/${qs.length}`;
             rec.lastPct = pct;
+            rec.lastIdkCount = resIdkCount;
             rec.examAttempts = (rec.examAttempts || 0) + 1;
             if (rec.draft) rec.draft.exam = null;
           });
@@ -2734,7 +3128,14 @@
           // Sembrar flashcards en el SRS SM-2 del Hub
           window.RK_CLOUD.seedLessonSrs(lesson, lesson.flashcards || []);
 
-          session.examResult = { hits, total: qs.length, pct: Math.round((hits / qs.length) * 100), missedStems };
+          session.examResult = {
+            hits,
+            total: qs.length,
+            pct: Math.round((hits / qs.length) * 100),
+            missedStems,
+            idkStems,
+            idkCount: resIdkCount
+          };
           renderApp({ scrollToTop: true });
         };
       }
@@ -2871,8 +3272,13 @@
       fbCard.querySelector('#btn-copy-fb').onclick = (e) => {
         flushActiveTimeOnly();
         const liveTotalMin = Math.max(1, Math.round(getTotalActiveSec() / 60));
-        const missed = (session.examResult && session.examResult.missedStems && session.examResult.missedStems.length)
-          ? session.examResult.missedStems.map(m => `  - ${m}`).join('\n')
+        const idkList = (session.examResult && Array.isArray(session.examResult.idkStems)) ? session.examResult.idkStems : [];
+        const missedList = (session.examResult && Array.isArray(session.examResult.missedStems)) ? session.examResult.missedStems : [];
+        const idkBlock = idkList.length
+          ? idkList.map(m => `  - ${m}`).join('\n')
+          : '  - Ninguna registrada en esta sesión';
+        const missedBlock = missedList.length
+          ? missedList.map(m => `  - ${m}`).join('\n')
           : '  - Ninguna registrada en esta sesión';
         const report = [
           `REPORTE POST-ESTUDIO — ${lesson.id} (${lesson.blockId} • ${lesson.title})`,
@@ -2883,7 +3289,8 @@
           `- Densidad/Dificultad: ${session.fbDifficulty || 'Sin marcar'}`,
           `- Utilidad de micro-juegos: ${session.fbGames || 'Sin marcar'}`,
           `- Términos marcados ★ Me cuesta: ${starredList.length}`,
-          `- Preguntas falladas:\n${missed}`
+          `- Preguntas marcadas "No lo sé" (${idkList.length}):\n${idkBlock}`,
+          `- Preguntas falladas (${missedList.length}):\n${missedBlock}`
         ].join('\n');
         navigator.clipboard.writeText(report).then(() => {
           e.target.textContent = '✓ Reporte copiado (pégalo en el chat)';
