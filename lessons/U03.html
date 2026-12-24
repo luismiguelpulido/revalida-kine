@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base U03 — Flujos, Volúmenes y Contenido (mL/dL, mL/min, L/min, L/min/mmHg, mL/min/mmHg)</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <style>
+    /* Widget U03 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .u03-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .u03-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .u03-grid { grid-template-columns: 1fr; }
+    }
+    .u03-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .u03-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .u03-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .u03-tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .u03-kpi-grid, .u03-tri-grid { grid-template-columns: 1fr; }
+    }
+    .u03-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .u03-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .u03-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .u03-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .u03-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .u03-kpi.tone-active { background: var(--c-active-bg); border-color: var(--c-active-bd); }
+    .u03-kpi-val {
+      font-size: 1.06rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .u03-ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+    }
+    .u03-range {
+      width: 100%;
+      accent-color: var(--c-active);
+      cursor: pointer;
+    }
+    .u03-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .u03-chip-grid { grid-template-columns: 1fr; }
+    }
+    .u03-ex-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .u03-ex-btn:hover { border-color: var(--c-active); background: var(--bg-subtle); }
+    .u03-ex-btn.is-active {
+      border-color: var(--c-active);
+      background: var(--c-active-bg);
+      color: var(--c-active-dark);
+    }
+    .u03-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .u03-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .u03-table th,
+    .u03-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .u03-table th {
+      background: var(--bg-paper);
+      font-weight: 800;
+      color: var(--c-concept-dark);
+    }
+    .u03-table tr:last-child td { border-bottom: none; }
+    @media (pointer: coarse), (max-width: 900px) {
+      .u03-panel-bar .btn,
+      .u03-ctrl-group .btn,
+      .u03-ex-btn { min-height: 44px; }
+      .u03-range { min-height: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "U03",
+  "num": 3,
+  "blockId": "0.0",
+  "title": "Flujos, Volúmenes y Contenido (mL/dL, mL/min, L/min, L/min/mmHg, mL/min/mmHg)",
+  "domain": "unidades",
+  "isFoundation": true,
+  "duration": "25–30 min",
+  "glossary": {
+    "Decilitro": {
+      "conceptId": "dl__decilitro",
+      "type": "sigla",
+      "abbr": "dL",
+      "short": "dL",
+      "term": "Decilitro (dL)",
+      "simple": "Décima parte de un litro; equivale exactamente a cien mililitros de líquido.",
+      "analogy": "Es un vasito mediano de 100 mL: se necesitan diez vasitos para completar una jarra de un litro.",
+      "role": "Volumen de referencia estándar en laboratorio para hemoglobina (g/dL) y contenido de oxígeno (mL/dL).",
+      "metric": "1 dL = 100 mL; 1 L = 10 dL = 1.000 mL.",
+      "contrast": "No confundir con 1 L (el litro es 10 veces mayor) ni con 10 mL (centilitro)."
+    },
+    "MLdL": {
+      "conceptId": "ml_dl__mililitros_por_decilitro",
+      "type": "sigla",
+      "abbr": "mL/dL",
+      "short": "mL/dL",
+      "term": "Mililitros por decilitro (mL/dL)",
+      "simple": "Contenido volumétrico que indica cuántos mililitros de gas lleva cada cien mililitros de sangre.",
+      "analogy": "Es saber cuántas cajas caben en un solo vagón del tren, sin contar todavía cuántos vagones pasan por minuto.",
+      "role": "Expresa el contenido arterial de oxígeno (CaO₂ ≈ 20 mL/dL en L138); es una foto fija sin tiempo.",
+      "metric": "20 mL/dL = 200 mL/L (para pasar a por litro siempre se multiplica por 10).",
+      "contrast": "No confundir con mL/min (que sí mide velocidad de entrega o consumo por minuto)."
+    },
+    "MLmin": {
+      "conceptId": "ml_min__mililitros_por_minuto",
+      "type": "sigla",
+      "abbr": "mL/min",
+      "short": "mL/min",
+      "term": "Mililitros por minuto (mL/min)",
+      "simple": "Flujo o caudal que mide cuántos mililitros de gas se entregan, consumen o eliminan cada minuto.",
+      "analogy": "Es la velocidad exacta con la que se entrega o consume un volumen pequeño cada sesenta segundos.",
+      "role": "Cuantifica entrega de oxígeno (DO₂ ≈ 1.000 mL/min), consumo (VO₂ ≈ 250 mL/min) y producción de CO₂ (VCO₂ ≈ 200 mL/min).",
+      "metric": "1.000 mL/min = 1 L/min (250 mL/min = 0,25 L/min).",
+      "contrast": "No confundir con mL/dL (contenido estático en 100 mL de sangre sin variable de tiempo)."
+    },
+    "Lmin": {
+      "conceptId": "l_min__litros_por_minuto",
+      "type": "sigla",
+      "abbr": "L/min",
+      "short": "L/min",
+      "term": "Litros por minuto (L/min)",
+      "simple": "Caudal grande expresado en litros completos que circulan o ventilan cada minuto.",
+      "analogy": "Es contar cuántas jarras enteras de un litro cruzan una tubería cada sesenta segundos.",
+      "role": "Expresa gasto cardíaco (Q ≈ 5 L/min) y ventilación alveolar (VA ≈ 4,2–4,3 L/min en L139).",
+      "metric": "1 L/min = 1.000 mL/min (4,3 L/min = 4.300 mL/min).",
+      "contrast": "No comparar 4,3 L/min con 250 mL/min mirando solo el número: 4,3 L/min es 17 veces mayor."
+    },
+    "FactorDiez": {
+      "conceptId": "term__factor_conversion_litros_decilitros",
+      "type": "termino",
+      "short": "factor ×10",
+      "term": "Factor de conversión ×10 (10 dL/L)",
+      "simple": "Constante de conversión que transforma litros en decilitros al multiplicar un flujo en L/min por un contenido en mL/dL.",
+      "analogy": "Es cambiar billetes de diez por monedas de uno para poder multiplicar todo en la misma moneda.",
+      "role": "Evita un error de diez veces al calcular DO₂ = Q (L/min) × CaO₂ (mL/dL) × 10 en L138.",
+      "metric": "5 L/min × 10 dL/L = 50 dL/min → 50 × 20 mL/dL = 1.000 mL/min.",
+      "contrast": "No es un factor biológico arbitrario: sale estrictamente de que 1 L = 10 dL."
+    },
+    "UnidadCompuesta": {
+      "conceptId": "term__unidad_compuesta_dos_barras",
+      "type": "termino",
+      "short": "unidad de 2 barras",
+      "term": "Unidad compuesta con dos barras (A / B / C)",
+      "simple": "Medida que relaciona cuánto cambia un flujo o contenido por cada unidad de presión que lo impulsa.",
+      "analogy": "Es una frase de rendimiento en tres cajas: cuánto se mueve (A), por cada tiempo o volumen (B), por cada empuje (C).",
+      "role": "Permite leer de corrido L/min/mmHg (L140), mL/min/mmHg (DLCO) y mL/dL/mmHg (solubilidad en L138).",
+      "metric": "Reemplaza cada '/' por 'por cada' leyendo estrictamente de izquierda a derecha.",
+      "contrast": "No confundir /min/mmHg (flujo por presión) con /dL/mmHg (contenido disuelto por presión)."
+    },
+    "CaO2": {
+      "conceptId": "cao2__contenido_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "CaO₂",
+      "short": "CaO₂",
+      "term": "Contenido arterial de oxígeno (CaO₂)",
+      "simple": "Volumen total de oxígeno (unido a hemoglobina más disuelto) contenido en cada decilitro de sangre arterial.",
+      "analogy": "Es la carga útil total de oxígeno empaquetada dentro de cada vasito de 100 mL de sangre.",
+      "role": "Ejemplo clásico de contenido estático en mL/dL (~20 mL/dL en adulto sano; L138).",
+      "metric": "~20 mL O₂/dL (= 200 mL O₂/L de sangre arterial).",
+      "contrast": "No confundir con DO₂ (entrega por minuto: depende además del gasto cardíaco)."
+    },
+    "DO2": {
+      "conceptId": "do2__entrega_de_oxigeno",
+      "type": "sigla",
+      "abbr": "DO₂",
+      "short": "DO₂",
+      "term": "Entrega de oxígeno (DO₂)",
+      "simple": "Flujo total de oxígeno que el aparato cardiovascular transporta hacia los tejidos cada minuto.",
+      "analogy": "Es el total de cajas entregadas por minuto al multiplicar la carga de cada vagón por la velocidad del tren.",
+      "role": "Conecta flujo sanguíneo (L/min) y contenido arterial (mL/dL) mediante el factor ×10 en L138.",
+      "metric": "DO₂ = Q × CaO₂ × 10 ≈ 5 L/min × 20 mL/dL × 10 = 1.000 mL/min (1,0 L/min).",
+      "contrast": "No confundir con VO₂ (oxígeno que las células realmente consumen, ~250 mL/min)."
+    },
+    "VO2": {
+      "conceptId": "vo2__consumo_de_oxigeno",
+      "type": "sigla",
+      "abbr": "VO₂",
+      "short": "VO₂",
+      "term": "Consumo de oxígeno (VO₂)",
+      "simple": "Volumen de oxígeno que utilizan las células del organismo cada minuto para su metabolismo.",
+      "analogy": "Es el combustible que quema realmente el motor cada minuto frente al que le ofrece la bomba.",
+      "role": "Ejemplo de flujo metabólico en mL/min (~250 mL/min en reposo; L138).",
+      "metric": "~250 mL O₂/min (= 0,25 L/min; ~25% de la DO₂ en reposo).",
+      "contrast": "No confundir con VCO₂ (~200 mL/min de CO₂ producido) ni con DO₂ (~1.000 mL/min)."
+    },
+    "VCO2": {
+      "conceptId": "vco2__produccion_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "VCO₂",
+      "short": "VCO₂",
+      "term": "Producción de dióxido de carbono (VCO₂)",
+      "simple": "Volumen de dióxido de carbono generado por el metabolismo celular y eliminado cada minuto.",
+      "analogy": "Es el caudal de gas de escape que sale por la chimenea pulmonar cada sesenta segundos.",
+      "role": "Flujo en mL/min (~200 mL/min en reposo) que se relaciona con la ventilación alveolar en L139.",
+      "metric": "~200 mL CO₂/min (= 0,20 L/min en reposo).",
+      "contrast": "No confundir con VA (~4,3 L/min = 4.300 mL/min de aire fresco alveolar)."
+    },
+    "VA": {
+      "conceptId": "va__ventilacion_alveolar",
+      "type": "sigla",
+      "abbr": "VA",
+      "short": "VA",
+      "term": "Ventilación alveolar (VA)",
+      "simple": "Volumen de aire fresco por minuto que llega efectivamente a los alvéolos para el intercambio gaseoso.",
+      "analogy": "Es el caudal útil de aire limpio que renueva las cámaras pulmonares cada sesenta segundos.",
+      "role": "Ejemplo central de caudal en L/min (~4,2–4,3 L/min) y de sensibilidad ventilatoria (2–3 L/min/mmHg en L140).",
+      "metric": "~4,2–4,3 L/min (= 4.200–4.300 mL/min) en adulto sano en reposo.",
+      "contrast": "No confundir con mL/min ni con el volumen de una sola respiración."
+    },
+    "DLCO": {
+      "conceptId": "dlco__capacidad_de_difusion_pulmonar",
+      "type": "sigla",
+      "abbr": "DLCO",
+      "short": "DLCO",
+      "term": "Capacidad de difusión pulmonar (DLCO)",
+      "simple": "Flujo de gas que atraviesa la barrera pulmonar cada minuto por cada milímetro de mercurio de gradiente.",
+      "analogy": "Es el rendimiento de un peaje: cuántos vehículos cruzan por minuto por cada unidad de empuje.",
+      "role": "Ejemplo modelo de unidad de dos barras en mililitros: mL/min/mmHg (~25 mL/min/mmHg en reposo).",
+      "metric": "~25 mL/min/mmHg (gas difundido / minuto / mmHg de gradiente).",
+      "contrast": "No confundir con L/min/mmHg (respuesta ventilatoria, mil veces mayor en volumen)."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de las barras: carga de un vaso, velocidad por minuto y rendimiento por cada empuje",
+      "intro": "Tres situaciones cotidianas para leer sin trabarte cualquier etiqueta que combine cantidades, recipientes, tiempo y empuje.",
+      "analogies": [
+        {
+          "title": "Cuánta carga lleva un solo vaso no es lo mismo que cuánta carga llega en un minuto",
+          "body": "Imagina una cinta transportadora que mueve vasitos llenos de canicas hacia una mesa. Saber que cada vasito lleva veinte canicas es solo una foto fija: todavía no te dice cuántas canicas llegan a la mesa en un minuto. Para conocer la entrega por minuto, tienes que combinar cuántas canicas trae cada vasito con la velocidad a la que pasan los vasitos cada sesenta segundos.",
+          "analogy": "La carga de un vaso es una fotografía quieta del contenido; la entrega por minuto es una película en movimiento."
+        },
+        {
+          "title": "Una jarra entera equivale a diez vasitos medianos o a mil gotitas de medida",
+          "body": "En una misma cocina, una tubería puede medirse en jarras grandes por minuto y otra en milésimas de jarra por minuto. Si la primera mueve cuatro jarras cada minuto y la segunda mueve doscientas milésimas cada minuto, la primera es veinte veces más grande aunque el número cuatro parezca menor que doscientos. Y si vas a multiplicar un caudal contado en jarras por una carga contada en vasitos medianos, primero debes convertir cada jarra en diez vasitos para no equivocarte por un factor de diez.",
+          "analogy": "Comparar números sin revisar el tamaño del recipiente es como creer que doscientas monedas de un peso valen más que cuatro billetes de mil."
+        },
+        {
+          "title": "Dos barras seguidas se leen de izquierda a derecha diciendo siempre 'por cada'",
+          "body": "Cuando una etiqueta trae dos barras inclinadas seguidas, nunca es una operación misteriosa: siempre responde tres preguntas en orden exacto. Primero dice cuánto cambia o se mueve algo; la primera barra indica en cuánto tiempo o dentro de qué recipiente ocurre; y la segunda barra indica por cada unidad de empuje aplicada. Es como decir: un auto gana dos kilómetros por hora, por cada segundo, por cada nivel que pisas el pedal.",
+          "analogy": "Cada barra inclinada funciona simplemente como un atajo visual para decir dos palabras: 'por cada'."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "Si cada vasito de una cinta lleva veinte canicas y pasan cincuenta vasitos cada minuto, ¿qué describe la entrega por minuto?",
+          "options": [
+            "Las mil canicas que llegan combinando carga y velocidad.",
+            "Las veinte canicas quietas dentro de un solo vasito.",
+            "Los cincuenta vasitos vacíos sin importar cuántas canicas lleven."
+          ],
+          "correct": 0,
+          "exp": "La entrega por minuto une la foto fija de cada vasito (20) con la velocidad de paso (50 por minuto), resultando 1.000 canicas por minuto."
+        },
+        {
+          "q": "Si una jarra grande equivale a diez vasitos medianos y cruzan cinco jarras cada minuto, ¿cuántos vasitos medianos cruzan por minuto?",
+          "options": [
+            "Cruzan cinco vasitos medianos porque ambos recipientes valen igual.",
+            "Cruzan cincuenta vasitos medianos porque cada jarra trae diez.",
+            "Cruzan quinientos vasitos medianos porque cada jarra trae cien."
+          ],
+          "correct": 1,
+          "exp": "Al convertir jarras a vasitos medianos se multiplica por diez: cinco jarras por diez dan cincuenta vasitos cada minuto."
+        },
+        {
+          "q": "Al encontrarte con una etiqueta que tiene dos barras inclinadas seguidas (A / B / C), ¿cuál es la forma correcta de leerla?",
+          "options": [
+            "Sumando las tres letras sin importar el orden escrito.",
+            "Ignorando la tercera letra porque solo importa la primera.",
+            "Traduciendo cada barra como 'por cada' de izquierda a derecha."
+          ],
+          "correct": 2,
+          "exp": "Leer de izquierda a derecha reemplazando cada barra por 'por cada' convierte cualquier unidad compuesta en una frase comprensible."
+        }
+      ]
+    },
+    {
+      "id": "transicion",
+      "tabLabel": "Transición",
+      "type": "transition",
+      "kicker": "Capa de Transición • De recipientes y barras al vocabulario real de flujos y contenidos",
+      "title": "Cómo se llaman estas medidas en fisiología antes de pasar a las fórmulas y cifras",
+      "intro": "Traduce ahora las 3 imágenes de Capa 0 a sus símbolos oficiales en prosa fluida, sin cálculos ni tablas todavía.",
+      "bridges": [
+        {
+          "tag": "Puente 1 • El vasito mediano y la foto fija",
+          "tone": "concept",
+          "title": "El vasito mediano es el decilitro (dL) y la carga de gas en sangre se escribe mL/dL",
+          "body": "En laboratorio y fisiología sanguínea, en lugar de usar un litro entero se usa con frecuencia su décima parte: el {{Decilitro|decilitro (dL)}}. Cuando ves {{MLdL|mL/dL}} (como en el {{CaO2|contenido arterial de oxígeno, CaO₂}}), estás mirando una foto fija de cuánto gas lleva cada vasito de sangre, sin incluir todavía el paso del tiempo.",
+          "preview": "Cuando veas {{CaO2|CaO₂}} en el Subtema 1 (y en L138), sabrás de inmediato que cambiar la velocidad del corazón no altera el contenido por vasito, pero sí cambia la entrega total por minuto."
+        },
+        {
+          "tag": "Puente 2 • Jarras y gotitas en movimiento",
+          "tone": "intuition",
+          "title": "Todo lo que termina en '/min' es una película en movimiento: L/min frente a mL/min",
+          "body": "En cuanto aparece '/min' en el denominador, dejaste la foto fija y pasaste a un flujo temporal. Los caudales grandes —como la sangre que bombea el corazón o la {{VA|ventilación alveolar (VA)}}— se escriben en {{Lmin|litros por minuto (L/min)}}. Los gases que el cuerpo entrega ({{DO2|DO₂}}), consume ({{VO2|VO₂}}) o elimina ({{VCO2|VCO₂}}) se escriben en {{MLmin|mililitros por minuto (mL/min)}} para evitar decimales pequeños.",
+          "preview": "Cuando compares {{VA|VA}} con {{VO2|VO₂}} o {{VCO2|VCO₂}} en el Subtema 1 (y en L139), nunca te dejarás engañar por el número suelto: primero verificarás si habla de litros o de mililitros."
+        },
+        {
+          "tag": "Puente 3 • Unir litros con decilitros sin equivocarte",
+          "tone": "metric",
+          "title": "Por qué nace el factor de conversión cuando multiplicas flujo sanguíneo por contenido",
+          "body": "Para calcular la {{DO2|entrega total de oxígeno (DO₂)}} que llega a los tejidos cada minuto, debes multiplicar un caudal sanguíneo expresado en {{Lmin|L/min}} por un contenido expresado en {{MLdL|mL/dL}}. Como los litros y los decilitros no se pueden cancelar directo entre sí, aparece el {{FactorDiez|factor de conversión}} que convierte cada litro en decilitros antes de multiplicar.",
+          "preview": "Cuando apliques la fórmula de {{DO2|DO₂}} en el Subtema 1 (y en L138), recordarás el motivo físico exacto de ese multiplicador en vez de memorizarlo a ciegas."
+        },
+        {
+          "tag": "Puente 4 • Desarmar las dos barras en tres cajas",
+          "tone": "active",
+          "title": "Cómo leer L/min/mmHg, mL/min/mmHg y mL/dL/mmHg de corrido",
+          "body": "Una {{UnidadCompuesta|unidad de 2 barras}} simplemente añade «por cada unidad de presión» al final de un flujo o de un contenido. Si la caja central dice '/min', estás midiendo cuánto responde un flujo (como la ventilación frente al CO₂ o la {{DLCO|difusión pulmonar, DLCO}}) por cada unidad de empuje. Si la caja central dice '/dL', estás midiendo cuánto gas se disuelve en cada vasito de sangre por cada unidad de presión.",
+          "preview": "Cuando leas la respuesta ventilatoria al CO₂ en L140 (`L/min/mmHg`), la difusión pulmonar (`mL/min/mmHg`) o la solubilidad del oxígeno en L138 (`mL/dL/mmHg`), desarmarás las tres piezas en segundos."
+        }
+      ],
+      "quickCheckTitle": "Micro-check de transición: comprueba que diferencias foto fija, flujo y rendimiento",
+      "quickCheck": [
+        {
+          "q": "¿Qué pista visual en la unidad te indica que estás leyendo un flujo en movimiento y no un contenido estático?",
+          "options": [
+            "Que aparece '/min' indicando volumen movido cada sesenta segundos.",
+            "Que aparece '/dL' indicando volumen fijo de sangre medida.",
+            "Que aparece siempre escrita en letras mayúsculas sin barras."
+          ],
+          "correct": 0,
+          "exp": "La marca '/min' introduce la variable tiempo (caudal o flujo), mientras '/dL' mide contenido estático por volumen de sangre."
+        },
+        {
+          "q": "¿Por qué hace falta un {{FactorDiez|factor de conversión}} al multiplicar un flujo en {{Lmin|L/min}} por un contenido en {{MLdL|mL/dL}}?",
+          "options": [
+            "Porque el minuto se divide siempre en diez partes iguales.",
+            "Porque los litros deben convertirse primero a decilitros para igualarse.",
+            "Porque el oxígeno multiplica su tamaño al pasar por arterias."
+          ],
+          "correct": 1,
+          "exp": "No se pueden cancelar litros (L) directamente con decilitros (dL); primero se iguala la unidad de volumen multiplicando por 10 dL/L."
+        },
+        {
+          "q": "En una {{UnidadCompuesta|unidad de 2 barras}}, ¿qué te revela mirar si la posición central dice `/min` o `/dL`?",
+          "options": [
+            "Te revela si el gas es oxígeno o dióxido de carbono.",
+            "Te revela únicamente la altitud geográfica donde se realizó el examen.",
+            "Te revela si el rendimiento corresponde a un flujo o contenido."
+          ],
+          "correct": 2,
+          "exp": "La caja central diferencia el rendimiento de un flujo por tiempo (`/min/mmHg`) del rendimiento de un contenido por volumen (`/dL/mmHg`)."
+        }
+      ]
+    },
+    {
+      "id": "sec_contenido_flujo",
+      "tabLabel": "1. Contenido y Flujo",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Volúmenes estáticos (mL/dL), flujos (L/min y mL/min) y el factor ×10",
+          "title": "Domina el paso entre decilitros, litros, mililitros por minuto y entrega de oxígeno",
+          "items": [
+            {
+              "tag": "Foto fija (sin tiempo)",
+              "tone": "concept",
+              "title": "Decilitro (dL = 100 mL) y contenido arterial en mL/dL",
+              "bullets": [
+                "Un **{{Decilitro|decilitro (dL)}}** equivale exactamente a **100 mL** (la décima parte de **1 L = 1.000 mL**). Por estándar de laboratorio, tanto la hemoglobina (**~15 g/dL**) como el **{{CaO2|CaO₂}} (~20 {{MLdL|mL/dL}})** se reportan por cada 100 mL de sangre.",
+                "Como **1 litro contiene 10 decilitros**, un contenido de **20 mL/dL** equivale a **20 × 10 = 200 mL de oxígeno por cada litro** completo de sangre arterial.",
+                "Recuerda que `mL/dL` **no contiene tiempo**: te dice cuánta carga lleva cada 100 mL de sangre, pero no cuántos litros bombea el corazón por minuto."
+              ]
+            },
+            {
+              "tag": "Película en movimiento (con tiempo)",
+              "tone": "intuition",
+              "title": "Flujos grandes (L/min) frente a flujos metabólicos (mL/min)",
+              "bullets": [
+                "La conversión entre ambos caudales es un escalón exacto de mil: **1 {{Lmin|L/min}} = 1.000 {{MLmin|mL/min}}**.",
+                "En reposo normal, los flujos grandes se escriben en **L/min**: gasto cardíaco (**Q ≈ 5,0 L/min = 5.000 mL/min**) y **{{VA|ventilación alveolar (VA)}} (~4,2–4,3 L/min = 4.200–4.300 mL/min)**.",
+                "Los flujos de gases metabólicos se escriben en **mL/min**: **{{DO2|DO₂}} (~1.000 mL/min = 1,0 L/min)**, **{{VO2|VO₂}} (~250 mL/min = 0,25 L/min)** y **{{VCO2|VCO₂}} (~200 mL/min = 0,20 L/min)**. Al pasarlos todos a `mL/min`, ves de golpe que `VA (4.300 mL/min)` es **21,5 veces mayor** que `VCO₂ (200 mL/min)`."
+              ]
+            },
+            {
+              "tag": "Origen del factor ×10 (L138)",
+              "tone": "metric",
+              "title": "Cómo se cancelan las unidades en DO₂ = Q (L/min) × CaO₂ (mL/dL) × 10",
+              "bullets": [
+                "Para saber cuántos mL de O₂ llegan a los tejidos cada minuto (**{{DO2|DO₂}}**), multiplicas **flujo de sangre** × **contenido de O₂ por volumen de sangre**.",
+                "Si el corazón bombea **5 L/min**, primero conviertes esos litros a decilitros multiplicando por el **{{FactorDiez|factor ×10}}** (`10 dL/L`): **5 L/min × 10 dL/L = 50 dL/min**.",
+                "Ahora sí se cancelan los `dL`: **50 dL/min × 20 mL/dL = 1.000 mL/min**. Sin ese `×10`, el resultado daría **100 mL/min** (un error diez veces menor al real)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Equivalencia {{Decilitro|dL}} ↔ mL ↔ L",
+              "lines": [
+                "**1 dL:** 100 mL (décima parte de 1 litro)",
+                "**1 L:** 10 dL = 1.000 mL"
+              ],
+              "unitRead": "**Cómo se lee:** *un decilitro son cien mililitros; diez decilitros completan un litro*.",
+              "note": "No confundir dL (100 mL) con cL (10 mL)."
+            },
+            {
+              "label": "Contenido ({{CaO2|CaO₂}}) en {{MLdL|mL/dL}}",
+              "lines": [
+                "**Arterial normal:** ~20 mL O₂/dL (= 200 mL O₂/L)",
+                "**Tipo de magnitud:** contenido estático (sin tiempo)"
+              ],
+              "unitRead": "**Cómo se lee:** *veinte mililitros de oxígeno por cada decilitro de sangre arterial*.",
+              "note": "Para pasarlo a por litro (mL/L) se multiplica por 10."
+            },
+            {
+              "label": "Caudales grandes en {{Lmin|L/min}}",
+              "lines": [
+                "**Gasto cardíaco (Q):** ~5,0 L/min (= 5.000 mL/min)",
+                "**{{VA|Ventilación alveolar (VA)}}:** ~4,2–4,3 L/min (= 4.300 mL/min)"
+              ],
+              "note": "Multiplica por 1.000 para comparar directo con cifras en mL/min."
+            },
+            {
+              "label": "Flujos de gas en {{MLmin|mL/min}}",
+              "lines": [
+                "**{{DO2|DO₂}}:** 5 × 20 × 10 = 1.000 mL/min (1,0 L/min)",
+                "**{{VO2|VO₂}} / {{VCO2|VCO₂}}:** ~250 mL/min / ~200 mL/min"
+              ],
+              "unitRead": "**Cómo se lee:** *mil mililitros por minuto entregados; doscientos cincuenta consumidos*.",
+              "note": "En reposo se extrae ~25% de la DO₂ entregada (250 de 1.000 mL/min)."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_u03_flujos",
+          "title": "Ordena estos 5 flujos normales de reposo de MAYOR (arriba) a MENOR (abajo) (Subtema 1)",
+          "steps": [
+            {
+              "label": "5,0 L/min — Gasto cardíaco (Q) bombeado por el corazón",
+              "detail": "Equivale a 5.000 mL/min (= 50 dL/min) de sangre circulando cada minuto."
+            },
+            {
+              "label": "4,3 L/min — {{VA|Ventilación alveolar (VA)}} de aire fresco",
+              "detail": "Equivale a 4.300 mL/min de aire nuevo que renueva las cámaras alveolares."
+            },
+            {
+              "label": "1.000 mL/min — {{DO2|Entrega arterial de oxígeno (DO₂)}}",
+              "detail": "Equivale a 1,0 L/min de O₂ ofertado a los tejidos (5 × 20 × 10)."
+            },
+            {
+              "label": "250 mL/min — {{VO2|Consumo metabólico de oxígeno (VO₂)}}",
+              "detail": "Equivale a 0,25 L/min de O₂ realmente utilizado por las células en reposo."
+            },
+            {
+              "label": "200 mL/min — {{VCO2|Producción de dióxido de carbono (VCO₂)}}",
+              "detail": "Equivale a 0,20 L/min de CO₂ metabólico eliminado por minuto en reposo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_dos_barras",
+      "tabLabel": "2. Dos Barras (A/B/C)",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Desarmador de unidades compuestas con dos barras (A / B / C)",
+          "title": "Cómo leer y calcular con L/min/mmHg, mL/min/mmHg y mL/dL/mmHg",
+          "items": [
+            {
+              "tag": "Método universal de 3 cajas",
+              "tone": "concept",
+              "title": "Desarmar cualquier unidad compuesta en 3 segundos (A / B / C)",
+              "bullets": [
+                "Toda **{{UnidadCompuesta|unidad de 2 barras}}** se parte de izquierda a derecha en tres piezas: **Caja 1 (qué cambia o se mueve)**, **Caja 2 (por cada tiempo `/min` o volumen `/dL`)** y **Caja 3 (por cada `1 mmHg` de presión o gradiente)**.",
+                "Basta sustituir cada barra diagonal `/` por las palabras **«por cada»** para convertir el símbolo en una frase fisiológica exacta.",
+                "Para usarla en un cálculo real, multiplica el número por los `mmHg` presentes: la unidad `/mmHg` se cancela y te queda limpio el flujo (`L/min` o `mL/min`) o el contenido (`mL/dL`)."
+              ]
+            },
+            {
+              "tag": "Rendimiento de flujos (/min/mmHg)",
+              "tone": "metric",
+              "title": "Sensibilidad ventilatoria (L/min/mmHg) frente a difusión pulmonar (mL/min/mmHg)",
+              "bullets": [
+                "**Sensibilidad ventilatoria al CO₂ (`2–3 L/min/mmHg` en L140):** la {{VA|VA}} aumenta **2 a 3 litros** (Caja 1) **por cada minuto** (Caja 2) **por cada 1 mmHg** que sube la PaCO₂ (Caja 3). Si PaCO₂ sube **3 mmHg**, la ventilación sube **6 a 9 L/min**.",
+                "**Capacidad de difusión ({{DLCO|DLCO}} ≈ `25 mL/min/mmHg`):** cruzan la barrera **25 mililitros** de gas (Caja 1) **por cada minuto** (Caja 2) **por cada 1 mmHg** de gradiente de presión (Caja 3). Con un gradiente de **10 mmHg**, difunden **250 mL/min**.",
+                "Ojo a la escala de Caja 1: **`L/min/mmHg`** mueve **litros** de aire ventilatorio (mil veces mayor que los **mililitros** de gas difundido de **`mL/min/mmHg`**)."
+              ]
+            },
+            {
+              "tag": "Rendimiento de contenido (/dL/mmHg)",
+              "tone": "trap",
+              "title": "Solubilidad del oxígeno en plasma: 0,003 mL/dL/mmHg (L138)",
+              "bullets": [
+                "Aquí la **Caja 2 cambia de `/min` a `/dL`**: ya no mides un flujo temporal, sino cuánto oxígeno se disuelve físicamente en el plasma.",
+                "Desarmada en 3 cajas: **`0,003 mL`** de O₂ disuelto (Caja 1) **por cada `1 dL` (100 mL)** de sangre (Caja 2) **por cada `1 mmHg`** de PaO₂ (Caja 3).",
+                "Por eso, con una PaO₂ arterial normal de **100 mmHg**, multiplicas **`0,003 × 100 = 0,3 mL/dL`** disueltos en plasma (una fracción mínima frente a los ~19,7 mL/dL unidos a la hemoglobina en `L138`)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Sensibilidad ventilatoria (L140)",
+              "lines": [
+                "**Unidad:** 2 a 3 L/min/mmHg",
+                "**Ejemplo (+3 mmHg PaCO₂):** +6 a +9 L/min de {{VA|VA}}"
+              ],
+              "unitRead": "**Cómo se lee:** *dos a tres litros por minuto de aire extra por cada milímetro de mercurio de alza carbónica*.",
+              "note": "Caja 1 en litros (L) y Caja 2 en tiempo (/min)."
+            },
+            {
+              "label": "Difusión pulmonar ({{DLCO|DLCO}})",
+              "lines": [
+                "**Unidad:** ~25 mL/min/mmHg",
+                "**Ejemplo (ΔP = 10 mmHg):** 250 mL/min de gas difundido"
+              ],
+              "unitRead": "**Cómo se lee:** *veinticinco mililitros de gas por minuto por cada milímetro de mercurio de gradiente*.",
+              "note": "Caja 1 en mililitros (mL): mil veces menor en volumen que L/min/mmHg."
+            },
+            {
+              "label": "Solubilidad de O₂ en plasma (L138)",
+              "lines": [
+                "**Constante:** 0,003 mL O₂/dL/mmHg",
+                "**A PaO₂ 100 mmHg:** 0,003 × 100 = 0,3 mL/dL"
+              ],
+              "unitRead": "**Cómo se lee:** *cero coma cero cero tres mililitros de O₂ por cada decilitro de sangre por cada milímetro de mercurio*.",
+              "note": "Caja 2 en volumen (/dL): mide contenido disuelto, no flujo."
+            },
+            {
+              "label": "Brújula rápida de Caja 2",
+              "lines": [
+                "**Si dice `/min/mmHg`:** rendimiento de un **flujo** por presión",
+                "**Si dice `/dL/mmHg`:** rendimiento de un **contenido** por presión"
+              ],
+              "note": "Multiplicar por mmHg cancela la Caja 3 y deja el resultado en Caja 1 / Caja 2."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_u03_unidades",
+          "title": "Empareja cada unidad de volumen, flujo o 2 barras con su lectura exacta (Subtemas 1–2)",
+          "pairs": [
+            {
+              "left": "{{MLdL|mL/dL}} (ej. {{CaO2|CaO₂}} 20)",
+              "right": "Contenido de gas por cada 100 mL de sangre (foto fija sin tiempo)"
+            },
+            {
+              "left": "{{Lmin|L/min}} (ej. {{VA|VA}} 4,3)",
+              "right": "Caudal grande de aire o sangre cada minuto (1 L/min = 1.000 mL/min)"
+            },
+            {
+              "left": "{{MLmin|mL/min}} (ej. {{VO2|VO₂}} 250)",
+              "right": "Flujo metabólico de entrega, consumo o producción por minuto"
+            },
+            {
+              "left": "L/min/mmHg (ej. 2–3 en L140)",
+              "right": "Litros por minuto de ventilación extra por cada 1 mmHg de PaCO₂"
+            },
+            {
+              "left": "mL/dL/mmHg (ej. 0,003 en L138)",
+              "right": "Mililitros disueltos en cada 100 mL de sangre por cada 1 mmHg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_simulador",
+      "tabLabel": "3. Laboratorio U03",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "custom_widget",
+          "id": "w_u03_flow",
+          "widgetId": "u03_flow_sim",
+          "kicker": "Laboratorio Interactivo U03 • Factor ×10, Desarmador de 2 Barras y Escala Unificada",
+          "title": "Visualiza el factor ×10 en DO₂, desarma unidades A/B/C con cálculo en vivo y compara flujos",
+          "intro": "Prueba los tres simuladores y despliega la **Tabla de equivalencias** para repasar todas las magnitudes de `U03` juntas."
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "4. V/F y Trampas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "vf_u03_integrador",
+          "title": "Detector de trampas integrador: contenidos, flujos y unidades de 2 barras (V / F)",
+          "items": [
+            {
+              "statement": "Un contenido arterial de 20 {{MLdL|mL/dL}} significa que cada litro completo de sangre arterial transporta 200 mL de oxígeno.",
+              "isTrue": true,
+              "exp": "Verdadero. Como 1 litro contiene 10 decilitros (10 × 100 mL), 20 mL/dL × 10 dL/L = 200 mL/L."
+            },
+            {
+              "statement": "Una producción de CO₂ ({{VCO2|VCO₂}}) de 200 {{MLmin|mL/min}} mueve más volumen por minuto que una {{VA|ventilación alveolar}} de 4,3 {{Lmin|L/min}}.",
+              "isTrue": false,
+              "exp": "Falso. Al convertir todo a la misma unidad, 4,3 L/min = 4.300 mL/min, más de 21 veces mayor que 200 mL/min."
+            },
+            {
+              "statement": "En la fórmula {{DO2|DO₂}} = Q (L/min) × {{CaO2|CaO₂}} (mL/dL) × 10, el {{FactorDiez|factor ×10}} convierte litros por minuto a decilitros por minuto.",
+              "isTrue": true,
+              "exp": "Verdadero. Como 1 L = 10 dL, 5 L/min equivalen a 50 dL/min; al multiplicar por 20 mL/dL se cancela dL y quedan 1.000 mL/min."
+            },
+            {
+              "statement": "La unidad `2–3 L/min/mmHg` significa que los pulmones tardan de dos a tres minutos en variar la presión en un milímetro de mercurio.",
+              "isTrue": false,
+              "exp": "Falso. Se lee de izquierda a derecha reemplazando cada barra por 'por cada': la ventilación aumenta 2 a 3 L/min por cada 1 mmHg de alza en PaCO₂."
+            },
+            {
+              "statement": "Con una solubilidad de `0,003 mL/dL/mmHg` y una PaO₂ de 100 mmHg, circulan exactamente 0,3 mL de oxígeno disuelto en cada 100 mL de sangre.",
+              "isTrue": true,
+              "exp": "Verdadero. Al multiplicar 0,003 mL/dL/mmHg × 100 mmHg se cancela mmHg y el resultado queda limpio en 0,3 mL/dL."
+            },
+            {
+              "statement": "Un valor de 25 {{MLmin|mL/min}}/mmHg ({{DLCO|DLCO}}) representa un volumen por minuto mayor que 2,5 L/min/mmHg porque veinticinco supera a dos coma cinco.",
+              "isTrue": false,
+              "exp": "Falso. 2,5 L/min/mmHg equivale a 2.500 mL/min/mmHg, cien veces más grande en volumen por minuto que 25 mL/min/mmHg."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_u03",
+          "title": "5 trampas clásicas de examen en flujos, contenidos y unidades compuestas",
+          "items": [
+            {
+              "myth": "Calcular DO₂ multiplicando directo 5 L/min × 20 mL/dL = 100 mL/min sin convertir unidades.",
+              "reality": "**1 L = 10 {{Decilitro|dL}}**. Al incluir el **{{FactorDiez|factor ×10}}**, `5 L/min (= 50 dL/min) × 20 mL/dL` entrega **`1.000 mL/min`** de {{DO2|DO₂}}, no 100."
+            },
+            {
+              "myth": "Tratar CaO₂ (mL/dL) y DO₂ (mL/min) como sinónimos de transporte de oxígeno.",
+              "reality": "**{{CaO2|CaO₂}} (`mL/dL`)** es contenido estático en 100 mL de sangre (sin tiempo); **{{DO2|DO₂}} (`mL/min`)** es el flujo total entregado cada minuto."
+            },
+            {
+              "myth": "Creer que 250 mL/min supera a 4,3 L/min por mirar solo los números sin unificar prefijos.",
+              "reality": "**4,3 {{Lmin|L/min}} = 4.300 {{MLmin|mL/min}}**, unas **17 veces mayor** que 250 mL/min."
+            },
+            {
+              "myth": "Confundir L/min/mmHg (sensibilidad ventilatoria) con mL/min/mmHg (difusión DLCO).",
+              "reality": "La primera mueve **litros** de aire ventilatorio (`1 L = 1.000 mL`), mientras **{{DLCO|DLCO}}** mide **mililitros** de gas que difunden por la barrera."
+            },
+            {
+              "myth": "Asumir que 1 dL equivale a 10 mL (confundiéndolo con centilitro).",
+              "reality": "Un **{{Decilitro|decilitro (dL)}}** es la décima parte de 1.000 mL, es decir, **100 mL** exactos."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Una gasometría calcula un {{CaO2|contenido arterial de oxígeno (CaO₂)}} normal de 20 {{MLdL|mL/dL}}. ¿Cuántos mililitros de oxígeno contiene exactamente 1 litro completo de esa sangre?",
+      "hint": "Recuerda cuántos decilitros (100 mL) caben dentro de 1 litro (1.000 mL).",
+      "options": [
+        "Contiene doscientos mililitros de oxígeno en cada litro completo.",
+        "Contiene veinte mililitros de oxígeno en cada litro completo.",
+        "Contiene dos mil mililitros de oxígeno por cada litro.",
+        "Contiene dos mililitros de oxígeno en cada litro completo."
+      ],
+      "correct": 0,
+      "exp": "Como 1 litro equivale a 10 decilitros (10 × 100 mL), 20 mL/dL × 10 dL/L = 200 mL de O₂ en cada litro."
+    },
+    {
+      "q": "Con un gasto cardíaco de 5 {{Lmin|L/min}} y un {{CaO2|CaO₂}} de 20 {{MLdL|mL/dL}}, ¿por qué la {{DO2|DO₂}} es 1.000 {{MLmin|mL/min}} y no 100 mL/min?",
+      "hint": "Iguala primero los litros a decilitros para cancelar correctamente las unidades de volumen sanguíneo.",
+      "options": [
+        "Porque el oxígeno se decuplica automáticamente al pasar por capilares.",
+        "Porque cinco litros por minuto equivalen a cincuenta decilitros por minuto.",
+        "Porque cada minuto se multiplica por diez al calcular entrega.",
+        "Porque veinte mililitros por decilitro equivalen a dos mil por litro."
+      ],
+      "correct": 1,
+      "exp": "El factor ×10 (10 dL/L) convierte 5 L/min en 50 dL/min; al multiplicar 50 dL/min × 20 mL/dL se cancela dL y resultan 1.000 mL/min."
+    },
+    {
+      "q": "Si comparas una {{VA|ventilación alveolar (VA)}} de 4,2 {{Lmin|L/min}} frente a un {{VO2|consumo de oxígeno (VO₂)}} de 250 {{MLmin|mL/min}}, ¿qué relación real existe entre ambos flujos?",
+      "hint": "Pasa primero los litros por minuto a mililitros por minuto multiplicando por 1.000.",
+      "options": [
+        "El consumo de oxígeno es casi sesenta veces mayor que VA.",
+        "Ambos flujos mueven prácticamente el mismo volumen cada sesenta segundos.",
+        "La ventilación alveolar equivale a cuatro mil doscientos mililitros por minuto.",
+        "La ventilación alveolar equivale apenas a cuarenta y dos mililitros."
+      ],
+      "correct": 2,
+      "exp": "Como 1 L/min = 1.000 mL/min, 4,2 L/min equivale a 4.200 mL/min, casi 17 veces mayor que 250 mL/min."
+    },
+    {
+      "q": "¿Qué diferencia física fundamental separa a una medida en {{MLdL|mL/dL}} de una medida en {{MLmin|mL/min}}?",
+      "hint": "Observa si el denominador hace referencia a un volumen de sangre fijo o al paso del tiempo.",
+      "options": [
+        "La primera mide presión parcial y la segunda mide temperatura corporal.",
+        "La primera mide velocidad temporal y la segunda mide volumen fijo.",
+        "Ambas miden exactamente la misma velocidad de entrega hacia tejidos.",
+        "La primera mide contenido estático por volumen y la segunda flujo."
+      ],
+      "correct": 3,
+      "exp": "mL/dL indica cuánto gas hay contenido en cada 100 mL de sangre (foto fija sin tiempo), mientras mL/min expresa un caudal o flujo por minuto."
+    },
+    {
+      "q": "En `L140`, la sensibilidad ventilatoria al CO₂ es de `2–3 L/min/mmHg`. Si la PaCO₂ sube 3 mmHg, ¿cuánto aumenta aproximadamente la {{VA|ventilación alveolar}}?",
+      "hint": "Multiplica el cambio por cada 1 mmHg (2 a 3 L/min) por el alza de 3 mmHg para cancelar mmHg.",
+      "options": [
+        "Aumenta entre seis y nueve litros por cada minuto.",
+        "Aumenta entre dos y tres mililitros por cada minuto.",
+        "Aumenta entre cero coma seis y cero coma nueve litros.",
+        "Permanece constante porque los milímetros de mercurio no afectan VA."
+      ],
+      "correct": 0,
+      "exp": "Leyendo la unidad de 2 barras: (2 a 3 L/min por cada 1 mmHg) × 3 mmHg = 6 a 9 L/min de ventilación adicional."
+    },
+    {
+      "q": "Una prueba de difusión pulmonar ({{DLCO|DLCO}}) reporta `25 mL/min/mmHg`. ¿Qué expresa exactamente esa {{UnidadCompuesta|unidad de 2 barras}}?",
+      "hint": "Aplica el método de las 3 cajas leyendo cada barra diagonal como 'por cada' de izquierda a derecha.",
+      "options": [
+        "Veinticinco litros de aire espirado por cada milímetro de mercurio.",
+        "Veinticinco mililitros de gas por minuto por cada milímetro de gradiente.",
+        "Veinticinco mililitros totales disueltos en cada cien mililitros de sangre.",
+        "Veinticinco milímetros de mercurio perdidos al recorrer cada vaso capilar."
+      ],
+      "correct": 1,
+      "exp": "Caja 1 = 25 mL de gas; Caja 2 = por cada minuto; Caja 3 = por cada 1 mmHg de gradiente de presión a través de la barrera."
+    },
+    {
+      "q": "La solubilidad del oxígeno en plasma es `0,003 mL/dL/mmHg`. Si la PaO₂ arterial es de 100 mmHg, ¿cuánto oxígeno circula físicamente disuelto por cada 100 mL de sangre?",
+      "hint": "Multiplica la constante por 100 mmHg para cancelar la unidad de presión.",
+      "options": [
+        "Circulan tres mililitros completos por cada decilitro de sangre arterial.",
+        "Circulan treinta mililitros completos por cada decilitro de sangre arterial.",
+        "Circulan cero coma tres mililitros por cada decilitro de sangre.",
+        "Circulan cero coma cero tres mililitros por cada decilitro sanguíneo."
+      ],
+      "correct": 2,
+      "exp": "0,003 mL/dL/mmHg × 100 mmHg = 0,3 mL/dL disueltos físicamente en plasma."
+    },
+    {
+      "q": "En una {{UnidadCompuesta|unidad de 2 barras}} (`A / B / C`), ¿qué información clave te entrega siempre la pieza central (`B`)?",
+      "hint": "Compara `mL/min/mmHg` (DLCO) frente a `mL/dL/mmHg` (solubilidad de O₂).",
+      "options": [
+        "Indica siempre el peso molecular del gas en gramos exactos.",
+        "Indica únicamente la presión barométrica del lugar donde se mide.",
+        "Indica cuántas cargas eléctricas positivas lleva disuelto el gas medido.",
+        "Indica si el rendimiento se expresa por tiempo o por volumen."
+      ],
+      "correct": 3,
+      "exp": "La caja central diferencia si mides rendimiento de un flujo por tiempo (`/min`, como DLCO o respuesta ventilatoria) o de un contenido por volumen sanguíneo (`/dL`, como solubilidad)."
+    },
+    {
+      "q": "Si un sujeto tiene una {{DLCO|DLCO}} de `25 mL/min/mmHg` y un gradiente medio de presión de 10 mmHg a través de la barrera, ¿qué flujo de gas cruza la membrana?",
+      "hint": "Multiplica el rendimiento por cada 1 mmHg por los 10 mmHg de gradiente y observa qué unidad sobrevive.",
+      "options": [
+        "Cruzan dos coma cinco mililitros de gas por cada minuto.",
+        "Cruzan doscientos cincuenta mililitros de gas por cada minuto.",
+        "Cruzan veinticinco litros completos de gas por cada minuto.",
+        "Cruzan doscientos cincuenta mililitros fijos en cada decilitro sanguíneo."
+      ],
+      "correct": 1,
+      "exp": "25 mL/min/mmHg × 10 mmHg = 250 mL/min (se cancela mmHg y queda flujo en mL/min)."
+    },
+    {
+      "q": "Un adulto sano tiene gasto cardíaco de 6 {{Lmin|L/min}} y {{CaO2|CaO₂}} de 18 {{MLdL|mL/dL}}. Aplicando correctamente el {{FactorDiez|factor ×10}}, ¿cuál es su {{DO2|entrega de oxígeno (DO₂)}}?",
+      "hint": "Convierte 6 L/min a decilitros por minuto (60 dL/min) y multiplica por 18 mL/dL.",
+      "options": [
+        "Su entrega equivale a ciento ocho mililitros por cada minuto.",
+        "Su entrega equivale a ciento ochenta mililitros por cada minuto.",
+        "Su entrega equivale a diez mil ochocientos mililitros por minuto.",
+        "Su entrega equivale a mil ochenta mililitros por cada minuto."
+      ],
+      "correct": 3,
+      "exp": "DO₂ = 6 L/min × 18 mL/dL × 10 dL/L = 60 dL/min × 18 mL/dL = 1.080 mL/min."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿A cuántos mililitros equivale 1 decilitro (dL) y cuántos decilitros caben en 1 litro?",
+      "back": "1 decilitro equivale a 100 mL exactos y 1 litro completo contiene exactamente 10 decilitros (1.000 mL)"
+    },
+    {
+      "front": "¿Qué mide la unidad mL/dL y por qué no representa un flujo temporal?",
+      "back": "Mide el contenido volumétrico de gas en cada 100 mL de sangre (como CaO2 de 20 mL/dL), sin incluir tiempo en el denominador"
+    },
+    {
+      "front": "¿A cuántos mL por litro equivale un contenido arterial de oxígeno (CaO2) de 20 mL/dL?",
+      "back": "Equivale a 200 mL de oxígeno por cada litro de sangre arterial porque 1 litro contiene 10 decilitros (20 por 10)"
+    },
+    {
+      "front": "¿De dónde sale el factor por 10 en la fórmula DO2 = Q (L/min) por CaO2 (mL/dL) por 10?",
+      "back": "Convierte el gasto cardíaco de litros por minuto a decilitros por minuto (10 dL/L) para cancelar dL y obtener mL/min"
+    },
+    {
+      "front": "¿Cuántos mL/min equivalen a 1 L/min y cómo se compara una VA de 4,3 L/min con un VO2 de 250 mL/min?",
+      "back": "1 L/min equivale a 1.000 mL/min, por lo que una VA de 4,3 L/min (4.300 mL/min) es unas 17 veces mayor que 250 mL/min"
+    },
+    {
+      "front": "¿Cuáles son los valores normales en reposo de Q, VA, DO2, VO2 y VCO2 ordenados de mayor a menor?",
+      "back": "Q cerca de 5,0 L/min (5.000 mL/min), VA 4,3 L/min (4.300 mL/min), DO2 1.000 mL/min, VO2 250 mL/min y VCO2 200 mL/min"
+    },
+    {
+      "front": "¿Cuál es el método de las 3 cajas para leer cualquier unidad compuesta con dos barras (A / B / C)?",
+      "back": "Leer de izquierda a derecha reemplazando cada barra por 'por cada': qué cambia (A), por cada tiempo o volumen (B), por cada 1 mmHg de presión (C)"
+    },
+    {
+      "front": "¿Cómo se interpreta la sensibilidad ventilatoria normal de 2 a 3 L/min/mmHg en L140?",
+      "back": "Indica que la ventilación alveolar aumenta entre 2 y 3 litros por minuto por cada 1 mmHg de elevación en la PaCO2"
+    },
+    {
+      "front": "¿Qué mide la unidad mL/min/mmHg en la capacidad de difusión pulmonar (DLCO) y en qué se diferencia de L/min/mmHg?",
+      "back": "Mide mililitros de gas que cruzan la barrera por minuto por cada 1 mmHg de gradiente (~25 mL/min/mmHg), mil veces menor en volumen que los litros de L/min/mmHg"
+    },
+    {
+      "front": "¿Cómo se lee la constante de solubilidad del O2 de 0,003 mL/dL/mmHg y cuánto oxígeno disuelto da a PaO2 de 100 mmHg?",
+      "back": "Significa 0,003 mL de O2 disueltos por cada 100 mL de sangre por cada 1 mmHg, dando 0,3 mL/dL cuando la PaO2 es 100 mmHg"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.u03_flow_sim = function(mountEl, lesson, helpers) {
+      const state = {
+        mode: 'do2',       // 'do2' | 'builder' | 'scale'
+        qLmin: 5.0,        // 3.0..8.0 L/min
+        cao2: 20,          // 14..22 mL/dL
+        useX10: true,      // comparar con ×10 vs error común sin ×10
+        unitIdx: 0,
+        mmhgInput: 2,      // estímulo en mmHg para probar cancelación en vivo
+        scaleKey: 'VA',
+        showTable: false
+      };
+
+      const SUMMARY_ROWS = [
+        ['1 decilitro (dL)', '100 mL (0,1 L)', '10 dL forman 1 litro completo (1.000 mL)'],
+        ['CaO₂ normal (L138)', '~20 mL/dL (= 200 mL/L)', 'Contenido estático en 100 mL de sangre (sin tiempo)'],
+        ['Factor ×10 en DO₂', '10 dL / L', 'Convierte Q (L/min) a dL/min para cancelar dL'],
+        ['DO₂ normal (L138)', '~1.000 mL/min (1,0 L/min)', '5 L/min × 20 mL/dL × 10 = 1.000 mL/min'],
+        ['Gasto cardíaco (Q)', '~5,0 L/min (= 5.000 mL/min)', 'Flujo sanguíneo total por minuto en reposo'],
+        ['Ventilación alveolar (VA)', '~4,2–4,3 L/min (= 4.300 mL/min)', 'Flujo de aire fresco alveolar por minuto (L139)'],
+        ['VO₂ / VCO₂ reposo', '~250 / ~200 mL/min', 'Flujos metabólicos (0,25 y 0,20 L/min)'],
+        ['Sensibilidad al CO₂ (L140)', '2–3 L/min/mmHg', 'Flujo ventilatorio extra (L/min) por cada 1 mmHg PaCO₂'],
+        ['Difusión pulmonar (DLCO)', '~25 mL/min/mmHg', 'Gas difundido (mL/min) por cada 1 mmHg de gradiente'],
+        ['Solubilidad O₂ plasma (L138)', '0,003 mL/dL/mmHg', 'Contenido disuelto por 100 mL de sangre por 1 mmHg (= 0,3 a 100)']
+      ];
+
+      const COMPOUND_UNITS = [
+        {
+          raw: '2,5 L/min/mmHg',
+          ctx: 'Sensibilidad ventilatoria al CO₂ (L140)',
+          p1: ['2,5 L', 'Aire alveolar extra'],
+          p2: ['/ min', 'Por cada minuto (flujo)'],
+          p3: ['/ mmHg', 'Por cada 1 mmHg de PaCO₂'],
+          hasPress: true, rate: 2.5, outUnit: 'L/min', pMin: 1, pMax: 10, pStep: 1, pDef: 2, pLbl: 'Alza de PaCO₂ (mmHg)',
+          read: 'La ventilación alveolar sube dos coma cinco litros por minuto por cada milímetro de mercurio que aumenta la PaCO₂.'
+        },
+        {
+          raw: '25 mL/min/mmHg',
+          ctx: 'Capacidad de difusión pulmonar (DLCO)',
+          p1: ['25 mL', 'Gas que cruza la barrera'],
+          p2: ['/ min', 'Por cada minuto (flujo)'],
+          p3: ['/ mmHg', 'Por cada 1 mmHg de gradiente'],
+          hasPress: true, rate: 25, outUnit: 'mL/min', pMin: 1, pMax: 20, pStep: 1, pDef: 10, pLbl: 'Gradiente ΔP (mmHg)',
+          read: 'Cruzan veinticinco mililitros de gas por minuto por cada milímetro de mercurio de diferencia a través de la membrana.'
+        },
+        {
+          raw: '0,003 mL/dL/mmHg',
+          ctx: 'Solubilidad de O₂ en plasma (L138)',
+          p1: ['0,003 mL', 'O₂ físicamente disuelto'],
+          p2: ['/ dL', 'Por cada 100 mL (contenido)'],
+          p3: ['/ mmHg', 'Por cada 1 mmHg de PaO₂'],
+          hasPress: true, rate: 0.003, outUnit: 'mL/dL', pMin: 40, pMax: 120, pStep: 10, pDef: 100, pLbl: 'PaO₂ arterial (mmHg)',
+          read: 'Se disuelven cero coma cero cero tres mililitros de O₂ en cada decilitro de sangre por cada milímetro de mercurio de presión.'
+        },
+        {
+          raw: '20 mL/dL',
+          ctx: 'Contenido arterial de O₂ — CaO₂ (L138)',
+          p1: ['20 mL', 'Volumen de O₂ transportado'],
+          p2: ['/ dL', 'Por cada 100 mL de sangre'],
+          p3: ['Sin 2.ª barra', 'Foto fija (no lleva tiempo)'],
+          hasPress: false,
+          read: 'Cada cien mililitros de sangre arterial llevan veinte mililitros de oxígeno (= 200 mL por cada litro completo).',
+          calc: 'Para pasar de contenido (mL/dL) a entrega (mL/min) debes multiplicar por Q (L/min) × 10.'
+        },
+        {
+          raw: '4,3 L/min',
+          ctx: 'Ventilación alveolar — VA (L139)',
+          p1: ['4,3 L', 'Aire fresco en alvéolos'],
+          p2: ['/ min', 'Por cada minuto (caudal)'],
+          p3: ['Sin 2.ª barra', 'Flujo directo en reposo'],
+          hasPress: false,
+          read: 'Cuatro coma tres litros de aire fresco renuevan los alvéolos cada minuto (= 4.300 mL/min).',
+          calc: 'Al expresarlo en mililitros por minuto (4.300 mL/min) ves que supera en 21,5× a la VCO₂ (200 mL/min).'
+        },
+        {
+          raw: '1.000 mL/min',
+          ctx: 'Entrega de O₂ — DO₂ (L138)',
+          p1: ['1.000 mL', 'Oxígeno arterial ofertado'],
+          p2: ['/ min', 'Por cada minuto (flujo)'],
+          p3: ['Sin 2.ª barra', 'Equivale a 1,0 L/min'],
+          hasPress: false,
+          read: 'El sistema cardiovascular entrega mil mililitros (un litro entero) de oxígeno por minuto a los tejidos en reposo.',
+          calc: 'En reposo las células consumen ~250 mL/min (VO₂), dejando ~750 mL/min de reserva venosa.'
+        }
+      ];
+
+      const FLOW_SCALE = [
+        { key: 'Q',    label: 'Gasto cardíaco (Q)',    orig: '5,0 L/min',    mlmin: 5000, col: 'var(--c-concept)',   note: '5,0 L/min = 5.000 mL/min (= 50 dL/min de sangre bombeada).' },
+        { key: 'VA',   label: 'Ventilación (VA)',      orig: '4,3 L/min',    mlmin: 4300, col: 'var(--c-intuition)', note: '4,3 L/min = 4.300 mL/min de aire fresco que renueva alvéolos.' },
+        { key: 'DO2',  label: 'Entrega O₂ (DO₂)',      orig: '1.000 mL/min', mlmin: 1000, col: 'var(--c-active)',    note: '1.000 mL/min = 1,0 L/min de oxígeno arterial ofertado a los tejidos.' },
+        { key: 'VO2',  label: 'Consumo O₂ (VO₂)',      orig: '250 mL/min',   mlmin: 250,  col: 'var(--c-metric)',    note: '250 mL/min = 0,25 L/min consumido en reposo (~25% de DO₂).' },
+        { key: 'VCO2', label: 'Producción CO₂ (VCO₂)', orig: '200 mL/min',   mlmin: 200,  col: 'var(--c-trap)',      note: '200 mL/min = 0,20 L/min de CO₂ eliminado por los pulmones.' }
+      ];
+
+      function fmtNum(v, dec) {
+        return Number(v).toFixed(dec).replace('.', ',');
+      }
+
+      function updateDo2Dynamic() {
+        const dlMin = state.qLmin * 10;
+        const realDo2 = Math.round(dlMin * state.cao2);
+        const shownVal = state.useX10 ? realDo2 : Math.round(state.qLmin * state.cao2);
+        const barW = Math.max(8, Math.min(288, (shownVal / 1800) * 288));
+
+        const pill = mountEl.querySelector('#u03-d-pill');
+        if (pill) {
+          pill.className = `pill ${state.useX10 ? 'pill-intuition' : 'pill-trap'}`;
+          pill.textContent = state.useX10 ? `DO₂ real = ${shownVal.toLocaleString('es-CL')} mL/min` : `Error sin ×10 = ${shownVal} (10× menor)`;
+        }
+        const qLbl = mountEl.querySelector('#u03-q-lbl');
+        if (qLbl) qLbl.textContent = `${fmtNum(state.qLmin, 1)} L/min (= ${fmtNum(dlMin, 0)} dL/min)`;
+        const cLbl = mountEl.querySelector('#u03-c-lbl');
+        if (cLbl) cLbl.textContent = `${state.cao2} mL/dL (= ${state.cao2 * 10} mL/L)`;
+        const k1 = mountEl.querySelector('#u03-d-k1');
+        if (k1) k1.textContent = `${shownVal.toLocaleString('es-CL')} ${state.useX10 ? 'mL/min' : '(incorrecto)'}`;
+        const k1s = mountEl.querySelector('#u03-d-k1s');
+        if (k1s) k1s.textContent = state.useX10
+          ? `Equivale a ${fmtNum(shownVal / 1000, 2)} L/min de O₂`
+          : `Faltó convertir L a dL (real: ${realDo2.toLocaleString('es-CL')} mL/min)`;
+        const k2 = mountEl.querySelector('#u03-d-k2');
+        if (k2) k2.textContent = `${fmtNum(dlMin, 0)} dL/min`;
+        const eq = mountEl.querySelector('#u03-d-eq');
+        if (eq) eq.textContent = state.useX10
+          ? `${fmtNum(state.qLmin, 1)} L/min × 10 dL/L × ${state.cao2} mL/dL = ${shownVal} mL/min`
+          : `${fmtNum(state.qLmin, 1)} L/min × ${state.cao2} mL/dL = ${shownVal} (¡L y dL sin igualar!)`;
+        const bar = mountEl.querySelector('#u03-d-bar');
+        if (bar) {
+          bar.setAttribute('width', barW.toFixed(1));
+          bar.setAttribute('fill', state.useX10 ? 'var(--c-intuition)' : 'var(--c-trap)');
+        }
+      }
+
+      function renderDo2Mode() {
+        const dlMin = state.qLmin * 10;
+        const realDo2 = Math.round(dlMin * state.cao2);
+        const shownVal = state.useX10 ? realDo2 : Math.round(state.qLmin * state.cao2);
+        const barW = Math.max(8, Math.min(288, (shownVal / 1800) * 288));
+
+        return `
+          <div class="u03-grid">
+            <div class="u03-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-${state.useX10 ? 'intuition' : 'trap'}" style="margin:0;">Cancelación de unidades en DO₂</span>
+                <span class="pill pill-${state.useX10 ? 'intuition' : 'trap'}" id="u03-d-pill">${state.useX10 ? `DO₂ real = ${shownVal.toLocaleString('es-CL')} mL/min` : `Error sin ×10 = ${shownVal} (10× menor)`}</span>
+              </div>
+
+              <svg viewBox="0 0 345 150" role="img" aria-label="Cancelación de unidades en la fórmula de entrega de oxígeno">
+                <rect x="6" y="6" width="333" height="138" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                <rect x="18" y="20" width="90" height="44" rx="8" fill="var(--c-concept-bg)" stroke="var(--c-concept)" />
+                <text x="63" y="39" text-anchor="middle" font-size="9" font-weight="850" fill="var(--c-concept-dark)">Q (L/min)</text>
+                <text x="63" y="54" text-anchor="middle" font-size="8.2" fill="var(--text)">Flujo sangre</text>
+
+                <text x="118" y="46" text-anchor="middle" font-size="13" font-weight="900" fill="var(--c-active)">×</text>
+
+                <rect x="128" y="20" width="88" height="44" rx="8" fill="${state.useX10 ? 'var(--c-active-bg)' : 'var(--c-trap-bg)'}" stroke="${state.useX10 ? 'var(--c-active)' : 'var(--c-trap)'}" stroke-dasharray="${state.useX10 ? 'none' : '4 3'}" />
+                <text x="172" y="39" text-anchor="middle" font-size="9" font-weight="850" fill="${state.useX10 ? 'var(--c-active-dark)' : 'var(--c-trap-dark)'}">${state.useX10 ? '10 dL / L' : 'Sin ×10'}</text>
+                <text x="172" y="54" text-anchor="middle" font-size="8.2" fill="var(--text)">${state.useX10 ? 'Factor ×10' : '¡Omitido!'}</text>
+
+                <text x="226" y="46" text-anchor="middle" font-size="13" font-weight="900" fill="var(--c-active)">×</text>
+
+                <rect x="236" y="20" width="90" height="44" rx="8" fill="var(--c-metric-bg)" stroke="var(--c-metric)" />
+                <text x="281" y="39" text-anchor="middle" font-size="9" font-weight="850" fill="var(--c-metric-dark)">CaO₂ (mL/dL)</text>
+                <text x="281" y="54" text-anchor="middle" font-size="8.2" fill="var(--text)">Contenido O₂</text>
+
+                <text id="u03-d-eq" x="172" y="85" text-anchor="middle" font-size="8.6" font-weight="850" fill="var(--text)">${state.useX10 ? `${fmtNum(state.qLmin, 1)} L/min × 10 dL/L × ${state.cao2} mL/dL = ${shownVal} mL/min` : `${fmtNum(state.qLmin, 1)} L/min × ${state.cao2} mL/dL = ${shownVal} (¡L y dL sin igualar!)`}</text>
+
+                <rect x="28" y="99" width="288" height="22" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" />
+                <rect id="u03-d-bar" x="28" y="99" width="${barW.toFixed(1)}" height="22" rx="6" fill="${state.useX10 ? 'var(--c-intuition)' : 'var(--c-trap)'}" />
+                <text x="172" y="135" text-anchor="middle" font-size="8" fill="var(--text-muted)">${state.useX10 ? 'L y dL se cancelan exactamente → resultado limpio en mL/min' : 'Sin convertir L a dL, el valor cae a una décima parte del real'}</text>
+              </svg>
+
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.useX10 ? 'btn-success' : ''}" data-x10="1">✓ Con ×10 (real)</button>
+                <button type="button" class="btn btn-sm ${!state.useX10 ? 'btn-danger' : ''}" data-x10="0">✕ Sin ×10 (ver trampa)</button>
+              </div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u03-ctrl-group">
+                <div class="row-between text-xs">
+                  <strong>Gasto cardíaco (Q):</strong>
+                  <span class="mono" style="font-weight:850;" id="u03-q-lbl">${fmtNum(state.qLmin, 1)} L/min (= ${fmtNum(dlMin, 0)} dL/min)</span>
+                </div>
+                <input type="range" class="u03-range" id="u03-q-range" min="3.0" max="8.0" step="0.5" value="${state.qLmin}" aria-label="Gasto cardíaco en litros por minuto" />
+
+                <div class="row-between text-xs">
+                  <strong>Contenido arterial (CaO₂):</strong>
+                  <span class="mono" style="font-weight:850;" id="u03-c-lbl">${state.cao2} mL/dL (= ${state.cao2 * 10} mL/L)</span>
+                </div>
+                <input type="range" class="u03-range" id="u03-c-range" min="14" max="22" step="1" value="${state.cao2}" aria-label="Contenido arterial de oxígeno en mililitros por decilitro" />
+
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm" data-dpre="5,20">Reposo (5 · 20)</button>
+                  <button type="button" class="btn btn-sm" data-dpre="7.5,20">Ejercicio (7,5 · 20)</button>
+                  <button type="button" class="btn btn-sm" data-dpre="6,18">Prueba (6 · 18)</button>
+                </div>
+              </div>
+
+              <div class="u03-kpi-grid">
+                <div class="u03-kpi tone-${state.useX10 ? 'intuition' : 'trap'}">
+                  <div class="kicker k-${state.useX10 ? 'intuition' : 'trap'}" style="margin:0;">Resultado DO₂</div>
+                  <div class="u03-kpi-val" id="u03-d-k1">${shownVal.toLocaleString('es-CL')} ${state.useX10 ? 'mL/min' : '(incorrecto)'}</div>
+                  <div class="text-xs muted" id="u03-d-k1s">${state.useX10 ? `Equivale a ${fmtNum(shownVal / 1000, 2)} L/min de O₂` : `Faltó convertir L a dL (real: ${realDo2.toLocaleString('es-CL')} mL/min)`}</div>
+                </div>
+                <div class="u03-kpi tone-active">
+                  <div class="kicker k-active" style="margin:0;">Caudal en decilitros</div>
+                  <div class="u03-kpi-val" id="u03-d-k2">${fmtNum(dlMin, 0)} dL/min</div>
+                  <div class="text-xs muted">Cada dL lleva ${state.cao2} mL de O₂</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function updateBuilderCalc() {
+        const cur = COMPOUND_UNITS[state.unitIdx] || COMPOUND_UNITS[0];
+        if (!cur.hasPress) return;
+        const res = cur.rate * state.mmhgInput;
+        const dec = cur.rate < 0.1 ? 2 : (Number.isInteger(res) ? 0 : 1);
+        const lbl = mountEl.querySelector('#u03-b-plbl');
+        if (lbl) lbl.textContent = `${state.mmhgInput} mmHg`;
+        const out = mountEl.querySelector('#u03-b-res');
+        if (out) out.textContent = `${fmtNum(cur.rate, cur.rate < 0.1 ? 3 : (Number.isInteger(cur.rate) ? 0 : 1))} × ${state.mmhgInput} mmHg = ${fmtNum(res, dec)} ${cur.outUnit}`;
+      }
+
+      function renderBuilderMode() {
+        const cur = COMPOUND_UNITS[state.unitIdx] || COMPOUND_UNITS[0];
+        const calcRes = cur.hasPress ? (cur.rate * state.mmhgInput) : 0;
+        const dec = cur.hasPress ? (cur.rate < 0.1 ? 2 : (Number.isInteger(calcRes) ? 0 : 1)) : 0;
+        const rateTxt = cur.hasPress ? fmtNum(cur.rate, cur.rate < 0.1 ? 3 : (Number.isInteger(cur.rate) ? 0 : 1)) : '';
+
+        return `
+          <div class="u03-grid">
+            <div class="u03-ctrl-group" style="justify-content:space-between;">
+              <div>
+                <div class="kicker k-active" style="margin:0 0 6px 0;">Elige una unidad real de L138–L140 para desarmarla</div>
+                <div class="u03-chip-grid">
+                  ${COMPOUND_UNITS.map((u, i) => `
+                    <button type="button" class="u03-ex-btn ${state.unitIdx === i ? 'is-active' : ''}" data-uidx="${i}">
+                      <span class="mono" style="font-weight:900;font-size:13.5px;">${helpers.escHtml(u.raw)}</span>
+                      <span class="text-xs muted">${helpers.escHtml(u.ctx)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="text-xs muted" style="margin-top:8px;">Tip: sustituye cada barra <strong>/</strong> por <strong>«por cada»</strong> leyendo siempre de izquierda a derecha.</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u03-kpi tone-active">
+                <div class="kicker k-active" style="margin:0;">Unidad seleccionada • ${helpers.escHtml(cur.ctx)}</div>
+                <div class="u03-kpi-val mono" style="font-size:1.28rem;">${helpers.escHtml(cur.raw)}</div>
+              </div>
+
+              <div class="u03-tri-grid">
+                <div class="u03-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">1. Qué cambia</div>
+                  <div class="u03-kpi-val mono" style="font-size:0.96rem;">${helpers.escHtml(cur.p1[0])}</div>
+                  <div class="text-xs muted">${helpers.escHtml(cur.p1[1])}</div>
+                </div>
+                <div class="u03-kpi tone-intuition">
+                  <div class="kicker k-intuition" style="margin:0;">2. Por cada...</div>
+                  <div class="u03-kpi-val mono" style="font-size:0.96rem;">${helpers.escHtml(cur.p2[0])}</div>
+                  <div class="text-xs muted">${helpers.escHtml(cur.p2[1])}</div>
+                </div>
+                <div class="u03-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">3. Por cada...</div>
+                  <div class="u03-kpi-val mono" style="font-size:0.96rem;">${helpers.escHtml(cur.p3[0])}</div>
+                  <div class="text-xs muted">${helpers.escHtml(cur.p3[1])}</div>
+                </div>
+              </div>
+
+              ${cur.hasPress ? `
+                <div class="u03-ctrl-group">
+                  <div class="row-between text-xs">
+                    <strong>Prueba cancelar /mmHg — ${helpers.escHtml(cur.pLbl)}:</strong>
+                    <span class="mono" style="font-weight:850;" id="u03-b-plbl">${state.mmhgInput} mmHg</span>
+                  </div>
+                  <input type="range" class="u03-range" id="u03-b-prange" min="${cur.pMin}" max="${cur.pMax}" step="${cur.pStep}" value="${state.mmhgInput}" aria-label="Presión en milímetros de mercurio" />
+                  <div class="text-xs mono" style="font-weight:850;color:var(--c-concept-dark);" id="u03-b-res">${rateTxt} × ${state.mmhgInput} mmHg = ${fmtNum(calcRes, dec)} ${cur.outUnit}</div>
+                </div>
+              ` : ''}
+
+              <div class="box-concept text-xs">
+                <strong>Lectura en voz alta:</strong> ${helpers.escHtml(cur.read)}
+                ${!cur.hasPress && cur.calc ? `<span class="muted" style="display:block;margin-top:4px;"><strong>Conexión directa:</strong> ${helpers.escHtml(cur.calc)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderScaleMode() {
+        const cur = FLOW_SCALE.find(x => x.key === state.scaleKey) || FLOW_SCALE[1];
+        return `
+          <div class="u03-grid">
+            <div class="u03-svg-box">
+              <div class="row-between" style="gap:6px;">
+                <span class="kicker k-intuition" style="margin:0;">Todos los flujos unificados en mL/min</span>
+                <span class="pill pill-intuition">${cur.mlmin.toLocaleString('es-CL')} mL/min</span>
+              </div>
+
+              <svg viewBox="0 0 345 198" role="img" aria-label="Comparación proporcional de flujos fisiológicos convertidos a mililitros por minuto">
+                <rect x="6" y="6" width="333" height="186" rx="10" fill="var(--bg-card)" stroke="var(--border)" />
+                ${FLOW_SCALE.map((f, i) => {
+                  const topY = 16 + i * 35;
+                  const w = Math.max(12, (f.mlmin / 5000) * 308);
+                  const active = f.key === state.scaleKey;
+                  return `
+                    <text x="18" y="${topY + 10}" font-size="8.4" font-weight="${active ? '850' : '700'}" fill="${active ? 'var(--text)' : 'var(--text-muted)'}">${f.label} (${f.orig})</text>
+                    <text x="326" y="${topY + 10}" text-anchor="end" font-size="8.2" font-weight="800" fill="${active ? f.col : 'var(--text-muted)'}">${f.mlmin.toLocaleString('es-CL')} mL/min</text>
+                    <rect x="18" y="${topY + 14}" width="308" height="12" rx="5" fill="var(--bg-subtle)" stroke="var(--border)" />
+                    <rect x="18" y="${topY + 14}" width="${w.toFixed(1)}" height="12" rx="5" fill="${f.col}" opacity="${active ? '1' : '0.38'}" />
+                  `;
+                }).join('')}
+              </svg>
+
+              <div class="text-xs muted">Al pasar todo a <strong>mL/min</strong>, se ve de inmediato que <strong>4,3 L/min</strong> (4.300) es más de <strong>21 veces</strong> mayor que <strong>200 mL/min</strong>.</div>
+            </div>
+
+            <div class="stack-sm">
+              <div class="u03-ctrl-group">
+                <div class="text-xs" style="font-weight:800;">Selecciona un flujo normal para inspeccionar su escala:</div>
+                <div class="row" style="gap:6px;">
+                  ${FLOW_SCALE.map(f => `
+                    <button type="button" class="btn btn-sm ${state.scaleKey === f.key ? 'btn-active' : ''}" data-skey="${f.key}">${f.key} (${f.orig})</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="u03-kpi-grid">
+                <div class="u03-kpi tone-concept">
+                  <div class="kicker k-concept" style="margin:0;">Escritura habitual</div>
+                  <div class="u03-kpi-val">${helpers.escHtml(cur.orig)}</div>
+                  <div class="text-xs muted">${helpers.escHtml(cur.label)}</div>
+                </div>
+                <div class="u03-kpi tone-metric">
+                  <div class="kicker k-metric" style="margin:0;">En mL/min y L/min</div>
+                  <div class="u03-kpi-val">${cur.mlmin.toLocaleString('es-CL')} mL/min</div>
+                  <div class="text-xs muted">= ${fmtNum(cur.mlmin / 1000, 2)} L/min</div>
+                </div>
+              </div>
+
+              <div class="box-intuition text-xs">
+                <strong>Lectura directa:</strong> ${helpers.escHtml(cur.note)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const bodyHtml = state.mode === 'do2'
+          ? renderDo2Mode()
+          : state.mode === 'builder'
+          ? renderBuilderMode()
+          : renderScaleMode();
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="u03-panel-bar">
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.mode === 'do2' ? 'btn-dark' : ''}" data-mode="do2">1. Factor ×10 (DO₂)</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'builder' ? 'btn-dark' : ''}" data-mode="builder">2. Desarmador 2 barras (6)</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'scale' ? 'btn-dark' : ''}" data-mode="scale">3. L/min vs. mL/min</button>
+              </div>
+              <button type="button" class="btn btn-sm ${state.showTable ? 'btn-active' : ''}" id="u03-toggle-table">${state.showTable ? '− Ocultar tabla' : '📊 Tabla equivalencias (10)'}</button>
+            </div>
+
+            ${bodyHtml}
+
+            ${state.showTable ? `
+              <div class="u03-table-wrap">
+                <table class="u03-table">
+                  <thead>
+                    <tr>
+                      <th>Concepto / Magnitud</th>
+                      <th>Valor / Equivalencia</th>
+                      <th>Regla clave</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${SUMMARY_ROWS.map(r => `
+                      <tr>
+                        <td><strong>${helpers.escHtml(r[0])}</strong></td>
+                        <td class="mono">${helpers.escHtml(r[1])}</td>
+                        <td class="muted">${helpers.escHtml(r[2])}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => { state.mode = btn.dataset.mode; render(); };
+        });
+        const rQ = mountEl.querySelector('#u03-q-range');
+        if (rQ) rQ.oninput = (e) => { state.qLmin = Number(e.target.value); updateDo2Dynamic(); };
+        const rC = mountEl.querySelector('#u03-c-range');
+        if (rC) rC.oninput = (e) => { state.cao2 = Number(e.target.value); updateDo2Dynamic(); };
+        mountEl.querySelectorAll('[data-x10]').forEach(btn => {
+          btn.onclick = () => { state.useX10 = btn.dataset.x10 === '1'; render(); };
+        });
+        mountEl.querySelectorAll('[data-dpre]').forEach(btn => {
+          btn.onclick = () => {
+            const parts = btn.dataset.dpre.split(',');
+            state.qLmin = Number(parts[0]);
+            state.cao2 = Number(parts[1]);
+            state.useX10 = true;
+            render();
+          };
+        });
+        mountEl.querySelectorAll('[data-uidx]').forEach(btn => {
+          btn.onclick = () => {
+            state.unitIdx = Number(btn.dataset.uidx);
+            const c = COMPOUND_UNITS[state.unitIdx];
+            if (c && c.hasPress) state.mmhgInput = c.pDef;
+            render();
+          };
+        });
+        const rBp = mountEl.querySelector('#u03-b-prange');
+        if (rBp) rBp.oninput = (e) => { state.mmhgInput = Number(e.target.value); updateBuilderCalc(); };
+        mountEl.querySelectorAll('[data-skey]').forEach(btn => {
+          btn.onclick = () => { state.scaleKey = btn.dataset.skey; render(); };
+        });
+        const tblBtn = mountEl.querySelector('#u03-toggle-table');
+        if (tblBtn) tblBtn.onclick = () => { state.showTable = !state.showTable; render(); };
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
