@@ -332,11 +332,24 @@
         transition: opacity 0.16s ease;
       }
       .rk-concept-item.is-read {
-        opacity: 0.72;
+        opacity: 0.68;
       }
-      .rk-concept-item.is-read:hover,
-      .rk-concept-item.is-read:focus-within {
+      @media (hover: hover) and (pointer: fine) {
+        .rk-concept-item.is-read:not(.just-read):hover {
+          opacity: 1;
+        }
+      }
+      .rk-concept-item.is-read:not(.just-read):has(:focus-visible) {
         opacity: 1;
+      }
+      .rk-inline-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.88em;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        color: var(--text);
       }
 
       .rk-exam-nav {
@@ -525,7 +538,8 @@
     // Soporta **negrita**, *cursiva* (blindada contra multiplicaciones) y {{clave}} o {{clave|Texto visible}}
     let html = escHtml(text)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1<em>$2</em>');
+      .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1<em>$2</em>')
+      .replace(/`([^`\n]+)`/g, '<code class="rk-inline-code">$1</code>');
     html = html.replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, rawKey, rawLabel) => {
       const key = rawKey.trim();
       const entry = glossary && glossary[key];
@@ -546,6 +560,7 @@
       })
       .replace(/\*\*(.+?)\*\*/g, '$1')
       .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1$2')
+      .replace(/`([^`\n]+)`/g, '$1')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -1983,7 +1998,18 @@
           btn.title = nowRead ? 'Desmarcar' : 'Marcar como entendido';
 
           const itemCard = btn.closest('.rk-concept-item');
-          if (itemCard) itemCard.classList.toggle('is-read', nowRead);
+          if (itemCard) {
+            itemCard.classList.toggle('is-read', nowRead);
+            if (nowRead) {
+              itemCard.classList.add('just-read');
+              itemCard.addEventListener('pointerleave', () => {
+                itemCard.classList.remove('just-read');
+              }, { once: true });
+            } else {
+              itemCard.classList.remove('just-read');
+            }
+          }
+          if (nowRead) btn.blur();
 
           const pill = mainCard.querySelector('[data-trans-pill]');
           if (pill) {
@@ -2343,7 +2369,18 @@
           btn.title = nowRead ? 'Desmarcar lectura' : 'Marcar esta tarjeta como leída';
 
           const itemCard = btn.closest('.rk-concept-item');
-          if (itemCard) itemCard.classList.toggle('is-read', nowRead);
+          if (itemCard) {
+            itemCard.classList.toggle('is-read', nowRead);
+            if (nowRead) {
+              itemCard.classList.add('just-read');
+              itemCard.addEventListener('pointerleave', () => {
+                itemCard.classList.remove('just-read');
+              }, { once: true });
+            } else {
+              itemCard.classList.remove('just-read');
+            }
+          }
+          if (nowRead) btn.blur();
 
           const pill = card.querySelector('[data-read-pill]');
           if (pill) {
