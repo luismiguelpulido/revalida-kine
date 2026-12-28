@@ -1,6 +1,6 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.1 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
-// Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.4
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
+// Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.5.3
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
 // Capa 0 (Fisher-Yates) + 3 Micro-juegos (Secuencia 2-toques/arrastre +
@@ -595,14 +595,26 @@
       window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
     }
 
-    // Helpers de glosario canónico v3.4 (retrocompatibles con cloud.js v3.3 y v3.4)
+    // Helpers de glosario canónico v3.5.3 (lectura única por ciclo + saneamiento de placeholders)
+    function cleanOptional(val) {
+      if (window.RK_CLOUD && typeof window.RK_CLOUD.sanitizeOptionalText === 'function') {
+        return window.RK_CLOUD.sanitizeOptionalText(val);
+      }
+      const s = String(val == null ? '' : val).replace(/\s+/g, ' ').trim();
+      if (!s || s === 'NA' || s === 'N/A' || s === 'S/D') return '';
+      if (/^(?:[-–—_.,;:/\\|•·*~]+|n\s*\/\s*a|n\.a\.|s\s*\/\s*d|s\s*\/\s*i|sin\s+dato[s]?|sin\s+info(?:rmaci[oó]n)?|no\s+aplica|ningun[oa]?|none|null|undefined|pendiente|vac[ií]o)$/i.test(s)) {
+        return '';
+      }
+      return s;
+    }
+
     function getEntryType(termKey, entry) {
       if (window.RK_CLOUD && typeof window.RK_CLOUD.inferGlossaryType === 'function') {
         return window.RK_CLOUD.inferGlossaryType(termKey, entry);
       }
       if (entry && (entry.type === 'sigla' || entry.type === 'termino')) return entry.type;
-      if (entry && entry.abbr) return 'sigla';
-      return /^[A-Z0-9]{1,6}$/.test(termKey) ? 'sigla' : 'termino';
+      if (entry && cleanOptional(entry.abbr)) return 'sigla';
+      return /^[A-Z0-9]{1,6}(?:[/_-][A-Z0-9]{1,6})*$/.test(String(termKey || '').trim()) ? 'sigla' : 'termino';
     }
 
     function getEntryAbbr(termKey, entry) {
@@ -610,48 +622,80 @@
         return window.RK_CLOUD.extractGlossaryAbbr(termKey, entry);
       }
       const type = getEntryType(termKey, entry);
-      return (entry && entry.abbr) || (type === 'sigla' ? termKey : '');
+      return cleanOptional(entry && entry.abbr) || (type === 'sigla' ? termKey : '');
     }
 
+    const conceptIdByKey = {};
+    glossaryKeys.forEach(k => {
+      const entry = glossary[k];
+      conceptIdByKey[k] = (window.RK_CLOUD && typeof window.RK_CLOUD.makeGlossaryConceptId === 'function')
+        ? window.RK_CLOUD.makeGlossaryConceptId(k, entry)
+        : `${lesson.id}::${k}`;
+    });
+
     function getConceptId(termKey, entry) {
+      if (Object.prototype.hasOwnProperty.call(conceptIdByKey, termKey)) {
+        return conceptIdByKey[termKey];
+      }
       if (window.RK_CLOUD && typeof window.RK_CLOUD.makeGlossaryConceptId === 'function') {
         return window.RK_CLOUD.makeGlossaryConceptId(termKey, entry);
       }
       return `${lesson.id}::${termKey}`;
     }
 
-    function getStarRecordForTerm(termKey) {
+    function getStarsMap() {
+      if (!window.RK_CLOUD || typeof window.RK_CLOUD.getState !== 'function') return {};
+      return (window.RK_CLOUD.getState().glossaryStars) || {};
+    }
+
+    function getStarRecordForTerm(termKey, starsMap) {
       const entry = glossary[termKey];
       if (!entry || !window.RK_CLOUD) return null;
+      const cid = getConceptId(termKey, entry);
+      if (starsMap && typeof starsMap === 'object') {
+        if (starsMap[cid]) return starsMap[cid];
+        if (typeof window.RK_CLOUD.resolveCanonicalConceptId === 'function') {
+          const resolved = window.RK_CLOUD.resolveCanonicalConceptId(cid);
+          if (starsMap[resolved]) return starsMap[resolved];
+        }
+        return null;
+      }
       if (typeof window.RK_CLOUD.getGlossaryStar === 'function') {
-        return window.RK_CLOUD.getGlossaryStar(getConceptId(termKey, entry));
+        return window.RK_CLOUD.getGlossaryStar(cid);
       }
       return null;
     }
 
-    function getOtherLessonContexts(termKey) {
-      const star = getStarRecordForTerm(termKey);
+    function getOtherLessonContexts(termKey, starsMap) {
+      const star = getStarRecordForTerm(termKey, starsMap);
       if (!star || !star.contexts || typeof star.contexts !== 'object') return [];
       return Object.values(star.contexts)
         .filter(c => c && c.lessonId && c.lessonId !== lesson.id)
-        .sort((a, b) => (a.lessonNum || 0) - (b.lessonNum || 0) || String(a.lessonId).localeCompare(String(b.lessonId)));
+        .sort((a, b) =>
+          (a.lessonNum || 0) - (b.lessonNum || 0) ||
+          String(a.lessonId).localeCompare(String(b.lessonId), undefined, { numeric: true })
+        );
     }
 
-    function isTermStarred(termKey) {
+    function isTermStarred(termKey, starsMap) {
+      if (starsMap && typeof starsMap === 'object') {
+        return Boolean(getStarRecordForTerm(termKey, starsMap));
+      }
       if (window.RK_CLOUD && typeof window.RK_CLOUD.isGlossaryStarred === 'function') {
         return window.RK_CLOUD.isGlossaryStarred(lesson.id, termKey, glossary[termKey]);
       }
       return false;
     }
 
-    function getLessonStarRecords() {
+    function getLessonStarRecords(starsMap) {
       if (!window.RK_CLOUD) return [];
+      const map = starsMap || getStarsMap();
       const seen = new Set();
       const out = [];
       glossaryKeys.forEach(k => {
         const entry = glossary[k];
-        if (!entry || !isTermStarred(k)) return;
-        const star = getStarRecordForTerm(k);
+        if (!entry) return;
+        const star = getStarRecordForTerm(k, map);
         if (star) {
           const cid = star.conceptId || star.id;
           if (!seen.has(cid)) {
@@ -673,18 +717,29 @@
       return [];
     }
 
-    function countLessonStars() {
+    function countLessonStars(starsMap) {
+      if (starsMap && typeof starsMap === 'object') {
+        return glossaryKeys.filter(k => Boolean(getStarRecordForTerm(k, starsMap))).length;
+      }
       return glossaryKeys.filter(k => isTermStarred(k)).length;
     }
 
-    function getGlossaryItems() {
+    function getGlossaryItems(starsMap) {
+      const map = starsMap || getStarsMap();
       return glossaryKeys.map(key => {
         const entry = glossary[key] || {};
         const type = getEntryType(key, entry);
         const abbr = getEntryAbbr(key, entry);
-        const title = entry.term || entry.short || key;
-        const otherCtxs = getOtherLessonContexts(key);
-        const hasOtherRoles = otherCtxs.some(c => c.role && c.role.trim() && c.role.trim() !== String(entry.role || '').trim());
+        const title = cleanOptional(entry.term) || cleanOptional(entry.short) || key;
+        const simple = cleanOptional(entry.simple);
+        const analogy = cleanOptional(entry.analogy);
+        const role = cleanOptional(entry.role);
+        const metric = cleanOptional(entry.metric);
+        const contrast = cleanOptional(entry.contrast);
+        const otherCtxs = getOtherLessonContexts(key, map);
+        const otherNotes = otherCtxs
+          .map(c => ({ ...c, role: cleanOptional(c.role) }))
+          .filter(c => c.role && c.role !== role);
         return {
           key,
           conceptId: getConceptId(key, entry),
@@ -692,13 +747,15 @@
           type,
           abbr,
           title,
-          simple: entry.simple || '',
-          analogy: entry.analogy || '',
-          role: entry.role || '',
-          metric: entry.metric || '',
-          contrast: entry.contrast || '',
+          simple,
+          analogy,
+          role,
+          metric,
+          contrast,
           otherCtxs,
-          hasExtras: Boolean(entry.metric || entry.contrast || hasOtherRoles)
+          otherNotes,
+          starred: Boolean(getStarRecordForTerm(key, map)),
+          hasExtras: Boolean(metric || contrast || otherNotes.length)
         };
       }).sort((a, b) => {
         const la = (a.abbr || a.title || a.key);
@@ -1372,23 +1429,24 @@
       if (!window.RK_CLOUD || typeof window.RK_CLOUD.toggleGlossaryStar !== 'function') return false;
       userInteractedLocally = true;
       const res = window.RK_CLOUD.toggleGlossaryStar(lessonMeta, termKey, glossary[termKey]);
-      updateHeaderGlossaryButton();
+      const starsMap = getStarsMap();
+      updateHeaderGlossaryButton(starsMap);
       // Refrescar vista de glosario en vivo sin perder foco ni scroll
-      if (session.glossModalOpen) renderGlossaryModalBody();
+      if (session.glossModalOpen) renderGlossaryModalBody(starsMap);
       const curTab = tabs[session.activeTab];
       if (curTab && curTab.type === 'glossary') {
         const listEl = document.getElementById('rk-gtab-list');
-        if (listEl) renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
-        updateGlossaryTabCounters();
+        if (listEl) renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab', starsMap);
+        updateGlossaryTabCounters(starsMap);
       } else if (curTab && curTab.type === 'closure') {
         renderApp();
       }
       return res.starred;
     }
 
-    function updateHeaderGlossaryButton() {
+    function updateHeaderGlossaryButton(starsMap) {
       const locked = isExamLocked();
-      const starCnt = countLessonStars();
+      const starCnt = countLessonStars(starsMap);
       const tip = locked
         ? 'Glosario bloqueado durante Modo Examen (disponible en Modo Práctica o al corregir)'
         : 'Abrir Glosario y Siglas del módulo sin perder tu posición';
@@ -1451,13 +1509,21 @@
       if (!entry) return;
       activePopoverAnchor = anchorEl;
 
+      const starsMap = getStarsMap();
       const type = getEntryType(termKey, entry);
       const abbr = getEntryAbbr(termKey, entry);
-      const starred = isTermStarred(termKey);
-      const otherCtxs = getOtherLessonContexts(termKey);
-      const otherNotes = otherCtxs.filter(c => c.role && c.role.trim() && c.role.trim() !== String(entry.role || '').trim());
+      const starred = isTermStarred(termKey, starsMap);
+      const simple = cleanOptional(entry.simple);
+      const analogy = cleanOptional(entry.analogy);
+      const role = cleanOptional(entry.role);
+      const metric = cleanOptional(entry.metric);
+      const contrast = cleanOptional(entry.contrast);
+      const otherCtxs = getOtherLessonContexts(termKey, starsMap);
+      const otherNotes = otherCtxs
+        .map(c => ({ ...c, role: cleanOptional(c.role) }))
+        .filter(c => c.role && c.role !== role);
       const otherLabel = otherCtxs.length ? otherCtxs.map(c => c.lessonId).join(', ') : '';
-      const hasExtras = Boolean(entry.metric || entry.contrast || otherNotes.length);
+      const hasExtras = Boolean(metric || contrast || otherNotes.length);
       const extrasOpen = Boolean(showExtras);
 
       popover.innerHTML = `
@@ -1471,21 +1537,21 @@
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
           ${abbr ? `<span class="rk-gloss-abbr">${escHtml(abbr)}</span>` : ''}
-          <span style="font-weight:800;font-size:14.5px;color:var(--c-active-dark);">${escHtml(entry.term || termKey)}</span>
+          <span style="font-weight:800;font-size:14.5px;color:var(--c-active-dark);">${escHtml(cleanOptional(entry.term) || termKey)}</span>
         </div>
-        <div class="text-sm" style="margin-bottom:5px;"><strong>En simple:</strong> ${escHtml(entry.simple || '')}</div>
-        ${entry.analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(entry.analogy)}</div>` : ''}
-        ${entry.role ? `<div class="text-xs muted" style="margin-top:4px;"><strong>Para qué sirve:</strong> ${escHtml(entry.role)}</div>` : ''}
+        ${simple ? `<div class="text-sm" style="margin-bottom:5px;"><strong>En simple:</strong> ${escHtml(simple)}</div>` : ''}
+        ${analogy ? `<div class="rk-analogy-box"><strong>Analogía:</strong> ${escHtml(analogy)}</div>` : ''}
+        ${role ? `<div class="text-xs muted" style="margin-top:4px;"><strong>Para qué sirve:</strong> ${escHtml(role)}</div>` : ''}
         ${hasExtras && extrasOpen ? `
           <div class="rk-extra-box">
-            ${entry.metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(entry.metric)}</div>` : ''}
-            ${entry.contrast ? `<div style="${entry.metric ? 'margin-top:4px;' : ''}"><strong>No confundir con:</strong> ${escHtml(entry.contrast)}</div>` : ''}
+            ${metric ? `<div><strong>Cifra / fórmula:</strong> ${escHtml(metric)}</div>` : ''}
+            ${contrast ? `<div style="${metric ? 'margin-top:4px;' : ''}"><strong>No confundir con:</strong> ${escHtml(contrast)}</div>` : ''}
             ${otherNotes.map(c => `<div style="margin-top:4px;"><strong>En ${escHtml(c.lessonId)}:</strong> ${escHtml(c.role)}</div>`).join('')}
           </div>
         ` : ''}
         <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);gap:8px;">
           <div>
-            ${hasExtras ? `<button type="button" class="rk-extra-toggle" id="rk-pop-extra">${extrasOpen ? '− Ocultar detalles' : '+ Cifra / No confundir'}</button>` : ''}
+            ${hasExtras ? `<button type="button" class="rk-extra-toggle" id="rk-pop-extra">${extrasOpen ? '− Ocultar detalles' : ((metric || contrast) ? '+ Cifra / No confundir' : '+ Ver aportes de otras lecciones')}</button>` : ''}
           </div>
           <button type="button" class="rk-star-btn ${starred ? 'is-starred' : ''}" id="rk-pop-star">
             ${starred ? '★ Me cuesta (en Repaso)' : '☆ Me cuesta'}
@@ -1536,21 +1602,22 @@
       if (window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
         window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
       }
-      updateHeaderGlossaryButton();
+      const starsMap = getStarsMap();
+      updateHeaderGlossaryButton(starsMap);
       session.glossModalOpen = true;
       gModal.classList.remove('hidden');
-      renderGlossaryModalShell();
-      renderGlossaryModalBody();
+      renderGlossaryModalShell(starsMap);
+      renderGlossaryModalBody(starsMap);
       const inp = document.getElementById('rk-gm-search');
       if (inp) inp.focus();
     }
 
     function renderGlossaryCardHtml(item, expanded) {
-      const starred = isTermStarred(item.key);
+      const starred = Boolean(item.starred);
       const showExtras = session.glossShowAllExtras || expanded;
       const otherCtxs = item.otherCtxs || [];
       const otherLabel = otherCtxs.length ? otherCtxs.map(c => c.lessonId).join(', ') : '';
-      const otherNotes = otherCtxs.filter(c => c.role && c.role.trim() && c.role.trim() !== String(item.role || '').trim());
+      const otherNotes = item.otherNotes || [];
       return `
         <article class="rk-gloss-card ${starred ? 'is-starred' : ''}" data-gcard="${escHtml(item.key)}">
           <div class="row-between" style="gap:8px;align-items:flex-start;">
@@ -1583,12 +1650,12 @@
       `;
     }
 
-    function filterGlossaryItems(query, filterMode) {
+    function filterGlossaryItems(query, filterMode, starsMap) {
       const q = String(query || '').trim().toLowerCase();
-      return getGlossaryItems().filter(item => {
+      return getGlossaryItems(starsMap).filter(item => {
         if (filterMode === 'sigla' && item.type !== 'sigla') return false;
         if (filterMode === 'termino' && item.type !== 'termino') return false;
-        if (filterMode === 'starred' && !isTermStarred(item.key)) return false;
+        if (filterMode === 'starred' && !item.starred) return false;
         if (q) {
           const hay = `${item.key} ${item.abbr} ${item.title} ${item.simple} ${item.analogy} ${item.role} ${item.metric} ${item.contrast}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1597,9 +1664,10 @@
       });
     }
 
-    function renderGlossaryCardsInto(listEl, query, filterMode, contextTag) {
+    function renderGlossaryCardsInto(listEl, query, filterMode, contextTag, starsMap) {
       if (!listEl) return;
-      const items = filterGlossaryItems(query, filterMode);
+      const map = starsMap || getStarsMap();
+      const items = filterGlossaryItems(query, filterMode, map);
       if (!items.length) {
         listEl.innerHTML = `<div class="card-sm text-sm muted" style="text-align:center;border:1px dashed var(--border);background:var(--bg-paper);">
           ${filterMode === 'starred'
@@ -1625,11 +1693,12 @@
       });
     }
 
-    function renderGlossaryModalShell() {
-      const items = getGlossaryItems();
+    function renderGlossaryModalShell(starsMap) {
+      const map = starsMap || getStarsMap();
+      const items = getGlossaryItems(map);
       const siglasCnt = items.filter(i => i.type === 'sigla').length;
       const termCnt = items.length - siglasCnt;
-      const starCnt = countLessonStars();
+      const starCnt = items.filter(i => i.starred).length;
 
       gModal.innerHTML = `
         <div class="rk-gmodal-panel" role="dialog" aria-modal="true" aria-label="Glosario rápido del módulo">
@@ -1689,12 +1758,13 @@
       });
     }
 
-    function renderGlossaryModalBody() {
+    function renderGlossaryModalBody(starsMap) {
       const listEl = document.getElementById('rk-gm-list');
       if (!listEl) return;
+      const map = starsMap || getStarsMap();
       const starPill = document.getElementById('rk-gm-star-pill');
-      if (starPill) starPill.textContent = `★ Me cuesta (${countLessonStars()})`;
-      renderGlossaryCardsInto(listEl, session.glossModalQuery, session.glossModalFilter, 'modal');
+      if (starPill) starPill.textContent = `★ Me cuesta (${countLessonStars(map)})`;
+      renderGlossaryCardsInto(listEl, session.glossModalQuery, session.glossModalFilter, 'modal', map);
     }
 
     document.addEventListener('click', (e) => {
@@ -1844,12 +1914,12 @@
     }
 
     // ---- PESTAÑA DEDICADA: GLOSARIO Y SIGLAS DEL MÓDULO ----
-    function updateGlossaryTabCounters() {
+    function updateGlossaryTabCounters(starsMap) {
+      const starCnt = countLessonStars(starsMap);
       const starBtn = document.getElementById('rk-gtab-star-btn');
-      if (starBtn) starBtn.textContent = `★ Me cuesta (${countLessonStars()})`;
+      if (starBtn) starBtn.textContent = `★ Me cuesta (${starCnt})`;
       const summaryEl = document.getElementById('rk-gtab-summary');
       if (summaryEl) {
-        const starCnt = countLessonStars();
         summaryEl.textContent = starCnt > 0
           ? `${starCnt} término(s) marcado(s) en Repaso de Hoy (SRS) y listos para Anki`
           : 'Marca ☆ Me cuesta en los términos difíciles para enviarlos a Repaso de Hoy (SRS)';
@@ -1857,10 +1927,11 @@
     }
 
     function renderGlossaryTab(container) {
-      const items = getGlossaryItems();
+      const starsMap = getStarsMap();
+      const items = getGlossaryItems(starsMap);
       const siglasCnt = items.filter(i => i.type === 'sigla').length;
       const termCnt = items.length - siglasCnt;
-      const starCnt = countLessonStars();
+      const starCnt = items.filter(i => i.starred).length;
 
       const card = document.createElement('div');
       card.className = 'card stack-md';
@@ -1898,8 +1969,8 @@
       container.appendChild(card);
 
       const listEl = card.querySelector('#rk-gtab-list');
-      renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
-      updateGlossaryTabCounters();
+      renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab', starsMap);
+      updateGlossaryTabCounters(starsMap);
 
       card.querySelector('#rk-gtab-search').oninput = (e) => {
         session.glossTabQuery = e.target.value;
@@ -2315,11 +2386,13 @@
                 const valHtml = m.value
                   ? `<div class="rk-metric-val">${renderRichText(m.value, glossary)}</div>`
                   : '';
-                const unitReadHtml = m.unitRead
-                  ? `<div class="rk-metric-unit-read">${renderRichText(m.unitRead, glossary)}</div>`
+                const unitReadClean = cleanOptional(m.unitRead);
+                const noteClean = cleanOptional(m.note);
+                const unitReadHtml = unitReadClean
+                  ? `<div class="rk-metric-unit-read">${renderRichText(unitReadClean, glossary)}</div>`
                   : '';
-                const noteHtml = m.note
-                  ? `<div class="text-xs muted">${renderRichText(m.note, glossary)}</div>`
+                const noteHtml = noteClean
+                  ? `<div class="text-xs muted">${renderRichText(noteClean, glossary)}</div>`
                   : '';
                 return `
                   <div class="box-metric rk-metric-card">
@@ -3490,7 +3563,7 @@
       }
 
       // Botón superior de Glosario rápido (topbar + Modo Enfoque)
-      updateHeaderGlossaryButton();
+      updateHeaderGlossaryButton(st.glossaryStars);
       const glossBtn = document.getElementById('btn-open-glossary');
       if (glossBtn) glossBtn.onclick = openGlossaryModal;
       const focusGlossBtn = document.getElementById('btn-focus-glossary');
@@ -3578,13 +3651,14 @@
       if (hasGlossary && window.RK_CLOUD && typeof window.RK_CLOUD.syncGlossaryStarMetadata === 'function') {
         window.RK_CLOUD.syncGlossaryStarMetadata(lessonMeta, glossary);
       }
-      updateHeaderGlossaryButton();
-      if (session.glossModalOpen) renderGlossaryModalBody();
+      const starsMap = getStarsMap();
+      updateHeaderGlossaryButton(starsMap);
+      if (session.glossModalOpen) renderGlossaryModalBody(starsMap);
       const curTab = tabs[session.activeTab];
       if (curTab && curTab.type === 'glossary') {
         const listEl = document.getElementById('rk-gtab-list');
-        if (listEl) renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab');
-        updateGlossaryTabCounters();
+        if (listEl) renderGlossaryCardsInto(listEl, session.glossTabQuery, session.glossTabFilter, 'tab', starsMap);
+        updateGlossaryTabCounters(starsMap);
       } else if (curTab && curTab.type === 'closure') {
         renderApp();
       }

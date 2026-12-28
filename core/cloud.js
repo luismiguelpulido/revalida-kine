@@ -1,8 +1,8 @@
 // ============================================================================
-// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5.2, SYNC GITHUB GIST PRIVADO, RACHA,
+// CORE/CLOUD.JS — ESTADO UNIFICADO v3.5.3, SYNC GITHUB GIST PRIVADO, RACHA,
 // MOTOR SRS ANKI CLÁSICO (1m/10m + LEARN AHEAD + FUZZ + INTERLEAVING +
 // LEECHES + UNDO + CUPO PARAMETRIZABLE + FILTRO MULTI-ALCANCE) Y GLOSARIO
-// CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS)
+// CANÓNICO UNIFICADO (★ ME CUESTA SIN DUPLICADOS + CACHÉ O(1) + SANEAMIENTO)
 // ============================================================================
 (function() {
   const STATE_KEY = 'rk_v3_state';
@@ -18,10 +18,14 @@
   const LEECH_THRESHOLD = 4;               // 4+ fallos (lapses) => 🩸 Revisar base
   const DEFAULT_DAILY_NEW_LIMIT = 20;      // Parametrizable (0 = 0 nuevas/día; -1 = sin límite)
 
+  const LEGACY_GLOSSARY_CARD_RE = /^[LU]\d{2,3}_gl_/;
+  const LEGACY_GLOSSARY_PARTS_RE = /^([LU]\d{2,3})_gl_(.+)$/;
+
   let syncTimer = null;
   let syncStatus = { state: 'idle', text: 'Local' };
   const listeners = new Set();
   let lastSrsUndo = null;                  // Snapshot de 1 paso para ↶ Deshacer
+  let starIndexCache = null;               // Caché O(1) para isGlossaryStarred
 
   function todayISO() {
     const d = new Date();
@@ -41,16 +45,42 @@
     return `${ny}-${nm}-${nd}`;
   }
 
-  // ---- HELPERS DE NORMALIZACIÓN Y CLAVE CANÓNICA DE GLOSARIO (v3.5.2 ANTI-DUPLICADOS) ----
+  // ---- HELPERS DE NORMALIZACIÓN, SANEAMIENTO Y CLAVE CANÓNICA DE GLOSARIO (v3.5.3) ----
   const SUB_SUP_MAP = {
     '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
     '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
     '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
     '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
-    '⁺': '', '⁻': ''
+    '⁺': '', '⁻': '',
+    '⁄': '/', '∕': '/',
+    '−': '-', '–': '-', '—': '-'
   };
 
-  // Mapa de alias canónicos para unificar variantes conocidas entre lecciones (L133–L226)
+  const GREEK_SYMBOL_MAP = {
+    'τ': 'tau', 'Τ': 'tau',
+    'µ': 'mu', 'μ': 'mu', 'Μ': 'mu',
+    'Δ': 'delta', 'δ': 'delta',
+    'α': 'alpha', 'Α': 'alpha',
+    'β': 'beta', 'Β': 'beta',
+    'γ': 'gamma', 'Γ': 'gamma',
+    'η': 'eta',
+    'ρ': 'rho',
+    'π': 'pi',
+    'Ω': 'ohm', 'ω': 'omega'
+  };
+
+  // Siglas exactas (sensibles a mayúsculas/minúsculas para evitar colisiones como PaO2/PAO2 o CL/Cl)
+  const KNOWN_SIGLA_EXACT_RE = /^(?:s?Ig[A-Z]|SpO2|SaO2|SvO2|FiO2|PaO2|PAO2|PvO2|PIO2|PaCO2|PACO2|PetCO2|ETCO2|CaO2|CvO2|CcO2|DO2|VO2|VCO2|HCO3|P50|FEV1|VEF1|CVF|FVC|FEF25-75|PEF|FEM|VQ|VAQ|V\/Q|VA\/Q|VD\/VT|VD\/VC|EM\/VD|VD\/EM|EM\/VC|PaO2\/FiO2|P\/F|PaFi|Qs\/Qt|CL\/CW|P\/V|V\/P|VEF1\/CVF|FEV1\/FVC|DLCO|DLco|TLCO|D_LCO|Raw|Rva|RAW|RVA|RAR|SAR|Cst|Cdyn|CL|Cl|CP|Cp|CW|Cw|CT|Ct|Crs|CRS|Csr|CSR|VT|Vt|VC|Vc|VD|Vd|EM|VE|Ve|Vmin|VA|CRF|FRC|CPT|TLC|VR|RV|CV|CI|VRE|ERV|VRI|IRV|PImax|PEmax|Pimax|Pemax|PIM|PEM|MIP|MEP|WOB|QR|RQ|RER|EB|BE|AG|pH|Hb|HbO2|COHb|MetHb|2,3-DPG|2,3-BPG|DPG|BPG|A-a|P\(A-a\)O2|PA-aO2|DA-aO2|Pa-etCO2|PEEP|CPAP|BiPAP|VMNI|VMI|SDRA|ARDS|EPOC|COPD|TEP|CO2|O2|N2|H2O|H2CO3|ATP|ADP)$/;
+
+  // Valores basura / placeholders que nunca deben guardarse ni mostrarse en metric/contrast/analogy
+  const EMPTY_PLACEHOLDER_RE = /^(?:[-_.,;:/\\|•·*~]+|n\s*\/\s*a|n\.a\.|s\s*\/\s*d|s\s*\/\s*i|sin\s+dato[s]?|sin\s+info(?:rmaci[oó]n)?|no\s+aplica|ningun[oa]?|none|null|undefined|pendiente|vacio)$/i;
+
+  // IDs ambiguos legados que deben re-derivarse preservando mayúsculas/minúsculas de termKey/abbr
+  const AMBIGUOUS_CONCEPT_IDS = new Set([
+    'pao2__pao2', 'pao__pao', 'paco2__paco2', 'paco__paco', 'pa__pa', 'cl__cl'
+  ]);
+
+  // Mapa de alias canónicos para unificar variantes conocidas entre lecciones (L133–L226 y Uxx)
   const CONCEPT_ID_ALIASES = {
     // Ventilación colateral y desarrollo pulmonar (L133 <-> L137)
     'term__comunicaciones_interalveolares': 'term__poros_de_kohn',
@@ -59,47 +89,286 @@
     'term__canales_de_lambert_conexiones_bronquiolo_alveolares': 'term__canales_de_lambert',
     'term__neoalveolarizacion': 'term__alveolarizacion_posnatal',
     'term__disanapsis': 'term__crecimiento_disanaptico',
+
+    // Relación V/Q (ventilación / perfusión)
+    'v_q__relacion_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'v_q__ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'v_q__cociente_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'v_q__relacion_v_q': 'vq__relacion_ventilacion_perfusion',
+    'v_q__v_q': 'vq__relacion_ventilacion_perfusion',
+    'va_q__relacion_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'va_q__ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'va_q__cociente_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'va_q__relacion_ventilacion_alveolar_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'va_q__va_q': 'vq__relacion_ventilacion_perfusion',
+    'vq__ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'vq__cociente_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'vq__relacion_v_q': 'vq__relacion_ventilacion_perfusion',
+    'vq__vq': 'vq__relacion_ventilacion_perfusion',
+    'vaq__relacion_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'vaq__ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'vaq__cociente_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'vaq__vaq': 'vq__relacion_ventilacion_perfusion',
+    'term__relacion_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'term__ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'term__cociente_ventilacion_perfusion': 'vq__relacion_ventilacion_perfusion',
+    'term__relacion_v_q': 'vq__relacion_ventilacion_perfusion',
+    'term__relacion_va_q': 'vq__relacion_ventilacion_perfusion',
+    'term__v_q': 'vq__relacion_ventilacion_perfusion',
+    'term__va_q': 'vq__relacion_ventilacion_perfusion',
+
+    // DLCO / TLCO (capacidad de difusión pulmonar de monóxido de carbono)
+    'dlco__capacidad_de_difusion_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__capacidad_de_difusion_del_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__capacidad_de_difusion_pulmonar_del_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__capacidad_de_difusion_pulmonar_de_co': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__capacidad_de_difusion_de_co': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__capacidad_de_difusion_pulmonar': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__capacidad_de_difusion': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__difusion_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__difusion_pulmonar_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'dlco__dlco': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'd_lco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'd_lco__capacidad_de_difusion_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'tlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'tlco__factor_de_transferencia_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'tlco__transferencia_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'term__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'term__capacidad_de_difusion_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'term__capacidad_de_difusion_del_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+    'term__difusion_de_monoxido_de_carbono': 'dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono',
+
+    // P50 (presión parcial de O2 al 50% de saturación de Hb)
+    'p50__p50': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__presion_de_oxigeno_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__presion_parcial_de_o2_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__po2_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__presion_parcial_de_oxigeno_al_50': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__presion_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__presion_parcial_de_oxigeno_al_50_por_ciento_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__presion_parcial_de_oxigeno_al_50_de_saturacion_de_la_hemoglobina': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p50__afinidad_de_la_hemoglobina_por_el_oxigeno': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p__p50': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'p__presion_parcial_de_oxigeno_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'term__p50': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'term__presion_parcial_de_oxigeno_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+    'term__po2_al_50_de_saturacion': 'p50__presion_parcial_de_oxigeno_al_50_de_saturacion',
+
+    // EM / VD (espacio muerto y relación VD/VT)
+    'em__espacio_muerto': 'vd__espacio_muerto',
+    'em_vd__espacio_muerto': 'vd__espacio_muerto',
+    'vd_em__espacio_muerto': 'vd__espacio_muerto',
+    'v_d__espacio_muerto': 'vd__espacio_muerto',
+    'vd__volumen_de_espacio_muerto': 'vd__espacio_muerto',
+    'vd__volumen_del_espacio_muerto': 'vd__espacio_muerto',
+    'em__volumen_de_espacio_muerto': 'vd__espacio_muerto',
+    'em_vd__volumen_de_espacio_muerto': 'vd__espacio_muerto',
+    'em_vd__volumen_del_espacio_muerto': 'vd__espacio_muerto',
+    'em_vd__em_vd': 'vd__espacio_muerto',
+    'term__espacio_muerto': 'vd__espacio_muerto',
+    'term__volumen_de_espacio_muerto': 'vd__espacio_muerto',
+    'term__volumen_del_espacio_muerto': 'vd__espacio_muerto',
+    'vd__espacio_muerto_anatomico': 'term__espacio_muerto_anatomico',
+    'em__espacio_muerto_anatomico': 'term__espacio_muerto_anatomico',
+    'em_vd__espacio_muerto_anatomico': 'term__espacio_muerto_anatomico',
+    'vd__espacio_muerto_fisiologico': 'term__espacio_muerto_fisiologico',
+    'em__espacio_muerto_fisiologico': 'term__espacio_muerto_fisiologico',
+    'em_vd__espacio_muerto_fisiologico': 'term__espacio_muerto_fisiologico',
+    'vd__espacio_muerto_alveolar': 'term__espacio_muerto_alveolar',
+    'em__espacio_muerto_alveolar': 'term__espacio_muerto_alveolar',
+    'em_vd__espacio_muerto_alveolar': 'term__espacio_muerto_alveolar',
+    'vd_vc__relacion_espacio_muerto_volumen_corriente': 'vd_vt__relacion_espacio_muerto_volumen_corriente',
+    'em_vc__relacion_espacio_muerto_volumen_corriente': 'vd_vt__relacion_espacio_muerto_volumen_corriente',
+    'vd_vt__fraccion_de_espacio_muerto': 'vd_vt__relacion_espacio_muerto_volumen_corriente',
+    'vd_vt__relacion_vd_vt': 'vd_vt__relacion_espacio_muerto_volumen_corriente',
+    'term__relacion_espacio_muerto_volumen_corriente': 'vd_vt__relacion_espacio_muerto_volumen_corriente',
+
+    // Receptores pulmonares (RAR / SAR)
+    'rar__receptores_de_irritacion': 'rar__receptores_de_adaptacion_rapida',
+    'rar__receptores_irritantes': 'rar__receptores_de_adaptacion_rapida',
+    'rar__receptor_de_adaptacion_rapida': 'rar__receptores_de_adaptacion_rapida',
+    'rar__rar': 'rar__receptores_de_adaptacion_rapida',
+    'term__receptores_de_adaptacion_rapida': 'rar__receptores_de_adaptacion_rapida',
+    'term__receptores_de_irritacion': 'rar__receptores_de_adaptacion_rapida',
+    'sar__receptores_de_estiramiento': 'sar__receptores_de_adaptacion_lenta',
+    'sar__receptores_de_estiramiento_pulmonar': 'sar__receptores_de_adaptacion_lenta',
+    'sar__receptor_de_adaptacion_lenta': 'sar__receptores_de_adaptacion_lenta',
+    'sar__sar': 'sar__receptores_de_adaptacion_lenta',
+    'term__receptores_de_adaptacion_lenta': 'sar__receptores_de_adaptacion_lenta',
+
+    // Constante de tiempo (τ / tau) y viscosidad (µ / mu)
+    'tau__constante_de_tiempo_pulmonar': 'tau__constante_de_tiempo',
+    'tau__constante_de_tiempo_respiratoria': 'tau__constante_de_tiempo',
+    'tau__constante_de_tiempo_espiratoria': 'tau__constante_de_tiempo',
+    'tau__tau': 'tau__constante_de_tiempo',
+    't__constante_de_tiempo': 'tau__constante_de_tiempo',
+    'ct__constante_de_tiempo': 'tau__constante_de_tiempo',
+    'term__constante_de_tiempo': 'tau__constante_de_tiempo',
+    'term__constante_de_tiempo_pulmonar': 'tau__constante_de_tiempo',
+    'term__constante_de_tiempo_respiratoria': 'tau__constante_de_tiempo',
+    'term__tau': 'tau__constante_de_tiempo',
+    'mu__viscosidad_del_gas': 'mu__viscosidad',
+    'mu__viscosidad_dinamica': 'mu__viscosidad',
+    'mu__mu': 'mu__viscosidad',
+    'eta__viscosidad': 'mu__viscosidad',
+    'term__viscosidad_del_gas': 'mu__viscosidad',
+
     // Mecánica y volúmenes (L136 <-> L137 <-> L144)
     'rva__resistencia_de_la_via_aerea': 'raw__resistencia_de_la_via_aerea',
     'rva__resistencia_de_las_vias_aereas': 'raw__resistencia_de_la_via_aerea',
     'rva__resistencia_de_via_aerea': 'raw__resistencia_de_la_via_aerea',
+    'rva__resistencia_aerea': 'raw__resistencia_de_la_via_aerea',
     'raw__resistencia_de_las_vias_aereas': 'raw__resistencia_de_la_via_aerea',
     'raw__resistencia_de_via_aerea': 'raw__resistencia_de_la_via_aerea',
+    'raw__resistencia_aerea': 'raw__resistencia_de_la_via_aerea',
+    'term__resistencia_de_la_via_aerea': 'raw__resistencia_de_la_via_aerea',
+    'term__resistencia_de_las_vias_aereas': 'raw__resistencia_de_la_via_aerea',
     'cl__distensibilidad_pulmonar': 'cp__distensibilidad_pulmonar',
+    'cl__compliance_pulmonar': 'cp__distensibilidad_pulmonar',
+    'cp__compliance_pulmonar': 'cp__distensibilidad_pulmonar',
+    'term__distensibilidad_pulmonar': 'cp__distensibilidad_pulmonar',
+    'term__compliance_pulmonar': 'cp__distensibilidad_pulmonar',
     'cw__distensibilidad_toracica': 'ct__distensibilidad_toracica',
+    'cw__distensibilidad_de_la_pared_toracica': 'ct__distensibilidad_toracica',
+    'cw__compliance_de_la_pared_toracica': 'ct__distensibilidad_toracica',
+    'ct__distensibilidad_de_la_pared_toracica': 'ct__distensibilidad_toracica',
+    'term__distensibilidad_toracica': 'ct__distensibilidad_toracica',
+    'term__distensibilidad_de_la_pared_toracica': 'ct__distensibilidad_toracica',
+    'csr__distensibilidad_del_sistema_respiratorio': 'crs__distensibilidad_del_sistema_respiratorio',
+    'crs__compliance_del_sistema_respiratorio': 'crs__distensibilidad_del_sistema_respiratorio',
     'vt__volumen_corriente': 'vc__volumen_corriente',
     'vc__volumen_tidal': 'vc__volumen_corriente',
     'vt__volumen_tidal': 'vc__volumen_corriente',
+    'vc_vt__volumen_corriente': 'vc__volumen_corriente',
+    'vt_vc__volumen_corriente': 'vc__volumen_corriente',
+    'term__volumen_corriente': 'vc__volumen_corriente',
+    'term__volumen_tidal': 'vc__volumen_corriente',
     'frc__capacidad_residual_funcional': 'crf__capacidad_residual_funcional',
+    'crf_frc__capacidad_residual_funcional': 'crf__capacidad_residual_funcional',
+    'term__capacidad_residual_funcional': 'crf__capacidad_residual_funcional',
     'tlc__capacidad_pulmonar_total': 'cpt__capacidad_pulmonar_total',
+    'cpt_tlc__capacidad_pulmonar_total': 'cpt__capacidad_pulmonar_total',
+    'term__capacidad_pulmonar_total': 'cpt__capacidad_pulmonar_total',
+    'rv__volumen_residual': 'vr__volumen_residual',
     've__ventilacion_minuto': 'vmin__ventilacion_minuto',
-    // Gases, oxígeno, CO2, ácido-base y espirometría (L137–L161)
+    've__ventilacion_total': 'vmin__ventilacion_minuto',
+    'vm__ventilacion_minuto': 'vmin__ventilacion_minuto',
+    'term__ventilacion_minuto': 'vmin__ventilacion_minuto',
+    'v_a__ventilacion_alveolar': 'va__ventilacion_alveolar',
+    'wob__trabajo_de_la_respiracion': 'wob__trabajo_respiratorio',
+    'term__trabajo_respiratorio': 'wob__trabajo_respiratorio',
+    'pim__presion_inspiratoria_maxima': 'pimax__presion_inspiratoria_maxima',
+    'mip__presion_inspiratoria_maxima': 'pimax__presion_inspiratoria_maxima',
+    'pem__presion_espiratoria_maxima': 'pemax__presion_espiratoria_maxima',
+    'mep__presion_espiratoria_maxima': 'pemax__presion_espiratoria_maxima',
+
+    // Gases, oxígeno, CO2, gradiente A-a, shunt, ácido-base y espirometría (L137–L161)
     'vo__consumo_de_oxigeno': 'vo2__consumo_de_oxigeno',
+    'vo2__consumo_de_o2': 'vo2__consumo_de_oxigeno',
     'vco__produccion_de_dioxido_de_carbono': 'vco2__produccion_de_dioxido_de_carbono',
+    'vco2__produccion_de_co2': 'vco2__produccion_de_dioxido_de_carbono',
+    'rq__cociente_respiratorio': 'qr__cociente_respiratorio',
+    'r__cociente_respiratorio': 'qr__cociente_respiratorio',
     'pao__presion_arterial_de_oxigeno': 'pao2__presion_arterial_de_oxigeno',
+    'pao2__presion_parcial_arterial_de_oxigeno': 'pao2__presion_arterial_de_oxigeno',
+    'pao2__presion_arterial_de_o2': 'pao2__presion_arterial_de_oxigeno',
+    'pao2__presion_parcial_arterial_de_o2': 'pao2__presion_arterial_de_oxigeno',
+    'term__presion_arterial_de_oxigeno': 'pao2__presion_arterial_de_oxigeno',
     'pao__presion_alveolar_de_oxigeno': 'pao2__presion_alveolar_de_oxigeno',
+    'pao2__presion_parcial_alveolar_de_oxigeno': 'pao2__presion_alveolar_de_oxigeno',
+    'pao2__presion_alveolar_de_o2': 'pao2__presion_alveolar_de_oxigeno',
+    'pao2__presion_parcial_alveolar_de_o2': 'pao2__presion_alveolar_de_oxigeno',
+    'term__presion_alveolar_de_oxigeno': 'pao2__presion_alveolar_de_oxigeno',
     'paco__presion_arterial_de_dioxido_de_carbono': 'paco2__presion_arterial_de_dioxido_de_carbono',
+    'paco2__presion_parcial_arterial_de_dioxido_de_carbono': 'paco2__presion_arterial_de_dioxido_de_carbono',
+    'paco2__presion_arterial_de_co2': 'paco2__presion_arterial_de_dioxido_de_carbono',
+    'paco2__presion_parcial_arterial_de_co2': 'paco2__presion_arterial_de_dioxido_de_carbono',
+    'term__presion_arterial_de_dioxido_de_carbono': 'paco2__presion_arterial_de_dioxido_de_carbono',
+    'paco__presion_alveolar_de_dioxido_de_carbono': 'paco2__presion_alveolar_de_dioxido_de_carbono',
+    'paco2__presion_parcial_alveolar_de_dioxido_de_carbono': 'paco2__presion_alveolar_de_dioxido_de_carbono',
+    'paco2__presion_alveolar_de_co2': 'paco2__presion_alveolar_de_dioxido_de_carbono',
+    'term__presion_alveolar_de_dioxido_de_carbono': 'paco2__presion_alveolar_de_dioxido_de_carbono',
     'sao__saturacion_arterial_de_oxigeno': 'sao2__saturacion_arterial_de_oxigeno',
     'spo__saturacion_periferica_de_oxigeno': 'spo2__saturacion_periferica_de_oxigeno',
     'fio__fraccion_inspirada_de_oxigeno': 'fio2__fraccion_inspirada_de_oxigeno',
     'cao__contenido_arterial_de_oxigeno': 'cao2__contenido_arterial_de_oxigeno',
     'do__entrega_de_oxigeno': 'do2__entrega_de_oxigeno',
     'do__transporte_de_oxigeno': 'do2__entrega_de_oxigeno',
+    'do2__transporte_de_oxigeno': 'do2__entrega_de_oxigeno',
+    'do2__aporte_de_oxigeno': 'do2__entrega_de_oxigeno',
+    'p_f__indice_pao2_fio2': 'pafi__indice_pao2_fio2',
+    'p_f__relacion_pao2_fio2': 'pafi__indice_pao2_fio2',
+    'pao2_fio2__indice_pao2_fio2': 'pafi__indice_pao2_fio2',
+    'pao2_fio2__relacion_pao2_fio2': 'pafi__indice_pao2_fio2',
+    'pa_fi__indice_pao2_fio2': 'pafi__indice_pao2_fio2',
+    'pafi__relacion_pao2_fio2': 'pafi__indice_pao2_fio2',
+    'a_a__gradiente_alveolo_arterial': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'a_a__gradiente_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'pa_a_o2__gradiente_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'da_ao2__gradiente_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'd_a_a_o2__gradiente_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'p_a_a_o2__diferencia_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'term__gradiente_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'term__diferencia_alveolo_arterial_de_oxigeno': 'p_a_a_o2__gradiente_alveolo_arterial_de_oxigeno',
+    'qs_qt__shunt_intrapulmonar': 'qs_qt__fraccion_de_shunt',
+    'qs_qt__cortocircuito_intrapulmonar': 'qs_qt__fraccion_de_shunt',
+    'qs_qt__shunt': 'qs_qt__fraccion_de_shunt',
+    'term__fraccion_de_shunt': 'qs_qt__fraccion_de_shunt',
     'hco__bicarbonato': 'hco3__bicarbonato',
+    'hco3__ion_bicarbonato': 'hco3__bicarbonato',
+    'hco3__bicarbonato_serico': 'hco3__bicarbonato',
+    'hco3__bicarbonato_plasmatico': 'hco3__bicarbonato',
+    'hco3__bicarbonato_arterial': 'hco3__bicarbonato',
+    'term__bicarbonato': 'hco3__bicarbonato',
+    'term__ion_bicarbonato': 'hco3__bicarbonato',
     'fev1__volumen_espiratorio_forzado_en_el_primer_segundo': 'vef1__volumen_espiratorio_forzado_en_el_primer_segundo',
     'fev__volumen_espiratorio_forzado_en_el_primer_segundo': 'vef1__volumen_espiratorio_forzado_en_el_primer_segundo',
     'vef__volumen_espiratorio_forzado_en_el_primer_segundo': 'vef1__volumen_espiratorio_forzado_en_el_primer_segundo',
-    'fvc__capacidad_vital_forzada': 'cvf__capacidad_vital_forzada'
+    'fvc__capacidad_vital_forzada': 'cvf__capacidad_vital_forzada',
+    'fev1_fvc__indice_de_tiffeneau': 'vef1_cvf__indice_de_tiffeneau',
+    'fev1_fvc__relacion_fev1_fvc': 'vef1_cvf__indice_de_tiffeneau',
+    'vef1_cvf__relacion_vef1_cvf': 'vef1_cvf__indice_de_tiffeneau',
+    'term__indice_de_tiffeneau': 'vef1_cvf__indice_de_tiffeneau'
   };
 
   function normalizeSubscripts(str) {
-    return String(str || '').replace(/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, ch =>
+    return String(str || '').replace(/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁄∕−–—]/g, ch =>
       Object.prototype.hasOwnProperty.call(SUB_SUP_MAP, ch) ? SUB_SUP_MAP[ch] : ch
     );
   }
 
+  function normalizeSymbols(str) {
+    return normalizeSubscripts(str).replace(/[τΤµμΜΔδαΑβΒγΓηρπΩω]/g, (ch, offset, full) => {
+      const mapped = GREEK_SYMBOL_MAP[ch] || ch;
+      const prev = offset > 0 ? full[offset - 1] : '';
+      const next = full[offset + 1] || '';
+      const padLeft = /[A-Za-z0-9]/.test(prev) ? ' ' : '';
+      const padRight = /[A-Z0-9]/.test(next) ? ' ' : '';
+      return `${padLeft}${mapped}${padRight}`;
+    });
+  }
+
+  // Normaliza clave de sigla preservando mayúsculas/minúsculas (PaO2 != PAO2, CL != Cl)
+  function normalizeAbbrKey(str) {
+    return normalizeSubscripts(str)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function stripAccents(str) {
-    return normalizeSubscripts(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return normalizeSymbols(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function sanitizeOptionalText(val) {
+    const s = String(val == null ? '' : val).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (s === 'NA' || s === 'N/A' || s === 'S/D') return '';
+    const cleaned = stripAccents(s).replace(/[.]+$/g, '').trim();
+    if (!cleaned || EMPTY_PLACEHOLDER_RE.test(cleaned)) return '';
+    return s;
   }
 
   function slugify(str) {
@@ -118,10 +387,66 @@
       .replace(/^_+|_+$/g, '');
   }
 
+  function resolveCaseSensitiveConcept(abbrRaw, baseSlug) {
+    if (abbrRaw === 'PAO2') {
+      if (!baseSlug || baseSlug === 'pao2' || baseSlug === 'presion_de_oxigeno' || baseSlug.includes('alveolar')) {
+        return 'pao2__presion_alveolar_de_oxigeno';
+      }
+    }
+    if (abbrRaw === 'PaO2') {
+      if (!baseSlug || baseSlug === 'pao2' || baseSlug === 'presion_de_oxigeno' || baseSlug.includes('arterial')) {
+        return 'pao2__presion_arterial_de_oxigeno';
+      }
+    }
+    if (abbrRaw === 'PACO2') {
+      if (!baseSlug || baseSlug === 'paco2' || baseSlug === 'presion_de_dioxido_de_carbono' || baseSlug.includes('alveolar')) {
+        return 'paco2__presion_alveolar_de_dioxido_de_carbono';
+      }
+    }
+    if (abbrRaw === 'PaCO2') {
+      if (!baseSlug || baseSlug === 'paco2' || baseSlug === 'presion_de_dioxido_de_carbono' || baseSlug.includes('arterial')) {
+        return 'paco2__presion_arterial_de_dioxido_de_carbono';
+      }
+    }
+    if (abbrRaw === 'PA') {
+      if (!baseSlug || baseSlug === 'pa' || baseSlug.includes('alveolar')) {
+        return 'pa_alveolar__presion_alveolar';
+      }
+    }
+    if (abbrRaw === 'Pa') {
+      if (!baseSlug || baseSlug === 'pa' || baseSlug.includes('arterial')) {
+        return 'pa_arterial__presion_arterial';
+      }
+    }
+    if (abbrRaw === 'CL') {
+      if (!baseSlug || baseSlug === 'cl' || baseSlug.includes('distensibilidad') || baseSlug.includes('compliance')) {
+        return 'cp__distensibilidad_pulmonar';
+      }
+    }
+    if (abbrRaw === 'Cl') {
+      if (!baseSlug || baseSlug === 'cl' || baseSlug.includes('cloro') || baseSlug.includes('cloruro')) {
+        return 'cl__ion_cloruro';
+      }
+    }
+    return '';
+  }
+
   function resolveCanonicalConceptId(rawId) {
-    let cid = normalizeConceptId(rawId);
+    const rawStr = String(rawId || '').trim();
+    if (!rawStr) return '';
+
+    // Protección sensible a mayúsculas cuando rawId incluye prefijo ambiguo (ej. PAO2__pao2 vs PaO2__pao2)
+    if (rawStr.includes('__')) {
+      const splitIdx = rawStr.indexOf('__');
+      const rawPrefix = normalizeAbbrKey(rawStr.slice(0, splitIdx));
+      const rawSuffix = slugify(rawStr.slice(splitIdx + 2));
+      const disambiguated = resolveCaseSensitiveConcept(rawPrefix, rawSuffix);
+      if (disambiguated) return disambiguated;
+    }
+
+    let cid = normalizeConceptId(rawStr);
     if (!cid) return '';
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 5; i++) {
       const aliased = CONCEPT_ID_ALIASES[cid];
       if (!aliased || aliased === cid) break;
       cid = aliased;
@@ -155,24 +480,29 @@
   function inferGlossaryType(termKey, entry) {
     const e = entry || {};
     if (e.type === 'sigla' || e.type === 'termino') return e.type;
-    if (e.abbr) return 'sigla';
-    const key = normalizeSubscripts(String(termKey || '').trim());
+    if (sanitizeOptionalText(e.abbr)) return 'sigla';
+    const rawKey = String(termKey || '').trim();
+    if (!rawKey) return 'termino';
+    if (/^[τµμΔαβγ]$/.test(rawKey)) return 'sigla';
+
+    const key = normalizeAbbrKey(rawKey);
     const term = String(e.term || '').trim();
-    if (/^[A-Z0-9]{2,6}(?:_[A-Z0-9]{2,6})+$/.test(key)) return 'sigla';
+    if (KNOWN_SIGLA_EXACT_RE.test(key)) return 'sigla';
+    if (/^[A-Z0-9]{1,6}(?:[/_-][A-Z0-9]{1,6})+$/.test(key)) return 'sigla';
     if (/^[A-Z0-9]{1,6}$/.test(key)) return 'sigla';
-    if (/^P[a-zA-Z0-9]{1,4}$/.test(key) && /presi[oó]n/i.test(term)) return 'sigla';
-    if (/^(?:s?Ig[A-Z]|SpO2|FiO2|PaO2|PAO2|PaCO2|SaO2|CaO2|DO2|VO2|VCO2|HCO3|P50|FEV1|VEF1|CVF|FVC|VQ|VAQ)$/.test(key)) return 'sigla';
-    if (key.length > 0 && key.length <= 6 && (term.includes(`(${key})`) || term.includes(`(${String(termKey || '').trim()})`))) return 'sigla';
+    if (/^P[a-zA-Z0-9()-]{1,6}$/.test(key) && /presi[oó]n|gradiente|diferencia/i.test(term)) return 'sigla';
+    if (key.length > 0 && key.length <= 10 && (term.includes(`(${key})`) || term.includes(`(${rawKey})`))) return 'sigla';
     return 'termino';
   }
 
   function extractGlossaryAbbr(termKey, entry) {
     const e = entry || {};
-    if (e.abbr) return String(e.abbr).trim();
+    const explicit = sanitizeOptionalText(e.abbr);
+    if (explicit) return explicit;
     const type = inferGlossaryType(termKey, e);
     if (type !== 'sigla') return '';
     const key = String(termKey || '').trim();
-    if (key.includes('_') && /^[A-Z0-9_]+$/.test(normalizeSubscripts(key))) {
+    if (key.includes('_') && /^[A-Z0-9_]+$/.test(normalizeAbbrKey(key))) {
       return key.replace(/_/g, ' / ');
     }
     return key;
@@ -184,15 +514,29 @@
     const abbr = extractGlossaryAbbr(termKey, e);
     const baseName = stripParens(e.term || e.short || termKey || '');
     const baseSlug = slugify(baseName) || slugify(termKey);
+
     if (type === 'sigla' && abbr) {
-      return resolveCanonicalConceptId(`${slugify(abbr)}__${baseSlug}`);
+      const abbrNorm = normalizeAbbrKey(abbr);
+      const caseResolved = resolveCaseSensitiveConcept(abbrNorm, baseSlug);
+      if (caseResolved) return resolveCanonicalConceptId(caseResolved);
+
+      const abbrSlug = slugify(abbr);
+      if (abbrSlug) {
+        return resolveCanonicalConceptId(`${abbrSlug}__${baseSlug}`);
+      }
     }
     return resolveCanonicalConceptId(`term__${baseSlug}`);
   }
 
   function makeGlossaryConceptId(termKey, entry) {
     const e = entry || {};
-    if (e.conceptId) return resolveCanonicalConceptId(e.conceptId);
+    if (e.conceptId) {
+      const normRaw = normalizeConceptId(e.conceptId);
+      if (AMBIGUOUS_CONCEPT_IDS.has(normRaw)) {
+        return computeDerivedConceptId(termKey, e);
+      }
+      return resolveCanonicalConceptId(e.conceptId);
+    }
     return computeDerivedConceptId(termKey, e);
   }
 
@@ -214,7 +558,10 @@
     const map = (rec && rec.contexts && typeof rec.contexts === 'object') ? rec.contexts : {};
     return Object.values(map)
       .filter(Boolean)
-      .sort((a, b) => (a.lessonNum || 0) - (b.lessonNum || 0) || String(a.lessonId || '').localeCompare(String(b.lessonId || '')));
+      .sort((a, b) =>
+        (a.lessonNum || 0) - (b.lessonNum || 0) ||
+        String(a.lessonId || '').localeCompare(String(b.lessonId || ''), undefined, { numeric: true })
+      );
   }
 
   function getGlossaryPromptLabel(termKey, entry) {
@@ -234,21 +581,23 @@
     const front = `¿Qué significa y cuál es la función de ${promptLabel}?`;
 
     const parts = [];
-    const title = String(e.term || e.short || key || '').trim();
-    const simple = String(e.simple || '').trim();
+    const title = sanitizeOptionalText(e.term || e.short || key);
+    const simple = sanitizeOptionalText(e.simple);
+    const analogy = sanitizeOptionalText(e.analogy);
+
     if (title && simple) {
       parts.push(ensurePeriod(`${title} — ${simple}`));
     } else if (title || simple) {
       parts.push(ensurePeriod(title || simple));
     }
-    if (e.analogy) parts.push(`Analogía: ${ensurePeriod(e.analogy)}`);
+    if (analogy) parts.push(`Analogía: ${ensurePeriod(analogy)}`);
 
     const seenRoles = new Set();
-    let baseRole = String(e.role || '').trim();
+    let baseRole = sanitizeOptionalText(e.role);
     const ctxs = getSortedContexts(e);
     if (!baseRole && ctxs.length) {
-      const firstWithRole = ctxs.find(c => c.role && String(c.role).trim());
-      if (firstWithRole) baseRole = String(firstWithRole.role).trim();
+      const firstWithRole = ctxs.find(c => sanitizeOptionalText(c.role));
+      if (firstWithRole) baseRole = sanitizeOptionalText(firstWithRole.role);
     }
     if (baseRole) {
       parts.push(`Función: ${ensurePeriod(baseRole)}`);
@@ -259,7 +608,7 @@
     let extraNotes = 0;
     for (let i = 0; i < ctxs.length && extraNotes < 2; i++) {
       const ctx = ctxs[i];
-      const r = String(ctx.role || '').trim();
+      const r = sanitizeOptionalText(ctx.role);
       if (!r) continue;
       const norm = normalizeTextKey(r);
       if (!norm || seenRoles.has(norm)) continue;
@@ -269,15 +618,15 @@
       extraNotes++;
     }
 
-    let metric = String(e.metric || '').trim();
-    let contrast = String(e.contrast || '').trim();
+    let metric = sanitizeOptionalText(e.metric);
+    let contrast = sanitizeOptionalText(e.contrast);
     if (!metric) {
-      const cM = ctxs.find(c => c.metric && String(c.metric).trim());
-      if (cM) metric = String(cM.metric).trim();
+      const cM = ctxs.find(c => sanitizeOptionalText(c.metric));
+      if (cM) metric = sanitizeOptionalText(cM.metric);
     }
     if (!contrast) {
-      const cC = ctxs.find(c => c.contrast && String(c.contrast).trim());
-      if (cC) contrast = String(cC.contrast).trim();
+      const cC = ctxs.find(c => sanitizeOptionalText(c.contrast));
+      if (cC) contrast = sanitizeOptionalText(cC.contrast);
     }
     if (metric) parts.push(`Cifra/fórmula: ${ensurePeriod(metric)}`);
     if (contrast) parts.push(`No confundir con: ${ensurePeriod(contrast)}`);
@@ -289,8 +638,8 @@
   }
 
   function pickRicherText(currentVal, nextVal) {
-    const a = String(currentVal || '').trim();
-    const b = String(nextVal || '').trim();
+    const a = sanitizeOptionalText(currentVal);
+    const b = sanitizeOptionalText(nextVal);
     if (!a) return b;
     if (!b) return a;
     return b.length > a.length ? b : a;
@@ -305,12 +654,12 @@
 
     const nextBase = {
       type: (starRec.type === 'sigla' || type === 'sigla') ? 'sigla' : type,
-      abbr: starRec.abbr || abbr,
-      short: starRec.short || String(e.short || '').trim(),
+      abbr: sanitizeOptionalText(starRec.abbr) || abbr,
+      short: sanitizeOptionalText(starRec.short) || sanitizeOptionalText(e.short),
       term: pickRicherText(starRec.term, e.term || termKey),
       simple: pickRicherText(starRec.simple, e.simple),
       analogy: pickRicherText(starRec.analogy, e.analogy),
-      role: starRec.role || String(e.role || '').trim(),
+      role: sanitizeOptionalText(starRec.role) || sanitizeOptionalText(e.role),
       metric: pickRicherText(starRec.metric, e.metric),
       contrast: pickRicherText(starRec.contrast, e.contrast)
     };
@@ -333,9 +682,9 @@
         lessonNum: (lessonMeta && lessonMeta.num != null) ? lessonMeta.num : (starRec.lessonNum || null),
         lessonTitle: (lessonMeta && lessonMeta.title) ? lessonMeta.title : (starRec.lessonTitle || ''),
         termKey: termKey || starRec.termKey || '',
-        role: String(e.role || '').trim(),
-        metric: String(e.metric || '').trim(),
-        contrast: String(e.contrast || '').trim()
+        role: sanitizeOptionalText(e.role),
+        metric: sanitizeOptionalText(e.metric),
+        contrast: sanitizeOptionalText(e.contrast)
       };
       const prevCtx = starRec.contexts[lid];
       if (!prevCtx ||
@@ -442,7 +791,7 @@
     return (b.interval || 0) > (a.interval || 0) ? b : a;
   }
 
-  // Migración y fusión automática no destructiva de estrellas/SRS (v3.5.2 anti-duplicados)
+  // Migración y fusión automática no destructiva de estrellas/SRS (v3.5.3 anti-duplicados + Uxx/Lxx)
   function migrateGlossaryData(st) {
     const rawStars = st.glossaryStars || {};
     const newStars = {};
@@ -464,11 +813,13 @@
       if (!rec || typeof rec !== 'object') return;
       const tKey = rec.termKey || (key.includes('::') ? key.split('::')[1] : key);
       const rawCid = rec.conceptId ? normalizeConceptId(rec.conceptId) : '';
-      const resolvedRawCid = rawCid ? resolveCanonicalConceptId(rawCid) : '';
+      const resolvedRawCid = rawCid ? resolveCanonicalConceptId(rec.conceptId) : '';
       const derivedCid = computeDerivedConceptId(tKey, rec);
 
-      // Si hay 2+ fichas con la misma firma base (o si la clave ya pasó por alias), unificar bajo derivedCid / resolvedRawCid
-      let cid = (resolvedRawCid && resolvedRawCid.includes('__')) ? resolvedRawCid : derivedCid;
+      // Si hay 2+ fichas con la misma firma base, o si rawCid era ambiguo (pao2__pao2, cl__cl), usar derivedCid
+      let cid = (resolvedRawCid && resolvedRawCid.includes('__') && !AMBIGUOUS_CONCEPT_IDS.has(rawCid))
+        ? resolvedRawCid
+        : derivedCid;
       if (derivedCid && derivedSigCounts[derivedCid] > 1) {
         cid = derivedCid;
       }
@@ -505,13 +856,13 @@
           conceptId: cid,
           type,
           abbr,
-          short: rec.short || '',
-          term: rec.term || tKey,
-          simple: rec.simple || '',
-          analogy: rec.analogy || '',
-          role: rec.role || '',
-          metric: rec.metric || '',
-          contrast: rec.contrast || '',
+          short: sanitizeOptionalText(rec.short),
+          term: sanitizeOptionalText(rec.term) || String(tKey || '').trim(),
+          simple: sanitizeOptionalText(rec.simple),
+          analogy: sanitizeOptionalText(rec.analogy),
+          role: sanitizeOptionalText(rec.role),
+          metric: sanitizeOptionalText(rec.metric),
+          contrast: sanitizeOptionalText(rec.contrast),
           lessonId: rec.lessonId || '',
           lessonNum: rec.lessonNum != null ? rec.lessonNum : null,
           lessonTitle: rec.lessonTitle || '',
@@ -538,12 +889,13 @@
               term: rec.term,
               simple: rec.simple,
               analogy: rec.analogy,
-              role: ctx.role || rec.role,
-              metric: ctx.metric || rec.metric,
-              contrast: ctx.contrast || rec.contrast
+              role: sanitizeOptionalText(ctx.role) || sanitizeOptionalText(rec.role),
+              metric: sanitizeOptionalText(ctx.metric) || sanitizeOptionalText(rec.metric),
+              contrast: sanitizeOptionalText(ctx.contrast) || sanitizeOptionalText(rec.contrast)
             }
           );
           if (ctx.lessonId && ctx.termKey) {
+            legacyStarToConcept[`${ctx.lessonId}::${ctx.termKey}`] = cid;
             legacySrsToConcept[`${ctx.lessonId}_gl_${ctx.termKey}`] = cid;
           }
         });
@@ -559,26 +911,39 @@
 
     st.glossaryStars = newStars;
 
-    // Migrar y fusionar tarjetas SRS originadas en glosario (nunca toca Lxxx_fc_N)
+    // Migrar y fusionar tarjetas SRS originadas en glosario (incluye Lxx/Lxxx y Uxx/Uxxx; nunca toca _fc_N)
     const rawSrs = st.srs || {};
     const newSrs = {};
     Object.keys(rawSrs).forEach(cardId => {
       const card = rawSrs[cardId];
       if (!card || typeof card !== 'object') return;
-      const isGlossCard = card.source === 'glossary' || /^L\d{3}_gl_/.test(cardId) || /^gl_/.test(cardId);
+      const isGlossCard = card.source === 'glossary' || LEGACY_GLOSSARY_CARD_RE.test(cardId) || /^gl_/.test(cardId);
       if (!isGlossCard) {
         newSrs[cardId] = card;
         return;
       }
 
       const rawCardCid = card.conceptId ? normalizeConceptId(card.conceptId) : null;
-      const resolvedCardCid = rawCardCid ? resolveCanonicalConceptId(rawCardCid) : null;
+      const resolvedCardCid = card.conceptId ? resolveCanonicalConceptId(card.conceptId) : null;
       let cid = (resolvedCardCid && newStars[resolvedCardCid]) ? resolvedCardCid : null;
       if (!cid && rawCardCid && newStars[rawCardCid]) cid = rawCardCid;
       if (!cid && resolvedCardCid && legacyStarToConcept[resolvedCardCid]) cid = legacyStarToConcept[resolvedCardCid];
       if (!cid && rawCardCid && legacyStarToConcept[rawCardCid]) cid = legacyStarToConcept[rawCardCid];
       if (!cid && card.starId && legacyStarToConcept[card.starId]) cid = legacyStarToConcept[card.starId];
       if (!cid && legacySrsToConcept[cardId]) cid = legacySrsToConcept[cardId];
+
+      if (!cid && LEGACY_GLOSSARY_PARTS_RE.test(cardId)) {
+        const m = cardId.match(LEGACY_GLOSSARY_PARTS_RE);
+        if (m) {
+          const legacyPair = `${m[1]}::${m[2]}`;
+          const resTerm = resolveCanonicalConceptId(m[2]);
+          cid = legacyStarToConcept[legacyPair]
+            || (newStars[resTerm] ? resTerm : null)
+            || legacyStarToConcept[resTerm]
+            || null;
+        }
+      }
+
       if (!cid && cardId.startsWith('gl_')) {
         const stripped = cardId.slice(3);
         const resStripped = resolveCanonicalConceptId(stripped);
@@ -668,6 +1033,64 @@
     }
   }
 
+  // ---- ÍNDICE DE CACHÉ O(1) PARA ESTRELLAS DE GLOSARIO ----
+  function invalidateStarCache() {
+    starIndexCache = null;
+  }
+
+  function buildStarIndex(st, rawStr) {
+    const byConceptId = new Set();
+    const byLessonTerm = new Set();
+    const stars = (st && st.glossaryStars) ? st.glossaryStars : {};
+
+    Object.keys(stars).forEach(key => {
+      const rec = stars[key];
+      if (!rec || typeof rec !== 'object') return;
+      byConceptId.add(key);
+      if (rec.id) byConceptId.add(rec.id);
+      if (rec.conceptId) byConceptId.add(rec.conceptId);
+
+      if (rec.lessonId && rec.termKey) {
+        byLessonTerm.add(`${rec.lessonId}::${rec.termKey}`);
+        const normKey = normalizeAbbrKey(rec.termKey);
+        if (normKey) byLessonTerm.add(`${rec.lessonId}::${normKey}`);
+      }
+      if (rec.contexts && typeof rec.contexts === 'object') {
+        Object.keys(rec.contexts).forEach(clId => {
+          const ctx = rec.contexts[clId];
+          if (!ctx || !ctx.termKey) return;
+          const lid = ctx.lessonId || clId;
+          if (lid) {
+            byLessonTerm.add(`${lid}::${ctx.termKey}`);
+            const normKey = normalizeAbbrKey(ctx.termKey);
+            if (normKey) byLessonTerm.add(`${lid}::${normKey}`);
+          }
+          if (clId && clId !== lid) {
+            byLessonTerm.add(`${clId}::${ctx.termKey}`);
+          }
+        });
+      }
+    });
+
+    starIndexCache = { raw: rawStr, byConceptId, byLessonTerm };
+    return starIndexCache;
+  }
+
+  function getStarIndex() {
+    if (starIndexCache) return starIndexCache;
+    const raw = (function() {
+      try { return localStorage.getItem(STATE_KEY); } catch (e) { return null; }
+    })();
+    const st = getState();
+    return buildStarIndex(st, raw);
+  }
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', e => {
+      if (!e || !e.key || e.key === STATE_KEY) invalidateStarCache();
+    });
+  }
+
   function defaultState() {
     return {
       version: 3,
@@ -714,10 +1137,22 @@
   function getState() {
     try {
       const raw = localStorage.getItem(STATE_KEY);
-      if (!raw) return defaultState();
-      return normalizeState(JSON.parse(raw));
+      if (!raw) {
+        const def = defaultState();
+        if (!starIndexCache || starIndexCache.raw !== null) {
+          buildStarIndex(def, null);
+        }
+        return def;
+      }
+      const norm = normalizeState(JSON.parse(raw));
+      if (!starIndexCache || starIndexCache.raw !== raw) {
+        buildStarIndex(norm, raw);
+      }
+      return norm;
     } catch (e) {
-      return defaultState();
+      const def = defaultState();
+      buildStarIndex(def, null);
+      return def;
     }
   }
 
@@ -736,7 +1171,7 @@
   }
 
   function emit() {
-    listeners.forEach(fn => { try { fn(syncStatus); } catch(e) {} });
+    listeners.forEach(fn => { try { fn(syncStatus); } catch (e) {} });
   }
 
   function updateSyncStatus(state, text) {
@@ -782,7 +1217,9 @@
     const clean = normalizeState(nextState);
     clean.updatedAt = new Date().toISOString();
     clean.streak = computeStreak(clean.streak.activeDates);
-    localStorage.setItem(STATE_KEY, JSON.stringify(clean));
+    const serialized = JSON.stringify(clean);
+    localStorage.setItem(STATE_KEY, serialized);
+    buildStarIndex(clean, serialized);
     if (!skipCloudPush) scheduleCloudPush();
     emit();
     return clean;
@@ -1318,7 +1755,10 @@
     return {
       areas: Array.from(areaMap.values()).sort((a, b) => Number(a.code || 0) - Number(b.code || 0)),
       blocks: Array.from(blockMap.values()).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true })),
-      lessons: Array.from(lessonMap.values()).sort((a, b) => (a.num || 0) - (b.num || 0))
+      lessons: Array.from(lessonMap.values()).sort((a, b) =>
+        (a.num || 0) - (b.num || 0) ||
+        String(a.id || '').localeCompare(String(b.id || ''), undefined, { numeric: true })
+      )
     };
   }
 
@@ -1378,7 +1818,10 @@
     learningLater.sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
 
     reviewsDue.sort((a, b) => a.dueDate.localeCompare(b.dueDate) || ((b.lapses || 0) - (a.lapses || 0)));
-    newPool.sort((a, b) => (a.lessonNum || 0) - (b.lessonNum || 0) || String(a.id).localeCompare(String(b.id)));
+    newPool.sort((a, b) =>
+      (a.lessonNum || 0) - (b.lessonNum || 0) ||
+      String(a.id).localeCompare(String(b.id), undefined, { numeric: true })
+    );
 
     const reviewsInterleaved = interleaveCardsByLesson(reviewsDue);
     const newInterleavedAll = interleaveCardsByLesson(newPool);
@@ -1441,31 +1884,25 @@
     return stars[resolved] || stars[conceptId] || null;
   }
 
+  // Consulta O(1) usando el índice en memoria (evita leer/parsear localStorage en cada badge)
   function isGlossaryStarred(lessonIdOrConceptId, termKey, entry) {
-    const st = getState();
-    const stars = st.glossaryStars || {};
     if (!lessonIdOrConceptId) return false;
+    const idx = getStarIndex();
 
     if (entry && typeof entry === 'object') {
       const cid = makeGlossaryConceptId(termKey, entry);
-      return Boolean(stars[cid]);
+      return idx.byConceptId.has(cid);
     }
     if (!termKey) {
-      const resolved = resolveCanonicalConceptId(lessonIdOrConceptId);
-      return Boolean(stars[resolved] || stars[lessonIdOrConceptId]);
+      if (idx.byConceptId.has(lessonIdOrConceptId)) return true;
+      return idx.byConceptId.has(resolveCanonicalConceptId(lessonIdOrConceptId));
     }
-    if (stars[lessonIdOrConceptId] || stars[resolveCanonicalConceptId(lessonIdOrConceptId)]) return true;
-
-    const list = Object.values(stars);
-    for (let i = 0; i < list.length; i++) {
-      const rec = list[i];
-      if (rec.contexts && rec.contexts[lessonIdOrConceptId] && rec.contexts[lessonIdOrConceptId].termKey === termKey) {
-        return true;
-      }
-      if (rec.lessonId === lessonIdOrConceptId && rec.termKey === termKey) {
-        return true;
-      }
+    if (idx.byConceptId.has(lessonIdOrConceptId) || idx.byConceptId.has(resolveCanonicalConceptId(lessonIdOrConceptId))) {
+      return true;
     }
+    if (idx.byLessonTerm.has(`${lessonIdOrConceptId}::${termKey}`)) return true;
+    const normKey = normalizeAbbrKey(termKey);
+    if (normKey && idx.byLessonTerm.has(`${lessonIdOrConceptId}::${normKey}`)) return true;
     return false;
   }
 
@@ -1503,13 +1940,13 @@
           conceptId: cid,
           type,
           abbr,
-          short: e.short || '',
-          term: e.term || termKey,
-          simple: e.simple || '',
-          analogy: e.analogy || '',
-          role: e.role || '',
-          metric: e.metric || '',
-          contrast: e.contrast || '',
+          short: sanitizeOptionalText(e.short),
+          term: sanitizeOptionalText(e.term) || String(termKey || '').trim(),
+          simple: sanitizeOptionalText(e.simple),
+          analogy: sanitizeOptionalText(e.analogy),
+          role: sanitizeOptionalText(e.role),
+          metric: sanitizeOptionalText(e.metric),
+          contrast: sanitizeOptionalText(e.contrast),
           lessonId: (lessonMeta && lessonMeta.id) || '',
           lessonNum: (lessonMeta && lessonMeta.num != null) ? lessonMeta.num : null,
           lessonTitle: (lessonMeta && lessonMeta.title) || '',
@@ -1541,16 +1978,19 @@
   function syncGlossaryStarMetadata(lessonMeta, glossary) {
     if (!lessonMeta || !lessonMeta.id || !glossary) return false;
     let rawStarCount = -1;
+    let rawStarsSnapshot = '';
     try {
       const rawParsed = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
       if (rawParsed && rawParsed.glossaryStars && typeof rawParsed.glossaryStars === 'object') {
         rawStarCount = Object.keys(rawParsed.glossaryStars).length;
+        rawStarsSnapshot = JSON.stringify(rawParsed.glossaryStars);
       }
     } catch (e) {}
 
     const st = getState();
     const stars = st.glossaryStars || {};
-    let changed = rawStarCount >= 0 && Object.keys(stars).length !== rawStarCount;
+    let changed = (rawStarCount >= 0 && Object.keys(stars).length !== rawStarCount)
+      || (rawStarsSnapshot !== '' && JSON.stringify(stars) !== rawStarsSnapshot);
 
     Object.keys(glossary).forEach(termKey => {
       const entry = glossary[termKey];
@@ -1650,7 +2090,9 @@
         if (remoteTs > localTs) {
           const merged = normalizeState(remoteSt);
           merged.streak = computeStreak(merged.streak.activeDates);
-          localStorage.setItem(STATE_KEY, JSON.stringify(merged));
+          const serialized = JSON.stringify(merged);
+          localStorage.setItem(STATE_KEY, serialized);
+          buildStarIndex(merged, serialized);
           cfg.lastSync = new Date().toISOString();
           localStorage.setItem(GIST_CFG_KEY, JSON.stringify(cfg));
           updateSyncStatus('synced', 'Sincronizado');
@@ -1754,6 +2196,8 @@
     getSrsAvailableScopes,
     getSrsSessionData,
     getDueSrsCards,
+    sanitizeOptionalText,
+    invalidateStarCache,
     inferGlossaryType,
     extractGlossaryAbbr,
     resolveCanonicalConceptId,
