@@ -1,6 +1,6 @@
 /* ============================================================================
-   REVÁLIDA KINESIOLOGÍA v3 — ESTILOS BASE (PAPEL CÁLIDO + CÓDIGO COGNITIVO)
-   Optimizado para PC y Tablet Huawei (objetivos táctiles >= 44px, modo claro)
+   REVÁLIDA KINESIOLOGÍA v3.5.3 — ESTILOS BASE (PAPEL CÁLIDO + MODO NOCHE SUAVE)
+   Optimizado para PC y Tablet Huawei (objetivos táctiles >= 44px)
    ============================================================================ */
 
 :root {
@@ -204,6 +204,13 @@ h3 { margin: 0; font-size: 1rem; font-weight: 750; line-height: 1.35; }
   font-weight: 750;
   border: 1px solid transparent;
   white-space: nowrap;
+}
+button.pill {
+  cursor: pointer;
+  transition: filter 0.14s ease, border-color 0.14s ease;
+}
+button.pill:hover:not(:disabled) {
+  filter: brightness(0.96);
 }
 .pill-concept { background: var(--c-concept-bg); color: var(--c-concept-dark); border-color: var(--c-concept-bd); }
 .pill-intuition { background: var(--c-intuition-bg); color: var(--c-intuition-dark); border-color: var(--c-intuition-bd); }
@@ -609,6 +616,18 @@ textarea:not(.textarea):focus-visible {
   background: #0F1115;
   border: 1px solid var(--border);
 }
+[data-theme="dark"] .modal-backdrop {
+  background: rgba(10, 12, 16, 0.72);
+}
+[data-theme="dark"] .input:focus,
+[data-theme="dark"] .select:focus,
+[data-theme="dark"] .textarea:focus {
+  border-color: var(--c-concept);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.24);
+}
+[data-theme="dark"] button.pill:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
 
 /* Adaptación limpia de widgets y diagramas SVG existentes (L133–L136) sin reescribir lecciones */
 [data-theme="dark"] .rk-widget-mount .card-sm,
@@ -643,9 +662,10 @@ textarea:not(.textarea):focus-visible {
 /* Ergonomía táctil >= 44 px para tablet y pantallas táctiles */
 @media (pointer: coarse), (max-width: 900px) {
   .btn { min-height: 44px; padding: 9px 16px; }
-  .btn-sm { min-height: 40px; padding: 7px 12px; font-size: 12.5px; }
+  .btn-sm { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
+  button.pill { min-height: 44px; padding: 6px 12px; font-size: 12px; }
   .nav-tab { min-height: 44px; padding: 9px 14px; }
-  .input, .select { min-height: 44px; font-size: 15px; }
+  .input, .select, .textarea { min-height: 44px; font-size: 15px; }
   .option-btn, .match-btn { min-height: 50px; padding: 12px 14px; }
   .gloss-term { padding: 2px 3px; }
 }
