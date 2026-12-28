@@ -220,10 +220,11 @@
 
     @media (pointer: coarse), (max-width: 900px) {
       .rk-star-btn,
+      .rk-extra-toggle,
       .srs-scope-btn,
       .srs-active-chip {
-        min-height: 40px;
-        padding: 7px 12px;
+        min-height: 44px;
+        padding: 8px 12px;
       }
     }
 
@@ -781,10 +782,12 @@
     : [...foundationLessons, ...allLessons];
   const catalogAreas = [...foundationAreas, ...window.RK_SYLLABUS];
   const GLOSS_CACHE_KEY = 'rk_v3_glossary_cache_v1';
-  const PUBLISHED_CACHE_KEY = 'rk_v3_published_cache_v3';
+  const PUBLISHED_CACHE_KEY = 'rk_v3_published_cache_v4';
+  const LEGACY_PUBLISHED_CACHE_KEY = 'rk_v3_published_cache_v3';
 
   let publishedIds = new Set();
   let publishedShas = {}; // { L133: 'git-blob-sha', ... }
+  let publishedDetectionConfirmed = false;
   const PORTAL_PREFS_KEY = 'rk_v3_portal_prefs';
   const VALID_STATUS_FILTERS = new Set(['all', 'active', 'live', 'mastered', 'in_progress', 'unseen']);
 
@@ -877,8 +880,21 @@
       })
       .replace(/\*\*(.+?)\*\*/g, '$1')
       .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1$2')
+      .replace(/`([^`\n]+)`/g, '$1')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function cleanOptional(val) {
+    if (window.RK_CLOUD && typeof window.RK_CLOUD.sanitizeOptionalText === 'function') {
+      return window.RK_CLOUD.sanitizeOptionalText(val);
+    }
+    const s = String(val == null ? '' : val).replace(/\s+/g, ' ').trim();
+    if (!s || s === 'NA' || s === 'N/A' || s === 'S/D') return '';
+    if (/^(?:[-–—_.,;:/\\|•·*~]+|n\s*\/\s*a|n\.a\.|s\s*\/\s*d|s\s*\/\s*i|sin\s+dato[s]?|sin\s+info(?:rmaci[oó]n)?|no\s+aplica|ningun[oa]?|none|null|undefined|pendiente|vac[ií]o)$/i.test(s)) {
+      return '';
+    }
+    return s;
   }
 
   function isFoundationId(id) {
@@ -895,8 +911,8 @@
   }
 
   function pickRicher(a, b) {
-    const s1 = String(a || '').trim();
-    const s2 = String(b || '').trim();
+    const s1 = cleanOptional(a);
+    const s2 = cleanOptional(b);
     if (!s1) return s2;
     if (!s2) return s1;
     return s2.length > s1.length ? s2 : s1;
@@ -909,26 +925,28 @@
     return Object.keys((window.RK_CLOUD.getState().glossaryStars) || {}).length;
   }
 
-  // ---- DETECCIÓN AUTOMÁTICA DE LECCIONES PUBLICADAS EN lessons/ (CON SHA PARA CACHÉ) ----
+  // ---- DETECCIÓN AUTOMÁTICA DE LECCIONES PUBLICADAS EN lessons/ (CON SHA Y RESPALDO OFFLINE) ----
   async function detectPublishedLessons(forceRefresh) {
     const msgEl = document.getElementById('repo-detect-msg');
-    if (!forceRefresh) {
-      try {
-        const cached = JSON.parse(sessionStorage.getItem(PUBLISHED_CACHE_KEY) || 'null');
-        if (cached && (Date.now() - cached.ts) < 120000) {
-          publishedIds = new Set(cached.ids || []);
-          publishedShas = cached.shas || {};
-          msgEl.textContent = `${publishedIds.size} micro-apps detectadas en lessons/`;
-          renderAll();
-          if (currentView === 'glosario') loadGlobalGlossary(false);
-          return;
-        }
-      } catch(e) {}
-    }
+    let prevCached = null;
+    try {
+      sessionStorage.removeItem(LEGACY_PUBLISHED_CACHE_KEY);
+      prevCached = JSON.parse(sessionStorage.getItem(PUBLISHED_CACHE_KEY) || 'null');
+      if (!forceRefresh && prevCached && Array.isArray(prevCached.ids) && prevCached.ids.length > 0 && (Date.now() - prevCached.ts) < 120000) {
+        publishedIds = new Set(prevCached.ids.map(id => String(id).toUpperCase()));
+        publishedShas = prevCached.shas || {};
+        publishedDetectionConfirmed = true;
+        msgEl.textContent = `${publishedIds.size} micro-apps detectadas en lessons/`;
+        renderAll();
+        if (currentView === 'glosario') loadGlobalGlossary(false);
+        return;
+      }
+    } catch(e) {}
 
     msgEl.textContent = 'Escaneando carpeta lessons/...';
     const found = new Set();
     const shas = {};
+    let remoteOk = false;
 
     // 1) En GitHub Pages (*.github.io/repo/), consulta única a GitHub Contents API (incluye sha de cada archivo)
     const host = window.location.hostname;
@@ -941,6 +959,7 @@
         if (res.ok) {
           const items = await res.json();
           if (Array.isArray(items)) {
+            remoteOk = true;
             items.forEach(it => {
               const m = /^(L\d{3}|U\d{2})\.html$/i.exec(it.name);
               if (m) {
@@ -960,25 +979,54 @@
         const res = await fetch(`lessons/manifest.json?t=${Date.now()}`);
         if (res.ok) {
           const list = await res.json();
-          if (Array.isArray(list)) list.forEach(id => found.add(id));
+          if (Array.isArray(list)) {
+            remoteOk = true;
+            list.forEach(id => {
+              const cleanId = String(id || '').trim().toUpperCase();
+              if (/^(L\d{3}|U\d{2})$/.test(cleanId)) found.add(cleanId);
+            });
+          }
         }
       } catch(e) {}
     }
 
-    publishedIds = found;
-    publishedShas = shas;
-    try {
-      sessionStorage.setItem(PUBLISHED_CACHE_KEY, JSON.stringify({
-        ts: Date.now(),
-        ids: Array.from(found),
-        shas
-      }));
-    } catch(e) {}
-    msgEl.textContent = publishedIds.size > 0
-      ? `${publishedIds.size} micro-apps detectadas automáticamente en lessons/`
-      : 'Aún no hay micro-apps publicadas en lessons/ (listo para subir L133.html)';
+    if (found.size > 0) {
+      publishedIds = found;
+      publishedShas = shas;
+      publishedDetectionConfirmed = true;
+      try {
+        sessionStorage.setItem(PUBLISHED_CACHE_KEY, JSON.stringify({
+          ts: Date.now(),
+          ids: Array.from(found),
+          shas
+        }));
+      } catch(e) {}
+      msgEl.textContent = `${publishedIds.size} micro-apps detectadas automáticamente en lessons/`;
+    } else if (!remoteOk) {
+      // Fallo de red o límite de API de GitHub: conservar lista previa o respaldo del glosario cacheado
+      publishedDetectionConfirmed = false;
+      if (publishedIds.size === 0 && prevCached && Array.isArray(prevCached.ids) && prevCached.ids.length > 0) {
+        publishedIds = new Set(prevCached.ids.map(id => String(id).toUpperCase()));
+        publishedShas = prevCached.shas || {};
+      }
+      if (publishedIds.size === 0) {
+        const glossCache = readGlossaryCache();
+        Object.keys(glossCache.lessons || {}).forEach(lid => {
+          if (/^(L\d{3}|U\d{2})$/i.test(lid)) publishedIds.add(lid.toUpperCase());
+        });
+      }
+      msgEl.textContent = publishedIds.size > 0
+        ? `Modo respaldo (${publishedIds.size} micro-apps en caché; GitHub API no respondió)`
+        : 'No se pudo consultar lessons/ (sin conexión o límite de GitHub API)';
+    } else {
+      publishedIds = new Set();
+      publishedShas = {};
+      publishedDetectionConfirmed = true;
+      msgEl.textContent = 'Aún no hay micro-apps publicadas en lessons/ (listo para subir L133.html)';
+    }
+
     renderAll();
-    if (currentView === 'glosario') loadGlobalGlossary(forceRefresh);
+    if (currentView === 'glosario') loadGlobalGlossary(forceRefresh && remoteOk);
   }
 
   // ---- HERO ANTI-PARÁLISIS + PROGRESO DE BLOQUE ACTIVO ----
@@ -1704,7 +1752,7 @@
     if (!card || card.source !== 'glossary') {
       return `<div class="text-sm" style="line-height:1.58;">${escHtml(raw)}</div>`;
     }
-    const markerRe = /(Analogía:|Función:|En (?:L\d{1,3}|Contexto):|Cifra\/fórmula:|No confundir con:)/g;
+    const markerRe = /(Analogía:|Función:|En (?:[LU]\d{1,3}|Contexto):|Cifra\/fórmula:|No confundir con:)/g;
     const matches = [];
     let m;
     while ((m = markerRe.exec(raw)) !== null) {
@@ -2358,7 +2406,10 @@
 
   function buildGlobalMasterEntries(cacheObj) {
     const map = {};
-    const targets = catalogLessons.filter(l => publishedIds.has(l.id));
+    const useCacheKeysFallback = publishedIds.size === 0 && Object.keys(cacheObj.lessons || {}).length > 0;
+    const targets = catalogLessons.filter(l =>
+      useCacheKeysFallback ? Boolean(cacheObj.lessons[l.id]) : publishedIds.has(l.id)
+    );
 
     targets.forEach(les => {
       const cached = cacheObj.lessons[les.id];
@@ -2369,18 +2420,24 @@
         const cid = window.RK_CLOUD.makeGlossaryConceptId(termKey, entry);
         const type = window.RK_CLOUD.inferGlossaryType(termKey, entry);
         const abbr = window.RK_CLOUD.extractGlossaryAbbr(termKey, entry);
+        const entryTitle = cleanOptional(entry.term) || cleanOptional(entry.short) || termKey;
+        const entrySimple = cleanOptional(entry.simple);
+        const entryAnalogy = cleanOptional(entry.analogy);
+        const entryRole = cleanOptional(entry.role);
+        const entryMetric = cleanOptional(entry.metric);
+        const entryContrast = cleanOptional(entry.contrast);
 
         if (!map[cid]) {
           map[cid] = {
             conceptId: cid,
             type,
             abbr,
-            title: entry.term || entry.short || termKey,
-            simple: entry.simple || '',
-            analogy: entry.analogy || '',
-            baseRole: entry.role || '',
-            metric: entry.metric || '',
-            contrast: entry.contrast || '',
+            title: entryTitle,
+            simple: entrySimple,
+            analogy: entryAnalogy,
+            baseRole: entryRole,
+            metric: entryMetric,
+            contrast: entryContrast,
             occurrences: [],
             areaIds: new Set(),
             lessonIds: new Set()
@@ -2389,12 +2446,12 @@
           const m = map[cid];
           if (type === 'sigla') m.type = 'sigla';
           if (!m.abbr && abbr) m.abbr = abbr;
-          m.title = pickRicher(m.title, entry.term || entry.short || termKey);
-          m.simple = pickRicher(m.simple, entry.simple);
-          m.analogy = pickRicher(m.analogy, entry.analogy);
-          if (!m.baseRole && entry.role) m.baseRole = entry.role;
-          m.metric = pickRicher(m.metric, entry.metric);
-          m.contrast = pickRicher(m.contrast, entry.contrast);
+          m.title = pickRicher(m.title, entryTitle);
+          m.simple = pickRicher(m.simple, entrySimple);
+          m.analogy = pickRicher(m.analogy, entryAnalogy);
+          if (!m.baseRole && entryRole) m.baseRole = entryRole;
+          m.metric = pickRicher(m.metric, entryMetric);
+          m.contrast = pickRicher(m.contrast, entryContrast);
         }
 
         const item = map[cid];
@@ -2430,30 +2487,35 @@
           termKey: c.termKey || star.termKey || cid,
           entry: {
             type: star.type, abbr: star.abbr, short: star.short, term: star.term,
-            simple: star.simple, analogy: star.analogy,
-            role: c.role || star.role, metric: c.metric || star.metric, contrast: c.contrast || star.contrast
+            simple: cleanOptional(star.simple), analogy: cleanOptional(star.analogy),
+            role: cleanOptional(c.role) || cleanOptional(star.role),
+            metric: cleanOptional(c.metric) || cleanOptional(star.metric),
+            contrast: cleanOptional(c.contrast) || cleanOptional(star.contrast)
           }
         });
       });
       map[cid] = {
         conceptId: cid,
         type: star.type || 'termino',
-        abbr: star.abbr || '',
-        title: star.term || star.termKey || cid,
-        simple: star.simple || '',
-        analogy: star.analogy || '',
-        baseRole: star.role || '',
-        metric: star.metric || '',
-        contrast: star.contrast || '',
+        abbr: cleanOptional(star.abbr),
+        title: cleanOptional(star.term) || star.termKey || cid,
+        simple: cleanOptional(star.simple),
+        analogy: cleanOptional(star.analogy),
+        baseRole: cleanOptional(star.role),
+        metric: cleanOptional(star.metric),
+        contrast: cleanOptional(star.contrast),
         occurrences: occs,
         areaIds,
         lessonIds
       };
     });
 
-    // Consolidar aportes por lección deduplicados y métricas/contrastes opcionales
+    // Consolidar aportes por lección deduplicados y métricas/contrastes opcionales saneados
     return Object.values(map).map(item => {
-      item.occurrences.sort((a, b) => (a.lesson.num || 0) - (b.lesson.num || 0));
+      item.occurrences.sort((a, b) =>
+        (a.lesson.num || 0) - (b.lesson.num || 0) ||
+        String(a.lesson.id || '').localeCompare(String(b.lesson.id || ''), undefined, { numeric: true })
+      );
       const baseNorm = normalizeCompare(item.baseRole);
       const seenRoles = new Set(baseNorm ? [baseNorm] : []);
       const extraRoles = [];
@@ -2463,19 +2525,19 @@
       const seenC = new Set(item.contrast ? [normalizeCompare(item.contrast)] : []);
 
       item.occurrences.forEach(occ => {
-        const r = String((occ.entry && occ.entry.role) || '').trim();
+        const r = cleanOptional(occ.entry && occ.entry.role);
         const rn = normalizeCompare(r);
         if (r && rn && !seenRoles.has(rn)) {
           seenRoles.add(rn);
           extraRoles.push({ lessonId: occ.lesson.id, lessonNum: occ.lesson.num, text: r });
         }
-        const m = String((occ.entry && occ.entry.metric) || '').trim();
+        const m = cleanOptional(occ.entry && occ.entry.metric);
         const mn = normalizeCompare(m);
         if (m && mn && !seenM.has(mn)) {
           seenM.add(mn);
           extraMetrics.push({ lessonId: occ.lesson.id, text: m });
         }
-        const c = String((occ.entry && occ.entry.contrast) || '').trim();
+        const c = cleanOptional(occ.entry && occ.entry.contrast);
         const cn = normalizeCompare(c);
         if (c && cn && !seenC.has(cn)) {
           seenC.add(cn);
@@ -2502,10 +2564,17 @@
     const cache = readGlossaryCache();
     const targets = catalogLessons.filter(l => publishedIds.has(l.id));
 
-    // Limpiar entradas obsoletas de lecciones eliminadas
-    Object.keys(cache.lessons).forEach(lid => {
-      if (!publishedIds.has(lid)) delete cache.lessons[lid];
-    });
+    // Purgar entradas obsoletas SOLO cuando la detección remota confirmó la lista de lessons/
+    if (publishedDetectionConfirmed && publishedIds.size > 0) {
+      let pruned = false;
+      Object.keys(cache.lessons).forEach(lid => {
+        if (!publishedIds.has(lid)) {
+          delete cache.lessons[lid];
+          pruned = true;
+        }
+      });
+      if (pruned) writeGlossaryCache(cache);
+    }
 
     // Determinar únicamente lecciones nuevas o cuyo sha cambió
     const now = Date.now();
@@ -2515,7 +2584,7 @@
       if (!rec || !rec.glossary) return true;
       const remoteSha = publishedShas[les.id];
       if (remoteSha) return rec.sha !== remoteSha;
-      return (now - (rec.fetchedAt || 0)) > 600000;
+      return publishedDetectionConfirmed && (now - (rec.fetchedAt || 0)) > 600000;
     });
 
     if (toFetch.length > 0) {
@@ -2714,7 +2783,13 @@
       });
     }
 
-    const visible = getFilteredGlobalGlossary(false);
+    const visible = glossTypeFilter === 'sigla'
+      ? basePool.filter(i => i.type === 'sigla')
+      : glossTypeFilter === 'termino'
+      ? basePool.filter(i => i.type === 'termino')
+      : glossTypeFilter === 'starred'
+      ? basePool.filter(i => window.RK_CLOUD.isGlossaryStarred(i.conceptId))
+      : basePool;
     const visibleStarIds = visible
       .filter(i => window.RK_CLOUD.isGlossaryStarred(i.conceptId))
       .map(i => i.conceptId);
@@ -2906,8 +2981,10 @@
   document.getElementById('btn-open-sync').onclick = openSyncModal;
   document.getElementById('hdr-countdown').onclick = openSyncModal;
   document.getElementById('btn-close-sync').onclick = () => document.getElementById('modal-sync').classList.add('hidden');
+  document.getElementById('modal-sync').onclick = (e) => { if (e.target.id === 'modal-sync') e.target.classList.add('hidden'); };
   document.getElementById('btn-close-pend').onclick = () => document.getElementById('modal-pending').classList.add('hidden');
   document.getElementById('btn-close-pend-2').onclick = () => document.getElementById('modal-pending').classList.add('hidden');
+  document.getElementById('modal-pending').onclick = (e) => { if (e.target.id === 'modal-pending') e.target.classList.add('hidden'); };
 
   document.getElementById('btn-create-gist').onclick = async () => {
     const token = document.getElementById('cfg-token').value.trim();
@@ -3078,11 +3155,18 @@
     renderSRSView();
   };
 
-  // Atajos de teclado en Repaso de Hoy (Espacio voltea, 1–4 califica, Z deshace)
+  // Atajos de teclado (Escape cierra modales; en Repaso de Hoy: Espacio voltea, 1–4 califica, Z deshace)
   document.addEventListener('keydown', (e) => {
+    const syncModal = document.getElementById('modal-sync');
+    const pendModal = document.getElementById('modal-pending');
+    const syncOpen = !syncModal.classList.contains('hidden');
+    const pendOpen = !pendModal.classList.contains('hidden');
+    if (e.key === 'Escape' && (syncOpen || pendOpen)) {
+      syncModal.classList.add('hidden');
+      pendModal.classList.add('hidden');
+      return;
+    }
     if (currentView !== 'srs') return;
-    const syncOpen = !document.getElementById('modal-sync').classList.contains('hidden');
-    const pendOpen = !document.getElementById('modal-pending').classList.contains('hidden');
     if (syncOpen || pendOpen) return;
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
