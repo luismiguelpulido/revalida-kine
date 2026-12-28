@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Base U03 — Flujos, Volúmenes y Contenido (mL/dL, mL/min, L/min, L/min/mmHg, mL/min/mmHg)</title>
   <link rel="stylesheet" href="../core/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('rk_v3_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
   <style>
     /* Widget U03 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
     .u03-panel-bar {
@@ -289,7 +296,7 @@
       "contrast": "No confundir con mL/min ni con el volumen de una sola respiración."
     },
     "DLCO": {
-      "conceptId": "dlco__capacidad_de_difusion_pulmonar",
+      "conceptId": "dlco__capacidad_de_difusion_pulmonar_de_monoxido_de_carbono",
       "type": "sigla",
       "abbr": "DLCO",
       "short": "DLCO",

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lección 141 — Regulación de la respiración</title>
   <link rel="stylesheet" href="../core/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('rk_v3_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
   <style>
     /* Widget L141 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
     .l141-panel-bar {
@@ -157,7 +164,6 @@
       "simple": "Conjunto de neuronas bulbares inspiratorias y espiratorias activado cuando aumenta la demanda ventilatoria.",
       "analogy": "Es el equipo de refuerzo que entra a trabajar cuando hace falta soplar con fuerza.",
       "role": "Permanece inactivo en reposo y comanda la espiración activa durante el esfuerzo.",
-      "metric": "—",
       "contrast": "No confundir con GRD (comandante de la inspiración tranquila en reposo)."
     },
     "CentroNeumotaxico": {
@@ -168,7 +174,6 @@
       "simple": "Núcleos de la protuberancia superior que limitan la duración de la rampa inspiratoria.",
       "analogy": "Es un cronómetro superior que apaga la toma de aire a tiempo para evitar excesos.",
       "role": "Modula el volumen corriente y aumenta la frecuencia respiratoria afinando el ritmo.",
-      "metric": "—",
       "contrast": "No confundir con el centro apnéustico (efecto excitador que prolonga la inspiración)."
     },
     "CentroApneustico": {
@@ -179,7 +184,6 @@
       "simple": "Región de la protuberancia inferior con efecto excitador que tiende a prolongar la inspiración.",
       "analogy": "Es un acelerador mantenido que alarga la entrada de aire si nadie lo apaga.",
       "role": "Su modulación por el centro neumotáxico y el vago evita inspiraciones prolongadas anómalas.",
-      "metric": "—",
       "contrast": "No confundir con el centro neumotáxico (interruptor de apagado inspiratorio)."
     },
     "LCR": {
@@ -203,7 +207,6 @@
       "simple": "Membrana selectiva que separa la sangre del líquido extracelular cerebral.",
       "analogy": "Es una malla fina que deja cruzar gases libres pero frena casi todos los iones.",
       "role": "Explica por qué el CO₂ estimula antes al centro que los ácidos sanguíneos directos.",
-      "metric": "—",
       "contrast": "No confundir con el LCR (el líquido que queda protegido detrás de la barrera)."
     },
     "QuimioCentrales": {
@@ -229,7 +232,7 @@
       "contrast": "No confundir con quimiorreceptores centrales (únicos sensibles a PaO₂)."
     },
     "SAR": {
-      "conceptId": "sar__receptores_estiramiento_adaptacion_lenta",
+      "conceptId": "sar__receptores_de_adaptacion_lenta",
       "type": "sigla",
       "abbr": "SAR",
       "short": "SAR",
@@ -241,7 +244,7 @@
       "contrast": "No confundir con RAR (irritantes epiteliales de adaptación rápida)."
     },
     "RAR": {
-      "conceptId": "rar__receptores_adaptacion_rapida",
+      "conceptId": "rar__receptores_de_adaptacion_rapida",
       "type": "sigla",
       "abbr": "RAR",
       "short": "RAR",
@@ -249,7 +252,6 @@
       "simple": "Mecanorreceptores y quimiorreceptores epiteliales en vías grandes y carina sensibles a irritantes.",
       "analogy": "Son alarmas de humo rápidas en la entrada que disparan tos y cierre protector.",
       "role": "Generan reflejos defensivos de tos, estornudo, hiperpnea y broncoconstricción.",
-      "metric": "—",
       "contrast": "No confundir con SAR (músculo liso bronquial, distensión sostenida)."
     },
     "ReceptoresJ": {

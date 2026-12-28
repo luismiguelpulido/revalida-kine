@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Base U04 — Escala Logarítmica y Razones (pH, log, V/Q, P50, R)</title>
   <link rel="stylesheet" href="../core/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('rk_v3_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
   <style>
     /* Widget U04 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
     .u04-panel-bar {
@@ -219,7 +226,7 @@
       "contrast": "No confundir con V/Q (que divide VA entre gasto cardíaco Q, no VCO₂ entre VO₂)."
     },
     "P50": {
-      "conceptId": "p50__presion_al_50_por_ciento_de_saturacion",
+      "conceptId": "p50__presion_parcial_de_oxigeno_al_50_de_saturacion",
       "type": "sigla",
       "abbr": "P50",
       "short": "P50",
