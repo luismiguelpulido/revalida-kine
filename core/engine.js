@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.2 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.3 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.5.3
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -496,11 +496,151 @@
         padding: 6px 8px;
       }
 
+      /* ---- TRAMPAS HÍBRIDO A+B (VERDAD ANCLA + MODO RETO, v3.7.3) ---- */
+      .rk-trap-card {
+        background: var(--bg-paper);
+        border: 1.5px solid var(--border);
+        border-left: 3.5px solid var(--c-intuition);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: border-color 0.16s ease;
+      }
+      .rk-trap-card.is-challenge {
+        border-left-color: var(--c-metric);
+      }
+      .rk-trap-card.is-challenge.is-revealed {
+        border-left-color: var(--c-intuition);
+      }
+      .rk-trap-reality {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text);
+      }
+      .rk-trap-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 30px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: all 0.14s ease;
+        white-space: nowrap;
+      }
+      .rk-trap-toggle:hover {
+        border-color: var(--c-active);
+        color: var(--text);
+        background: var(--bg-subtle);
+      }
+      .rk-trap-myth-drawer {
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: var(--bg-card);
+        border: 1px dashed var(--border-strong);
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--text-muted);
+      }
+      .rk-trap-challenge-stem {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+      }
+      .rk-trap-answer-box {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--c-intuition-bg);
+        border: 1px solid var(--c-intuition-bd);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--text);
+      }
+
+      /* ---- ANCLAJE FISIOLÓGICO NORMAL -> ALTERADO (BLOQUE 3.2+, v3.7.3) ---- */
+      .rk-anchor-card {
+        background: var(--bg-paper);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: opacity 0.16s ease;
+      }
+      .rk-anchor-card.is-read {
+        opacity: 0.7;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .rk-anchor-card.is-read:not(.just-read):hover {
+          opacity: 1;
+        }
+      }
+      .rk-anchor-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      @media (max-width: 720px) {
+        .rk-anchor-pair {
+          grid-template-columns: 1fr;
+        }
+      }
+      .rk-anchor-normal {
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--c-intuition-bg);
+        border: 1px solid var(--c-intuition-bd);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .rk-anchor-altered {
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--c-concept-bg);
+        border: 1px solid var(--c-concept-bd);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .rk-anchor-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--bg-card);
+        border: 1px solid var(--c-concept-bd);
+        color: var(--c-concept-dark);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.14s ease;
+      }
+      .rk-anchor-link:hover {
+        border-color: var(--c-concept);
+        background: var(--c-concept-bg);
+      }
+
       @media (pointer: coarse), (max-width: 900px) {
         .rk-star-btn,
-        .rk-extra-toggle {
-          min-height: 40px;
-          padding: 7px 12px;
+        .rk-extra-toggle,
+        .rk-trap-toggle,
+        .rk-anchor-link {
+          min-height: 44px;
+          padding: 8px 12px;
         }
         .rk-read-toggle {
           min-height: 44px;
@@ -850,6 +990,8 @@
       examCurrentIdx: 0,
       examCheckedQs: {},
       examReviewFilter: 'all', // 'all' | 'missed' | 'idk'
+      trapsMode: {},           // { secKey: 'anchor' | 'challenge' }
+      trapsRevealed: {},       // { `${secKey}_${mode}_${idx}`: true }
       _unsubSync: null
     };
 
@@ -1898,6 +2040,8 @@
         renderGameMatch(sec, container);
       } else if (sec.type === 'game_vf') {
         renderGameVF(sec, container);
+      } else if (sec.type === 'physio_anchors') {
+        renderPhysioAnchors(sec, container);
       } else if (sec.type === 'traps') {
         renderTraps(sec, container);
       } else if (sec.type === 'composite') {
@@ -1994,6 +2138,107 @@
       });
     }
 
+    function renderPhysioAnchors(sec, container) {
+      const anchors = Array.isArray(sec.physioAnchors)
+        ? sec.physioAnchors
+        : (Array.isArray(sec.anchors) ? sec.anchors : (Array.isArray(sec.items) && sec.type === 'physio_anchors' ? sec.items : []));
+      if (!anchors.length) return;
+
+      const keyBase = `${sec._key || sec.id || 'trans'}_pa`;
+      const itemKeys = anchors.map((_, idx) => `${keyBase}_${idx}`);
+      const readCount = itemKeys.filter(k => session.readItems.has(k)).length;
+
+      const card = document.createElement('div');
+      card.className = 'card stack-md';
+
+      const anchorsHtml = anchors.map((a, idx) => {
+        const itemKey = itemKeys[idx];
+        const isRead = session.readItems.has(itemKey);
+        const rawIds = Array.isArray(a.lessonIds)
+          ? a.lessonIds
+          : (a.lessonId ? [a.lessonId] : []);
+        const linkChips = rawIds
+          .map(id => String(id || '').trim().toUpperCase())
+          .filter(id => /^[LU]\d{2,3}$/.test(id))
+          .map(id => `<a href="${escHtml(id)}.html" target="_blank" rel="noopener" class="rk-anchor-link" title="Abrir ${escHtml(id)} en una pestaña nueva para repasar la base">${escHtml(id)} ↗</a>`)
+          .join('');
+        const titleText = a.concept || a.title || `Base ${idx + 1}`;
+        const normalText = a.normal || a.base || '';
+        const alteredText = a.altered || a.clinical || a.change || '';
+        return `
+          <div class="rk-anchor-card ${isRead ? 'is-read' : ''}" data-anchor-card="${escHtml(itemKey)}">
+            <div class="row-between" style="gap:8px;align-items:center;">
+              <div class="row" style="gap:6px;align-items:center;flex:1;">
+                <strong style="font-size:14px;">${renderRichText(titleText, glossary)}</strong>
+                ${linkChips}
+              </div>
+              <button type="button" class="rk-read-toggle ${isRead ? 'is-read' : ''}" data-anchor-read="${escHtml(itemKey)}" aria-pressed="${isRead ? 'true' : 'false'}" title="${isRead ? 'Desmarcar' : 'Marcar base fisiológica como activa'}">${isRead ? '✓ Activo' : '○ Activo'}</button>
+            </div>
+            <div class="rk-anchor-pair">
+              <div class="rk-anchor-normal">
+                <strong style="color:var(--c-intuition-dark);">● Normal:</strong> ${renderRichText(normalText, glossary)}
+              </div>
+              <div class="rk-anchor-altered">
+                <strong style="color:var(--c-concept-dark);">→ Qué cambia aquí:</strong> ${renderRichText(alteredText, glossary)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="row-between" style="gap:8px;align-items:flex-start;">
+          <div>
+            <span class="kicker k-intuition">${escHtml(sec.physioAnchorsKicker || sec.kicker || 'Anclaje Fisiológico • Normal → Alterado')}</span>
+            <h2>${renderRichText(sec.physioAnchorsTitle || (sec.type === 'physio_anchors' ? sec.title : '') || 'Base fisiológica necesaria antes de lo clínico', glossary)}</h2>
+            <p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.physioAnchorsIntro || (sec.type === 'physio_anchors' ? sec.intro : '') || 'Repaso relámpago: conecta la regla normal que ya dominaste con lo que se altera en esta lección. Toca cualquier chip <strong>Lxxx ↗</strong> para abrir la base en otra pestaña.', glossary)}</p>
+          </div>
+          <span class="pill ${readCount === anchors.length ? 'pill-intuition' : 'pill-neutral'}" data-anchor-pill>Base activa: ${readCount}/${anchors.length}</span>
+        </div>
+        <div class="stack-sm">${anchorsHtml}</div>
+      `;
+
+      card.querySelectorAll('[data-anchor-read]').forEach(btn => {
+        btn.onclick = () => {
+          userInteractedLocally = true;
+          const rk = btn.dataset.anchorRead;
+          const nowRead = !session.readItems.has(rk);
+          if (nowRead) session.readItems.add(rk);
+          else session.readItems.delete(rk);
+
+          btn.classList.toggle('is-read', nowRead);
+          btn.setAttribute('aria-pressed', nowRead ? 'true' : 'false');
+          btn.textContent = nowRead ? '✓ Activo' : '○ Activo';
+          btn.title = nowRead ? 'Desmarcar' : 'Marcar base fisiológica como activa';
+
+          const aCard = btn.closest('.rk-anchor-card');
+          if (aCard) {
+            aCard.classList.toggle('is-read', nowRead);
+            if (nowRead) {
+              aCard.classList.add('just-read');
+              aCard.addEventListener('pointerleave', () => {
+                aCard.classList.remove('just-read');
+              }, { once: true });
+            } else {
+              aCard.classList.remove('just-read');
+            }
+          }
+          if (nowRead) btn.blur();
+
+          const pill = card.querySelector('[data-anchor-pill]');
+          if (pill) {
+            const cnt = itemKeys.filter(k => session.readItems.has(k)).length;
+            pill.textContent = `Base activa: ${cnt}/${anchors.length}`;
+            pill.className = `pill ${cnt === anchors.length ? 'pill-intuition' : 'pill-neutral'}`;
+          }
+
+          persistProgress();
+        };
+      });
+
+      container.appendChild(card);
+    }
+
     function renderTransition(sec, container) {
       const key = sec._key || sec.id || 'transition';
       const bridges = sec.bridges || sec.items || [];
@@ -2008,6 +2253,11 @@
 
       const wrap = document.createElement('div');
       wrap.className = 'stack-lg';
+
+      // Anclaje fisiológico «Normal → Alterado» opcional al inicio de Transición (Bloque 3.2+)
+      if ((Array.isArray(sec.physioAnchors) && sec.physioAnchors.length) || (Array.isArray(sec.anchors) && sec.anchors.length)) {
+        renderPhysioAnchors(sec, wrap);
+      }
 
       const mainCard = document.createElement('div');
       mainCard.className = 'card stack-md';
@@ -2834,25 +3084,97 @@
     }
 
     function renderTraps(sec, container) {
+      const key = sec._key || sec.id || 'traps';
+      const items = sec.items || [];
       const card = document.createElement('div');
       card.className = 'card stack-md';
-      card.innerHTML = `
-        <div>
-          <span class="kicker k-trap">Síntesis de Trampas de Examen</span>
-          <h2>${escHtml(sec.title || 'Errores conceptuales frecuentes')}</h2>
-        </div>
-        <div class="stack-md">
-          ${(sec.items || []).map((t, i) => `
-            <div class="box-trap">
-              <div class="kicker k-trap">Trampa #${i + 1}</div>
-              <div style="font-weight:800;font-size:14px;color:var(--c-trap-dark);margin-bottom:6px;">✕ "${renderRichText(t.myth, glossary)}"</div>
-              <div class="text-sm" style="background:var(--bg-card);border:1px solid var(--c-trap-bd);border-radius:10px;padding:10px 12px;">
-                <strong style="color:var(--c-intuition-dark);">✓ Realidad:</strong> ${renderRichText(t.reality, glossary)}
+
+      function paintTrapsCard() {
+        const mode = session.trapsMode[key] === 'challenge' ? 'challenge' : 'anchor';
+        const isChallenge = mode === 'challenge';
+        const subtitle = isChallenge
+          ? 'Lee cada distractor en tono neutro, detecta mentalmente dónde falla y pulsa «Ver regla real» para comprobar.'
+          : 'Fija primero la regla real sin ruido visual; abre el distractor solo si quieres ver cómo suelen redactar la trampa.';
+
+        const itemsHtml = items.map((t, i) => {
+          const revKey = `${key}_${mode}_${i}`;
+          const revealed = Boolean(session.trapsRevealed[revKey]);
+
+          if (isChallenge) {
+            return `
+              <div class="rk-trap-card is-challenge ${revealed ? 'is-revealed' : ''}">
+                <div class="row-between" style="gap:8px;align-items:center;">
+                  <div class="row" style="gap:6px;align-items:center;">
+                    <span class="pill ${revealed ? 'pill-intuition' : 'pill-metric'}">Reto #${i + 1}</span>
+                    <span class="text-xs muted">¿Por qué falla esta afirmación?</span>
+                  </div>
+                  <button type="button" class="rk-trap-toggle" data-trap-rev="${escHtml(revKey)}" aria-expanded="${revealed ? 'true' : 'false'}">
+                    ${revealed ? '− Ocultar regla' : '✓ Ver regla real'}
+                  </button>
+                </div>
+                <div class="rk-trap-challenge-stem">«${renderRichText(t.myth, glossary)}»</div>
+                ${revealed ? `
+                  <div class="rk-trap-answer-box" aria-live="polite">
+                    <strong style="color:var(--c-intuition-dark);">✓ Regla real:</strong> ${renderRichText(t.reality, glossary)}
+                  </div>
+                ` : ''}
               </div>
+            `;
+          }
+
+          return `
+            <div class="rk-trap-card">
+              <div class="row-between" style="gap:8px;align-items:center;">
+                <span class="pill pill-intuition">Regla #${i + 1}</span>
+                <button type="button" class="rk-trap-toggle" data-trap-rev="${escHtml(revKey)}" aria-expanded="${revealed ? 'true' : 'false'}">
+                  ${revealed ? '▴ Ocultar distractor' : '▾ Ver distractor de examen'}
+                </button>
+              </div>
+              <div class="rk-trap-reality">
+                <strong style="color:var(--c-intuition-dark);">✓</strong> ${renderRichText(t.reality, glossary)}
+              </div>
+              ${revealed ? `
+                <div class="rk-trap-myth-drawer" aria-live="polite">
+                  <strong style="color:var(--text);">Distractor típico (evitar):</strong> «${renderRichText(t.myth, glossary)}»
+                </div>
+              ` : ''}
             </div>
-          `).join('')}
-        </div>
-      `;
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="row-between" style="gap:10px;align-items:flex-start;">
+            <div>
+              <span class="kicker ${isChallenge ? 'k-metric' : 'k-intuition'}">Reglas Clave y Distractores de Examen</span>
+              <h2>${escHtml(sec.title || 'Reglas clave y distractores frecuentes')}</h2>
+              <p class="text-xs muted" style="margin:4px 0 0 0;">${subtitle}</p>
+            </div>
+            <div class="row" style="gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-sm ${!isChallenge ? 'btn-success' : ''}" data-trap-mode="anchor" aria-pressed="${!isChallenge ? 'true' : 'false'}">✓ Verdad ancla</button>
+              <button type="button" class="btn btn-sm ${isChallenge ? 'btn-active' : ''}" data-trap-mode="challenge" aria-pressed="${isChallenge ? 'true' : 'false'}">🧠 Modo reto</button>
+            </div>
+          </div>
+          <div class="stack-sm">${itemsHtml}</div>
+        `;
+
+        card.querySelectorAll('[data-trap-mode]').forEach(btn => {
+          btn.onclick = () => {
+            userInteractedLocally = true;
+            session.trapsMode[key] = btn.dataset.trapMode;
+            paintTrapsCard();
+          };
+        });
+        card.querySelectorAll('[data-trap-rev]').forEach(btn => {
+          btn.onclick = () => {
+            userInteractedLocally = true;
+            const rk = btn.dataset.trapRev;
+            session.trapsRevealed[rk] = !session.trapsRevealed[rk];
+            paintTrapsCard();
+          };
+        });
+      }
+
+      paintTrapsCard();
       container.appendChild(card);
     }
 
