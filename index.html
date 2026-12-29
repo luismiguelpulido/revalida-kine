@@ -286,6 +286,23 @@
       justify-content: center;
       width: 24px;
     }
+    .block-card-done {
+      border-color: var(--c-intuition-bd);
+      border-left: 4px solid var(--c-intuition);
+      background: var(--c-intuition-bg);
+    }
+    .block-card-done .lesson-row {
+      background: var(--bg-card);
+    }
+    .pill-done-solid {
+      background: var(--c-intuition);
+      color: #FFFFFF;
+      border-color: transparent;
+      font-weight: 850;
+    }
+    [data-theme="dark"] .pill-done-solid {
+      color: #16181D;
+    }
 
     /* ---- SRS ENFOCADO (PUNTO 4) ---- */
     .srs-compact-btn {
@@ -1342,14 +1359,22 @@
           else if (r.status === 'in_progress') blkInProg++;
           if (publishedIds.has(les.id)) blkLive++;
         });
+        const isBlockDone = block.lessons.length > 0 && blkMastered === block.lessons.length;
         const hasActiveContent = (blkLive > 0 || blkInProg > 0 || blkMastered > 0);
         const hasOverride = Object.prototype.hasOwnProperty.call(blockExpandedOverrides, block.id);
-        const isOpen = forceExpand || (area.isFoundation && activeArea === area.id)
+        const defaultOpen = Boolean(q)
           ? true
-          : (hasOverride ? Boolean(blockExpandedOverrides[block.id]) : hasActiveContent);
+          : isBlockDone
+          ? false
+          : (forceExpand || (area.isFoundation && activeArea === area.id) || hasActiveContent);
+        const isOpen = Boolean(q)
+          ? true
+          : (hasOverride ? Boolean(blockExpandedOverrides[block.id]) : defaultOpen);
         visibleBlockStates.push({ id: block.id, isOpen });
 
-        const blkPill = blkMastered > 0
+        const blkPill = isBlockDone
+          ? `<span class="pill pill-done-solid">✓ Bloque completado (${blkMastered}/${block.lessons.length})</span>`
+          : blkMastered > 0
           ? `<span class="pill pill-intuition">${blkMastered}/${block.lessons.length} dom.</span>`
           : blkLive > 0
           ? `<span class="pill pill-concept">${blkLive} listas</span>`
@@ -1407,10 +1432,10 @@
         }).join('');
 
         blocksHtml.push(`
-          <div class="card stack-sm">
+          <div class="card stack-sm ${isBlockDone ? 'block-card-done' : ''}">
             <button type="button" class="block-acc-header" data-toggle-block="${escHtml(block.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
               <div>
-                <span class="kicker ${area.isFoundation ? 'k-active' : 'k-concept'}">Bloque ${escHtml(block.id)}${area.isFoundation ? ' • Opcional' : ''}</span>
+                <span class="kicker ${isBlockDone ? 'k-intuition' : (area.isFoundation ? 'k-active' : 'k-concept')}">${isBlockDone ? '✓ ' : ''}Bloque ${escHtml(block.id)}${area.isFoundation ? ' • Opcional' : ''}${isBlockDone ? ' • Completado' : ''}</span>
                 <h3>${escHtml(block.title)}</h3>
               </div>
               <div class="row" style="gap:6px;">
@@ -1454,8 +1479,8 @@
     const toggleAllBtn = document.getElementById('btn-toggle-all-blocks');
     if (toggleAllBtn) {
       const anyCollapsed = visibleBlockStates.some(b => !b.isOpen);
-      toggleAllBtn.textContent = anyCollapsed ? '▾ Expandir bloques' : '▴ Colapsar pendientes';
-      toggleAllBtn.disabled = visibleBlockStates.length === 0 || forceExpand;
+      toggleAllBtn.textContent = anyCollapsed ? '▾ Expandir bloques' : '▴ Colapsar bloques';
+      toggleAllBtn.disabled = visibleBlockStates.length === 0 || Boolean(q);
     }
 
     cont.querySelectorAll('[data-toggle-block]').forEach(btn => {
@@ -3084,7 +3109,7 @@
     if (anyCollapsed) {
       lastVisibleBlockIds.forEach(bid => { blockExpandedOverrides[bid] = true; });
     } else {
-      lastVisibleBlockIds.forEach(bid => { delete blockExpandedOverrides[bid]; });
+      lastVisibleBlockIds.forEach(bid => { blockExpandedOverrides[bid] = false; });
     }
     savePortalPrefs();
     renderSyllabus();
