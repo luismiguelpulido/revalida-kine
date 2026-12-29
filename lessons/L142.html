@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lección 142 — Alteraciones del equilibrio ácido-base</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('rk_v3_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    /* Widget L142 — 100% variables semánticas (compatible con Modo Claro y Modo Noche) */
+    .l142-panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .l142-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .l142-grid { grid-template-columns: 1fr; }
+    }
+    .l142-svg-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .l142-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .l142-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .l142-inputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .l142-field {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .l142-field label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .l142-num {
+      width: 100%;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .l142-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .l142-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .l142-kpi {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .l142-kpi.tone-concept { background: var(--c-concept-bg); border-color: var(--c-concept-bd); }
+    .l142-kpi.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); }
+    .l142-kpi.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); }
+    .l142-kpi.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); }
+    .l142-kpi.tone-active { background: var(--c-active-bg); border-color: var(--c-active-bd); }
+    .l142-kpi-val {
+      font-size: 1.02rem;
+      font-weight: 850;
+      color: var(--text);
+      margin: 2px 0;
+    }
+    .l142-banner {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .l142-banner.tone-intuition { background: var(--c-intuition-bg); border-color: var(--c-intuition-bd); color: var(--text); }
+    .l142-banner.tone-metric { background: var(--c-metric-bg); border-color: var(--c-metric-bd); color: var(--text); }
+    .l142-banner.tone-trap { background: var(--c-trap-bg); border-color: var(--c-trap-bd); color: var(--text); }
+    .l142-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .l142-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .l142-table th,
+    .l142-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .l142-table th {
+      background: var(--bg-paper);
+      font-weight: 800;
+      color: var(--c-concept-dark);
+    }
+    .l142-table tr:last-child td { border-bottom: none; }
+    @media (pointer: coarse), (max-width: 900px) {
+      .l142-panel-bar .btn { min-height: 44px; }
+      .l142-num { min-height: 44px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "L142",
+  "num": 142,
+  "blockId": "3.2",
+  "title": "Alteraciones del equilibrio ácido-base",
+  "domain": "clinico",
+  "duration": "75–90 min",
+  "glossary": {
+    "pH": {
+      "conceptId": "ph__potencial_de_hidrogeno",
+      "type": "sigla",
+      "abbr": "pH",
+      "short": "pH",
+      "term": "Potencial de hidrógeno (pH)",
+      "simple": "Medida logarítmica inversa de la acidez o alcalinidad libre en la sangre arterial.",
+      "analogy": "Es el termómetro general de acidez que avisa si la sangre está ácida o alcalina.",
+      "role": "Define acidemia o alcalemia y orienta el primer paso de lectura gasométrica.",
+      "metric": "7,35–7,45 normal arterial (<7,35 acidemia; >7,45 alcalemia).",
+      "contrast": "No confundir con PaCO₂ (componente gaseoso) ni con acidosis/alcalosis (procesos)."
+    },
+    "PaCO2": {
+      "conceptId": "paco2__presion_arterial_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PaCO₂",
+      "short": "PaCO₂",
+      "term": "Presión arterial de dióxido de carbono (PaCO₂)",
+      "simple": "Presión del dióxido de carbono disuelto en sangre arterial; marcador del componente ventilatorio.",
+      "analogy": "Es la presión del humo acumulado en la habitación que sube si falta ventilación.",
+      "role": "Identifica hipercapnia o hipocapnia y confirma el origen respiratorio primario.",
+      "metric": "35–45 mmHg normal (>45 hipercapnia; <35 hipocapnia).",
+      "contrast": "No confundir con HCO₃⁻ (marcador metabólico/renal)."
+    },
+    "HCO3": {
+      "conceptId": "hco3__bicarbonato",
+      "type": "sigla",
+      "abbr": "HCO₃⁻",
+      "short": "HCO₃⁻",
+      "term": "Ion bicarbonato (HCO₃⁻)",
+      "simple": "Principal base amortiguadora plasmática regulada por los riñones; marcador del componente metabólico.",
+      "analogy": "Es la reserva alcalina líquida en caja fuerte que neutraliza los ácidos fijos diarios.",
+      "role": "Identifica trastornos metabólicos primarios y la compensación renal lenta.",
+      "metric": "22–26 mEq/L normal (tope máximo de compensación renal: 45 mEq/L).",
+      "contrast": "No confundir con PaCO₂ ni con bicarbonato estándar (calculado a PaCO₂ 40 mmHg)."
+    },
+    "AcidemiaAlcalemia": {
+      "conceptId": "term__acidemia_y_alcalemia",
+      "type": "termino",
+      "short": "acidemia / alcalemia",
+      "term": "Acidemia y alcalemia",
+      "simple": "Estado sanguíneo anormal con potencial de hidrógeno arterial inferior a 7,35 o superior a 7,45.",
+      "analogy": "Es la lectura roja fuera de zona segura en el tablero del automóvil.",
+      "role": "Diferencia el resultado neto en sangre del proceso subyacente (acidosis o alcalosis).",
+      "metric": "Acidemia: pH < 7,35 · Alcalemia: pH > 7,45.",
+      "contrast": "No confundir con acidosis/alcalosis: pueden existir procesos mixtos con pH normal."
+    },
+    "Hipercapnia": {
+      "conceptId": "term__hipercapnia",
+      "type": "termino",
+      "short": "hipercapnia",
+      "term": "Hipercapnia",
+      "simple": "Elevación anormal de la presión arterial de dióxido de carbono por hipoventilación alveolar.",
+      "analogy": "Es humo atrapado dentro de la pieza porque el extractor gira demasiado lento.",
+      "role": "Define la acidosis respiratoria y la insuficiencia respiratoria tipo II.",
+      "metric": "PaCO₂ > 45 mmHg.",
+      "contrast": "No confundir con hipocapnia (PaCO₂ < 35 mmHg por hiperventilación)."
+    },
+    "Hipocapnia": {
+      "conceptId": "term__hipocapnia",
+      "type": "termino",
+      "short": "hipocapnia",
+      "term": "Hipocapnia",
+      "simple": "Descenso anormal de la presión arterial de dióxido de carbono por hiperventilación alveolar.",
+      "analogy": "Es exceso de corriente de aire que barre el humo por debajo de lo necesario.",
+      "role": "Define la alcalosis respiratoria y la compensación ventilatoria de acidosis metabólica.",
+      "metric": "PaCO₂ < 35 mmHg.",
+      "contrast": "No confundir con hipercapnia (PaCO₂ > 45 mmHg)."
+    },
+    "AG": {
+      "conceptId": "ag__brecha_anionica",
+      "type": "sigla",
+      "abbr": "AG",
+      "short": "AG",
+      "term": "Brecha aniónica (Anion Gap — AG)",
+      "simple": "Diferencia entre sodio sérico y la suma de cloruro más bicarbonato plasmáticos.",
+      "analogy": "Es el dinero faltante en caja que delata gastos ocultos no registrados en boleta.",
+      "role": "Clasifica la acidosis metabólica en normoclorémica elevada o hiperclorémica normal.",
+      "metric": "AG = Na⁺ − (Cl⁻ + HCO₃⁻); normal 10 ± 2 mEq/L (10–12 mEq/L).",
+      "contrast": "No confundir con ΔAG (exceso de AG usado para detectar trastornos mixtos)."
+    },
+    "DeltaAG": {
+      "conceptId": "delta_ag__delta_de_brecha_anionica",
+      "type": "sigla",
+      "abbr": "ΔAG",
+      "short": "ΔAG",
+      "term": "Delta de brecha aniónica (ΔAG)",
+      "simple": "Exceso de brecha aniónica respecto a su valor normal promedio, sumado al bicarbonato actual.",
+      "analogy": "Es calcular cuánto dinero había en caja antes de que apareciera el gasto oculto.",
+      "role": "Permite descubrir alcalosis metabólica o acidosis hiperclorémica ocultas tras AG alto.",
+      "metric": "ΔAG = AG − 10 · HCO₃⁻ previo = HCO₃⁻ actual + ΔAG (normal 22–26 mEq/L).",
+      "contrast": "No confundir con AG aislado (que solo dice si hay aniones no medidos)."
+    },
+    "BE": {
+      "conceptId": "be__exceso_de_base",
+      "type": "sigla",
+      "abbr": "BE",
+      "short": "BE",
+      "term": "Exceso de base (BE)",
+      "simple": "Miliequivalentes de ácido o base fuerte para titular sangre a pH 7,40 y PaCO₂ 40 mmHg.",
+      "analogy": "Es la dosis exacta de neutralizante necesaria para devolver el estanque a punto neutro.",
+      "role": "Cuantifica la magnitud pura del componente metabólico y permanece normal en acidosis respiratoria aguda.",
+      "metric": "0 ± 2 mEq/L (−5 a +5 mEq/L rango amplio en UCI).",
+      "contrast": "No confundir con bicarbonato estándar (concentración en mEq/L a PaCO₂ 40 mmHg)."
+    },
+    "BicarbonatoEstandar": {
+      "conceptId": "term__bicarbonato_estandar",
+      "type": "termino",
+      "short": "bicarbonato estándar",
+      "term": "Bicarbonato estándar",
+      "simple": "Concentración plasmática de bicarbonato calculada si la presión carbónica arterial fuera 40 mmHg.",
+      "analogy": "Es pesar la carga en terreno plano eliminando la inclinación respiratoria del momento.",
+      "role": "Permanece normal en trastornos respiratorios agudos y cambia en alteraciones metabólicas o crónicas.",
+      "metric": "24 ± 2 mEq/L (22–26 mEq/L).",
+      "contrast": "No confundir con HCO₃⁻ real (que sube pasivamente por hidratación de CO₂ en fase aguda)."
+    },
+    "PAaO2": {
+      "conceptId": "pa_ao2__diferencia_alveolo_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PA-aO₂",
+      "short": "PA-aO₂",
+      "term": "Gradiente alvéolo-arterial de oxígeno (PA-aO₂)",
+      "simple": "Diferencia entre la presión alveolar ideal de oxígeno y la presión arterial medida.",
+      "analogy": "Es el peaje perdido al cruzar la membrana entre el aire alveolar y la sangre.",
+      "role": "Distingue hipoventilación extrapulmonar pura (normal) de patología parenquimatosa (elevado).",
+      "metric": "10–20 mmHg normal (>20 mmHg sugiere compromiso pulmonar asociado).",
+      "contrast": "No confundir con PaCO₂ (que mide ventilación alveolar global, no daño parenquimatoso)."
+    },
+    "VNI": {
+      "conceptId": "vni__ventilacion_mecanica_no_invasiva",
+      "type": "sigla",
+      "abbr": "VNI",
+      "short": "VNI",
+      "term": "Ventilación mecánica no invasiva (VNI)",
+      "simple": "Soporte ventilatorio con presión positiva sin intubación endotraqueal mediante máscara o interfaz.",
+      "analogy": "Es un asistente externo de fuelle que ayuda a empujar aire sin invadir la tráquea.",
+      "role": "Reduce PaCO₂, mejora acidosis respiratoria y evita intubación en EPOC exacerbada.",
+      "metric": "Selección en EPOC: pH ≤ 7,35, PaCO₂ > 45 mmHg y FR > 25 rpm con conciencia conservada.",
+      "contrast": "No confundir con ventilación mecánica invasiva (requerida ante alteración de conciencia o paro)."
+    },
+    "EPOC": {
+      "conceptId": "epoc__enfermedad_pulmonar_obstructiva_cronica",
+      "type": "sigla",
+      "abbr": "EPOC",
+      "short": "EPOC",
+      "term": "Enfermedad pulmonar obstructiva crónica (EPOC)",
+      "simple": "Patología obstructiva crónica del flujo aéreo con retención progresiva de dióxido de carbono.",
+      "analogy": "Es una tubería estrecha y atrapada que dificulta vaciar el aire usado.",
+      "role": "Causa clásica de acidosis respiratoria crónica compensada y riesgo de alcalosis posthipercápnica."
+    },
+    "SNC": {
+      "conceptId": "snc__sistema_nervioso_central",
+      "type": "sigla",
+      "abbr": "SNC",
+      "short": "SNC",
+      "term": "Sistema nervioso central (SNC)",
+      "simple": "Encéfalo y médula espinal que alojan los centros de comando automático respiratorio.",
+      "analogy": "Es el centro de mando central que envía la orden de respirar al diafragma.",
+      "role": "Su depresión por fármacos o lesiones causa hipoventilación extrapulmonar y acidosis respiratoria aguda."
+    }
+  },
+  "sections": [
+    {
+      "id": "capa0",
+      "tabLabel": "Capa 0: Base",
+      "type": "capa0",
+      "title": "Antes de las fórmulas: el fuelle respiratorio, el rescate a dos velocidades y las señales de alarma",
+      "intro": "Tres ideas cotidianas para leer cualquier gasometría arterial con lógica clínica antes de memorizar constantes.",
+      "analogies": [
+        {
+          "title": "Cuando falla el fuelle respiratorio o la química interna",
+          "body": "El equilibrio de acidez de la sangre depende de dos grandes controles: los pulmones, que botan el gas ácido con cada respiración, y los riñones junto al metabolismo, que regulan las reservas alcalinas líquidas. Si una persona respira demasiado lento o superficial, acumula gas ácido y la sangre se acidifica; si respira demasiado rápido y profundo, bota gas en exceso y la sangre se vuelve alcalina. Del mismo modo, si el cuerpo fabrica ácidos extra o pierde reservas alcalinas por el intestino o el riñón, la sangre se acidifica desde el lado metabólico.",
+          "analogy": "Es un balance entre un extractor de humo rápido (pulmón) y una caja fuerte de reservas líquidas (riñón)."
+        },
+        {
+          "title": "El rescate entre órganos tiene distinta velocidad y nunca se pasa de largo",
+          "body": "Cuando uno de los dos sistemas falla, el otro intenta rescatar la acidez normal moviéndose en la dirección opuesta. Si el problema parte en el metabolismo o los riñones, los pulmones responden al instante acelerando o frenando la respiración. En cambio, si el problema parte en los pulmones, los riñones tardan varios días en ajustar sus reservas. Un principio clave es que el órgano rescatador casi nunca devuelve la acidez al punto exacto ni cruza al lado contrario: si la lectura ya cruzó al otro extremo, hay dos problemas ocurriendo al mismo tiempo.",
+          "analogy": "El pulmón rescata en minutos como un freno de mano; el riñón rescata en días como una obra de ingeniería, y ninguno sobrecorrige al lado opuesto."
+        },
+        {
+          "title": "Leer la pista del cloro y vigilar señales de alarma en el paciente",
+          "body": "Cuando la sangre se acidifica por pérdida o ganancia de sustancias no gaseosas, conviene revisar qué ocurrió con los minerales de la sangre: a veces entra cloro para tapar el hueco de las reservas perdidas, y otras veces aparecen ácidos ocultos no medidos que disparan una brecha eléctrica. En clínica, nunca basta mirar un papel de laboratorio aislado: hay que observar si el paciente presenta confusión, somnolencia, hormigueo en manos, espasmos musculares o agotamiento respiratorio que exigen soporte urgente.",
+          "analogy": "Revisar los gases sin mirar al paciente es como leer solo el tablero del auto sin mirar si el motor ya echa humo."
+        }
+      ],
+      "filterQuestions": [
+        {
+          "q": "¿Qué ocurre con la acidez sanguínea cuando una persona respira de manera insuficiente y retiene gas carbónico?",
+          "options": [
+            "La sangre se vuelve más alcalina por exceso de reservas.",
+            "La sangre se vuelve más ácida por acumulación gaseosa.",
+            "La acidez sanguínea no cambia mientras funcionen los riñones."
+          ],
+          "correct": 1,
+          "exp": "Retener gas carbónico aumenta el ácido volátil circulante y acidifica la sangre de forma primaria."
+        },
+        {
+          "q": "¿Cuál es la diferencia principal en el tiempo de rescate entre el pulmón y el riñón frente a un desequilibrio?",
+          "options": [
+            "El pulmón responde de forma inmediata y el riñón tarda días.",
+            "El riñón responde en segundos y el pulmón tarda varios días.",
+            "Ambos órganos demoran exactamente cuarenta y ocho horas en responder."
+          ],
+          "correct": 0,
+          "exp": "La ventilación modifica el gas carbónico en minutos, mientras la adaptación renal completa demora días."
+        },
+        {
+          "q": "¿Qué indica que el sistema rescatador haya logrado llevar la acidez sanguínea hacia el lado opuesto al problema original?",
+          "options": [
+            "Que la recuperación clínica del paciente terminó por completo.",
+            "Que la muestra sanguínea perdió todo su cloro circulante.",
+            "Que coexiste un segundo problema primario distinto al inicial."
+          ],
+          "correct": 2,
+          "exp": "La compensación fisiológica tiende a normalizar la acidez, pero nunca sobrepasa el punto neutro hacia el lado contrario."
+        }
+      ]
+    },
+    {
+      "id": "transicion",
+      "tabLabel": "Transición",
+      "type": "transition",
+      "physioAnchorsKicker": "Anclaje Fisiológico • Bloque 3.1 y Base 0.0 → Clínica (Bloque 3.2)",
+      "physioAnchorsTitle": "Base fisiológica necesaria antes de lo clínico (Normal → Alterado)",
+      "physioAnchorsIntro": "Activa en 2 minutos las 4 reglas normales que ya dominaste antes de aplicar las fórmulas clínicas. Pulsa cualquier chip <strong>Lxxx ↗</strong> si quieres repasar la base en otra pestaña.",
+      "physioAnchors": [
+        {
+          "concept": "Razón 20:1 y equilibrio Henderson-Hasselbalch",
+          "lessonIds": [
+            "L140",
+            "U04"
+          ],
+          "normal": "{{HCO3|HCO₃⁻}} (24 mEq/L) ÷ ácido carbónico (0,03 × 40 = 1,2) = razón 20:1 → {{pH|pH}} 7,40.",
+          "altered": "Cualquier caída del numerador ({{HCO3|HCO₃⁻}}) o alza del denominador ({{PaCO2|PaCO₂}}) rompe el 20:1 y empuja el pH a acidemia; el órgano sano mueve el otro término en igual sentido para compensar."
+        },
+        {
+          "concept": "Consistencia interna y escala logarítmica de pH",
+          "lessonIds": [
+            "U04",
+            "L140"
+          ],
+          "normal": "pH 7,40 equivale a [H⁺] = 40 nmol/L; bajar 0,30 de pH (7,10) duplica la acidez real (80 nmol/L).",
+          "altered": "En clínica usamos `[H⁺] = (24 × PaCO₂) / HCO₃⁻` para verificar que el informe gasométrico sea válido antes de diagnosticar."
+        },
+        {
+          "concept": "Brecha aniónica (AG) y electroneutralidad plasmática",
+          "lessonIds": [
+            "U01",
+            "L140"
+          ],
+          "normal": "Na⁺ − (Cl⁻ + {{HCO3|HCO₃⁻}}) ≈ 10 ± 2 mEq/L representa aniones no medidos basales (principalmente albúmina).",
+          "altered": "Si entran ácidos fijos no medidos (lactato, cetonas) sube la {{AG|AG}}; si solo se pierde {{HCO3|HCO₃⁻}}, entra Cl⁻ 1:1 y la AG queda normal (hiperclorémica)."
+        },
+        {
+          "concept": "Estímulo ventilatorio normal vs. retenedor crónico y PA-aO₂",
+          "lessonIds": [
+            "L141",
+            "L138"
+          ],
+          "normal": "En reposo manda la {{PaCO2|PaCO₂}} vía quimiorreceptores centrales (60–90%) y el {{PAaO2|PA-aO₂}} normal es 10–20 mmHg.",
+          "altered": "En {{EPOC|EPOC}} crónica el estímulo pasa a depender de la hipoxemia (riesgo al dar O₂ excesivo); un {{PAaO2|PA-aO₂}} > 20 mmHg delata daño parenquimatoso añadido."
+        }
+      ],
+      "kicker": "Capa de Transición • Del lenguaje cotidiano al vocabulario clínico gasométrico",
+      "title": "Traduce las 3 ideas de Capa 0 a los conceptos clínicos del módulo",
+      "intro": "Antes de entrar a las tablas y fórmulas, ubica los nombres exactos que separan procesos respiratorios, metabólicos y trastornos mixtos.",
+      "bridges": [
+        {
+          "tag": "Puente 1 • Falla del fuelle",
+          "tone": "concept",
+          "title": "De la retención o barrido de gas a la acidosis y alcalosis respiratoria",
+          "body": "La acumulación o pérdida exagerada de gas en Capa 0 se traduce clínicamente en **acidosis respiratoria** (por hipoventilación alveolar e {{Hipercapnia|hipercapnia}}) y **alcalosis respiratoria** (por hiperventilación alveolar e {{Hipocapnia|hipocapnia}}). Además, distinguimos {{AcidemiaAlcalemia|acidemia y alcalemia}} (cuando el {{pH|pH}} sale de 7,35–7,45) frente a acidosis o alcalosis como procesos subyacentes.",
+          "preview": "Cuando veas acidosis respiratoria aguda frente a crónica en el Subtema 1, recuerda que la diferencia está en si los riñones ya tuvieron días para retener {{HCO3|bicarbonato}}."
+        },
+        {
+          "tag": "Puente 2 • Ácidos ocultos y cloro",
+          "tone": "intuition",
+          "title": "De los minerales de la sangre a los trastornos metabólicos y la Brecha aniónica (AG)",
+          "body": "Cuando la alteración nace fuera de la ventilación, hablamos de **acidosis metabólica** (ganancia de ácidos fijos o pérdida de {{HCO3|HCO₃⁻}}) y **alcalosis metabólica** (pérdida de ácido gástrico o ganancia de bases). Para distinguir si entraron ácidos ocultos o solo hubo reemplazo por cloro, la clínica calcula la {{AG|Brecha aniónica (AG)}}.",
+          "preview": "Cuando veas AG elevado frente a hiperclorémica en el Subtema 2, piensa en si entraron ácidos nuevos no medidos o si el cloro simplemente tapó el hueco del bicarbonato perdido."
+        },
+        {
+          "tag": "Puente 3 • Rescate incompleto y alarmas",
+          "tone": "metric",
+          "title": "De la velocidad de rescate a las fórmulas de compensación, ΔAG y soporte ventilatorio",
+          "body": "La regla de Capa 0 sobre el rescate predecible permite aplicar fórmulas de compensación esperada y calcular el {{DeltaAG|delta de brecha aniónica (ΔAG)}} para destapar trastornos mixtos ocultos. Junto a la gasometría, buscamos banderas rojas (depresión de conciencia, tetania, agotamiento mecánico) para decidir oxigenoterapia, {{VNI|VNI}} o intubación.",
+          "preview": "Cuando veas las fórmulas en el Subtema 3, úsalas para comprobar si el órgano rescatador respondió dentro del rango esperado o delata un segundo trastorno primario."
+        }
+      ],
+      "quickCheckTitle": "Micro-check de transición: valida que ubicaste cada término clínico",
+      "quickCheck": [
+        {
+          "q": "¿Qué término clínico designa específicamente una disminución del {{pH|pH}} arterial por debajo de su límite normal?",
+          "options": [
+            "Acidemia como alteración directa de la acidez sanguínea.",
+            "Hipocapnia como descenso aislado de la presión gaseosa.",
+            "Hiperventilación como aumento del volumen de aire movilizado."
+          ],
+          "correct": 0,
+          "exp": "Acidemia indica un pH arterial bajo 7,35, mientras acidosis alude al proceso fisiopatológico subyacente."
+        },
+        {
+          "q": "¿Qué herramienta clínica permite diferenciar una acidosis metabólica por acumulación de ácidos no medidos de una por pérdida directa de bases?",
+          "options": [
+            "La medición aislada de la frecuencia cardíaca en reposo.",
+            "El cálculo de la brecha aniónica con electrolitos plasmáticos.",
+            "La observación exclusiva del volumen corriente en espiración."
+          ],
+          "correct": 1,
+          "exp": "La brecha aniónica (AG) separa las acidosis metabólicas normoclorémicas con aniones ocultos de las hiperclorémicas con AG normal."
+        },
+        {
+          "q": "¿Cuál es la conducta clínica ante una respuesta compensatoria que se aleja del rango esperado según las fórmulas fisiológicas?",
+          "options": [
+            "Descartar cualquier alteración metabólica y repetir la muestra venosa.",
+            "Asumir que la compensación renal logró sobrepasar el valor neutro.",
+            "Sospechar la presencia simultánea de un trastorno ácido-base mixto."
+          ],
+          "correct": 2,
+          "exp": "Cuando la respuesta medida difiere de la compensación predecible, coexiste más de un trastorno primario."
+        }
+      ]
+    },
+    {
+      "id": "sec_respiratorios",
+      "tabLabel": "1. Respiratorios",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 1 • Trastornos primarios respiratorios y ejemplo resuelto",
+          "title": "Acidosis y alcalosis respiratoria, gradiente PA-aO₂ e hipercapnia crónica",
+          "items": [
+            {
+              "tag": "Ejemplo numérico resuelto (guía rápida)",
+              "tone": "intuition",
+              "title": "Cómo leer en 30 segundos una acidosis respiratoria aguda frente a una crónica",
+              "bullets": [
+                "**Caso A (agudo):** `pH 7,22` · `PaCO₂ 60 mmHg` (+20 sobre 40) · `HCO₃⁻ 24 mEq/L` · `BE 0`. El pH está en acidemia (<7,35), la {{PaCO2|PaCO₂}} sube explicando la acidez y el {{HCO3|HCO₃⁻}} apenas se movió (esperado agudo: +1 mEq/L por cada +10 mmHg → ~25–26; {{BE|BE}} normal) → **Acidosis respiratoria aguda no compensada**.",
+                "**Caso B (crónico):** `pH 7,36` · `PaCO₂ 64 mmHg` (+24 sobre 40) · `HCO₃⁻ 33 mEq/L`. El pH está en el lado acidémico normal (7,35–7,39), la PaCO₂ está muy alta y el riñón retuvo +9 mEq/L de HCO₃⁻ (esperado crónico: 3,5–4 × 2,4 = +8,4 a +9,6 → ~32–34 mEq/L) → **Acidosis respiratoria crónica compensada**."
+              ]
+            },
+            {
+              "tag": "Concepto clínico",
+              "tone": "concept",
+              "title": "Acidosis respiratoria: fisiopatología, causas y fases (aguda vs. crónica)",
+              "bullets": [
+                "Se define por **{{PaCO2|PaCO₂}} > 45 mmHg** ({{Hipercapnia|hipercapnia}}) y **{{pH|pH}} < 7,35** en fase aguda por incapacidad de la ventilación alveolar para eliminar CO₂ al ritmo de su producción.",
+                "**Causas clínicas:** depresión del **{{SNC|SNC}}** (sedantes, opiáceos, anestésicos, trauma craneoencefálico, ACV), disfunción neuromuscular o de caja torácica (Guillain-Barré, cifoescoliosis severa), patología pleural (neumotórax, derrame) y obstrucción o desequilibrio V/Q grave (**{{EPOC|EPOC}}**, asma severa).",
+                "**Fase aguda vs. crónica:** en fase aguda el {{HCO3|HCO₃⁻}} sube mínimamente por amortiguación celular/eritrocitaria (sin acción renal aún, manteniendo normales {{BE|BE}} y {{BicarbonatoEstandar|bicarbonato estándar}}); en fase crónica la retención renal tiende a normalizar el pH con un **techo fisiológico máximo de 45 mEq/L** (VIII. Gases)."
+              ]
+            },
+            {
+              "tag": "Concepto + Signos",
+              "tone": "concept",
+              "title": "Alcalosis respiratoria: causas y manifestaciones clínicas",
+              "bullets": [
+                "Ocurre por hiperventilación alveolar que reduce **{{PaCO2|PaCO₂}} < 35 mmHg** ({{Hipocapnia|hipocapnia}}) y eleva **{{pH|pH}} > 7,45** en fase aguda.",
+                "**Causas:** con pulmón sano (ansiedad, dolor, fiebre, sepsis, coma hepático, embarazo, lesiones del SNC); con pulmón anormal (hipoxemia por estímulo periférico, neumonía, asma aguda, edema pulmonar, embolia pulmonar); en ambos grupos, **hiperventilación iatrogénica** en ventilación mecánica.",
+                "**Signos clínicos característicos:** parestesias (hormigueo en extremidades), mareo y aturdimiento por vasoconstricción cerebral secundaria a hipocapnia, reflejos hiperactivos y **tetania** (espasmos musculares intermitentes) en casos severos (Egan's)."
+              ]
+            },
+            {
+              "tag": "Clínica + Precaución",
+              "tone": "metric",
+              "title": "Gradiente PA-aO₂ en hipercapnia y precaución con O₂ en EPOC retenedora crónica",
+              "bullets": [
+                "En hipoventilación extrapulmonar pura (depresión del SNC o debilidad neuromuscular), la hipoxemia cursa con **{{PAaO2|PA-aO₂}} normal (10–20 mmHg)** (9. Gasometría, Cruz Mena).",
+                "Un **{{PAaO2|PA-aO₂}} > 20 mmHg** demuestra compromiso parenquimatoso pulmonar asociado (desequilibrio V/Q o cortocircuito).",
+                "**Retenedor crónico ({{EPOC|EPOC}}):** al perder el estímulo hipercápnico central en LCR, su ventilación depende del estímulo hipóxico periférico; administrar oxígeno en exceso deprime la ventilación y dilata vasos en zonas mal ventiladas (aumentando espacio muerto y agravando la hipercapnia)."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Umbrales respiratorios",
+              "lines": [
+                "**Acidosis resp.:** PaCO₂ > 45 mmHg (pH < 7,35 aguda)",
+                "**Alcalosis resp.:** PaCO₂ < 35 mmHg (pH > 7,45 aguda)"
+              ],
+              "note": "En fase aguda pura, BE (0 ± 2) y bicarbonato estándar (24 ± 2) permanecen normales."
+            },
+            {
+              "label": "Tope renal y {{PAaO2|PA-aO₂}}",
+              "lines": [
+                "**Tope renal HCO₃⁻ crónico:** máximo 45 mEq/L",
+                "**{{PAaO2|PA-aO₂}}:** 10–20 normal · >20 compromiso pulmonar"
+              ],
+              "note": "VIII. Gases y 9. Gasometría."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_metabolicos",
+      "tabLabel": "2. Metabólicos y AG",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 2 • Acidosis y alcalosis metabólica, brecha aniónica (AG), ΔAG y cloro urinario",
+          "title": "Cómo clasificar los trastornos metabólicos y destapar trastornos mixtos ocultos",
+          "items": [
+            {
+              "tag": "Cifra / Regla + Discrepancia",
+              "tone": "metric",
+              "title": "Acidosis metabólica y clasificación por Brecha Aniónica (AG)",
+              "bullets": [
+                "Definida por descenso primario de **{{HCO3|HCO₃⁻}} < 22 mEq/L** y **{{pH|pH}} < 7,35**, con hiperventilación compensatoria inmediata.",
+                "**Fórmula:** `{{AG|AG}} = Na⁺ − (Cl⁻ + HCO₃⁻)`. **Discrepancia entre fuentes:** *9. Gasometría* fija normal en **10 ± 2 mEq/L**, *VIII. Gases* en **10–12 mEq/L** y *Cruz Mena* en **12 ± 4 mEq/L** (prevalece **10–12 mEq/L** para cálculo clínico de delta).",
+                "**AG elevado (normoclorémica):** acumulación de ácidos distintos a HCl y aniones no medidos (**acidosis láctica** por hipoxia/hipovolemia, **cetoacidosis** diabética o alcohólica, insuficiencia renal crónica, intoxicación por salicilatos, metanol o etilenglicol).",
+                "**AG normal (hiperclorémica):** pérdida digestiva (**diarrea**) o renal de HCO₃⁻ (**acetazolamida**), donde **1 mEq de Cl⁻** reemplaza exactamente a **1 mEq de HCO₃⁻** perdido."
+              ]
+            },
+            {
+              "tag": "Concepto + Cloro urinario",
+              "tone": "concept",
+              "title": "Alcalosis metabólica: mecanismos y clasificación por cloro urinario",
+              "bullets": [
+                "Definida por elevación primaria de **{{HCO3|HCO₃⁻}} > 26 mEq/L** y **{{pH|pH}} > 7,45**, con hipoventilación compensatoria secundaria limitada por el riesgo de hipoxemia.",
+                "**Causas:** pérdida de HCl gástrico (vómitos o succión nasogástrica), diuréticos de asa o tiazídicos, exceso de mineralocorticoides, hipokalemia severa o aporte excesivo de bases.",
+                "**Cloro urinario (corte 15 mEq/L en 9. Gasometría):** **< 15 mEq/L** sugiere pérdidas digestivas o diuréticos previos con depleción de cloro y volumen (el túbulo reabsorbe Na⁺ junto a HCO₃⁻); **> 15 mEq/L** orienta a exceso de actividad mineralocorticoide o hipokalemia severa."
+              ]
+            },
+            {
+              "tag": "Ejemplo resuelto ΔAG",
+              "tone": "intuition",
+              "title": "Cómo calcular el Delta de brecha aniónica (ΔAG) y el HCO₃⁻ previo esperado",
+              "bullets": [
+                "Una acidosis metabólica con AG elevado puede enmascarar un segundo trastorno metabólico. Se calcula **`{{DeltaAG|ΔAG}} = AG encontrado − 10`** y **`HCO₃⁻ previo esperado = HCO₃⁻ actual + ΔAG`** (VIII. Gases).",
+                "**Caso resuelto (sepsis + vómitos):** `Na⁺ 140` · `Cl⁻ 96` · `HCO₃⁻ 18` → `AG = 140 − (96 + 18) = 26 mEq/L` → `ΔAG = 26 − 10 = 16` → `HCO₃⁻ previo = 18 + 16 = 34 mEq/L` (> 26 mEq/L) → **alcalosis metabólica previa oculta** por los vómitos.",
+                "**Interpretación:** si `HCO₃⁻ previo > 24–26 mEq/L` coexiste alcalosis metabólica; si `HCO₃⁻ previo < 22–24 mEq/L` coexiste acidosis metabólica hiperclorémica."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "{{AG|Brecha aniónica (AG)}}",
+              "lines": [
+                "**Fórmula:** `Na⁺ − (Cl⁻ + HCO₃⁻)`",
+                "**Normal:** 10 ± 2 mEq/L (10–12; 12 ± 4 Cruz Mena)"
+              ],
+              "note": "AG > 12 = ácidos ocultos (láctica, cetonas); AG normal = Cl⁻ sube 1:1 (diarrea)."
+            },
+            {
+              "label": "{{DeltaAG|Delta AG}} y Cloro urinario",
+              "lines": [
+                "**HCO₃⁻ previo:** `HCO₃⁻ actual + (AG − 10)`",
+                "**Cl⁻ urinario (alc. met.):** <15 depleción vs. >15 mineraloc."
+              ],
+              "note": "HCO₃⁻ previo >26 = alcalosis oculta; <22 = acidosis hiperclorémica oculta."
+            }
+          ]
+        },
+        {
+          "type": "game_match",
+          "id": "match_l142_casos",
+          "title": "Clasifica cada gasometría numérica con su diagnóstico exacto (Subtemas 1–2)",
+          "pairs": [
+            {
+              "left": "{{pH|pH}} 7,22 · {{PaCO2|PaCO₂}} 60 · {{HCO3|HCO₃⁻}} 24",
+              "right": "Acidosis respiratoria aguda no compensada"
+            },
+            {
+              "left": "{{pH|pH}} 7,36 · {{PaCO2|PaCO₂}} 64 · {{HCO3|HCO₃⁻}} 33",
+              "right": "Acidosis respiratoria crónica compensada"
+            },
+            {
+              "left": "{{pH|pH}} 7,53 · {{PaCO2|PaCO₂}} 23 · {{HCO3|HCO₃⁻}} 18,7",
+              "right": "Alcalosis respiratoria aguda no compensada"
+            },
+            {
+              "left": "{{pH|pH}} 7,32 · {{PaCO2|PaCO₂}} 26 · {{HCO3|HCO₃⁻}} 12 · {{AG|AG}} 24",
+              "right": "Acidosis metabólica con AG elevado compensada"
+            },
+            {
+              "left": "{{pH|pH}} 7,48 · {{PaCO2|PaCO₂}} 45 · {{HCO3|HCO₃⁻}} 32",
+              "right": "Alcalosis metabólica parcialmente compensada"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_compensacion_soporte",
+      "tabLabel": "3. Compensación y Alarmas",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Subtema 3 • Lectura en 4 pasos, reglas cuantitativas de compensación, VNI y banderas rojas",
+          "title": "Fórmulas de compensación, trastornos mixtos y criterios de soporte ventilatorio",
+          "items": [
+            {
+              "tag": "Método sistemático + consistencia",
+              "tone": "concept",
+              "title": "Lectura en 4 pasos y verificación interna de la gasometría",
+              "bullets": [
+                "**Consistencia previa:** verificar que el informe sea coherente con **`[H⁺] = (24 × PaCO₂) / HCO₃⁻`** (VIII. Gases) y correlacionarlo siempre con la historia clínica.",
+                "**Paso 1 (pH):** definir acidemia (<7,35), alcalemia (>7,45) o pH normal (7,35–7,45; el lado **7,35–7,39** frente a **7,41–7,45** orienta al defecto primario en compensación casi completa).",
+                "**Pasos 2 y 3 (PaCO₂ y HCO₃⁻):** revisar {{PaCO2|PaCO₂}} (35–45), {{HCO3|HCO₃⁻}} (22–26), {{BE|BE}} (0 ± 2; −5 a +5 amplio en UCI) y {{BicarbonatoEstandar|bicarbonato estándar}} (24 ± 2).",
+                "**Paso 4 (Compensación):** comprobar si el órgano rescatador cayó en el rango esperado; si excede o queda corto, o si PaCO₂ y HCO₃⁻ se mueven en sentidos opuestos al mismo lado del pH, hay un **trastorno mixto**."
+              ]
+            },
+            {
+              "tag": "Cifra / Regla + Discrepancias",
+              "tone": "metric",
+              "title": "Reglas cuantitativas de compensación esperada (con rangos entre textos)",
+              "bullets": [
+                "**Acidosis respiratoria aguda:** HCO₃⁻ sube **1 mEq/L** por cada +10 mmHg PaCO₂ (*9. Gasometría*, *Egan's*) o **0,1–0,2 × ΔPaCO₂** (*IX. UCI*, *VIII. Gases*; tope 30 mEq/L).",
+                "**Acidosis respiratoria crónica:** HCO₃⁻ sube **3,5** (*9. Gasometría*) a **4 mEq/L** (*IX. UCI*, *VIII. Gases*) por cada +10 mmHg PaCO₂ (tope máximo **45 mEq/L**).",
+                "**Alcalosis respiratoria:** HCO₃⁻ baja **2–2,5 mEq/L** por −10 mmHg PaCO₂ en fase aguda y **4–5 mEq/L** por −10 mmHg en fase crónica.",
+                "**Acidosis metabólica:** PaCO₂ baja **1,2** (*9. Gasometría*) a **1,3 mmHg** (*IX. UCI*) por cada −1 mEq/L de HCO₃⁻, o con fórmula **`PaCO₂ esperada = [(HCO₃⁻ × 1,5) + 8] ± 2`** (tope mínimo ~10 mmHg).",
+                "**Alcalosis metabólica:** PaCO₂ sube **0,7 mmHg** por cada +1 mEq/L de HCO₃⁻ (o `[(HCO₃⁻ × 0,9) + 15] ± 2`, tope 65 mmHg)."
+              ]
+            },
+            {
+              "tag": "Banderas rojas y contexto chileno",
+              "tone": "trap",
+              "title": "Trastornos mixtos, criterios de VNI, intubación y oxigenoterapia en Chile",
+              "bullets": [
+                "**Alcalosis metabólica posthipercápnica:** clásico trastorno mixto en {{EPOC|EPOC}} compensada cuando mejora rápido la ventilación; baja la PaCO₂ pero persiste el HCO₃⁻ renal alto, elevando el pH hacia el lado alcalémico.",
+                "**Banderas rojas de conexión a VM (no esperar hipercapnia tardía):** depresión de conciencia/letargia, **FR > 35 rpm**, **capacidad vital (CV) < 15 mL/kg** (*Cómo se lee: mililitros de volumen por cada kilogramo de peso corporal*), **PIM < 20 cmH₂O**, tetania hipocalcémica o arritmias (Cruz Mena).",
+                "**{{VNI|VNI}} en {{EPOC|EPOC}} exacerbada (evidencia A):** selección con **pH ≤ 7,35**, **PaCO₂ > 45 mmHg**, **FR > 25 rpm** y uso de musculatura accesoria **con conciencia conservada**; exclusión ante alteración de conciencia, paro respiratorio, inestabilidad hemodinámica o neumotórax (IX. UCI).",
+                "**Oxigenoterapia (guías chilenas):** indicada ante **PaO₂ < 60 mmHg** o **SpO₂ < 93%**, y **sin esperar gases arteriales** si existen signos clínicos precoces de hipoxia (taquipnea, aumento de trabajo respiratorio, taquicardia). *(Norma MINSAL/GES exclusiva para equilibrio ácido-base y protocolo EV de bicarbonato: sin cobertura en fuentes).*"
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Compensación respiratoria",
+              "lines": [
+                "**Acidosis:** +1 (aguda) · +3,5 a +4 (crónica) por +10 PaCO₂",
+                "**Alcalosis:** −2 a −2,5 (aguda) · −4 a −5 (crónica) por −10 PaCO₂"
+              ],
+              "note": "Tope renal máximo crónico: 45 mEq/L (VIII. Gases)."
+            },
+            {
+              "label": "Compensación metabólica",
+              "lines": [
+                "**Acidosis:** `[(HCO₃⁻ × 1,5) + 8] ± 2` (−1,2 a −1,3 / mEq)",
+                "**Alcalosis:** +0,7 mmHg PaCO₂ por +1 mEq/L HCO₃⁻"
+              ],
+              "note": "Si la PaCO₂ medida cae fuera de rango → trastorno mixto."
+            },
+            {
+              "label": "Criterios {{VNI|VNI}} (EPOC) vs. VM invasiva",
+              "lines": [
+                "**VNI (lúcido):** pH ≤ 7,35 · PaCO₂ > 45 · FR > 25 rpm",
+                "**VM precoz:** CV < 15 mL/kg · PIM < 20 cmH₂O · FR > 35 rpm"
+              ],
+              "unitRead": "**Cómo se lee mL/kg:** *mililitros de capacidad vital por cada kilogramo de peso corporal*.",
+              "note": "Oxigenoterapia Chile: PaO₂ < 60 mmHg o SpO₂ < 93% (o signos clínicos sin esperar gases)."
+            }
+          ]
+        },
+        {
+          "type": "game_sequence",
+          "id": "seq_l142_lectura",
+          "title": "Ordena los 6 pasos operativos para interpretar una gasometría arterial e integrar la conducta clínica",
+          "steps": [
+            {
+              "label": "Verificar consistencia interna (`[H⁺] = 24 × PaCO₂ / HCO₃⁻`) y contexto clínico",
+              "detail": "Confirma que el informe sea matemáticamente válido y revisa la historia para evitar trampas como la alcalosis posthipercápnica."
+            },
+            {
+              "label": "Clasificar el {{pH|pH}} arterial (7,35–7,45)",
+              "detail": "Define acidemia (<7,35), alcalemia (>7,45) o pH normal (evaluando si 7,35–7,39 vs. 7,41–7,45 orienta a compensación o mixto)."
+            },
+            {
+              "label": "Identificar el componente respiratorio ({{PaCO2|PaCO₂}}) y metabólico ({{HCO3|HCO₃⁻}}, {{BE|BE}})",
+              "detail": "Compara PaCO₂ (35–45), HCO₃⁻ (22–26), BE y bicarbonato estándar para definir el defecto primario."
+            },
+            {
+              "label": "Calcular la compensación esperada (aguda o crónica)",
+              "detail": "Aplica las constantes correspondientes; si el valor medido sale del rango esperado, existe un trastorno mixto."
+            },
+            {
+              "label": "Calcular {{AG|AG}} y {{DeltaAG|ΔAG}} si existe acidosis metabólica",
+              "detail": "Separa hiperclorémica de AG alto y calcula `HCO₃⁻ previo = HCO₃⁻ + (AG − 10)` para destapar trastornos metabólicos ocultos."
+            },
+            {
+              "label": "Evaluar {{PAaO2|PA-aO₂}} y banderas rojas de soporte (O₂, {{VNI|VNI}} o VM invasiva)",
+              "detail": "Distingue hipoventilación extrapulmonar de daño parenquimatoso (>20 mmHg) y decide soporte según conciencia y mecánica (CV, PIM, FR)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_simulador",
+      "tabLabel": "4. Interpretador L142",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "custom_widget",
+          "id": "w_l142_abg",
+          "widgetId": "l142_abg_sim",
+          "kicker": "Simulador Clínico Interactivo • Gasometría Arterial, Davenport, AG/ΔAG y Semáforo de Soporte",
+          "title": "Interpreta casos reales, comprueba consistencia interna y evalúa criterios de VNI e intubación",
+          "intro": "Carga uno de los 5 escenarios clínicos o modifica los parámetros manualmente para ver en vivo el diagrama de Davenport, la compensación esperada, el {{DeltaAG|ΔAG}} y el semáforo de soporte."
+        }
+      ]
+    },
+    {
+      "id": "sec_vf_trampas",
+      "tabLabel": "5. V/F y Reglas Clave",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "game_vf",
+          "id": "vf_l142_clinico",
+          "title": "Detector de trampas clínicas: compensación, AG, ΔAG y banderas rojas (V / F)",
+          "items": [
+            {
+              "statement": "En una acidosis respiratoria crónica, la compensación renal puede elevar el {{HCO3|HCO₃⁻}} indefinidamente hasta 55–60 mEq/L si la hipercapnia persiste meses.",
+              "isTrue": false,
+              "exp": "Falso. La compensación renal en la acidosis respiratoria crónica tiene un tope fisiológico máximo de 45 mEq/L (VIII. Gases)."
+            },
+            {
+              "statement": "En una acidosis metabólica con {{AG|AG}} de 26 mEq/L y {{HCO3|HCO₃⁻}} actual de 18 mEq/L, el HCO₃⁻ previo esperado de 34 mEq/L revela una alcalosis metabólica oculta coexistente.",
+              "isTrue": true,
+              "exp": "Verdadero. Al sumar ΔAG (26 − 10 = 16) al HCO₃⁻ actual (18), resulta 34 mEq/L (> 26 mEq/L), demostrando alcalosis metabólica previa asociada (VIII. Gases)."
+            },
+            {
+              "statement": "Ante un paciente con crisis obstructiva o neuromuscular, debe esperarse la aparición de {{Hipercapnia|hipercapnia}} en gases arteriales para indicar ventilación mecánica.",
+              "isTrue": false,
+              "exp": "Falso. La hipercapnia es un fenómeno muy tardío y esperar su aparición expone a paro respiratorio en minutos; prevalecen criterios mecánicos (CV < 15 mL/kg, PIM < 20 cmH₂O, FR > 35 rpm) (Cruz Mena)."
+            },
+            {
+              "statement": "Si un paciente con {{EPOC|EPOC}} exacerbada presenta pH 7,32, PaCO₂ 56 mmHg, FR 28 rpm y uso de musculatura accesoria con conciencia conservada, cumple criterios de selección para {{VNI|VNI}}.",
+              "isTrue": true,
+              "exp": "Verdadero. Cumple los criterios de selección (pH ≤ 7,35, PaCO₂ > 45 mmHg, FR > 25 rpm y disnea con musculatura accesoria) sin criterios de exclusión (IX. Fisioterapia en la UCI)."
+            },
+            {
+              "statement": "Según las guías nacionales chilenas, no se debe iniciar oxigenoterapia hasta contar con una gasometría arterial que confirme PaO₂ < 60 mmHg.",
+              "isTrue": false,
+              "exp": "Falso. Aunque los umbrales son PaO₂ < 60 mmHg o SpO₂ < 93%, ante signos clínicos precoces de hipoxia (taquipnea, trabajo respiratorio, taquicardia) se inicia oxígeno sin esperar gases (IV. Enfermedades respiratorias del niño)."
+            }
+          ]
+        },
+        {
+          "type": "traps",
+          "id": "traps_l142",
+          "title": "5 reglas clave y distractores clásicos en gasometría clínica",
+          "items": [
+            {
+              "myth": "Un pH arterial dentro de 7,35–7,45 descarta cualquier alteración del equilibrio ácido-base.",
+              "reality": "Un **{{pH|pH}} normal** puede corresponder a un trastorno crónico compensado o a un **trastorno mixto** con fuerzas opuestas que se neutralizan; siempre deben evaluarse {{PaCO2|PaCO₂}}, {{HCO3|HCO₃⁻}} y la compensación esperada (Egan's, 9. Gasometría)."
+            },
+            {
+              "myth": "Si un paciente con EPOC compensada (PaCO₂ 58, HCO₃⁻ 33) mejora su ventilación y baja la PaCO₂ a 50 mmHg con pH 7,44, presenta una alcalosis metabólica primaria compensada.",
+              "reality": "Sin historia clínica se confunde fácilmente; corresponde a una hiperventilación aguda sobrepuesta a hipoventilación crónica, denominada **alcalosis metabólica posthipercápnica** (Egan's)."
+            },
+            {
+              "myth": "En una acidosis metabólica con AG elevado, basta confirmar AG > 12 mEq/L para descartar otros trastornos metabólicos asociados.",
+              "reality": "Siempre se debe calcular **{{DeltaAG|ΔAG}}** y el **HCO₃⁻ previo esperado (`HCO₃⁻ actual + [AG − 10]`)**: sobre **24–26 mEq/L** destapa una alcalosis metabólica previa y bajo **22–24 mEq/L** una acidosis hiperclorémica asociada (VIII. Gases)."
+            },
+            {
+              "myth": "Toda hipoxemia acompañada de hipercapnia significa daño alveolar o alteración grave de la membrana pulmonar.",
+              "reality": "Si el **{{PAaO2|PA-aO₂}} es normal (10–20 mmHg)**, la hipoxemia se explica por hipoventilación alveolar pura de origen extrapulmonar ({{SNC|SNC}} o neuromuscular); solo un **PA-aO₂ > 20 mmHg** demuestra patología parenquimatosa añadida (XI. Fisioterapia respiratoria, Cruz Mena)."
+            },
+            {
+              "myth": "En un paciente con EPOC y retención crónica de CO₂ que ingresa somnoliento por hipercapnia aguda, la VNI es el tratamiento de primera línea.",
+              "reality": "Aunque la **{{VNI|VNI}}** reduce intubación y mortalidad en {{EPOC|EPOC}} exacerbada con pH ≤ 7,35, la **alteración del estado de conciencia** y la falta de colaboración son **criterios de exclusión** que obligan a asegurar la vía aérea (IX. Fisioterapia en la UCI)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "¿Por qué el {{BicarbonatoEstandar|bicarbonato estándar}} y el {{BE|Exceso de base (BE)}} permanecen prácticamente normales durante una acidosis respiratoria aguda pura, a diferencia del {{HCO3|HCO₃⁻}} real?",
+      "hint": "Recuerda cómo se obtienen estos índices in vitro para aislar el efecto pasivo de la hidratación del dióxido de carbono.",
+      "options": [
+        "Porque el riñón excreta bicarbonato en pocos segundos.",
+        "Porque el sodio plasmático neutraliza todo el ácido carbónico.",
+        "Porque corrigen la muestra equilibrándola a presión carbónica normal.",
+        "Porque los tampones celulares bloquean la anhidrasa carbónica eritrocitaria."
+      ],
+      "correct": 2,
+      "exp": "El bicarbonato estándar y el Exceso de base (BE) se determinan equilibrando la sangre a PaCO₂ 40 mmHg y 37 °C (VIII. Gases, IX. UCI), eliminando el aumento pasivo del HCO₃⁻ real propio de la hipercapnia aguda (Cruz Mena)."
+    },
+    {
+      "q": "¿Cuál es el mecanismo fisiopatológico por el cual la administración excesiva de oxígeno suplementario puede agravar la {{Hipercapnia|hipercapnia}} en un paciente con {{EPOC|EPOC}} retenedor crónico?",
+      "hint": "Considera qué ocurre con el estímulo de los quimiorreceptores periféricos y con la vasoconstricción pulmonar hipóxica en unidades mal ventiladas.",
+      "options": [
+        "Reduce el estímulo hipóxico y dilata vasos mal ventilados.",
+        "Inhibe la anhidrasa carbónica dentro de los glóbulos rojos.",
+        "Aumenta la producción metabólica celular de ácido láctico.",
+        "Cierra los bronquios terminales elevando la resistencia espiratoria."
+      ],
+      "correct": 0,
+      "exp": "En retenedores crónicos de CO₂, el exceso de oxígeno atenúa el estímulo hipóxico periférico que sostiene la ventilación y dilata arteriolas en zonas mal ventiladas, aumentando el espacio muerto fisiológico y la PaCO₂ (Cruz Mena)."
+    },
+    {
+      "q": "En una acidosis metabólica con {{AG|Brecha aniónica (AG)}} normal o hiperclorémica (como en diarrea severa), ¿por qué la AG no se eleva a pesar de existir acidemia marcada?",
+      "hint": "Analiza qué anión plasmático medido reemplaza cuantitativamente al bicarbonato perdido para mantener la electroneutralidad.",
+      "options": [
+        "Porque los aniones orgánicos ocultos neutralizan la acidosis.",
+        "Porque la albúmina sérica aumenta compensando cada protón.",
+        "Porque el sodio plasmático desciende en la misma proporción.",
+        "Porque un miliequivalente de cloruro reemplaza cada bicarbonato perdido."
+      ],
+      "correct": 3,
+      "exp": "En la acidosis metabólica hiperclorémica por pérdidas digestivas o renales de HCO₃⁻, 1 mEq de cloruro sustituye a cada 1 mEq de bicarbonato perdido, manteniendo constante la suma (Cl⁻ + HCO₃⁻) y normal la AG (IX. UCI, 9. Gasometría)."
+    },
+    {
+      "q": "Al comparar la compensación renal de una acidosis respiratoria aguda frente a una crónica con un alza de +20 mmHg en la {{PaCO2|PaCO₂}}, ¿qué incremento aproximado de {{HCO3|HCO₃⁻}} diferencia a ambas fases?",
+      "hint": "Aplica las reglas de incremento de bicarbonato por cada +10 mmHg de PaCO₂ antes y después de las 24–48 horas.",
+      "options": [
+        "Sube siete en fase aguda y dos en crónica.",
+        "Sube dos en fase aguda y siete en crónica.",
+        "Sube diez en fase aguda y veinte en crónica.",
+        "Sube cuatro en fase aguda y uno en crónica."
+      ],
+      "correct": 1,
+      "exp": "Según 9. Gasometría, el HCO₃⁻ sube 1 mEq/L por cada +10 mmHg de PaCO₂ en fase aguda (+2 mEq/L ante +20 mmHg) y 3,5 mEq/L por cada +10 mmHg en fase crónica (+7 mEq/L ante +20 mmHg; hasta 0,4 × Δ en IX. UCI)."
+    },
+    {
+      "q": "Al comparar dos pacientes con alcalosis metabólica ({{HCO3|HCO₃⁻}} 34 mEq/L), ¿qué parámetro distingue una pérdida digestiva con depleción de volumen de un exceso de actividad mineralocorticoide?",
+      "hint": "Revisa el electrolito urinario utilizado en 9. Gasometría con el punto de corte de 15 mEq/L.",
+      "options": [
+        "La presencia de brecha aniónica menor de diez.",
+        "Un gradiente alvéolo-arterial de oxígeno bajo diez milímetros.",
+        "Un nivel de cloro urinario menor de quince.",
+        "Una presión arterial de dióxido de carbono menor de treinta."
+      ],
+      "correct": 2,
+      "exp": "La alcalosis metabólica se clasifica según el cloro urinario: valores < 15 mEq/L sugieren pérdidas digestivas o renales con depleción de cloro y volumen, mientras valores > 15 mEq/L orientan a exceso mineralocorticoide o hipopotasemia severa (9. Gasometría)."
+    },
+    {
+      "q": "¿Qué diferencia clínica y gasométrica permite distinguir una hipoventilación extrapulmonar pura (por ejemplo, sobredosis de sedantes) de una insuficiencia respiratoria por neumonía grave con retención de CO₂?",
+      "hint": "Evalúa el comportamiento del gradiente entre el oxígeno alveolar ideal y el arterial medido en ambos escenarios.",
+      "options": [
+        "El gradiente alvéolo-arterial normal en depresión central pura.",
+        "La presencia de hipercapnia exclusiva en la neumonía grave.",
+        "El aumento de bicarbonato estándar en depresión central aguda.",
+        "La ausencia total de respuesta al oxígeno en sedación."
+      ],
+      "correct": 0,
+      "exp": "La hipoventilación extrapulmonar pura cursa con hipercapnia y PA-aO₂ normal (10–20 mmHg), mientras que la patología parenquimatosa eleva el PA-aO₂ (> 20 mmHg) por desequilibrio V/Q o cortocircuito (XI. Fisioterapia respiratoria, Cruz Mena)."
+    },
+    {
+      "q": "Un paciente presenta {{pH|pH}} 7,35, {{PaCO2|PaCO₂}} 30 mmHg y {{HCO3|HCO₃⁻}} 16 mEq/L junto a Na⁺ 140 y Cl⁻ 104 ({{AG|AG}} 20 mEq/L). ¿Cómo se interpreta integralmente este estado ácido-base?",
+      "hint": "Evalúa el lado del pH normal, verifica la compensación ventilatoria ([(16 × 1,5) + 8] ± 2), la AG y el HCO₃⁻ previo esperado.",
+      "options": [
+        "Alcalosis respiratoria crónica compensada con brecha aniónica normal.",
+        "Acidosis metabólica hiperclorémica asociada a acidosis respiratoria aguda.",
+        "Trastorno mixto por acidosis y alcalosis respiratoria crónica.",
+        "Acidosis metabólica compensada con brecha aniónica elevada pura."
+      ],
+      "correct": 3,
+      "exp": "El pH está en el extremo acidémico normal (7,35), el HCO₃⁻ está bajo (16 mEq/L), la PaCO₂ esperada es [(16 × 1,5) + 8] ± 2 = 30–34 mmHg (medida: 30 mmHg, dentro de rango), la AG es 20 mEq/L (elevada) y el HCO₃⁻ previo = 16 + (20 − 10) = 26 mEq/L (normal, sin otro trastorno metabólico) (Egan's, IX. UCI, VIII. Gases)."
+    },
+    {
+      "q": "Un paciente de 68 años con {{EPOC|EPOC}} ingresa por descompensación aguda con disnea intensa, uso de musculatura accesoria, FR 30 rpm, conciencia lúcida y gases: pH 7,28, PaCO₂ 62 mmHg, HCO₃⁻ 28 mEq/L. ¿Cuál es la conducta kinesiológica prioritaria?",
+      "hint": "Contrasta los criterios de selección y exclusión de soporte ventilatorio no invasivo en exacerbación hipercápnica.",
+      "options": [
+        "Esperar cuarenta y ocho horas para compensación renal completa.",
+        "Iniciar ventilación mecánica no invasiva vigilando su respuesta.",
+        "Administrar oxígeno al cien por ciento sin soporte ventilatorio.",
+        "Indicar hiperventilación manual hasta alcanzar pH siete cincuenta."
+      ],
+      "correct": 1,
+      "exp": "El paciente cumple criterios de selección para VNI en EPOC exacerbada (pH ≤ 7,35, PaCO₂ > 45 mmHg, FR > 25 rpm y uso de musculatura accesoria) sin criterios de exclusión (conciencia conservada), intervención con evidencia A para reducir intubación y mortalidad (IX. Fisioterapia en la UCI)."
+    },
+    {
+      "q": "En un paciente politraumatizado con sepsis y vómitos abundantes, los gases y electrolitos muestran: pH 7,34, PaCO₂ 35 mmHg, HCO₃⁻ 18 mEq/L, Na⁺ 140 mEq/L y Cl⁻ 96 mEq/L. ¿Qué revela el cálculo del {{DeltaAG|ΔAG}}?",
+      "hint": "Calcula AG = Na⁺ − (Cl⁻ + HCO₃⁻), obtén ΔAG = AG − 10 y súmalo al HCO₃⁻ actual para estimar el nivel basal previo.",
+      "options": [
+        "Coexiste una alcalosis metabólica previa bajo acidosis láctica.",
+        "Se trata únicamente de acidosis metabólica hiperclorémica pura.",
+        "Existe una acidosis respiratoria crónica completamente compensada previa.",
+        "El informe es inconsistente y carece de validez clínica."
+      ],
+      "correct": 0,
+      "exp": "AG = 140 − (96 + 18) = 26 mEq/L (elevada); ΔAG = 26 − 10 = 16; HCO₃⁻ previo esperado = 18 + 16 = 34 mEq/L (> 26 mEq/L), demostrando una alcalosis metabólica previa (por vómitos) enmascarada por la acidosis metabólica con AG elevado (VIII. Gases)."
+    },
+    {
+      "q": "Un paciente con síndrome de Guillain-Barré en progresión presenta FR 38 rpm, CV 12 mL/kg, PIM 16 cmH₂O y gases arteriales con PaCO₂ 43 mmHg y pH 7,37. ¿Qué conducta clínica corresponde ante estos hallazgos?",
+      "hint": "Evalúa si una PaCO₂ aún normal descarta gravedad o si los parámetros mecánicos indican riesgo inminente de falla ventilatoria.",
+      "options": [
+        "Dar alta domiciliaria porque la gasometría permanece normal.",
+        "Posponer la ventilación mecánica hasta observar hipercapnia severa.",
+        "Indicar conexión precoz a ventilación mecánica por fatiga.",
+        "Indicar sedación profunda para disminuir la frecuencia respiratoria."
+      ],
+      "correct": 2,
+      "exp": "El paciente ya presenta tres banderas rojas de conexión (CV < 15 mL/kg, PIM < 20 cmH₂O y FR > 35 rpm); la hipercapnia es un fenómeno muy tardío y esperar su aparición puede provocar paro respiratorio en minutos (Cruz Mena)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Cuál es la fórmula para verificar la consistencia interna de una gasometría arterial antes de interpretarla?",
+      "back": "Concentración de hidrogeniones igual a 24 por Presión arterial de dióxido de carbono dividido por Ion bicarbonato"
+    },
+    {
+      "front": "¿Cuánto varía el bicarbonato plasmático por cada 10 mmHg de aumento de PaCO2 en acidosis respiratoria aguda frente a crónica y cuál es su tope?",
+      "back": "Aumenta 1 mEq por litro en fase aguda y 3,5 a 4 mEq por litro en fase crónica con un nivel máximo fisiológico de 45 mEq por litro"
+    },
+    {
+      "front": "¿Cuánto varía el bicarbonato plasmático por cada 10 mmHg de descenso de PaCO2 en alcalosis respiratoria aguda frente a crónica?",
+      "back": "Disminuye 2 a 2,5 mEq por litro en fase aguda y 4 a 5 mEq por litro en fase crónica"
+    },
+    {
+      "front": "¿Cuál es la fórmula de compensación ventilatoria esperada en la acidosis metabólica y cuánto baja la PaCO2 por cada 1 mEq por litro de caída de bicarbonato?",
+      "back": "La PaCO2 esperada equivale a bicarbonato por 1,5 más 8 más o menos 2 y desciende entre 1,2 y 1,3 mmHg por cada 1 mEq por litro de caída"
+    },
+    {
+      "front": "¿Cómo clasifica el cloro urinario a la alcalosis metabólica?",
+      "back": "Un cloro urinario menor de 15 mEq por litro sugiere pérdidas digestivas o renales con depleción de volumen y mayor de 15 sugiere exceso mineralocorticoide o hipopotasemia severa"
+    },
+    {
+      "front": "¿Cómo se calcula el bicarbonato previo esperado mediante el delta de brecha aniónica y qué revela si supera 24 a 26 mEq por litro?",
+      "back": "Se suma el delta de brecha aniónica (AG menos 10) al bicarbonato actual y si supera 24 a 26 mEq por litro revela una alcalosis metabólica previa oculta"
+    },
+    {
+      "front": "¿Qué es la alcalosis metabólica posthipercápnica y por qué suele confundirse en una gasometría aislada?",
+      "back": "Ocurre cuando un retenedor crónico de dióxido de carbono hiperventila agudamente manteniendo alto el bicarbonato retenido y elevando el pH hacia el lado alcalémico"
+    },
+    {
+      "front": "¿Qué indica el gradiente alvéolo arterial de oxígeno en un paciente con hipercapnia e hipoxemia?",
+      "back": "Un gradiente normal de 10 a 20 mmHg indica hipoventilación extrapulmonar pura y mayor de 20 mmHg demuestra patología parenquimatosa pulmonar asociada"
+    },
+    {
+      "front": "¿Cuáles son los criterios de selección y exclusión principales para iniciar ventilación mecánica no invasiva en EPOC exacerbada?",
+      "back": "Selección con pH menor o igual a 7,35, PaCO2 mayor de 45 mmHg y frecuencia mayor de 25 rpm y exclusión ante alteración de conciencia, paro, inestabilidad o neumotórax"
+    },
+    {
+      "front": "¿Cuáles son los tres criterios mecánicos clásicos para decidir conexión a ventilación mecánica antes de que aparezca hipercapnia tardía?",
+      "back": "Capacidad vital menor de 15 mililitros por kilogramo, presión inspiratoria máxima bajo 20 cmH2O y frecuencia respiratoria sobre 35 respiraciones por minuto"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    window.RK_WIDGETS.l142_abg_sim = function(mountEl, lesson, helpers) {
+      const PRESETS = {
+        epoc_vni: {
+          label: 'EPOC aguda (VNI)',
+          ph: 7.28, paco2: 62, hco3: 28, na: 140, cl: 102, pao2: 56, paa: 28,
+          phase: 'acute', neuro: 'lucido', fr: 30, cv: 24, pim: 38, spo2: 89
+        },
+        ag_oculto: {
+          label: 'AG alto + Vómitos (ΔAG)',
+          ph: 7.34, paco2: 35, hco3: 18, na: 140, cl: 96, pao2: 88, paa: 14,
+          phase: 'acute', neuro: 'lucido', fr: 22, cv: 35, pim: 55, spo2: 96
+        },
+        alc_resp: {
+          label: 'Alcalosis resp. aguda',
+          ph: 7.53, paco2: 23, hco3: 18.7, na: 140, cl: 109, pao2: 95, paa: 12,
+          phase: 'acute', neuro: 'lucido', fr: 26, cv: 40, pim: 60, spo2: 98
+        },
+        post_hiper: {
+          label: 'Posthipercápnica (EPOC)',
+          ph: 7.44, paco2: 50, hco3: 33, na: 140, cl: 97, pao2: 66, paa: 24,
+          phase: 'chronic', neuro: 'lucido', fr: 20, cv: 26, pim: 40, spo2: 93
+        },
+        gbs_fatiga: {
+          label: 'Fatiga neuromuscular (VM)',
+          ph: 7.37, paco2: 43, hco3: 24, na: 140, cl: 106, pao2: 82, paa: 14,
+          phase: 'acute', neuro: 'lucido', fr: 38, cv: 12, pim: 16, spo2: 95
+        }
+      };
+
+      const SUMMARY_ROWS = [
+        ['Acidosis respiratoria aguda', 'PaCO₂ > 45 · pH < 7,35', 'HCO₃⁻ +1 por +10 PaCO₂ (0,1–0,2 × Δ)', 'BE y bic. estándar normales; depresión SNC / obstrucción'],
+        ['Acidosis respiratoria crónica', 'PaCO₂ > 45 · pH ~7,35–7,39', 'HCO₃⁻ +3,5 a +4 por +10 PaCO₂ (tope 45)', 'EPOC, neuromuscular; VNI si pH ≤ 7,35 y lúcido'],
+        ['Alcalosis respiratoria aguda', 'PaCO₂ < 35 · pH > 7,45', 'HCO₃⁻ −2 a −2,5 por −10 PaCO₂', 'Ansiedad, sepsis, hipoxemia, iatrogenia; parestesias/tetania'],
+        ['Alcalosis respiratoria crónica', 'PaCO₂ < 35 · pH ~7,41–7,45', 'HCO₃⁻ −4 a −5 por −10 PaCO₂', 'Altitud, hepatopatía, neumopatía crónica; BE negativo'],
+        ['Acidosis metabólica (AG alto)', 'HCO₃⁻ < 22 · pH < 7,35 · AG > 12', 'PaCO₂ = [(HCO₃⁻ × 1,5) + 8] ± 2 (−1,2 a −1,3/mEq)', 'Láctica, cetonas, falla renal; calcular ΔAG y HCO₃⁻ previo'],
+        ['Acidosis metabólica (AG normal)', 'HCO₃⁻ < 22 · pH < 7,35 · Cl⁻ alto', 'Misma compensación ventilatoria inmediata', 'Diarrea, acetazolamida (1 mEq Cl⁻ por 1 mEq HCO₃⁻)'],
+        ['Alcalosis metabólica', 'HCO₃⁻ > 26 · pH > 7,45', 'PaCO₂ +0,7 mmHg por +1 mEq/L HCO₃⁻', 'Cl⁻ urinario <15 (vómitos/diuréticos) vs. >15 (mineraloc.)'],
+        ['Trastorno mixto', 'Compensación fuera de rango u opuestos', 'HCO₃⁻ previo ≠ 22–26 en AG alto', 'Shock séptico + vómitos, alcalosis posthipercápnica en EPOC']
+      ];
+
+      const state = {
+        preset: 'epoc_vni',
+        ...PRESETS.epoc_vni,
+        checkConsistency: true,
+        showTable: false
+      };
+
+      function fmt(v, dec) {
+        return Number(v).toFixed(dec).replace('.', ',');
+      }
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function mapX(ph) { return 42 + ((clamp(ph, 7.05, 7.65) - 7.05) / 0.60) * 284; }
+      function mapY(hco3) { return 162 - ((clamp(hco3, 8, 46) - 8) / 38) * 136; }
+
+      function buildIsobarPath(pco2Val) {
+        const pts = [];
+        for (let ph = 7.06; ph <= 7.64; ph += 0.02) {
+          const hco3 = 0.03 * pco2Val * Math.pow(10, ph - 6.1);
+          if (hco3 >= 8 && hco3 <= 46) {
+            pts.push(`${pts.length === 0 ? 'M' : 'L'} ${mapX(ph).toFixed(1)} ${mapY(hco3).toFixed(1)}`);
+          }
+        }
+        return pts.join(' ');
+      }
+
+      function evaluateCase() {
+        const ph = Number(state.ph) || 7.40;
+        const paco2 = Math.max(8, Number(state.paco2) || 40);
+        const hco3 = Math.max(4, Number(state.hco3) || 24);
+        const na = Number(state.na) || 140;
+        const cl = Number(state.cl) || 104;
+        const pao2 = Number(state.pao2) || 90;
+        const paa = Number(state.paa) || 14;
+
+        const hCalc = (24 * paco2) / hco3;
+        const phCalc = 9 - Math.log10(hCalc);
+        const hFromPh = Math.pow(10, 9 - ph);
+        const isConsistent = Math.abs(ph - phCalc) <= 0.05;
+
+        const ag = Math.round((na - (cl + hco3)) * 10) / 10;
+        const agHigh = ag > 12;
+        const deltaAg = Math.round((ag - 10) * 10) / 10;
+        const prevHco3 = Math.round((hco3 + deltaAg) * 10) / 10;
+
+        let primary = 'Equilibrio normal';
+        let compTxt = 'PaCO₂ y HCO₃⁻ dentro de rango normal.';
+        let mixedAlert = '';
+        let tone = 'intuition';
+
+        const isAcidemia = ph < 7.35;
+        const isAlkalemia = ph > 7.45;
+        const sideAcid = ph < 7.40;
+
+        if (isAcidemia || (ph <= 7.39 && (paco2 > 45 || hco3 < 22))) {
+          tone = 'metric';
+          if (paco2 > 45 && hco3 < 22) {
+            primary = 'Trastorno mixto: acidosis respiratoria + acidosis metabólica';
+            compTxt = 'PaCO₂ alta y HCO₃⁻ bajo empujan el pH hacia el mismo lado.';
+            mixedAlert = 'Coexisten acidosis respiratoria y metabólica (sin compensación cruzada).';
+            tone = 'trap';
+          } else if (paco2 > 45) {
+            const dCo2 = paco2 - 40;
+            const expMin = state.phase === 'acute' ? 24 + 0.1 * dCo2 : Math.min(45, 24 + 0.35 * dCo2);
+            const expMax = state.phase === 'acute' ? Math.min(30, 24 + 0.2 * dCo2) : Math.min(45, 24 + 0.4 * dCo2);
+            primary = state.phase === 'acute' ? 'Acidosis respiratoria aguda' : 'Acidosis respiratoria crónica';
+            compTxt = `HCO₃⁻ esperado (${state.phase === 'acute' ? 'agudo' : 'crónico'}): ${fmt(expMin, 1)}–${fmt(expMax, 1)} mEq/L (medido: ${fmt(hco3, 1)}).`;
+            if (hco3 > expMax + 2) {
+              mixedAlert = 'HCO₃⁻ supera la compensación esperada → sospechar alcalosis metabólica agregada o fase crónica sobreagudizada.';
+              tone = 'trap';
+            } else if (hco3 < expMin - 2) {
+              mixedAlert = 'HCO₃⁻ por debajo de lo esperado → coexiste acidosis metabólica agregada.';
+              tone = 'trap';
+            }
+          } else if (hco3 < 22) {
+            const wCenter = (hco3 * 1.5) + 8;
+            const wMin = Math.max(10, wCenter - 2);
+            const wMax = wCenter + 2;
+            primary = agHigh ? 'Acidosis metabólica con AG elevado' : 'Acidosis metabólica con AG normal (hiperclorémica)';
+            compTxt = `PaCO₂ esperada (Winters): ${fmt(wMin, 1)}–${fmt(wMax, 1)} mmHg (medida: ${fmt(paco2, 1)}).`;
+            if (paco2 > wMax + 1) {
+              mixedAlert = 'PaCO₂ mayor a lo esperado → coexiste acidosis respiratoria (fatiga o hipoventilación).';
+              tone = 'trap';
+            } else if (paco2 < wMin - 1) {
+              mixedAlert = 'PaCO₂ menor a lo esperado → coexiste alcalosis respiratoria agregada.';
+              tone = 'trap';
+            }
+          }
+        } else if (isAlkalemia || (ph >= 7.41 && (paco2 < 35 || hco3 > 26))) {
+          tone = 'concept';
+          if (paco2 < 35 && hco3 > 26) {
+            primary = 'Trastorno mixto: alcalosis respiratoria + alcalosis metabólica';
+            compTxt = 'PaCO₂ baja y HCO₃⁻ alto empujan ambos hacia alcalemia.';
+            mixedAlert = 'Coexisten alcalosis respiratoria y metabólica.';
+            tone = 'trap';
+          } else if (paco2 < 35) {
+            const dCo2 = 40 - paco2;
+            const expMax = state.phase === 'acute' ? 24 - 0.2 * dCo2 : 24 - 0.4 * dCo2;
+            const expMin = state.phase === 'acute' ? 24 - 0.25 * dCo2 : 24 - 0.5 * dCo2;
+            primary = state.phase === 'acute' ? 'Alcalosis respiratoria aguda' : 'Alcalosis respiratoria crónica';
+            compTxt = `HCO₃⁻ esperado (${state.phase === 'acute' ? 'agudo' : 'crónico'}): ${fmt(expMin, 1)}–${fmt(expMax, 1)} mEq/L (medido: ${fmt(hco3, 1)}).`;
+            if (hco3 > expMax + 2) {
+              mixedAlert = 'HCO₃⁻ más alto que lo esperado → coexiste alcalosis metabólica.';
+              tone = 'trap';
+            } else if (hco3 < expMin - 2) {
+              mixedAlert = 'HCO₃⁻ más bajo que lo esperado → coexiste acidosis metabólica.';
+              tone = 'trap';
+            }
+          } else if (hco3 > 26) {
+            const dH = hco3 - 24;
+            const pExp = Math.min(65, 40 + 0.7 * dH);
+            primary = state.preset === 'post_hiper'
+              ? 'Alcalosis metabólica posthipercápnica (trastorno mixto en EPOC)'
+              : 'Alcalosis metabólica';
+            compTxt = `PaCO₂ esperada: ~${fmt(pExp, 1)} ± 2 mmHg (medida: ${fmt(paco2, 1)}).`;
+            if (paco2 > pExp + 3) {
+              mixedAlert = 'PaCO₂ sobre lo esperado → coexiste acidosis respiratoria (en EPOC revisa historia: alcalosis posthipercápnica).';
+              tone = 'trap';
+            } else if (paco2 < pExp - 3) {
+              mixedAlert = 'PaCO₂ bajo lo esperado → coexiste alcalosis respiratoria agregada.';
+              tone = 'trap';
+            }
+          }
+        } else if (paco2 > 45 || paco2 < 35 || hco3 > 26 || hco3 < 22) {
+          primary = 'pH normal con alteración de PaCO₂ y HCO₃⁻ (compensado o mixto)';
+          compTxt = sideAcid ? 'pH en lado acidémico (7,35–7,39).' : 'pH en lado alcalémico (7,41–7,45).';
+          tone = 'metric';
+        }
+
+        let deltaMsg = 'AG normal (≤12 mEq/L): no aplica regla de ΔAG.';
+        if (agHigh) {
+          if (prevHco3 > 26) {
+            deltaMsg = `AG alto (${fmt(ag, 1)}) · ΔAG = ${fmt(deltaAg, 1)} · HCO₃⁻ previo = ${fmt(prevHco3, 1)} mEq/L (>26) → ¡Alcalosis metabólica previa oculta!`;
+            if (!mixedAlert) mixedAlert = 'ΔAG revela una alcalosis metabólica previa enmascarada bajo acidosis con AG elevado.';
+            tone = 'trap';
+          } else if (prevHco3 < 22) {
+            deltaMsg = `AG alto (${fmt(ag, 1)}) · ΔAG = ${fmt(deltaAg, 1)} · HCO₃⁻ previo = ${fmt(prevHco3, 1)} mEq/L (<22) → ¡Acidosis hiperclorémica oculta!`;
+            if (!mixedAlert) mixedAlert = 'ΔAG revela acidosis metabólica hiperclorémica coexistente.';
+            tone = 'trap';
+          } else {
+            deltaMsg = `AG alto (${fmt(ag, 1)}) · ΔAG = ${fmt(deltaAg, 1)} · HCO₃⁻ previo = ${fmt(prevHco3, 1)} mEq/L (22–26 normal) → Acidosis AG alto pura.`;
+          }
+        }
+
+        const paaMsg = paa > 20
+          ? `PA-aO₂ elevado (${paa} mmHg > 20): patología parenquimatosa pulmonar asociada (V/Q o shunt).`
+          : `PA-aO₂ normal (${paa} mmHg, ref. 10–20): sin daño parenquimatoso; si hay hipercapnia, orienta a hipoventilación extrapulmonar.`;
+
+        const redFlags = [];
+        if (state.neuro !== 'lucido') redFlags.push('Alteración de conciencia (excluye VNI)');
+        if (state.fr > 35) redFlags.push(`FR ${state.fr} rpm (> 35)`);
+        if (state.cv < 15) redFlags.push(`CV ${state.cv} mL/kg (< 15)`);
+        if (state.pim < 20) redFlags.push(`PIM ${state.pim} cmH₂O (< 20)`);
+
+        const needsO2 = pao2 < 60 || state.spo2 < 93;
+        const meetsVni = (ph <= 7.35 && paco2 > 45 && state.fr > 25 && state.neuro === 'lucido' && redFlags.length === 0);
+
+        let supportTone = 'intuition';
+        let supportTitle = '🟢 Semáforo clínico: vigilancia y manejo etiológico';
+        let supportDetail = needsO2
+          ? 'Indicación de oxigenoterapia controlada (PaO₂ < 60 mmHg o SpO₂ < 93%; titular con precaución si EPOC crónica).'
+          : 'Sin criterios inmediatos de soporte ventilatorio invasivo ni VNI; monitorizar evolución clínica.';
+
+        if (redFlags.length > 0) {
+          supportTone = 'trap';
+          supportTitle = '🔴 Alerta de soporte ventilatorio invasivo / vía aérea';
+          supportDetail = `Banderas rojas detectadas: ${redFlags.join(' · ')}. No esperar hipercapnia tardía; asegurar vía aérea / conexión a VM.`;
+        } else if (meetsVni) {
+          supportTone = 'metric';
+          supportTitle = '🟡 Criterios de selección para VNI (evidencia A en EPOC)';
+          supportDetail = `Cumple pH ≤ 7,35 (${fmt(ph, 2)}), PaCO₂ > 45 (${paco2}) y FR > 25 (${state.fr} rpm) con conciencia conservada.${needsO2 ? ' Sumar O₂ titulado (PaO₂ < 60 o SpO₂ < 93%).' : ''}`;
+        } else if (needsO2) {
+          supportTone = 'metric';
+          supportTitle = '🟡 Indicación de oxigenoterapia (Guía Chile)';
+          supportDetail = `PaO₂ ${pao2} mmHg / SpO₂ ${state.spo2}% (< 60 mmHg o < 93%). En hipoxia clínica no esperar gases; titular O₂ si retención crónica de CO₂.`;
+        }
+
+        return {
+          ph, paco2, hco3, ag, deltaAg, prevHco3, hCalc, phCalc, hFromPh, isConsistent,
+          primary, compTxt, mixedAlert, tone, deltaMsg, paaMsg,
+          supportTone, supportTitle, supportDetail
+        };
+      }
+
+      function render() {
+        const ev = evaluateCase();
+        const ptX = mapX(ev.ph);
+        const ptY = mapY(ev.hco3);
+        const normX = mapX(7.40);
+        const normY = mapY(24);
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="l142-panel-bar">
+              <div class="row" style="gap:6px;">
+                ${Object.keys(PRESETS).map(k => `
+                  <button type="button" class="btn btn-sm ${state.preset === k ? 'btn-active' : ''}" data-pre="${k}">${helpers.escHtml(PRESETS[k].label)}</button>
+                `).join('')}
+              </div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.phase === 'acute' ? 'btn-dark' : ''}" data-phase="acute">Agudo (&lt;24 h)</button>
+                <button type="button" class="btn btn-sm ${state.phase === 'chronic' ? 'btn-dark' : ''}" data-phase="chronic">Crónico (≥24–48 h)</button>
+                <button type="button" class="btn btn-sm ${state.showTable ? 'btn-active' : ''}" id="l142-toggle-tbl">${state.showTable ? '− Ocultar tabla' : '📊 Tabla síntesis'}</button>
+              </div>
+            </div>
+
+            <div class="l142-banner tone-${ev.supportTone}">
+              <div class="row-between" style="gap:8px;align-items:center;">
+                <strong>${helpers.escHtml(ev.supportTitle)}</strong>
+                <label class="text-xs" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                  <input type="checkbox" id="l142-chk-cons" ${state.checkConsistency ? 'checked' : ''} />
+                  <span>Verificar consistencia [H⁺]</span>
+                </label>
+              </div>
+              <div class="text-xs" style="margin-top:4px;">${helpers.escHtml(ev.supportDetail)}</div>
+            </div>
+
+            <div class="l142-inputs-grid">
+              <div class="l142-field">
+                <label for="l142-ph">pH (7,35–7,45)</label>
+                <input type="number" id="l142-ph" class="l142-num" step="0.01" min="6.90" max="7.75" value="${state.ph}" />
+              </div>
+              <div class="l142-field">
+                <label for="l142-co2">PaCO₂ (35–45 mmHg)</label>
+                <input type="number" id="l142-co2" class="l142-num" step="1" min="10" max="110" value="${state.paco2}" />
+              </div>
+              <div class="l142-field">
+                <label for="l142-hco3">HCO₃⁻ (22–26 mEq/L)</label>
+                <input type="number" id="l142-hco3" class="l142-num" step="0.5" min="5" max="50" value="${state.hco3}" />
+              </div>
+              <div class="l142-field">
+                <label for="l142-na">Na⁺ / Cl⁻ (mEq/L)</label>
+                <div class="row" style="gap:4px;flex-wrap:nowrap;">
+                  <input type="number" id="l142-na" class="l142-num" step="1" min="115" max="165" value="${state.na}" aria-label="Sodio plasmático" />
+                  <input type="number" id="l142-cl" class="l142-num" step="1" min="75" max="130" value="${state.cl}" aria-label="Cloruro plasmático" />
+                </div>
+              </div>
+            </div>
+
+            <div class="l142-grid">
+              <div class="l142-svg-box">
+                <div class="row-between" style="gap:6px;">
+                  <span class="kicker k-concept" style="margin:0;">Diagrama dinámico de Davenport (HCO₃⁻ vs. pH)</span>
+                  <span class="pill pill-${ev.tone}">${ev.mixedAlert ? '⚠️ Trastorno mixto' : 'Trazado activo'}</span>
+                </div>
+                <svg viewBox="0 0 345 186" role="img" aria-label="Diagrama de Davenport con punto observado e isobaras de PaCO2">
+                  <rect x="42" y="20" width="284" height="142" rx="8" fill="var(--bg-card)" stroke="var(--border)" />
+                  <rect x="${mapX(7.35).toFixed(1)}" y="20" width="${(mapX(7.45) - mapX(7.35)).toFixed(1)}" height="142" fill="var(--c-intuition-bg)" opacity="0.55" />
+                  <line x1="42" y1="${mapY(45).toFixed(1)}" x2="326" y2="${mapY(45).toFixed(1)}" stroke="var(--c-trap)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+                  <text x="322" y="${(mapY(45) + 9).toFixed(1)}" text-anchor="end" font-size="7.5" fill="var(--c-trap-dark)">Tope renal 45 mEq/L</text>
+
+                  <path d="${buildIsobarPath(20)}" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <path d="${buildIsobarPath(40)}" fill="none" stroke="var(--c-concept)" stroke-width="2" />
+                  <path d="${buildIsobarPath(60)}" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="3 2" />
+
+                  <line x1="${mapX(7.18).toFixed(1)}" y1="${mapY(30).toFixed(1)}" x2="${mapX(7.60).toFixed(1)}" y2="${mapY(18).toFixed(1)}" stroke="var(--c-intuition)" stroke-width="1.6" stroke-dasharray="4 3" />
+
+                  <line x1="${normX.toFixed(1)}" y1="${normY.toFixed(1)}" x2="${ptX.toFixed(1)}" y2="${ptY.toFixed(1)}" stroke="var(--c-active)" stroke-width="2.2" />
+                  <circle cx="${normX.toFixed(1)}" cy="${normY.toFixed(1)}" r="4.5" fill="var(--c-intuition)" stroke="var(--bg-card)" stroke-width="1.5" />
+                  <text x="${(normX + 7).toFixed(1)}" y="${(normY - 5).toFixed(1)}" font-size="8.2" font-weight="850" fill="var(--c-intuition-dark)">A (7,40 · 24)</text>
+
+                  <circle cx="${ptX.toFixed(1)}" cy="${ptY.toFixed(1)}" r="6" fill="${ev.mixedAlert ? 'var(--c-trap)' : 'var(--c-active)'}" stroke="var(--bg-card)" stroke-width="2" />
+                  <text x="16" y="92" text-anchor="middle" font-size="8.2" font-weight="800" fill="var(--text-muted)" transform="rotate(-90 16 92)">HCO₃⁻ (mEq/L)</text>
+                  <text x="184" y="178" text-anchor="middle" font-size="8.2" font-weight="800" fill="var(--text-muted)">pH arterial (7,10 → 7,60) • Isobara azul: PaCO₂ 40 mmHg</text>
+                  <text x="38" y="30" text-anchor="end" font-size="8" fill="var(--text-muted)">45</text>
+                  <text x="38" y="${(normY + 3).toFixed(1)}" text-anchor="end" font-size="8" fill="var(--text-muted)">24</text>
+                  <text x="38" y="160" text-anchor="end" font-size="8" fill="var(--text-muted)">10</text>
+                </svg>
+
+                <div class="l142-inputs-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+                  <div class="l142-field">
+                    <label for="l142-neuro">Conciencia</label>
+                    <select id="l142-neuro" class="l142-num" style="font-family:inherit;font-size:12px;">
+                      <option value="lucido" ${state.neuro === 'lucido' ? 'selected' : ''}>Lúcido</option>
+                      <option value="somnoliento" ${state.neuro === 'somnoliento' ? 'selected' : ''}>Somnoliento</option>
+                    </select>
+                  </div>
+                  <div class="l142-field">
+                    <label for="l142-fr">FR (rpm) / SpO₂%</label>
+                    <div class="row" style="gap:4px;flex-wrap:nowrap;">
+                      <input type="number" id="l142-fr" class="l142-num" min="8" max="55" value="${state.fr}" aria-label="Frecuencia respiratoria" />
+                      <input type="number" id="l142-spo2" class="l142-num" min="70" max="100" value="${state.spo2}" aria-label="Saturación de oxígeno" />
+                    </div>
+                  </div>
+                  <div class="l142-field">
+                    <label for="l142-cv">CV (mL/kg) / PIM</label>
+                    <div class="row" style="gap:4px;flex-wrap:nowrap;">
+                      <input type="number" id="l142-cv" class="l142-num" min="5" max="60" value="${state.cv}" aria-label="Capacidad vital" />
+                      <input type="number" id="l142-pim" class="l142-num" min="5" max="90" value="${state.pim}" aria-label="Presión inspiratoria máxima" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stack-sm">
+                <div class="l142-kpi tone-${ev.tone}">
+                  <div class="kicker k-${ev.tone}" style="margin:0;">Interpretación primaria</div>
+                  <div class="l142-kpi-val">${helpers.escHtml(ev.primary)}</div>
+                  <div class="text-xs">${helpers.escHtml(ev.compTxt)}</div>
+                </div>
+
+                ${ev.mixedAlert ? `<div class="l142-kpi tone-trap"><div class="kicker k-trap" style="margin:0;">⚠️ Alerta de trastorno mixto</div><div class="text-xs" style="font-weight:750;margin-top:2px;">${helpers.escHtml(ev.mixedAlert)}</div></div>` : ''}
+
+                <div class="l142-kpi-grid">
+                  <div class="l142-kpi tone-${ev.ag > 12 ? 'metric' : 'concept'}">
+                    <div class="kicker k-${ev.ag > 12 ? 'metric' : 'concept'}" style="margin:0;">Brecha Aniónica (AG)</div>
+                    <div class="l142-kpi-val">${fmt(ev.ag, 1)} mEq/L</div>
+                    <div class="text-xs muted">Normal: 10 ± 2 mEq/L</div>
+                  </div>
+                  <div class="l142-kpi tone-${state.checkConsistency ? (ev.isConsistent ? 'intuition' : 'trap') : 'concept'}">
+                    <div class="kicker k-${state.checkConsistency ? (ev.isConsistent ? 'intuition' : 'trap') : 'concept'}" style="margin:0;">Consistencia [H⁺]</div>
+                    <div class="l142-kpi-val">${state.checkConsistency ? (ev.isConsistent ? '✓ Coherente' : '✕ Revisar datos') : 'Desactivada'}</div>
+                    <div class="text-xs muted">[H⁺] calc: ${Math.round(ev.hCalc)} · pH esp: ${fmt(ev.phCalc, 2)}</div>
+                  </div>
+                </div>
+
+                <div class="l142-kpi tone-active">
+                  <div class="kicker k-active" style="margin:0;">Análisis ΔAG y HCO₃⁻ previo</div>
+                  <div class="text-xs" style="margin-top:3px;">${helpers.escHtml(ev.deltaMsg)}</div>
+                </div>
+
+                <div class="l142-kpi">
+                  <div class="row-between text-xs" style="margin-bottom:4px;">
+                    <strong>Gradiente PA-aO₂ (mmHg):</strong>
+                    <input type="number" id="l142-paa" class="l142-num" style="width:74px;" min="5" max="90" value="${state.paa}" />
+                  </div>
+                  <div class="text-xs muted">${helpers.escHtml(ev.paaMsg)}</div>
+                </div>
+              </div>
+            </div>
+
+            ${state.showTable ? `
+              <div class="l142-table-wrap">
+                <table class="l142-table">
+                  <thead>
+                    <tr>
+                      <th>Trastorno primario</th>
+                      <th>Perfil gasométrico</th>
+                      <th>Compensación esperada</th>
+                      <th>Claves clínicas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${SUMMARY_ROWS.map(r => `
+                      <tr>
+                        <td><strong>${helpers.escHtml(r[0])}</strong></td>
+                        <td class="mono">${helpers.escHtml(r[1])}</td>
+                        <td>${helpers.escHtml(r[2])}</td>
+                        <td class="muted">${helpers.escHtml(r[3])}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        mountEl.querySelectorAll('[data-pre]').forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.dataset.pre;
+            state.preset = k;
+            Object.assign(state, PRESETS[k]);
+            render();
+          };
+        });
+        mountEl.querySelectorAll('[data-phase]').forEach(btn => {
+          btn.onclick = () => { state.phase = btn.dataset.phase; render(); };
+        });
+        const tblBtn = mountEl.querySelector('#l142-toggle-tbl');
+        if (tblBtn) tblBtn.onclick = () => { state.showTable = !state.showTable; render(); };
+        const chkCons = mountEl.querySelector('#l142-chk-cons');
+        if (chkCons) chkCons.onchange = (e) => { state.checkConsistency = e.target.checked; render(); };
+
+        const bindNum = (id, key) => {
+          const el = mountEl.querySelector(id);
+          if (el) el.onchange = (e) => {
+            state.preset = 'custom';
+            state[key] = Number(e.target.value);
+            render();
+          };
+        };
+        bindNum('#l142-ph', 'ph');
+        bindNum('#l142-co2', 'paco2');
+        bindNum('#l142-hco3', 'hco3');
+        bindNum('#l142-na', 'na');
+        bindNum('#l142-cl', 'cl');
+        bindNum('#l142-fr', 'fr');
+        bindNum('#l142-spo2', 'spo2');
+        bindNum('#l142-cv', 'cv');
+        bindNum('#l142-pim', 'pim');
+        bindNum('#l142-paa', 'paa');
+        const neuroSel = mountEl.querySelector('#l142-neuro');
+        if (neuroSel) neuroSel.onchange = (e) => { state.preset = 'custom'; state.neuro = e.target.value; render(); };
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
