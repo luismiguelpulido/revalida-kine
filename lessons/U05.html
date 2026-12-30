@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base U05 — Taller Guiado: Gasometría y Equilibrio Ácido-Base (Básico → Avanzado)</title>
+  <link rel="stylesheet" href="../core/styles.css" />
+  <script>
+    try {
+      if (localStorage.getItem('rk_v3_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    /* Widget U05 — Gimnasio Progresivo Ácido-Base (100% variables semánticas, Modo Claro y Noche) */
+    .u05-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+    }
+    .u05-level-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 820px) {
+      .u05-level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .u05-lvl-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.14s ease;
+    }
+    .u05-lvl-btn:hover { border-color: var(--c-active); background: var(--bg-subtle); }
+    .u05-lvl-btn.is-active {
+      border-color: var(--c-active);
+      background: var(--c-active-bg);
+      color: var(--c-active-dark);
+    }
+    .u05-lvl-btn.is-done {
+      border-left: 4px solid var(--c-intuition);
+    }
+    .u05-case-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .u05-case-dot {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+    .u05-case-dot:hover { border-color: var(--c-active); color: var(--text); }
+    .u05-case-dot.is-solved {
+      background: var(--c-intuition-bg);
+      border-color: var(--c-intuition);
+      color: var(--c-intuition-dark);
+    }
+    .u05-case-dot.is-had-err {
+      background: var(--c-metric-bg);
+      border-color: var(--c-metric);
+      color: var(--c-metric-dark);
+    }
+    .u05-case-dot.is-current {
+      box-shadow: 0 0 0 2.5px var(--c-active);
+      border-color: var(--c-active);
+      color: var(--text);
+    }
+    .u05-labs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .u05-lab-chip {
+      background: var(--bg-card);
+      border: 1.5px solid var(--c-concept-bd);
+      border-radius: 12px;
+      padding: 8px 12px;
+      min-width: 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .u05-lab-k {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--c-concept-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .u05-lab-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .u05-step-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .u05-step-box.is-passed {
+      border-color: var(--c-intuition-bd);
+      border-left: 4px solid var(--c-intuition);
+    }
+    .u05-fb-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .u05-fb-box.is-ok {
+      background: var(--c-intuition-bg);
+      border: 1.5px solid var(--c-intuition-bd);
+      color: var(--text);
+    }
+    .u05-fb-box.is-err {
+      background: var(--c-trap-bg);
+      border: 1.5px solid var(--c-trap-bd);
+      color: var(--text);
+    }
+    .u05-cheat-drawer {
+      background: var(--bg-paper);
+      border: 1.5px dashed var(--c-metric-bd);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .u05-cheat-drawer { grid-template-columns: 1fr; }
+    }
+    .u05-cheat-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    @media (pointer: coarse), (max-width: 900px) {
+      .u05-bar .btn,
+      .u05-lvl-btn,
+      .u05-case-dot { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script id="lesson-data" type="application/json">
+{
+  "id": "U05",
+  "num": 5,
+  "blockId": "0.1",
+  "title": "Taller Guiado: Gasometría y Equilibrio Ácido-Base (Básico → Avanzado)",
+  "domain": "taller",
+  "isFoundation": true,
+  "duration": "45–60 min",
+  "glossary": {
+    "pH": {
+      "conceptId": "ph__potencial_de_hidrogeno",
+      "type": "sigla",
+      "abbr": "pH",
+      "short": "pH",
+      "term": "Potencial de hidrógeno (pH)",
+      "simple": "Medida logarítmica inversa de la acidez arterial libre.",
+      "analogy": "Es el termómetro general que avisa si la sangre se inclinó hacia lo ácido o lo alcalino.",
+      "role": "Primer paso de lectura: define acidemia (<7,35), alcalemia (>7,45) o lado dentro de rango normal.",
+      "metric": "7,35–7,45 normal (7,40 centro; 7,35–7,39 lado acidémico; 7,41–7,45 lado alcalémico).",
+      "contrast": "No confundir con acidosis/alcalosis: un pH normal puede esconder un trastorno compensado o mixto."
+    },
+    "PaCO2": {
+      "conceptId": "paco2__presion_arterial_de_dioxido_de_carbono",
+      "type": "sigla",
+      "abbr": "PaCO₂",
+      "short": "PaCO₂",
+      "term": "Presión arterial de dióxido de carbono (PaCO₂)",
+      "simple": "Presión del dióxido de carbono disuelto en sangre arterial; marcador respiratorio.",
+      "analogy": "Es el humo acumulado en la habitación cuando el extractor pulmonar gira lento.",
+      "role": "Confirma origen respiratorio primario o compensación ventilatoria rápida.",
+      "metric": "35–45 mmHg normal (>45 hipercapnia; <35 hipocapnia).",
+      "contrast": "No confundir con HCO₃⁻ (componente metabólico regulado por los riñones)."
+    },
+    "HCO3": {
+      "conceptId": "hco3__bicarbonato",
+      "type": "sigla",
+      "abbr": "HCO₃⁻",
+      "short": "HCO₃⁻",
+      "term": "Ion bicarbonato (HCO₃⁻)",
+      "simple": "Principal reserva alcalina plasmática regulada por los riñones.",
+      "analogy": "Es el fondo de reserva líquida que neutraliza ácidos fijos y compensa al pulmón en días.",
+      "role": "Confirma origen metabólico primario o compensación renal crónica.",
+      "metric": "22–26 mEq/L normal (tope fisiológico de compensación renal: 45 mEq/L).",
+      "contrast": "No confundir con bicarbonato estándar ni con PaCO₂."
+    },
+    "AG": {
+      "conceptId": "ag__brecha_anionica",
+      "type": "sigla",
+      "abbr": "AG",
+      "short": "AG",
+      "term": "Brecha aniónica (Anion Gap — AG)",
+      "simple": "Diferencia entre sodio y la suma de cloruro más bicarbonato plasmáticos.",
+      "analogy": "Es el faltante de caja que delata gastos ocultos (ácidos fijos no medidos).",
+      "role": "Separa acidosis metabólica con ácidos ocultos (>12) de acidosis hiperclorémica (normal).",
+      "metric": "AG = Na⁺ − (Cl⁻ + HCO₃⁻) · normal 10 ± 2 mEq/L (10–12 mEq/L).",
+      "contrast": "No confundir con ΔAG (exceso de AG para buscar trastornos metabólicos ocultos)."
+    },
+    "DeltaAG": {
+      "conceptId": "delta_ag__delta_de_brecha_anionica",
+      "type": "sigla",
+      "abbr": "ΔAG",
+      "short": "ΔAG",
+      "term": "Delta de brecha aniónica (ΔAG)",
+      "simple": "Exceso de AG sobre 10 sumado al HCO₃⁻ actual para estimar el bicarbonato previo.",
+      "analogy": "Calcula cuánto bicarbonato había en caja antes de que apareciera el ácido oculto.",
+      "role": "Destapa alcalosis metabólica (>26) o acidosis hiperclorémica (<22) ocultas tras AG alto.",
+      "metric": "ΔAG = AG − 10 · HCO₃⁻ previo = HCO₃⁻ actual + ΔAG.",
+      "contrast": "Solo se calcula cuando la AG está elevada (>12 mEq/L)."
+    },
+    "BE": {
+      "conceptId": "be__exceso_de_base",
+      "type": "sigla",
+      "abbr": "BE",
+      "short": "BE",
+      "term": "Exceso de base (BE)",
+      "simple": "Miliequivalentes de ácido o base para llevar la sangre a pH 7,40 con PaCO₂ 40 mmHg.",
+      "analogy": "Es la dosis de neutralizante que mide el desequilibrio metabólico puro sin ruido respiratorio.",
+      "role": "Permanece normal en trastornos respiratorios agudos puros y se altera en metabólicos o crónicos.",
+      "metric": "0 ± 2 mEq/L (−5 a +5 mEq/L rango amplio en UCI).",
+      "contrast": "No confundir con bicarbonato real."
+    },
+    "PAaO2": {
+      "conceptId": "pa_ao2__diferencia_alveolo_arterial_de_oxigeno",
+      "type": "sigla",
+      "abbr": "PA-aO₂",
+      "short": "PA-aO₂",
+      "term": "Gradiente alvéolo-arterial de oxígeno (PA-aO₂)",
+      "simple": "Diferencia entre la presión alveolar ideal de O₂ y la PaO₂ arterial medida.",
+      "analogy": "Es el peaje perdido al cruzar la barrera entre el alvéolo y la sangre.",
+      "role": "Separa hipoventilación extrapulmonar pura (10–20 mmHg) de daño pulmonar (>20 mmHg).",
+      "metric": "10–20 mmHg normal · >20 mmHg compromiso parenquimatoso.",
+      "contrast": "No confundir con PaCO₂."
+    },
+    "AcidemiaAlcalemia": {
+      "conceptId": "term__acidemia_y_alcalemia",
+      "type": "termino",
+      "short": "acidemia / alcalemia",
+      "term": "Acidemia y alcalemia",
+      "simple": "Estado neto de la sangre con pH < 7,35 (acidemia) o pH > 7,45 (alcalemia).",
+      "analogy": "Es la luz de alerta en el tablero; te dice hacia qué lado se inclinó el resultado final.",
+      "role": "Separa la lectura neta del pH de los procesos primarios (acidosis/alcalosis).",
+      "metric": "<7,35 acidemia · >7,45 alcalemia.",
+      "contrast": "Pueden existir acidosis y alcalosis simultáneas con pH normal."
+    },
+    "Hipercapnia": {
+      "conceptId": "term__hipercapnia",
+      "type": "termino",
+      "short": "hipercapnia",
+      "term": "Hipercapnia",
+      "simple": "Aumento de PaCO₂ sobre 45 mmHg por hipoventilación alveolar.",
+      "analogy": "Es acumulación de humo carbónico cuando el fuelle respira lento o superficial.",
+      "role": "Marca la acidosis respiratoria primaria o la compensación de alcalosis metabólica.",
+      "metric": "PaCO₂ > 45 mmHg.",
+      "contrast": "No confundir con hipocapnia (PaCO₂ < 35 mmHg)."
+    },
+    "Hipocapnia": {
+      "conceptId": "term__hipocapnia",
+      "type": "termino",
+      "short": "hipocapnia",
+      "term": "Hipocapnia",
+      "simple": "Descenso de PaCO₂ bajo 35 mmHg por hiperventilación alveolar.",
+      "analogy": "Es barrer demasiado gas carbónico respirando rápido y profundo.",
+      "role": "Marca la alcalosis respiratoria primaria o la compensación de acidosis metabólica.",
+      "metric": "PaCO₂ < 35 mmHg.",
+      "contrast": "No confundir con hipercapnia (PaCO₂ > 45 mmHg)."
+    },
+    "VNI": {
+      "conceptId": "vni__ventilacion_mecanica_no_invasiva",
+      "type": "sigla",
+      "abbr": "VNI",
+      "short": "VNI",
+      "term": "Ventilación mecánica no invasiva (VNI)",
+      "simple": "Soporte con presión positiva mediante mascarilla sin intubación endotraqueal.",
+      "analogy": "Es un asistente de fuelle externo que descarga los músculos sin invadir la tráquea.",
+      "role": "Primera línea en EPOC exacerbada hipercápnica con conciencia conservada.",
+      "metric": "pH ≤ 7,35 · PaCO₂ > 45 mmHg · FR > 25 rpm (conciencia lúcida).",
+      "contrast": "Contraindicada ante alteración de conciencia, paro, inestabilidad o neumotórax."
+    },
+    "EPOC": {
+      "conceptId": "epoc__enfermedad_pulmonar_obstructiva_cronica",
+      "type": "sigla",
+      "abbr": "EPOC",
+      "short": "EPOC",
+      "term": "Enfermedad pulmonar obstructiva crónica (EPOC)",
+      "simple": "Limitación crónica al flujo aéreo con tendencia a retener CO₂ y compensar renalmente.",
+      "analogy": "Tuberías estrechas que atrapan aire usado y elevan el bicarbonato basal con los días.",
+      "role": "Modelo clásico de acidosis respiratoria crónica, indicación de VNI y alcalosis posthipercápnica."
+    }
+  },
+  "sections": [
+    {
+      "id": "guia_basica",
+      "tabLabel": "1. Guía Rápida",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "concepts",
+          "kicker": "Pestaña de Consulta Rápida • Vuelve aquí cuando necesites refrescar una regla",
+          "title": "Lo esencial de Equilibrio Ácido-Base de básico a avanzado en 4 tarjetas",
+          "intro": "Antes de abrir el gimnasio de 20 casos, revisa los valores normales, el algoritmo de 4 pasos y las fórmulas exactas. También podrás desplegar esta chuleta dentro de cada ejercicio.",
+          "items": [
+            {
+              "tag": "Nivel 1 • Valores normales y regla de la dirección",
+              "tone": "intuition",
+              "title": "Qué mueve al pH hacia abajo (ácido) o hacia arriba (alcalino)",
+              "bullets": [
+                "**Valores de referencia:** {{pH|pH}} **7,35–7,45** (centro 7,40) · {{PaCO2|PaCO₂}} **35–45 mmHg** (centro 40) · {{HCO3|HCO₃⁻}} **22–26 mEq/L** (centro 24) · {{BE|BE}} **0 ± 2 mEq/L** · {{AG|AG}} **10 ± 2 mEq/L** · {{PAaO2|PA-aO₂}} **10–20 mmHg**.",
+                "**Regla del subibaja (razón 20:1):** el {{HCO3|HCO₃⁻}} es **base** (se mueve en el **mismo sentido** que el pH: baja HCO₃⁻ → baja pH). La {{PaCO2|PaCO₂}} es **ácido volátil** (se mueve en **sentido opuesto** al pH: sube PaCO₂ → baja pH).",
+                "**Cómo identificar el defecto primario en 5 segundos:** mira hacia dónde se movió el pH (o de qué lado de 7,40 quedó si está dentro de 7,35–7,45) y busca qué variable (**PaCO₂** o **HCO₃⁻**) explica ese desvío. Si **ambas** explican el desvío del pH, es un **trastorno mixto inmediato**."
+              ]
+            },
+            {
+              "tag": "Nivel 2 • Reglas de compensación y temporalidad",
+              "tone": "concept",
+              "title": "Cómo saber si el órgano sano compensó dentro de lo esperado (o hay trastorno mixto)",
+              "bullets": [
+                "**Regla de oro:** el órgano sano SIEMPRE mueve la otra variable en la **misma dirección de flecha** para rescatar el pH, pero **nunca sobrecompensa** al lado contrario de 7,40.",
+                "**Acidosis respiratoria (↑PaCO₂):** en fase **aguda** (<24 h) el HCO₃⁻ sube **+1 mEq/L** por cada +10 mmHg de PaCO₂ (*0,1–0,2 × ΔPaCO₂*). En fase **crónica** (≥24–48 h) sube **+3,5 a +4 mEq/L** por cada +10 mmHg (tope máximo renal: **45 mEq/L**).",
+                "**Alcalosis respiratoria (↓PaCO₂):** el HCO₃⁻ baja **−2 a −2,5 mEq/L** por −10 mmHg en fase aguda, y **−4 a −5 mEq/L** por −10 mmHg en fase crónica.",
+                "**Acidosis metabólica (↓HCO₃⁻):** fórmula de Winters `PaCO₂ esperada = [(HCO₃⁻ × 1,5) + 8] ± 2` (o baja **1,2–1,3 mmHg** por cada −1 mEq/L de HCO₃⁻; respuesta pulmonar inmediata).",
+                "**Alcalosis metabólica (↑HCO₃⁻):** la PaCO₂ sube **+0,7 mmHg** por cada +1 mEq/L de aumento de HCO₃⁻ (tope ~65 mmHg por riesgo de hipoxemia)."
+              ]
+            },
+            {
+              "tag": "Nivel 3 • Metabólico fino (AG y Cl⁻ urinario)",
+              "tone": "metric",
+              "title": "Clasificar acidosis metabólica por AG y alcalosis metabólica por cloro urinario",
+              "bullets": [
+                "**Brecha aniónica ({{AG|AG}}):** `AG = Na⁺ − (Cl⁻ + HCO₃⁻)`. Normal: **10 ± 2 mEq/L** (10–12).",
+                "**AG elevada (>12 mEq/L):** entraron ácidos ocultos no medidos (**acidosis láctica**, **cetoacidosis**, insuficiencia renal, salicilatos/metanol/etilenglicol). El Cl⁻ permanece normal.",
+                "**AG normal (≤12 mEq/L, hiperclorémica):** se perdió HCO₃⁻ (diarrea, pérdida renal / acetazolamida) y **1 mEq de Cl⁻** reemplazó a **1 mEq de HCO₃⁻**.",
+                "**Cloro urinario en alcalosis metabólica (corte 15 mEq/L):** **< 15 mEq/L** = depleción de cloro y volumen (vómitos, succión gástrica, diuréticos previos); **> 15 mEq/L** = exceso mineralocorticoide o hipokalemia severa."
+              ]
+            },
+            {
+              "tag": "Nivel 4 • Mixtos, ΔAG, consistencia y banderas rojas",
+              "tone": "trap",
+              "title": "Los 4 filtros avanzados que destapan casos difíciles",
+              "bullets": [
+                "**1. Consistencia interna:** `[H⁺] = (24 × PaCO₂) / HCO₃⁻` (recuerda: pH 7,40 = 40 nmol/L; cada ±0,30 duplica o divide a la mitad).",
+                "**2. {{DeltaAG|ΔAG}} (obligatorio si AG > 12):** `ΔAG = AG − 10` → **`HCO₃⁻ previo = HCO₃⁻ actual + ΔAG`**. Si supera **26 mEq/L** hay **alcalosis metabólica previa oculta**; si queda bajo **22 mEq/L** hay **acidosis hiperclorémica oculta**.",
+                "**3. {{PAaO2|PA-aO₂}} y posthipercápnica:** PA-aO₂ **10–20** = hipoventilación extrapulmonar pura; **>20** = daño parenquimatoso. En {{EPOC|EPOC}} compensada que baja rápido su PaCO₂ manteniendo HCO₃⁻ alto → **alcalosis metabólica posthipercápnica**.",
+                "**4. Soporte urgente:** **{{VNI|VNI}}** en EPOC lúcido con `pH ≤ 7,35`, `PaCO₂ > 45`, `FR > 25`; **VM invasiva / vía aérea** si hay alteración de conciencia, `FR > 35`, `CV < 15 mL/kg` o `PIM < 20 cmH₂O` (no esperar hipercapnia tardía). **O₂ Chile:** `PaO₂ < 60` o `SpO₂ < 93%`."
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Anclas normales rápidas",
+              "lines": [
+                "**pH:** 7,35–7,45 (7,40) · **PaCO₂:** 35–45 (40)",
+                "**HCO₃⁻:** 22–26 (24) · **AG:** 10 ± 2 · **PA-aO₂:** 10–20"
+              ],
+              "note": "Si tienes dudas con un ejercicio, despliega la chuleta dentro del taller."
+            },
+            {
+              "label": "Fórmulas de bolsillo",
+              "lines": [
+                "**Winters (acid. met.):** `[(HCO₃⁻ × 1,5) + 8] ± 2`",
+                "**HCO₃⁻ previo (AG >12):** `HCO₃⁻ actual + (AG − 10)`"
+              ],
+              "note": "Resp. aguda: +1 / −2,5 por Δ10 PaCO₂ · Crónica: +3,5–4 / −4–5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taller_casos",
+      "tabLabel": "2. Taller Guiado (20 casos)",
+      "type": "composite",
+      "blocks": [
+        {
+          "type": "custom_widget",
+          "id": "w_u05_gym",
+          "widgetId": "u05_abg_gym",
+          "kicker": "Gimnasio Progresivo Paso a Paso • 4 Niveles × 5 Casos = 20 Gasometrías Verificadas",
+          "title": "Practica desde lectura básica hasta trastornos mixtos y soporte clínico",
+          "intro": "Cada opción que marques —sea correcta o incorrecta— te explica exactamente por qué calza o por qué falla con los números de ese caso. Usa **Guiado paso a paso** para automatizar el método y **Diagnóstico directo** para probarte rápido."
+        }
+      ]
+    }
+  ],
+  "exam": [
+    {
+      "q": "Gasometría: {{pH|pH}} 7,24 · {{PaCO2|PaCO₂}} 40 mmHg · {{HCO3|HCO₃⁻}} 16,5 mEq/L. ¿Cuál es el diagnóstico exacto?",
+      "hint": "Observa primero hacia dónde se desvió el pH y cuál de las dos variables salió de rango normal.",
+      "options": [
+        "Acidosis metabólica no compensada porque PaCO₂ sigue normal.",
+        "Acidosis respiratoria aguda porque la presión carbónica subió.",
+        "Alcalosis metabólica compensada porque el bicarbonato se elevó.",
+        "Trastorno mixto por acidosis respiratoria y alcalosis metabólica."
+      ],
+      "correct": 0,
+      "exp": "El pH está en acidemia (7,24 < 7,35) explicada únicamente por HCO₃⁻ bajo (16,5 < 22), mientras PaCO₂ sigue en 40 mmHg sin hiperventilación compensatoria todavía."
+    },
+    {
+      "q": "Gasometría: {{pH|pH}} 7,35 · {{PaCO2|PaCO₂}} 64 mmHg · {{HCO3|HCO₃⁻}} 34 mEq/L en un paciente con {{EPOC|EPOC}} estable. ¿Cómo se clasifica?",
+      "hint": "Calcula el incremento esperado de HCO₃⁻ por cada +10 mmHg de PaCO₂ en fase aguda (+1) frente a crónica (+3,5 a +4).",
+      "options": [
+        "Alcalosis metabólica primaria con retención respiratoria compensatoria completa.",
+        "Acidosis respiratoria crónica compensada con retención renal esperada.",
+        "Acidosis respiratoria aguda pura sin respuesta renal todavía.",
+        "Equilibrio ácido-base normal porque el pH marca siete treinta y cinco."
+      ],
+      "correct": 1,
+      "exp": "El pH está en el borde acidémico (7,35), PaCO₂ subió +24 mmHg y el HCO₃⁻ subió +10 mEq/L (esperado crónico: 24 + [2,4 × 3,5 a 4] = 32,4–33,6 mEq/L, cercano a 34), confirmando acidosis respiratoria crónica compensada."
+    },
+    {
+      "q": "Gasometría: {{pH|pH}} 7,32 · {{PaCO2|PaCO₂}} 28 mmHg · {{HCO3|HCO₃⁻}} 14 mEq/L. Aplicando Winters `[(HCO₃⁻ × 1,5) + 8] ± 2`, ¿cómo está la compensación?",
+      "hint": "Multiplica 14 × 1,5, suma 8 y compara el intervalo resultante con los 28 mmHg medidos.",
+      "options": [
+        "Existe alcalosis respiratoria agregada porque PaCO₂ cayó demasiado.",
+        "Existe acidosis respiratoria agregada porque PaCO₂ quedó alta.",
+        "Compensación ventilatoria adecuada porque veintiocho cae dentro del rango.",
+        "No hay compensación posible porque el riñón tarda días."
+      ],
+      "correct": 2,
+      "exp": "Winters = [(14 × 1,5) + 8] ± 2 = 29 ± 2 (27–31 mmHg). Como la PaCO₂ medida es 28 mmHg, la compensación ventilatoria es adecuada (acidosis metabólica compensada)."
+    },
+    {
+      "q": "Un paciente con diarrea acuosa intensa presenta {{pH|pH}} 7,30 · {{PaCO2|PaCO₂}} 29 mmHg · {{HCO3|HCO₃⁻}} 14 mEq/L · Na⁺ 140 · Cl⁻ 116. ¿Qué patrón metabólico tiene?",
+      "hint": "Calcula primero AG = Na⁺ − (Cl⁻ + HCO₃⁻) y revisa el nivel de cloruro plasmático.",
+      "options": [
+        "Acidosis metabólica con brecha aniónica elevada por lactato.",
+        "Alcalosis metabólica sensible a cloro por pérdida gástrica.",
+        "Trastorno mixto por acidosis láctica más alcalosis metabólica.",
+        "Acidosis metabólica hiperclorémica con brecha aniónica normal compensada."
+      ],
+      "correct": 3,
+      "exp": "AG = 140 − (116 + 14) = 10 mEq/L (normal), con Cl⁻ elevado (116 mEq/L) reemplazando 1:1 al HCO₃⁻ perdido por diarrea y PaCO₂ en rango Winters (27–31 mmHg)."
+    },
+    {
+      "q": "Un paciente con vómitos persistentes presenta {{pH|pH}} 7,48 · {{PaCO2|PaCO₂}} 48 mmHg · {{HCO3|HCO₃⁻}} 35 mEq/L y cloro urinario de 8 mEq/L. ¿Qué indica el cloro urinario?",
+      "hint": "Recuerda el punto de corte de 15 mEq/L en la clasificación de alcalosis metabólica.",
+      "options": [
+        "Depleción de cloro y volumen por pérdidas digestivas.",
+        "Exceso primario de actividad mineralocorticoide independiente del volumen.",
+        "Acidosis metabólica hiperclorémica oculta por diarrea simultánea.",
+        "Falla ventilatoria aguda con retención primaria de dióxido."
+      ],
+      "correct": 0,
+      "exp": "En alcalosis metabólica (PaCO₂ esperada: 40 + 0,7 × 11 = 47,7 ≈ 48 mmHg), un cloro urinario < 15 mEq/L confirma depleción de cloro y volumen (vómitos/diuréticos previos)."
+    },
+    {
+      "q": "Un paciente séptico con vómitos presenta {{pH|pH}} 7,33 · {{PaCO2|PaCO₂}} 35 mmHg · {{HCO3|HCO₃⁻}} 18 mEq/L · Na⁺ 140 · Cl⁻ 96. ¿Qué destapa el cálculo de {{DeltaAG|ΔAG}}?",
+      "hint": "Calcula AG, resta 10 para obtener ΔAG y súmalo al HCO₃⁻ actual de 18 mEq/L.",
+      "options": [
+        "Acidosis metabólica hiperclorémica oculta porque el previo baja.",
+        "Alcalosis metabólica previa oculta porque el previo llega a treinta y cuatro.",
+        "Acidosis metabólica pura con brecha normal sin segundos trastornos.",
+        "Alcalosis respiratoria crónica pura con compensación renal completa."
+      ],
+      "correct": 1,
+      "exp": "AG = 140 − (96 + 18) = 26 mEq/L → ΔAG = 16 → HCO₃⁻ previo = 18 + 16 = 34 mEq/L (> 26 mEq/L), destapando una alcalosis metabólica previa enmascarada."
+    },
+    {
+      "q": "Gasometría: {{pH|pH}} 7,16 · {{PaCO2|PaCO₂}} 52 mmHg · {{HCO3|HCO₃⁻}} 18 mEq/L en un paciente agotado. ¿Por qué es un trastorno mixto inmediato?",
+      "hint": "Observa hacia qué lado empuja el pH cada una de las dos variables alteradas.",
+      "options": [
+        "Porque la PaCO₂ baja compensó en exceso al bicarbonato.",
+        "Porque ambos valores están dentro de su rango normal.",
+        "Porque PaCO₂ alta y HCO₃⁻ bajo empujan ambos a acidemia.",
+        "Porque el bicarbonato alcanzó el tope renal de cuarenta y cinco."
+      ],
+      "correct": 2,
+      "exp": "Cuando la PaCO₂ sube (>45) y el HCO₃⁻ baja (<22) al mismo tiempo, no hay compensación cruzada sino suma de acidosis respiratoria + acidosis metabólica (acidemia grave pH 7,16)."
+    },
+    {
+      "q": "Un paciente con {{EPOC|EPOC}} exacerbada tiene {{pH|pH}} 7,28 · {{PaCO2|PaCO₂}} 62 mmHg · {{HCO3|HCO₃⁻}} 28 mEq/L · FR 30 rpm, pero ingresa **somnoliento y poco colaborador**. ¿Cuál es la conducta correcta?",
+      "hint": "Revisa los criterios de exclusión de VNI antes de indicarla solo por los números de pH y PaCO₂.",
+      "options": [
+        "Iniciar VNI de inmediato ignorando el compromiso de conciencia.",
+        "Esperar cuarenta y ocho horas hasta que suba el bicarbonato.",
+        "Administrar oxígeno al cien por ciento sin soporte ventilatorio.",
+        "Descartar VNI por alteración de conciencia y valorar vía aérea invasiva."
+      ],
+      "correct": 3,
+      "exp": "Aunque cumple pH ≤ 7,35, PaCO₂ > 45 y FR > 25, la alteración del estado de conciencia y falta de colaboración son criterios de exclusión para VNI que exigen valorar soporte invasivo."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "¿Cómo se mueven PaCO2 y HCO3- respecto al pH en trastornos primarios simples?",
+      "back": "HCO3- se mueve en el mismo sentido que el pH (baja HCO3- baja pH) y PaCO2 se mueve en sentido opuesto (sube PaCO2 baja pH)"
+    },
+    {
+      "front": "¿Qué delata de inmediato un trastorno ácido-base mixto sin siquiera calcular fórmulas?",
+      "back": "Que PaCO2 y HCO3- empujen el pH hacia el mismo lado (ej. PaCO2 alta y HCO3- bajo) o que el pH cruce al lado contrario por supuesta sobrecompensación"
+    },
+    {
+      "front": "¿Cuál es la fórmula de Winters para la PaCO2 esperada en una acidosis metabólica?",
+      "back": "PaCO2 esperada igual a bicarbonato por 1,5 más 8, más o menos 2 mmHg"
+    },
+    {
+      "front": "¿Cuánto cambia el HCO3- por cada 10 mmHg de alza de PaCO2 en acidosis respiratoria aguda frente a crónica?",
+      "back": "Sube 1 mEq por litro en fase aguda y 3,5 a 4 mEq por litro en fase crónica, con tope fisiológico máximo de 45 mEq por litro"
+    },
+    {
+      "front": "¿Cuánto cambia la PaCO2 esperada en una alcalosis metabólica por cada 1 mEq por litro de aumento en HCO3-?",
+      "back": "La PaCO2 sube aproximadamente 0,7 mmHg por cada 1 mEq por litro de aumento en HCO3-, limitada por el riesgo de hipoxemia"
+    },
+    {
+      "front": "¿Cómo se interpreta el HCO3- previo esperado obtenido mediante el delta de brecha aniónica (HCO3- actual + AG - 10)?",
+      "back": "Sobre 26 mEq por litro revela alcalosis metabólica previa oculta, entre 22 y 26 acidosis con AG alto pura y bajo 22 acidosis hiperclorémica oculta"
+    },
+    {
+      "front": "¿Cómo distingue el cloro urinario (corte 15 mEq/L) las causas de alcalosis metabólica?",
+      "back": "Menor de 15 mEq por litro indica depleción de cloro y volumen (vómitos o diuréticos) y mayor de 15 indica exceso mineralocorticoide o hipokalemia severa"
+    },
+    {
+      "front": "¿Qué diferencia la indicación de VNI de la conexión a VM invasiva en exacerbación hipercápnica?",
+      "back": "La VNI requiere conciencia lúcida (pH <= 7,35, PaCO2 > 45, FR > 25); alteración de conciencia, FR > 35, CV < 15 mL/kg o PIM < 20 cmH2O exigen vía aérea invasiva"
+    }
+  ]
+}
+  </script>
+
+  <script src="../core/cloud.js"></script>
+  <script src="../core/engine.js"></script>
+  <script>
+  (function() {
+    window.RK_WIDGETS = window.RK_WIDGETS || {};
+
+    const GYM_CASES = [{"id": "c1", "level": 1, "code": "N1-01", "context": "Hombre de 34 años con sobredosis reciente de opiáceos; respira a 7 rpm.", "labs": {"pH": "7,22", "PaCO₂": "60 mmHg", "HCO₃⁻": "24 mEq/L", "BE": "0 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto de este caso?", "directOptions": [{"text": "Acidosis respiratoria aguda no compensada", "ok": true, "why": "Correcto: pH < 7,35 (acidemia) con PaCO₂ elevada (60 > 45) y HCO₃⁻ aún en 24 mEq/L (BE 0), patrón clásico de hipoventilación aguda sin tiempo para compensación renal."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: en fase crónica el riñón habría elevado el HCO₃⁻ (+3,5 a +4 por cada +10 mmHg → ~31–32 mEq/L) y el pH estaría cerca de 7,35–7,39; aquí el HCO₃⁻ sigue en 24."}, {"text": "Acidosis metabólica no compensada", "ok": false, "why": "Incorrecto: el HCO₃⁻ está completamente normal (24 mEq/L, rango 22–26). Quien explica la acidemia es la retención de CO₂ (60 mmHg)."}, {"text": "Alcalosis respiratoria aguda", "ok": false, "why": "Incorrecto: tanto el pH (7,22, ácido) como la PaCO₂ (60, alta) van en dirección contraria a una alcalosis respiratoria (pH > 7,45 y PaCO₂ < 35)."}], "steps": [{"title": "Paso 1 — Clasifica el pH (7,22)", "options": [{"text": "Acidemia (pH < 7,35)", "ok": true, "why": "Correcto: 7,22 está claramente por debajo del límite normal inferior (7,35)."}, {"text": "Alcalemia (pH > 7,45)", "ok": false, "why": "Incorrecto: alcalemia requiere pH mayor a 7,45; 7,22 es un valor ácido."}, {"text": "pH normal (7,35–7,45)", "ok": false, "why": "Incorrecto: el rango normal arterial es 7,35–7,45 y 7,22 cae fuera."}]}, {"title": "Paso 2 — ¿Qué variable explica esta acidemia?", "options": [{"text": "PaCO₂ elevada (60 mmHg) → origen respiratorio", "ok": true, "why": "Correcto: subir PaCO₂ sobre 45 acumula ácido volátil y baja el pH, mientras HCO₃⁻ está normal (24)."}, {"text": "HCO₃⁻ bajo → origen metabólico", "ok": false, "why": "Incorrecto: el HCO₃⁻ es 24 mEq/L (exactamente en el centro de 22–26); no hay déficit metabólico."}, {"text": "Ambas variables juntas → trastorno mixto", "ok": false, "why": "Incorrecto: solo la PaCO₂ está alterada; el componente metabólico (HCO₃⁻ 24, BE 0) está intacto."}]}, {"title": "Paso 3 — ¿Existe compensación renal?", "options": [{"text": "No compensada (fase aguda)", "ok": true, "why": "Correcto: HCO₃⁻ sigue en 24 y BE en 0 porque la hipoventilación por opiáceos es aguda y los riñones tardan días en responder."}, {"text": "Compensada crónicamente", "ok": false, "why": "Incorrecto: para ser crónica compensada, ante +20 mmHg de PaCO₂ el HCO₃⁻ debería rondar 31–32 mEq/L y el pH acercarse a 7,35."}]}], "summary": "Consistencia: [H⁺] = (24 × 60)/24 = 60 nmol/L → pH 7,22 (coherente). pH < 7,35 + PaCO₂ 60 (>45) + HCO₃⁻ 24 (normal) → **Acidosis respiratoria aguda no compensada**."}, {"id": "c2", "level": 1, "code": "N1-02", "context": "Mujer de 26 años con crisis de pánico aguda, taquipnea y parestesias en manos.", "labs": {"pH": "7,53", "PaCO₂": "23 mmHg", "HCO₃⁻": "18,7 mEq/L", "BE": "−1 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto?", "directOptions": [{"text": "Alcalosis respiratoria aguda", "ok": true, "why": "Correcto: pH > 7,45 (alcalemia) causada por PaCO₂ baja (23 < 35). El leve descenso de HCO₃⁻ (~18,7) corresponde a la amortiguación química inmediata esperada (−2 a −2,5 por cada −10 mmHg)."}, {"text": "Acidosis metabólica compensada", "ok": false, "why": "Incorrecto: el pH está en alcalemia (7,53 > 7,45); una acidosis metabólica nunca sobrecompensa cruzando hacia pH > 7,45."}, {"text": "Alcalosis metabólica no compensada", "ok": false, "why": "Incorrecto: en alcalosis metabólica el HCO₃⁻ estaría alto (>26); aquí está en 18,7 mEq/L (bajo) y quien explica el pH alto es la hipocapnia (23 mmHg)."}, {"text": "Alcalosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: en fase crónica el pH habría regresado casi a 7,41–7,45 y el HCO₃⁻ habría bajado aún más (esperado crónico ~15–17 mEq/L)."}], "steps": [{"title": "Paso 1 — Clasifica el pH (7,53)", "options": [{"text": "Alcalemia (pH > 7,45)", "ok": true, "why": "Correcto: 7,53 supera el límite superior normal de 7,45."}, {"text": "Acidemia (pH < 7,35)", "ok": false, "why": "Incorrecto: 7,53 está del lado alcalino, no del lado ácido."}]}, {"title": "Paso 2 — ¿Qué variable explica esta alcalemia?", "options": [{"text": "PaCO₂ baja (23 mmHg) → origen respiratorio", "ok": true, "why": "Correcto: barrer CO₂ (hipocapnia < 35) quita ácido volátil y eleva el pH. Recuerda que PaCO₂ se mueve en sentido inverso al pH."}, {"text": "HCO₃⁻ bajo (18,7 mEq/L) → origen metabólico", "ok": false, "why": "Incorrecto: un HCO₃⁻ bajo empujaría el pH hacia abajo (ácido), no hacia 7,53; aquí bajó de forma secundaria para amortiguar."}]}, {"title": "Paso 3 — ¿Por qué el HCO₃⁻ bajó a 18,7 si el cuadro es agudo?", "options": [{"text": "Amortiguación aguda esperada (−2 a −2,5 por cada −10 mmHg)", "ok": true, "why": "Correcto: PaCO₂ bajó −17 mmHg; en fase aguda el HCO₃⁻ baja 1,7 × 2 a 2,5 = −3,4 a −4,3 → 19,7–20,6 (BE −1 casi normal), con pH aún muy alcalémico (7,53)."}, {"text": "Compensación renal completa de varios días", "ok": false, "why": "Incorrecto: el cuadro es una crisis aguda con pH 7,53 y BE prácticamente normal (−1)."}]}], "summary": "Consistencia: [H⁺] = (24 × 23)/18,7 = 29,5 nmol/L → pH 7,53 exacto. pH > 7,45 + PaCO₂ 23 (<35) + BE −1 → **Alcalosis respiratoria aguda** (las parestesias son signo típico de hipocapnia)."}, {"id": "c3", "level": 1, "code": "N1-03", "context": "Paciente en fase inicial de pérdida digestiva aguda de bicarbonato, antes de activar hiperventilación.", "labs": {"pH": "7,24", "PaCO₂": "40 mmHg", "HCO₃⁻": "16,5 mEq/L", "BE": "−10 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto?", "directOptions": [{"text": "Acidosis metabólica no compensada", "ok": true, "why": "Correcto: pH < 7,35 (acidemia) con HCO₃⁻ bajo (16,5 < 22) y BE muy negativo (−10), mientras PaCO₂ sigue en 40 mmHg sin descenso compensatorio."}, {"text": "Acidosis metabólica compensada", "ok": false, "why": "Incorrecto: por Winters la PaCO₂ compensatoria esperada sería [(16,5 × 1,5) + 8] ± 2 = 30,8–34,8 mmHg; como sigue en 40 mmHg, aún no compensó (o falla la respuesta ventilatoria)."}, {"text": "Acidosis respiratoria aguda", "ok": false, "why": "Incorrecto: la PaCO₂ está en 40 mmHg (exactamente normal); la causa de la acidemia es la caída del HCO₃⁻ a 16,5."}, {"text": "Alcalosis respiratoria compensada", "ok": false, "why": "Incorrecto: ni el pH (7,24) ni la PaCO₂ (40) corresponden a alcalosis respiratoria."}], "steps": [{"title": "Paso 1 — Clasifica el pH (7,24)", "options": [{"text": "Acidemia (pH < 7,35)", "ok": true, "why": "Correcto: 7,24 está bajo 7,35."}, {"text": "pH normal o alcalemia", "ok": false, "why": "Incorrecto: 7,24 es claramente acidémico (< 7,35)."}]}, {"title": "Paso 2 — ¿Qué variable explica esta acidemia?", "options": [{"text": "HCO₃⁻ bajo (16,5 mEq/L) → origen metabólico", "ok": true, "why": "Correcto: HCO₃⁻ se mueve en el mismo sentido que el pH (cayó bajo 22 junto con BE −10)."}, {"text": "PaCO₂ (40 mmHg) → origen respiratorio", "ok": false, "why": "Incorrecto: PaCO₂ de 40 mmHg está en el centro del rango normal (35–45)."}]}, {"title": "Paso 3 — ¿El pulmón ya compensó bajando la PaCO₂?", "options": [{"text": "No: PaCO₂ sigue en 40 mmHg (no compensada)", "ok": true, "why": "Correcto: para compensar una acidosis metabólica, el pulmón debería hiperventilar y bajar PaCO₂ bajo 35 mmHg (esperado ~33 mmHg)."}, {"text": "Sí: PaCO₂ de 40 mmHg es compensación completa", "ok": false, "why": "Incorrecto: 40 mmHg es valor basal sin respuesta; no hubo hiperventilación compensatoria."}]}], "summary": "Consistencia: [H⁺] = (24 × 40)/16,5 = 58,2 nmol/L → pH 7,24. pH < 7,35 + HCO₃⁻ 16,5 (<22) + PaCO₂ 40 → **Acidosis metabólica no compensada**."}, {"id": "c4", "level": 1, "code": "N1-04", "context": "Paciente joven tras vómitos gástricos repetidos de inicio reciente.", "labs": {"pH": "7,52", "PaCO₂": "40 mmHg", "HCO₃⁻": "32 mEq/L", "BE": "+8 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto?", "directOptions": [{"text": "Alcalosis metabólica no compensada", "ok": true, "why": "Correcto: pH > 7,45 (alcalemia) causada por HCO₃⁻ elevado (32 > 26) y BE +8, mientras PaCO₂ sigue en 40 mmHg sin retención compensatoria aún."}, {"text": "Alcalosis respiratoria aguda", "ok": false, "why": "Incorrecto: la PaCO₂ está normal (40 mmHg), no baja (<35); quien elevó el pH es el HCO₃⁻ en 32 mEq/L."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: en acidosis respiratoria crónica la PaCO₂ estaría alta (>45) y el pH estaría del lado acidémico (7,35–7,39), nunca en 7,52."}, {"text": "Alcalosis metabólica completamente compensada", "ok": false, "why": "Incorrecto: el pH sigue elevado (7,52) y la PaCO₂ no ha subido sobre 45 mmHg (esperado: 40 + 0,7 × 8 ≈ 45,6 mmHg)."}], "steps": [{"title": "Paso 1 — Clasifica el pH (7,52)", "options": [{"text": "Alcalemia (pH > 7,45)", "ok": true, "why": "Correcto: 7,52 está sobre el límite superior normal de 7,45."}, {"text": "Acidemia (pH < 7,35)", "ok": false, "why": "Incorrecto: 7,52 está claramente en rango alcalémico."}]}, {"title": "Paso 2 — ¿Qué variable explica el pH de 7,52?", "options": [{"text": "HCO₃⁻ elevado (32 mEq/L) → origen metabólico", "ok": true, "why": "Correcto: perder HCl en los vómitos dejó exceso de HCO₃⁻ (32 > 26, BE +8), subiendo el pH."}, {"text": "PaCO₂ (40 mmHg) → origen respiratorio", "ok": false, "why": "Incorrecto: PaCO₂ 40 mmHg es normal y no explica la alcalemia."}]}, {"title": "Paso 3 — ¿Cómo está la respuesta pulmonar?", "options": [{"text": "Sin compensar (PaCO₂ aún en 40 mmHg)", "ok": true, "why": "Correcto: para compensar debería hipoventilar levemente y elevar la PaCO₂ hacia ~45–46 mmHg."}, {"text": "Compensada por hiperventilación", "ok": false, "why": "Incorrecto: hiperventilar bajaría la PaCO₂ y empeoraría aún más la alcalemia."}]}], "summary": "Consistencia: [H⁺] = (24 × 40)/32 = 30 nmol/L → pH 7,52. pH > 7,45 + HCO₃⁻ 32 (>26) + PaCO₂ 40 → **Alcalosis metabólica no compensada**."}, {"id": "c5", "level": 1, "code": "N1-05", "context": "Control gasométrico de referencia en adulto sano respirando aire ambiente.", "labs": {"pH": "7,40", "PaCO₂": "40 mmHg", "HCO₃⁻": "24 mEq/L", "BE": "0 mEq/L"}, "directQ": "¿Cómo se interpreta esta gasometría?", "directOptions": [{"text": "Equilibrio ácido-base normal", "ok": true, "why": "Correcto: las 4 variables están exactamente en el centro fisiológico (pH 7,40 · PaCO₂ 40 · HCO₃⁻ 24 · BE 0) con razón 20:1 intacta."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: en una acidosis respiratoria compensada tanto la PaCO₂ (>45) como el HCO₃⁻ (>26) estarían elevados, no en 40 y 24."}, {"text": "Trastorno mixto compensado", "ok": false, "why": "Incorrecto: un trastorno mixto con pH normal siempre muestra PaCO₂ y HCO₃⁻ desplazados fuera de rango (o AG elevada); aquí todo es normal."}, {"text": "Informe inconsistente matemáticamente", "ok": false, "why": "Incorrecto: [H⁺] = (24 × 40)/24 = 40 nmol/L, que corresponde exactamente a pH 7,40."}], "steps": [{"title": "Paso 1 — Verifica consistencia: [H⁺] = (24 × 40) / 24", "options": [{"text": "40 nmol/L → coincide exactamente con pH 7,40", "ok": true, "why": "Correcto: 40 nmol/L es el punto ancla exacto de pH 7,40."}, {"text": "80 nmol/L → corresponde a pH 7,10", "ok": false, "why": "Incorrecto: 24 se cancela con 24 y queda 40 nmol/L, no 80."}]}, {"title": "Paso 2 — Revisa PaCO₂ (40), HCO₃⁻ (24) y BE (0)", "options": [{"text": "Todos dentro de rangos normales → equilibrio normal", "ok": true, "why": "Correcto: pH 7,35–7,45, PaCO₂ 35–45, HCO₃⁻ 22–26 y BE 0 ± 2 están centrados."}, {"text": "Hay compensación oculta porque pH es 7,40", "ok": false, "why": "Incorrecto: solo sospechas compensación o mixto si PaCO₂, HCO₃⁻ o AG están alterados."}]}], "summary": "Ancla fisiológica de referencia: razón 24 ÷ (0,03 × 40) = 20:1 → pH 7,40, PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L, BE 0 → **Equilibrio ácido-base normal**."}, {"id": "c6", "level": 2, "code": "N2-01", "context": "Hombre de 66 años con EPOC severa en control ambulatorio estable (sin exacerbación).", "labs": {"pH": "7,35", "PaCO₂": "64 mmHg", "HCO₃⁻": "34 mEq/L", "BE": "+7 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto?", "directOptions": [{"text": "Acidosis respiratoria crónica compensada", "ok": true, "why": "Correcto: pH en el borde acidémico (7,35), PaCO₂ subió +24 mmHg y HCO₃⁻ subió +10 mEq/L (esperado crónico: +3,5 a +4 por +10 mmHg → 32,4–33,6 ≈ 34 mEq/L)."}, {"text": "Acidosis respiratoria aguda no compensada", "ok": false, "why": "Incorrecto: en fase aguda el HCO₃⁻ solo habría subido ~2,4 mEq/L (hasta ~26,4) y el pH estaría gravemente acidémico (~7,23)."}, {"text": "Alcalosis metabólica primaria compensada", "ok": false, "why": "Incorrecto: el pH está del lado acidémico (7,35, no 7,41–7,45) y el antecedente es EPOC retenedor crónico; el defecto primario es la hipercapnia."}, {"text": "Acidosis respiratoria + alcalosis metabólica por sobrecompensación", "ok": false, "why": "Incorrecto: el pH no cruzó sobre 7,40 y el HCO₃⁻ de 34 mEq/L encaja en el rango de compensación crónica esperada (32,4–33,6 ± 2)."}], "steps": [{"title": "Paso 1 — El pH es 7,35 (límite normal). ¿Hacia qué lado se inclina?", "options": [{"text": "Lado acidémico (7,35–7,39) → orienta a acidosis primaria compensada", "ok": true, "why": "Correcto: como el cuerpo no sobrecompensa, un pH de 7,35 con PaCO₂ 64 apunta a acidosis primaria."}, {"text": "Lado alcalémico (7,41–7,45) → orienta a alcalosis primaria", "ok": false, "why": "Incorrecto: 7,35 está por debajo de 7,40, en el extremo acidémico del rango normal."}]}, {"title": "Paso 2 — ¿Cuál es el defecto primario que empuja al lado ácido?", "options": [{"text": "PaCO₂ 64 mmHg (alta) → acidosis respiratoria", "ok": true, "why": "Correcto: la PaCO₂ alta acidifica; el HCO₃⁻ alto (34) intenta neutralizarla."}, {"text": "HCO₃⁻ 34 mEq/L (alto) → acidosis metabólica", "ok": false, "why": "Incorrecto: un HCO₃⁻ elevado es alcalinizante, jamás produce acidosis."}]}, {"title": "Paso 3 — Calcula compensación aguda vs. crónica ante ΔPaCO₂ = +24 mmHg", "options": [{"text": "Crónica compensada (esperado +8,4 a +9,6 → ~32,4–33,6 mEq/L)", "ok": true, "why": "Correcto: 2,4 × (3,5 a 4) = +8,4 a +9,6 → HCO₃⁻ esperado 32,4–33,6 mEq/L; el valor de 34 mEq/L (y BE +7) confirma retención renal crónica."}, {"text": "Aguda (esperado +2,4 → ~26,4 mEq/L)", "ok": false, "why": "Incorrecto: el HCO₃⁻ medido es 34 mEq/L, demasiado alto para amortiguación aguda."}]}], "summary": "Consistencia: [H⁺] = (24 × 64)/34 = 45,2 nmol/L → pH 7,35. ΔPaCO₂ = +24 mmHg → HCO₃⁻ crónico esperado = 24 + (2,4 × 3,5–4) = 32,4–33,6 mEq/L (medido 34, bajo tope renal 45) → **Acidosis respiratoria crónica compensada**."}, {"id": "c7", "level": 2, "code": "N2-02", "context": "Paciente postoperatorio hace 2 horas con sedación residual y respiración superficial.", "labs": {"pH": "7,28", "PaCO₂": "56 mmHg", "HCO₃⁻": "25,5 mEq/L", "BE": "−1 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto?", "directOptions": [{"text": "Acidosis respiratoria aguda (amortiguación aguda esperada)", "ok": true, "why": "Correcto: ante ΔPaCO₂ = +16 mmHg, en fase aguda el HCO₃⁻ sube ~1,6 mEq/L (24 → 25,6 mEq/L), coincidiendo exacto con 25,5 mEq/L y BE normal (−1)."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: en fase crónica el HCO₃⁻ habría subido +5,6 a +6,4 mEq/L (hasta ~30 mEq/L) y el pH no estaría en 7,28."}, {"text": "Trastorno mixto: acidosis respiratoria + acidosis metabólica", "ok": false, "why": "Incorrecto: el HCO₃⁻ de 25,5 está justo en el valor agudo esperado (25,6) y el BE es normal (−1), descartando acidosis metabólica agregada."}, {"text": "Alcalosis metabólica parcialmente compensada", "ok": false, "why": "Incorrecto: el pH es 7,28 (acidemia), opuesto a alcalosis metabólica."}], "steps": [{"title": "Paso 1 — pH 7,28 y PaCO₂ 56 mmHg", "options": [{"text": "Acidemia de origen respiratorio (hipercapnia)", "ok": true, "why": "Correcto: pH < 7,35 explicado por PaCO₂ > 45 mmHg."}, {"text": "Acidemia de origen metabólico", "ok": false, "why": "Incorrecto: el HCO₃⁻ (25,5) no está bajo (<22)."}]}, {"title": "Paso 2 — ¿A qué fase corresponde HCO₃⁻ 25,5 ante ΔPaCO₂ = +16 mmHg?", "options": [{"text": "Fase aguda (+1 por +10 mmHg → esperado ~25,6 mEq/L)", "ok": true, "why": "Correcto: 24 + (1,6 × 1) = 25,6 mEq/L; además BE (−1) confirma que no hay compensación renal todavía."}, {"text": "Fase crónica (+3,5 a +4 por +10 mmHg → esperado ~30 mEq/L)", "ok": false, "why": "Incorrecto: faltan casi 5 mEq/L para compensación crónica; además el contexto lleva solo 2 horas."}]}], "summary": "Consistencia: [H⁺] = (24 × 56)/25,5 = 52,7 nmol/L → pH 7,28. ΔPaCO₂ = +16 → HCO₃⁻ agudo esperado = 25,6 mEq/L (medido 25,5, BE −1) → **Acidosis respiratoria aguda**."}, {"id": "c8", "level": 2, "code": "N2-03", "context": "Trabajador aclimatado hace 3 semanas a gran altitud (3.800 m) con hiperventilación sostenida.", "labs": {"pH": "7,45", "PaCO₂": "25 mmHg", "HCO₃⁻": "17 mEq/L", "BE": "−6 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto?", "directOptions": [{"text": "Alcalosis respiratoria crónica compensada", "ok": true, "why": "Correcto: pH en el borde alcalémico (7,45), PaCO₂ bajó −15 mmHg y el riñón excretó bicarbonato bajándolo −7 mEq/L (esperado crónico: −4 a −5 por −10 mmHg → 16,5–18 mEq/L)."}, {"text": "Acidosis metabólica primaria compensada", "ok": false, "why": "Incorrecto: el pH está en 7,45 (lado alcalémico, sobre 7,40), no en 7,35–7,39; la causa primaria es la hiperventilación crónica por altitud."}, {"text": "Alcalosis respiratoria aguda no compensada", "ok": false, "why": "Incorrecto: en fase aguda ante −15 mmHg de PaCO₂ el HCO₃⁻ bajaría solo ~3–3,8 mEq/L (hasta ~20,5) y el pH estaría sobre 7,52."}, {"text": "Alcalosis metabólica compensada", "ok": false, "why": "Incorrecto: el HCO₃⁻ está bajo (17 mEq/L), no alto (>26)."}], "steps": [{"title": "Paso 1 — El pH es 7,45 (límite superior normal). ¿Qué lado orienta?", "options": [{"text": "Lado alcalémico (7,41–7,45) → alcalosis primaria compensada", "ok": true, "why": "Correcto: al estar por encima de 7,40, orienta a proceso alcalótico primario."}, {"text": "Lado acidémico → acidosis metabólica primaria", "ok": false, "why": "Incorrecto: una acidosis metabólica no sobrecompensa hasta pH 7,45."}]}, {"title": "Paso 2 — ¿Cuál variable empuja al lado alcalino?", "options": [{"text": "PaCO₂ baja (25 mmHg) → alcalosis respiratoria", "ok": true, "why": "Correcto: hipocapnia (<35) eleva el pH; el HCO₃⁻ bajo (17) es la respuesta renal compensatoria."}, {"text": "HCO₃⁻ bajo (17 mEq/L) → alcalosis metabólica", "ok": false, "why": "Incorrecto: un HCO₃⁻ bajo es acidificante, nunca causa alcalosis."}]}, {"title": "Paso 3 — Evalúa fase aguda vs. crónica ante ΔPaCO₂ = −15 mmHg", "options": [{"text": "Fase crónica (−4 a −5 por −10 mmHg → esperado 16,5–18 mEq/L)", "ok": true, "why": "Correcto: 24 − (1,5 × 4 a 5) = 16,5–18 mEq/L; el valor medido de 17 mEq/L y BE −6 calzan exacto con 3 semanas en altitud."}, {"text": "Fase aguda (−2 a −2,5 por −10 mmHg → esperado 20,2–21 mEq/L)", "ok": false, "why": "Incorrecto: el HCO₃⁻ cayó 7 mEq/L, mucho más que la amortiguación aguda."}]}], "summary": "Consistencia: [H⁺] = (24 × 25)/17 = 35,3 nmol/L → pH 7,45. ΔPaCO₂ = −15 → HCO₃⁻ crónico esperado 16,5–18 mEq/L (medido 17, BE −6) → **Alcalosis respiratoria crónica compensada**."}, {"id": "c9", "level": 2, "code": "N2-04", "context": "Paciente de 45 años con respiración profunda y rápida (Kussmaul) por cuadro metabólico.", "labs": {"pH": "7,32", "PaCO₂": "28 mmHg", "HCO₃⁻": "14 mEq/L", "BE": "−11 mEq/L"}, "directQ": "¿Cómo se clasifica este caso aplicando la fórmula de Winters?", "directOptions": [{"text": "Acidosis metabólica con compensación ventilatoria adecuada", "ok": true, "why": "Correcto: Winters = [(14 × 1,5) + 8] ± 2 = 27–31 mmHg. Como la PaCO₂ medida es 28 mmHg, el pulmón compensó exactamente dentro del rango esperado."}, {"text": "Acidosis metabólica + alcalosis respiratoria agregada", "ok": false, "why": "Incorrecto: habría alcalosis respiratoria agregada solo si la PaCO₂ hubiera caído por debajo de 27 mmHg; 28 está dentro de 27–31."}, {"text": "Acidosis metabólica + acidosis respiratoria agregada", "ok": false, "why": "Incorrecto: habría acidosis respiratoria agregada solo si la PaCO₂ superara 31 mmHg; 28 está dentro del rango esperado."}, {"text": "Alcalosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: el pH es 7,32 (acidemia < 7,35), incompatible con alcalosis respiratoria primaria."}], "steps": [{"title": "Paso 1 — pH 7,32, PaCO₂ 28, HCO₃⁻ 14: define el defecto primario", "options": [{"text": "Acidosis metabólica primaria (pH bajo + HCO₃⁻ bajo)", "ok": true, "why": "Correcto: HCO₃⁻ de 14 (<22) explica la acidemia; PaCO₂ de 28 baja para compensar."}, {"text": "Alcalosis respiratoria primaria (PaCO₂ baja)", "ok": false, "why": "Incorrecto: la alcalosis respiratoria da pH alcalino (>7,40), no acidemia de 7,32."}]}, {"title": "Paso 2 — Calcula Winters: PaCO₂ esperada = [(14 × 1,5) + 8] ± 2", "options": [{"text": "27 a 31 mmHg → PaCO₂ medida (28) está dentro del rango", "ok": true, "why": "Correcto: 14 × 1,5 = 21; 21 + 8 = 29; ± 2 da 27–31 mmHg. También con regla −1,2 a −1,3 por cada −1 mEq (−10 × 1,2 = −12 → 28 mmHg)."}, {"text": "35 a 45 mmHg → PaCO₂ medida (28) está muy baja", "ok": false, "why": "Incorrecto: 35–45 es el rango normal basal, no el rango compensatorio esperado con HCO₃⁻ de 14."}]}, {"title": "Paso 3 — Conclusión diagnóstica", "options": [{"text": "Acidosis metabólica compensada (trastorno simple)", "ok": true, "why": "Correcto: la respuesta pulmonar calza en Winters, descartando trastorno respiratorio agregado."}, {"text": "Trastorno mixto respiratorio-metabólico", "ok": false, "why": "Incorrecto: solo hay trastorno respiratorio agregado cuando la PaCO₂ medida sale fuera de 27–31 mmHg."}]}], "summary": "Consistencia: [H⁺] = (24 × 28)/14 = 48 nmol/L → pH 7,32. Winters = 29 ± 2 (27–31 mmHg); medida 28 mmHg → **Acidosis metabólica con compensación ventilatoria adecuada**."}, {"id": "c10", "level": 2, "code": "N2-05", "context": "Paciente de 60 años en tratamiento con diuréticos de asa por insuficiencia cardíaca.", "labs": {"pH": "7,48", "PaCO₂": "46 mmHg", "HCO₃⁻": "33 mEq/L", "BE": "+9 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico aplicando la regla de compensación de alcalosis metabólica?", "directOptions": [{"text": "Alcalosis metabólica con compensación respiratoria adecuada", "ok": true, "why": "Correcto: pH > 7,45 con HCO₃⁻ 33 (+9 sobre 24). PaCO₂ esperada = 40 + (0,7 × 9) = 46,3 mmHg; medida 46 mmHg, compensación exacta."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: el pH es alcalémico (7,48 > 7,45); una acidosis respiratoria crónica nunca cruza a alcalemia."}, {"text": "Trastorno mixto: alcalosis metabólica + alcalosis respiratoria", "ok": false, "why": "Incorrecto: la PaCO₂ subió a 46 mmHg justo según lo esperado (+6,3 mmHg); no hay hipocapnia agregada."}, {"text": "Alcalosis metabólica no compensada", "ok": false, "why": "Incorrecto: la PaCO₂ sí se elevó sobre 45 mmHg exactamente hasta el valor predicho (46 vs. 46,3 mmHg)."}], "steps": [{"title": "Paso 1 — pH 7,48 y HCO₃⁻ 33 mEq/L", "options": [{"text": "Alcalemia de origen metabólico primario", "ok": true, "why": "Correcto: pH > 7,45 explicado por HCO₃⁻ > 26 (BE +9)."}, {"text": "Acidosis respiratoria primaria por PaCO₂ 46", "ok": false, "why": "Incorrecto: una acidosis respiratoria primaria no produce pH de 7,48; PaCO₂ subió para compensar."}]}, {"title": "Paso 2 — Calcula PaCO₂ esperada: 40 + (0,7 × ΔHCO₃⁻) con Δ = +9", "options": [{"text": "~46,3 mmHg → medida 46 mmHg (compensación adecuada)", "ok": true, "why": "Correcto: 0,7 × 9 = +6,3 mmHg → 40 + 6,3 = 46,3 mmHg, calzando con los 46 mmHg medidos."}, {"text": "~33 mmHg → medida 46 mmHg está demasiado alta", "ok": false, "why": "Incorrecto: en alcalosis metabólica la PaCO₂ debe SUBIR (+0,7 por +1 mEq/L), nunca bajar."}]}], "summary": "Consistencia: [H⁺] = (24 × 46)/33 = 33,5 nmol/L → pH 7,48. ΔHCO₃⁻ = +9 → PaCO₂ esperada = 40 + 6,3 = 46,3 mmHg (medida 46) → **Alcalosis metabólica compensada**."}, {"id": "c11", "level": 3, "code": "N3-01", "context": "Joven de 22 años con diabetes tipo 1, polidipsia, respiración de Kussmaul y aliento cetónico.", "labs": {"pH": "7,28", "PaCO₂": "26 mmHg", "HCO₃⁻": "12 mEq/L", "Na⁺": "140 mEq/L", "Cl⁻": "106 mEq/L"}, "directQ": "Integrando Winters, AG y ΔAG, ¿cuál es el diagnóstico exacto?", "directOptions": [{"text": "Acidosis metabólica con AG elevado pura, compensada", "ok": true, "why": "Correcto: Winters = [(12×1,5)+8]±2 = 24–28 (medida 26 OK). AG = 140 − (106+12) = 22 (alta). ΔAG = 12 → HCO₃⁻ previo = 12 + 12 = 24 (normal, sin trastorno oculto)."}, {"text": "Acidosis metabólica hiperclorémica (AG normal)", "ok": false, "why": "Incorrecto: AG = 140 − (106 + 12) = 22 mEq/L (> 12); hay acumulación de cetoácidos no medidos y el Cl⁻ (106) no subió."}, {"text": "Acidosis metabólica AG alto + alcalosis metabólica oculta", "ok": false, "why": "Incorrecto: HCO₃⁻ previo = 12 + (22 − 10) = 24 mEq/L, justo en el centro normal (22–26); no hay alcalosis previa oculta."}, {"text": "Acidosis metabólica + acidosis respiratoria agregada", "ok": false, "why": "Incorrecto: la PaCO₂ de 26 mmHg coincide exacto con el centro de Winters (26 mmHg)."}], "steps": [{"title": "Paso 1 — Verifica Winters para HCO₃⁻ 12 mEq/L: [(12 × 1,5) + 8] ± 2", "options": [{"text": "24 a 28 mmHg → PaCO₂ 26 mmHg está compensada", "ok": true, "why": "Correcto: 12 × 1,5 = 18; 18 + 8 = 26 ± 2 (24–28 mmHg). Compensación ventilatoria perfecta."}, {"text": "30 a 34 mmHg → PaCO₂ 26 indica alcalosis respiratoria", "ok": false, "why": "Incorrecto: revisa el cálculo: 12 × 1,5 = 18 + 8 = 26 mmHg."}]}, {"title": "Paso 2 — Calcula Brecha Aniónica: AG = 140 − (106 + 12)", "options": [{"text": "22 mEq/L → AG elevada (> 12, ácidos ocultos)", "ok": true, "why": "Correcto: 106 + 12 = 118; 140 − 118 = 22 mEq/L, propio de cetoacidosis diabética."}, {"text": "10 mEq/L → AG normal (hiperclorémica)", "ok": false, "why": "Incorrecto: 140 − 118 = 22 mEq/L, el doble del normal (10 ± 2)."}]}, {"title": "Paso 3 — Descarta trastorno oculto: HCO₃⁻ previo = 12 + (22 − 10)", "options": [{"text": "24 mEq/L (normal 22–26) → acidosis AG alto pura", "ok": true, "why": "Correcto: toda la caída del HCO₃⁻ (de 24 a 12) se explica 1:1 por el aumento de AG (de 10 a 22)."}, {"text": "34 mEq/L (> 26) → alcalosis metabólica oculta", "ok": false, "why": "Incorrecto: ΔAG = 22 − 10 = 12; 12 + 12 = 24 mEq/L, dentro de rango normal."}]}], "summary": "Consistencia: [H⁺] = (24 × 26)/12 = 52 nmol/L → pH 7,28. Winters 24–28 (medida 26). AG = 22 (alta), ΔAG = 12, HCO₃⁻ previo = 24 (normal) → **Acidosis metabólica con AG elevado pura, compensada**."}, {"id": "c12", "level": 3, "code": "N3-02", "context": "Paciente de 52 años con gastroenteritis aguda y diarrea profusa de 3 días.", "labs": {"pH": "7,30", "PaCO₂": "29 mmHg", "HCO₃⁻": "14 mEq/L", "Na⁺": "140 mEq/L", "Cl⁻": "116 mEq/L"}, "directQ": "¿Cuál es la clasificación metabólica exacta?", "directOptions": [{"text": "Acidosis metabólica hiperclorémica (AG normal) compensada", "ok": true, "why": "Correcto: AG = 140 − (116 + 14) = 10 mEq/L (normal) con Cl⁻ alto (116) sustituyendo 1:1 al HCO₃⁻ perdido por diarrea, y PaCO₂ 29 exacto en Winters (27–31)."}, {"text": "Acidosis metabólica con AG elevado por ácidos no medidos", "ok": false, "why": "Incorrecto: 140 − (116 + 14) = 10 mEq/L, completamente normal; no hay aniones ocultos."}, {"text": "Acidosis metabólica no compensada", "ok": false, "why": "Incorrecto: Winters = [(14 × 1,5) + 8] ± 2 = 27–31 mmHg; 29 mmHg es compensación ventilatoria exacta."}, {"text": "Acidosis respiratoria aguda", "ok": false, "why": "Incorrecto: la PaCO₂ está baja (29 mmHg, compensando), no elevada."}], "steps": [{"title": "Paso 1 — Identifica el trastorno y revisa Winters (HCO₃⁻ 14)", "options": [{"text": "Acidosis metabólica compensada (Winters 27–31; medida 29)", "ok": true, "why": "Correcto: pH 7,30 + HCO₃⁻ 14 con PaCO₂ en el centro exacto de Winters (29 mmHg)."}, {"text": "Trastorno mixto con acidosis respiratoria", "ok": false, "why": "Incorrecto: 29 mmHg coincide con 14 × 1,5 + 8 = 29; no hay falla ventilatoria."}]}, {"title": "Paso 2 — Calcula AG = 140 − (116 + 14)", "options": [{"text": "10 mEq/L (normal) → hiperclorémica por pérdida de HCO₃⁻", "ok": true, "why": "Correcto: 116 + 14 = 130; 140 − 130 = 10 mEq/L. Cada 1 mEq de HCO₃⁻ perdido en la diarrea fue sustituido por 1 mEq de Cl⁻."}, {"text": "26 mEq/L (elevada) → acumulación de lactato", "ok": false, "why": "Incorrecto: revisa la suma: 116 + 14 = 130, y 140 − 130 = 10 mEq/L."}]}], "summary": "Consistencia: [H⁺] = (24 × 29)/14 = 49,7 nmol/L → pH 7,30. Winters 27–31 (medida 29). AG = 10 mEq/L con Cl⁻ 116 → **Acidosis metabólica hiperclorémica (AG normal) compensada**."}, {"id": "c13", "level": 3, "code": "N3-03", "context": "Paciente con sonda nasogástrica a aspiración continua durante 4 días.", "labs": {"pH": "7,48", "PaCO₂": "48 mmHg", "HCO₃⁻": "35 mEq/L", "Cl⁻ urinario": "8 mEq/L"}, "directQ": "¿Cómo clasificas esta alcalosis metabólica y qué explica el Cl⁻ urinario?", "directOptions": [{"text": "Alcalosis metabólica compensada con Cl⁻ urinario < 15 (depleción de cloro y volumen)", "ok": true, "why": "Correcto: PaCO₂ esperada = 40 + (0,7 × 11) = 47,7 ≈ 48 mmHg. El Cl⁻ urinario de 8 (<15 mEq/L) confirma pérdida digestiva de HCl y depleción de volumen/cloro."}, {"text": "Alcalosis metabólica por exceso mineralocorticoide (Cl⁻ urinario > 15)", "ok": false, "why": "Incorrecto: el exceso mineralocorticoide cursa con cloro urinario > 15 mEq/L; aquí es 8 mEq/L."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: el pH es 7,48 (alcalemia > 7,45), imposible en acidosis respiratoria primaria."}, {"text": "Alcalosis metabólica + acidosis respiratoria agregada", "ok": false, "why": "Incorrecto: 40 + (0,7 × 11) = 47,7 mmHg, prácticamente idéntico a los 48 mmHg medidos."}], "steps": [{"title": "Paso 1 — Confirma defecto primario y compensación (ΔHCO₃⁻ = +11)", "options": [{"text": "Alcalosis metabólica compensada (PaCO₂ esperada ~47,7; medida 48)", "ok": true, "why": "Correcto: pH 7,48 + HCO₃⁻ 35; la PaCO₂ subió +8 mmHg, justo lo esperado (+7,7 mmHg)."}, {"text": "Alcalosis respiratoria primaria", "ok": false, "why": "Incorrecto: PaCO₂ está alta (48), no baja (<35)."}]}, {"title": "Paso 2 — Interpreta el cloro urinario de 8 mEq/L (corte: 15 mEq/L)", "options": [{"text": "Depleción de cloro y volumen (pérdida gástrica de HCl)", "ok": true, "why": "Correcto: Cl⁻ urinario < 15 mEq/L muestra al riñón ahorrando cloro y reabsorbiendo Na⁺ junto a HCO₃⁻."}, {"text": "Exceso mineralocorticoide o hipokalemia severa", "ok": false, "why": "Incorrecto: esas causas presentan Cl⁻ urinario > 15 mEq/L."}]}], "summary": "Consistencia: [H⁺] = (24 × 48)/35 = 32,9 nmol/L → pH 7,48. PaCO₂ esperada = 47,7 (medida 48). Cl⁻ urinario 8 (<15) → **Alcalosis metabólica compensada por depleción de cloro/volumen**."}, {"id": "c14", "level": 3, "code": "N3-04", "context": "Paciente hipertenso con hipokalemia severa persistente sin vómitos ni uso de sonda gástrica.", "labs": {"pH": "7,50", "PaCO₂": "49 mmHg", "HCO₃⁻": "37 mEq/L", "Cl⁻ urinario": "32 mEq/L"}, "directQ": "¿Qué orienta el cloro urinario de 32 mEq/L en esta gasometría?", "directOptions": [{"text": "Alcalosis metabólica compensada por exceso mineralocorticoide o hipokalemia severa", "ok": true, "why": "Correcto: pH 7,50 + HCO₃⁻ 37 (+13 → PaCO₂ esperada 49,1, medida 49). El Cl⁻ urinario > 15 mEq/L (32) orienta a actividad mineralocorticoide o hipokalemia severa."}, {"text": "Alcalosis metabólica por pérdidas digestivas altas (vómitos)", "ok": false, "why": "Incorrecto: las pérdidas digestivas con depleción de volumen cursan con Cl⁻ urinario < 15 mEq/L, no 32."}, {"text": "Acidosis metabólica hiperclorémica", "ok": false, "why": "Incorrecto: el pH es 7,50 (alcalemia) y el HCO₃⁻ es 37 mEq/L (elevado)."}, {"text": "Alcalosis metabólica + alcalosis respiratoria mixta", "ok": false, "why": "Incorrecto: la PaCO₂ de 49 mmHg coincide exacto con la compensación esperada (40 + 0,7 × 13 = 49,1 mmHg)."}], "steps": [{"title": "Paso 1 — Verifica compensación de alcalosis metabólica (ΔHCO₃⁻ = +13)", "options": [{"text": "PaCO₂ esperada = 40 + (0,7 × 13) = 49,1 mmHg → compensada", "ok": true, "why": "Correcto: la PaCO₂ medida (49 mmHg) coincide exacto con el rango compensatorio esperado."}, {"text": "PaCO₂ 49 mmHg implica acidosis respiratoria primaria", "ok": false, "why": "Incorrecto: el pH está en 7,50 (alcalemia); PaCO₂ subió únicamente como freno compensatorio."}]}, {"title": "Paso 2 — Clasifica por cloro urinario (32 mEq/L vs. corte 15 mEq/L)", "options": [{"text": "> 15 mEq/L → exceso mineralocorticoide o hipokalemia severa", "ok": true, "why": "Correcto: no hay depleción de cloro; el túbulo renal pierde H⁺ y retiene HCO₃⁻ por estímulo mineralocorticoide o hipokalemia severa."}, {"text": "< 15 mEq/L → pérdida gástrica de HCl", "ok": false, "why": "Incorrecto: 32 mEq/L supera ampliamente el punto de corte de 15 mEq/L."}]}], "summary": "Consistencia: [H⁺] = (24 × 49)/37 = 31,8 nmol/L → pH 7,50. PaCO₂ esperada 49,1 (medida 49). Cl⁻ urinario 32 (>15) → **Alcalosis metabólica compensada (exceso mineralocorticoide / hipokalemia severa)**."}, {"id": "c15", "level": 3, "code": "N3-05", "context": "Paciente recibiendo acetazolamida (inhibidor de anhidrasa carbónica renal) con pérdida urinaria de bicarbonato.", "labs": {"pH": "7,26", "PaCO₂": "24 mmHg", "HCO₃⁻": "10,5 mEq/L", "Na⁺": "138 mEq/L", "Cl⁻": "117 mEq/L"}, "directQ": "¿Cuál es la lectura completa de esta gasometría y electrolitos?", "directOptions": [{"text": "Acidosis metabólica hiperclorémica (AG normal) compensada", "ok": true, "why": "Correcto: Winters = [(10,5×1,5)+8]±2 = 21,8–25,8 (medida 24 OK). AG = 138 − (117+10,5) = 10,5 mEq/L (normal) con Cl⁻ elevado (117) por pérdida renal de HCO₃⁻."}, {"text": "Acidosis metabólica con AG elevado por intoxicación", "ok": false, "why": "Incorrecto: AG = 138 − 127,5 = 10,5 mEq/L (normal); la acetazolamida produce pérdida renal directa de HCO₃⁻ con hipercloremia."}, {"text": "Acidosis metabólica + acidosis respiratoria agregada", "ok": false, "why": "Incorrecto: la PaCO₂ de 24 mmHg cae justo en el centro de Winters (23,8 ± 2 mmHg)."}, {"text": "Alcalosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: el pH es 7,26 (acidemia marcada < 7,35)."}], "steps": [{"title": "Paso 1 — Calcula Winters para HCO₃⁻ 10,5: [(10,5 × 1,5) + 8] ± 2", "options": [{"text": "21,8 a 25,8 mmHg → PaCO₂ 24 mmHg compensada", "ok": true, "why": "Correcto: 10,5 × 1,5 = 15,75; + 8 = 23,75 ± 2 → 24 mmHg está perfecto."}, {"text": "32 a 36 mmHg → hiperventilación excesiva", "ok": false, "why": "Incorrecto: 10,5 × 1,5 + 8 es 23,75, no 34."}]}, {"title": "Paso 2 — Calcula AG = 138 − (117 + 10,5)", "options": [{"text": "10,5 mEq/L (AG normal, hiperclorémica)", "ok": true, "why": "Correcto: 117 + 10,5 = 127,5; 138 − 127,5 = 10,5 mEq/L. El Cl⁻ subió 1:1 al perderse HCO₃⁻ por el riñón."}, {"text": "22 mEq/L (AG elevada)", "ok": false, "why": "Incorrecto: revisa la resta: 138 − 127,5 = 10,5 mEq/L."}]}], "summary": "Consistencia: [H⁺] = (24 × 24)/10,5 = 54,9 nmol/L → pH 7,26. Winters 21,8–25,8 (medida 24). AG = 10,5 (normal) + Cl⁻ 117 → **Acidosis metabólica hiperclorémica (AG normal) compensada**."}, {"id": "c16", "level": 4, "code": "N4-01", "context": "Paciente politraumatizado con sepsis (acidosis láctica) y vómitos abundantes en las últimas 24 h.", "labs": {"pH": "7,33", "PaCO₂": "35 mmHg", "HCO₃⁻": "18 mEq/L", "Na⁺": "140 mEq/L", "Cl⁻": "96 mEq/L"}, "directQ": "Tras calcular AG y ΔAG, ¿qué trastorno oculto queda al descubierto?", "directOptions": [{"text": "Trastorno mixto: acidosis metabólica AG alto + alcalosis metabólica oculta", "ok": true, "why": "Correcto: AG = 140 − (96+18) = 26 (alta) → ΔAG = 16 → HCO₃⁻ previo = 18 + 16 = 34 mEq/L (>26), revelando alcalosis metabólica previa por los vómitos."}, {"text": "Acidosis metabólica con AG elevado pura", "ok": false, "why": "Incorrecto: si fuera pura, el HCO₃⁻ habría bajado 16 mEq/L (hasta ~8 mEq/L); como está en 18, el HCO₃⁻ previo era 34 mEq/L (alcalosis previa)."}, {"text": "Acidosis metabólica AG alto + acidosis hiperclorémica oculta", "ok": false, "why": "Incorrecto: la acidosis hiperclorémica oculta da un HCO₃⁻ previo < 22 mEq/L; aquí dio 34 mEq/L (>26)."}, {"text": "Acidosis metabólica hiperclorémica pura", "ok": false, "why": "Incorrecto: la AG es 26 mEq/L (muy alta) y el Cl⁻ está bajo (96 mEq/L)."}], "steps": [{"title": "Paso 1 — Verifica Winters (HCO₃⁻ 18) y calcula AG = 140 − (96 + 18)", "options": [{"text": "Winters 33–37 (medida 35 OK) · AG = 26 mEq/L (elevada)", "ok": true, "why": "Correcto: 18 × 1,5 + 8 = 35 (exacto) y 140 − 114 = 26 mEq/L (AG alta → obliga a calcular ΔAG)."}, {"text": "AG = 10 mEq/L (normal, no requiere ΔAG)", "ok": false, "why": "Incorrecto: 96 + 18 = 114; 140 − 114 = 26 mEq/L, claramente elevada."}]}, {"title": "Paso 2 — Calcula ΔAG = AG − 10 y HCO₃⁻ previo = HCO₃⁻ actual + ΔAG", "options": [{"text": "ΔAG = 16 → HCO₃⁻ previo = 18 + 16 = 34 mEq/L (> 26)", "ok": true, "why": "Correcto: antes de la acidosis láctica, el paciente partió con bicarbonato de ~34 mEq/L por los vómitos."}, {"text": "ΔAG = 6 → HCO₃⁻ previo = 24 mEq/L (normal)", "ok": false, "why": "Incorrecto: 26 − 10 = 16 (no 6); 18 + 16 = 34 mEq/L."}]}, {"title": "Paso 3 — Diagnóstico integrado final", "options": [{"text": "Trastorno mixto: acidosis metabólica AG alto + alcalosis metabólica oculta", "ok": true, "why": "Correcto: cualquier HCO₃⁻ previo > 26 mEq/L destapa una alcalosis metabólica coexistente."}, {"text": "Acidosis metabólica hiperclorémica oculta", "ok": false, "why": "Incorrecto: acidosis hiperclorémica oculta ocurre cuando el HCO₃⁻ previo queda < 22 mEq/L."}]}], "summary": "Consistencia: [H⁺] = (24 × 35)/18 = 46,7 nmol/L → pH 7,33. Winters 33–37 (35 OK). AG = 26 → ΔAG = 16 → HCO₃⁻ previo = 34 (>26) → **Acidosis metabólica AG alto + Alcalosis metabólica previa oculta**."}, {"id": "c17", "level": 4, "code": "N4-02", "context": "Paciente diabético con cetoacidosis sumada a cuadro diarreico agudo severo.", "labs": {"pH": "7,23", "PaCO₂": "24 mmHg", "HCO₃⁻": "9,8 mEq/L", "Na⁺": "140 mEq/L", "Cl⁻": "112 mEq/L"}, "directQ": "Usando AG y ΔAG, ¿qué revela el cálculo del HCO₃⁻ previo esperado?", "directOptions": [{"text": "Trastorno mixto: acidosis metabólica AG alto + acidosis hiperclorémica oculta", "ok": true, "why": "Correcto: AG = 140 − (112 + 9,8) = 18,2 (alta) → ΔAG = 8,2 → HCO₃⁻ previo = 9,8 + 8,2 = 18 mEq/L (< 22), demostrando pérdida extra de HCO₃⁻ por diarrea."}, {"text": "Acidosis metabólica con AG elevado pura", "ok": false, "why": "Incorrecto: el HCO₃⁻ cayó ~14,2 mEq/L mientras la AG solo subió 8,2 mEq/L; faltan ~6 mEq/L explicados por acidosis hiperclorémica agregada (Cl⁻ 112)."}, {"text": "Acidosis metabólica AG alto + alcalosis metabólica oculta", "ok": false, "why": "Incorrecto: el HCO₃⁻ previo resultó 18 mEq/L (< 22), no > 26 mEq/L."}, {"text": "Acidosis respiratoria aguda no compensada", "ok": false, "why": "Incorrecto: PaCO₂ es 24 mmHg (baja, dentro de Winters 20,7–24,7 mmHg), no alta."}], "steps": [{"title": "Paso 1 — Calcula AG = 140 − (112 + 9,8) y revisa Winters (20,7–24,7)", "options": [{"text": "AG = 18,2 mEq/L (alta) y PaCO₂ 24 dentro de Winters", "ok": true, "why": "Correcto: 112 + 9,8 = 121,8; 140 − 121,8 = 18,2 mEq/L (> 12)."}, {"text": "AG = 10 mEq/L (normal)", "ok": false, "why": "Incorrecto: 140 − 121,8 = 18,2 mEq/L, claramente elevada."}]}, {"title": "Paso 2 — Calcula HCO₃⁻ previo = 9,8 + (18,2 − 10)", "options": [{"text": "18 mEq/L (< 22) → coexiste acidosis metabólica hiperclorémica", "ok": true, "why": "Correcto: el bicarbonato cayó más que lo explicado por la AG (ΔAG 8,2 vs caída de 14,2), confirmando acidosis hiperclorémica simultánea."}, {"text": "24 mEq/L (normal) → acidosis AG alto pura", "ok": false, "why": "Incorrecto: 9,8 + 8,2 = 18 mEq/L, por debajo del límite inferior normal de 22."}]}], "summary": "Consistencia: [H⁺] = (24 × 24)/9,8 = 58,8 nmol/L → pH 7,23. Winters 20,7–24,7 (24 OK). AG = 18,2 → ΔAG = 8,2 → HCO₃⁻ previo = 18 (<22) → **Acidosis metabólica AG alto + Acidosis hiperclorémica oculta**."}, {"id": "c18", "level": 4, "code": "N4-03", "context": "Paciente con shock séptico que comienza con agotamiento muscular respiratorio y letargia.", "labs": {"pH": "7,16", "PaCO₂": "52 mmHg", "HCO₃⁻": "18 mEq/L", "Na⁺": "140 mEq/L", "Cl⁻": "104 mEq/L"}, "directQ": "¿Cuál es el diagnóstico gasométrico exacto de esta situación crítica?", "directOptions": [{"text": "Trastorno mixto: acidosis respiratoria + acidosis metabólica (AG alto)", "ok": true, "why": "Correcto: PaCO₂ alta (52 > 45) y HCO₃⁻ bajo (18 < 22) empujan AMBOS hacia acidemia severa (pH 7,16), con AG = 18 mEq/L (láctica) y falla ventilatoria."}, {"text": "Acidosis metabólica compensada", "ok": false, "why": "Incorrecto: en acidosis metabólica con HCO₃⁻ 18 la PaCO₂ debería bajar a 33–37 mmHg; aquí subió a 52 mmHg por fatiga ventilatoria."}, {"text": "Acidosis respiratoria aguda simple", "ok": false, "why": "Incorrecto: en acidosis respiratoria simple el HCO₃⁻ subiría levemente (~25); aquí cayó a 18 mEq/L con AG de 18."}, {"text": "Acidosis respiratoria crónica compensada", "ok": false, "why": "Incorrecto: el HCO₃⁻ está bajo (18), no elevado, y el pH es 7,16."}], "steps": [{"title": "Paso 1 — Observa la dirección de PaCO₂ (52) y HCO₃⁻ (18) frente a pH 7,16", "options": [{"text": "Ambas empujan hacia acidemia → trastorno mixto inmediato", "ok": true, "why": "Correcto: PaCO₂ > 45 acidifica y HCO₃⁻ < 22 también acidifica; no hay compensación cruzada, sino doble acidosis."}, {"text": "PaCO₂ de 52 compensa al HCO₃⁻ de 18", "ok": false, "why": "Incorrecto: retener CO₂ empeora la acidosis metabólica; para compensar tendría que haber bajado a ~35 mmHg."}]}, {"title": "Paso 2 — Calcula AG = 140 − (104 + 18) y valora urgencia", "options": [{"text": "AG = 18 (alta) + letargia + acidemia severa → urgencia de vía aérea / VM", "ok": true, "why": "Correcto: acidosis láctica + fatiga ventilatoria con letargia exige soporte ventilatorio invasivo inmediato."}, {"text": "AG normal + vigilancia expectante con VNI", "ok": false, "why": "Incorrecto: AG es 18 (elevada) y la letargia contraindica VNI."}]}], "summary": "Consistencia: [H⁺] = (24 × 52)/18 = 69,3 nmol/L → pH 7,16. PaCO₂ 52 (>45) + HCO₃⁻ 18 (<22) + AG 18 → **Trastorno mixto: Acidosis respiratoria + Acidosis metabólica (AG alto)**."}, {"id": "c19", "level": 4, "code": "N4-04", "context": "Paciente EPOC retenedor crónico (basal PaCO₂ 58, HCO₃⁻ 33) que tras broncodilatadores y VM bajó rápido su PaCO₂ a 50 mmHg.", "labs": {"pH": "7,44", "PaCO₂": "50 mmHg", "HCO₃⁻": "33 mEq/L", "PA-aO₂": "24 mmHg"}, "directQ": "Integrando la historia clínica, ¿qué fenómeno exacto presenta este paciente?", "directOptions": [{"text": "Alcalosis metabólica posthipercápnica (trastorno mixto en EPOC)", "ok": true, "why": "Correcto: al bajar bruscamente la PaCO₂ desde 58 a 50 mmHg mientras persiste el HCO₃⁻ renal crónico de 33, el pH cruza al lado alcalémico (7,44)."}, {"text": "Alcalosis metabólica primaria simple por vómitos", "ok": false, "why": "Incorrecto: sin leer la historia se confunde fácilmente; el HCO₃⁻ de 33 proviene de la compensación previa de su EPOC crónica."}, {"text": "Acidosis respiratoria crónica bien compensada", "ok": false, "why": "Incorrecto: una acidosis respiratoria compensada permanece del lado acidémico (7,35–7,39); cruzar a 7,44 delata hiperventilación relativa sobrepuesta."}, {"text": "Hipoventilación extrapulmonar pura por PA-aO₂ 24 mmHg", "ok": false, "why": "Incorrecto: un PA-aO₂ de 24 mmHg (>20) confirma compromiso parenquimatoso pulmonar propio de su EPOC."}], "steps": [{"title": "Paso 1 — pH 7,44 (lado alcalémico) con PaCO₂ 50 y HCO₃⁻ 33", "options": [{"text": "Si miraras solo los números parecería alcalosis metabólica, pero la historia es clave", "ok": true, "why": "Correcto: la PaCO₂ bajó de 58 a 50 antes de que el riñón pudiera excretar el exceso de HCO₃⁻ retenido crónicamente."}, {"text": "Un pH de 7,44 descarta cualquier trastorno ácido-base", "ok": false, "why": "Incorrecto: con PaCO₂ 50 y HCO₃⁻ 33 jamás es normal; hay fuerzas opuestas activas."}]}, {"title": "Paso 2 — ¿Cómo se llama este fenómeno y qué indica PA-aO₂ de 24 mmHg?", "options": [{"text": "Alcalosis metabólica posthipercápnica + daño parenquimatoso (> 20 mmHg)", "ok": true, "why": "Correcto: clásico trastorno mixto en EPOC (Egan's, Cruz Mena) y PA-aO₂ > 20 confirma compromiso pulmonar de base."}, {"text": "Alcalosis respiratoria aguda + pulmón sano", "ok": false, "why": "Incorrecto: PaCO₂ sigue alta (50 mmHg) y PA-aO₂ > 20 descarta pulmón sano."}]}], "summary": "Consistencia: [H⁺] = (24 × 50)/33 = 36,4 nmol/L → pH 7,44. Descenso rápido de PaCO₂ en retenedor crónico manteniendo HCO₃⁻ 33 → **Alcalosis metabólica posthipercápnica** (PA-aO₂ 24 > 20 confirma patología pulmonar)."}, {"id": "c20", "level": 4, "code": "N4-05", "context": "Hombre de 68 años con EPOC exacerbada: disnea intensa, musculatura accesoria, conciencia LÚCIDA, FR 30 rpm, CV 24 mL/kg, PIM 38 cmH₂O, SpO₂ 89%.", "labs": {"pH": "7,28", "PaCO₂": "62 mmHg", "HCO₃⁻": "28 mEq/L", "PA-aO₂": "28 mmHg"}, "directQ": "Integrando gases y clínica, ¿cuál es el diagnóstico y conducta kinesiológica prioritaria?", "directOptions": [{"text": "Acidosis respiratoria crónica reagudizada → iniciar VNI + O₂ titulado", "ok": true, "why": "Correcto: cumple todos los criterios de selección para VNI en EPOC (pH ≤ 7,35, PaCO₂ > 45, FR > 25, musculatura accesoria) con conciencia lúcida y sin banderas rojas de intubación inmediata."}, {"text": "Intubación endotraqueal inmediata obligatoria por FR 30 rpm", "ok": false, "why": "Incorrecto: las banderas rojas mecánicas de intubación son FR > 35, CV < 15 mL/kg, PIM < 20 cmH₂O o alteración de conciencia; aquí está lúcido y candidato ideal a VNI."}, {"text": "Oxígeno al 100% sin soporte ventilatorio para subir SpO₂ rápido", "ok": false, "why": "Incorrecto: el exceso de O₂ en retenedor crónico de CO₂ agrava la hipercapnia (atenúa estímulo hipóxico y dilata vasos mal ventilados); requiere VNI + O₂ titulado."}, {"text": "Hipoventilación extrapulmonar pura por PA-aO₂ de 28 mmHg", "ok": false, "why": "Incorrecto: un PA-aO₂ de 28 mmHg (> 20) confirma compromiso parenquimatoso/V-Q propio de la exacerbación de EPOC."}], "steps": [{"title": "Paso 1 — Clasifica pH 7,28, PaCO₂ 62, HCO₃⁻ 28 y PA-aO₂ 28", "options": [{"text": "Acidosis respiratoria crónica reagudizada con compromiso pulmonar (PA-aO₂ > 20)", "ok": true, "why": "Correcto: HCO₃⁻ 28 supera la fase aguda pura (~26) pero queda corto para crónica pura (~32), clásico de EPOC reagudizada con PA-aO₂ > 20."}, {"text": "Hipoventilación extrapulmonar pura sin daño pulmonar", "ok": false, "why": "Incorrecto: la hipoventilación extrapulmonar cursa con PA-aO₂ normal (10–20 mmHg), no 28."}]}, {"title": "Paso 2 — Evalúa criterios de selección/exclusión de VNI y banderas rojas", "options": [{"text": "Candidato a VNI + O₂ titulado (pH ≤ 7,35, PaCO₂ > 45, FR > 25, lúcido)", "ok": true, "why": "Correcto: evidencia A en EPOC exacerbada para reducir intubación y mortalidad, vigilando respuesta clínica y gasométrica."}, {"text": "Excluido de VNI por hipercapnia > 60 mmHg", "ok": false, "why": "Incorrecto: la hipercapnia > 45 es criterio de selección, no de exclusión (la exclusión es alteración de conciencia, paro, inestabilidad o neumotórax)."}]}], "summary": "Consistencia: [H⁺] = (24 × 62)/28 = 53,1 nmol/L → pH 7,28. EPOC reagudizada con pH ≤ 7,35, PaCO₂ > 45, FR 30 (>25), conciencia lúcida y SpO₂ 89% → **VNI (evidencia A) + O₂ titulado**."}];
+    const STORAGE_KEY = 'rk_v3_u05_gym_v1';
+
+    const LEVELS = [
+      { id: 1, label: 'Nivel 1 • Base', sub: 'Lectura directa (sin fórmulas)' },
+      { id: 2, label: 'Nivel 2 • Compensación', sub: 'Agudo/crónico y Winters' },
+      { id: 3, label: 'Nivel 3 • AG y Cl⁻', sub: 'Brecha aniónica y Cl⁻ urinario' },
+      { id: 4, label: 'Nivel 4 • Avanzado', sub: 'Mixtos, ΔAG y banderas rojas' }
+    ];
+
+    window.RK_WIDGETS.u05_abg_gym = function(mountEl, lesson, helpers) {
+      function loadSaved() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (raw && typeof raw === 'object') return raw;
+        } catch (e) {}
+        return { solved: {}, hadError: {} };
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            solved: state.solved,
+            hadError: state.hadError
+          }));
+        } catch (e) {}
+      }
+
+      const saved = loadSaved();
+      const state = {
+        level: 1,
+        filter: 'all',        // 'all' | 'pending' | 'errors'
+        mode: 'guided',       // 'guided' | 'direct'
+        caseId: GYM_CASES[0].id,
+        cheatOpen: false,
+        // Estado efímero del caso en pantalla
+        stepSelections: {},   // { stepIdx: { optIdx, ok, why } }
+        stepPassed: {},       // { stepIdx: true }
+        directPick: null,     // { optIdx, ok, why }
+        directSolved: false,
+        showFullSummary: false,
+        // Persistencia
+        solved: saved.solved || {},
+        hadError: saved.hadError || {}
+      };
+
+      function getFilteredCases() {
+        return GYM_CASES.filter(c => {
+          if (state.level !== 0 && c.level !== state.level) return false;
+          if (state.filter === 'pending' && state.solved[c.id]) return false;
+          if (state.filter === 'errors' && !state.hadError[c.id]) return false;
+          return true;
+        });
+      }
+
+      function resetCaseStage(nextId) {
+        state.caseId = nextId;
+        state.stepSelections = {};
+        state.stepPassed = {};
+        state.directPick = null;
+        state.directSolved = false;
+        state.showFullSummary = false;
+      }
+
+      function markCaseSolved(cid) {
+        state.solved[cid] = true;
+        saveProgress();
+      }
+
+      function markCaseError(cid) {
+        state.hadError[cid] = true;
+        saveProgress();
+      }
+
+      function renderCheatSheet() {
+        return `
+          <div class="u05-cheat-drawer">
+            <div class="u05-cheat-col stack-sm">
+              <div class="kicker k-concept" style="margin:0;">Valores normales y 4 pasos</div>
+              <div><strong>Normales:</strong> pH 7,35–7,45 (7,40) · PaCO₂ 35–45 (40) · HCO₃⁻ 22–26 (24) · AG 10 ± 2 · PA-aO₂ 10–20.</div>
+              <div><strong>Consistencia:</strong> <code>[H⁺] = (24 × PaCO₂) / HCO₃⁻</code> (pH 7,40 = 40 nmol/L; ±0,30 = ×2 o ÷2).</div>
+              <div><strong>Dirección:</strong> HCO₃⁻ va <strong>con</strong> el pH · PaCO₂ va <strong>contra</strong> el pH. Si ambas empujan igual → <strong>mixto</strong>.</div>
+              <div><strong>Lado normal:</strong> 7,35–7,39 orienta a acidosis; 7,41–7,45 orienta a alcalosis (no existe sobrecompensación).</div>
+            </div>
+            <div class="u05-cheat-col stack-sm">
+              <div class="kicker k-metric" style="margin:0;">Compensación, AG, ΔAG y Soporte</div>
+              <div><strong>Acid. resp.:</strong> +1 (aguda) · +3,5–4 (crónica, tope 45) por +10 PaCO₂.</div>
+              <div><strong>Alc. resp.:</strong> −2 a −2,5 (aguda) · −4 a −5 (crónica) por −10 PaCO₂.</div>
+              <div><strong>Acid. met. (Winters):</strong> <code>[(HCO₃⁻ × 1,5) + 8] ± 2</code> · <strong>Alc. met.:</strong> +0,7 PaCO₂ por +1 HCO₃⁻.</div>
+              <div><strong>AG &amp; ΔAG:</strong> <code>Na⁺ − (Cl⁻ + HCO₃⁻)</code> · Si &gt;12: <code>HCO₃⁻ previo = HCO₃⁻ + (AG − 10)</code> (&gt;26 alc. oculta; &lt;22 hiperclor. oculta).</div>
+              <div><strong>Cl⁻ urinario (alc. met.):</strong> &lt;15 depleción vs. &gt;15 mineraloc. · <strong>VNI:</strong> pH ≤ 7,35, PaCO₂ &gt; 45, FR &gt; 25, lúcido.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const totalSolved = Object.keys(state.solved).length;
+        const totalErr = Object.keys(state.hadError).length;
+        const visibleCases = getFilteredCases();
+
+        let curCase = visibleCases.find(c => c.id === state.caseId);
+        if (!curCase && visibleCases.length > 0) {
+          resetCaseStage(visibleCases[0].id);
+          curCase = visibleCases[0];
+        }
+        const curIdxInVis = curCase ? visibleCases.findIndex(c => c.id === curCase.id) : -1;
+
+        const levelButtonsHtml = LEVELS.map(lv => {
+          const lvCases = GYM_CASES.filter(c => c.level === lv.id);
+          const lvDone = lvCases.filter(c => state.solved[c.id]).length;
+          const isComplete = lvDone === lvCases.length;
+          return `
+            <button type="button" class="u05-lvl-btn ${state.level === lv.id ? 'is-active' : ''} ${isComplete ? 'is-done' : ''}" data-lv="${lv.id}">
+              <div class="row-between" style="gap:4px;">
+                <strong style="font-size:12.5px;">${helpers.escHtml(lv.label)}</strong>
+                <span class="pill ${isComplete ? 'pill-intuition' : 'pill-neutral'}" style="padding:1px 6px;font-size:10.5px;">${isComplete ? '✓ ' : ''}${lvDone}/${lvCases.length}</span>
+              </div>
+              <span class="text-xs muted">${helpers.escHtml(lv.sub)}</span>
+            </button>
+          `;
+        }).join('');
+
+        let stageHtml = '';
+        if (!curCase) {
+          stageHtml = `
+            <div class="box-intuition row-between" style="gap:10px;">
+              <span class="text-sm"><strong>✓ ¡Sin casos pendientes en este filtro!</strong> Puedes cambiar de nivel o ver todos los casos para repasar.</span>
+              <button type="button" class="btn btn-sm btn-dark" id="u05-show-all">Ver todos los casos</button>
+            </div>
+          `;
+        } else {
+          const labChipsHtml = Object.keys(curCase.labs).map(k => `
+            <div class="u05-lab-chip">
+              <span class="u05-lab-k">${helpers.escHtml(k)}</span>
+              <span class="u05-lab-v">${helpers.escHtml(curCase.labs[k])}</span>
+            </div>
+          `).join('');
+
+          let bodyStepsHtml = '';
+          if (state.mode === 'guided') {
+            const steps = curCase.steps || [];
+            let allPassed = true;
+            const renderedSteps = [];
+            for (let i = 0; i < steps.length; i++) {
+              const stObj = steps[i];
+              const unlocked = i === 0 || Boolean(state.stepPassed[i - 1]);
+              if (!unlocked) {
+                allPassed = false;
+                renderedSteps.push(`
+                  <div class="u05-step-box" style="opacity:0.55;">
+                    <div class="row-between">
+                      <span class="text-xs muted" style="font-weight:800;">🔒 ${helpers.escHtml(stObj.title)}</span>
+                      <span class="text-xs muted">Completa el paso anterior para desbloquear</span>
+                    </div>
+                  </div>
+                `);
+                continue;
+              }
+              const passed = Boolean(state.stepPassed[i]);
+              if (!passed) allPassed = false;
+              const sel = state.stepSelections[i];
+
+              renderedSteps.push(`
+                <div class="u05-step-box ${passed ? 'is-passed' : ''}">
+                  <div class="row-between" style="gap:8px;">
+                    <strong style="font-size:14px;">${passed ? '✓ ' : ''}${helpers.escHtml(stObj.title)}</strong>
+                    <span class="pill ${passed ? 'pill-intuition' : 'pill-active'}">${passed ? 'Resuelto' : `Paso ${i + 1}/${steps.length}`}</span>
+                  </div>
+                  <div class="stack-sm">
+                    ${stObj.options.map((opt, oIdx) => {
+                      const isPicked = sel && sel.optIdx === oIdx;
+                      let cls = 'option-btn';
+                      if (passed && opt.ok) cls += ' is-correct';
+                      else if (isPicked && !opt.ok) cls += ' is-wrong';
+                      else if (isPicked && opt.ok) cls += ' is-correct';
+                      return `<button type="button" class="${cls}" data-sidx="${i}" data-oidx="${oIdx}" ${passed ? 'disabled' : ''}>
+                        <span class="opt-letter">${String.fromCharCode(65 + oIdx)}</span>
+                        <span>${helpers.escHtml(opt.text)}</span>
+                      </button>`;
+                    }).join('')}
+                  </div>
+                  ${sel ? `
+                    <div class="u05-fb-box ${sel.ok ? 'is-ok' : 'is-err'}" aria-live="polite">
+                      <strong>${sel.ok ? '✓ Bien razonado:' : '✕ Por qué no es esta opción:'}</strong> ${helpers.escHtml(sel.why)}
+                      ${!sel.ok ? `<div class="text-xs muted" style="margin-top:4px;">Prueba otra alternativa arriba para desbloquear el siguiente paso.</div>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `);
+            }
+            bodyStepsHtml = `<div class="stack-sm">${renderedSteps.join('')}</div>`;
+            if (allPassed) state.showFullSummary = true;
+          } else {
+            const pick = state.directPick;
+            const solvedNow = state.directSolved;
+            bodyStepsHtml = `
+              <div class="u05-step-box ${solvedNow ? 'is-passed' : ''}">
+                <div class="row-between" style="gap:8px;">
+                  <strong style="font-size:14.5px;">${helpers.escHtml(curCase.directQ)}</strong>
+                  <span class="pill ${solvedNow ? 'pill-intuition' : 'pill-concept'}">${solvedNow ? '✓ Dominado' : 'Diagnóstico directo'}</span>
+                </div>
+                <div class="stack-sm">
+                  ${curCase.directOptions.map((opt, oIdx) => {
+                    const isPicked = pick && pick.optIdx === oIdx;
+                    let cls = 'option-btn';
+                    if (solvedNow && opt.ok) cls += ' is-correct';
+                    else if (isPicked && !opt.ok) cls += ' is-wrong';
+                    else if (isPicked && opt.ok) cls += ' is-correct';
+                    return `<button type="button" class="${cls}" data-doidx="${oIdx}" ${solvedNow ? 'disabled' : ''}>
+                      <span class="opt-letter">${String.fromCharCode(65 + oIdx)}</span>
+                      <span>${helpers.escHtml(opt.text)}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+                ${pick ? `
+                  <div class="u05-fb-box ${pick.ok ? 'is-ok' : 'is-err'}" aria-live="polite">
+                    <strong>${pick.ok ? '✓ Diagnóstico correcto:' : '✕ Por qué esta opción es incorrecta:'}</strong> ${helpers.escHtml(pick.why)}
+                    ${!pick.ok ? `<div class="text-xs muted" style="margin-top:4px;">Puedes elegir otra alternativa o pulsar «Ver resolución completa» abajo.</div>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+            if (solvedNow) state.showFullSummary = true;
+          }
+
+          const nextCase = (curIdxInVis >= 0 && curIdxInVis + 1 < visibleCases.length) ? visibleCases[curIdxInVis + 1] : null;
+          const prevCase = (curIdxInVis > 0) ? visibleCases[curIdxInVis - 1] : null;
+
+          stageHtml = `
+            <div class="card-sm stack-md" style="border:1.5px solid var(--c-active-bd);background:var(--bg-card);">
+              <div class="row-between" style="gap:8px;align-items:flex-start;">
+                <div class="row" style="gap:6px;align-items:center;">
+                  <span class="pill pill-active mono">${helpers.escHtml(curCase.code)}</span>
+                  <span class="pill pill-neutral">Nivel ${curCase.level}</span>
+                  ${state.solved[curCase.id] ? '<span class="pill pill-intuition">✓ Resuelto</span>' : ''}
+                </div>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm ${state.cheatOpen ? 'btn-dark' : ''}" id="u05-toggle-cheat">${state.cheatOpen ? '− Ocultar chuleta' : '📋 Chuleta de fórmulas'}</button>
+                  <button type="button" class="btn btn-sm" id="u05-reset-case" title="Reiniciar este caso">↺ Reintentar</button>
+                </div>
+              </div>
+
+              ${state.cheatOpen ? renderCheatSheet() : ''}
+
+              <div class="box-concept text-sm" style="padding:11px 14px;">
+                <strong>Contexto clínico:</strong> ${helpers.escHtml(curCase.context)}
+              </div>
+
+              <div class="u05-labs-grid">${labChipsHtml}</div>
+
+              ${bodyStepsHtml}
+
+              ${state.showFullSummary ? `
+                <div class="box-intuition text-sm" aria-live="polite">
+                  <div class="kicker k-intuition" style="margin:0 0 4px 0;">Resolución matemática y clínica completa</div>
+                  <div>${helpers.renderRichText(curCase.summary)}</div>
+                </div>
+              ` : `
+                <div style="text-align:right;">
+                  <button type="button" class="btn btn-sm" id="u05-peek-summary">👁 Ver resolución completa</button>
+                </div>
+              `}
+
+              <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);gap:8px;">
+                <button type="button" class="btn btn-sm" id="u05-prev-case" ${prevCase ? '' : 'disabled'}>← Caso anterior</button>
+                <span class="text-xs muted">Caso ${curIdxInVis + 1} de ${visibleCases.length} en este filtro</span>
+                <div class="row" style="gap:6px;">
+                  <button type="button" class="btn btn-sm" id="u05-rand-case" title="Saltar a un caso aleatorio del nivel">🎲 Aleatorio</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="u05-next-case" ${nextCase ? '' : 'disabled'}>Siguiente caso →</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        mountEl.innerHTML = `
+          <div class="stack-md">
+            <div class="u05-bar">
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.mode === 'guided' ? 'btn-active' : ''}" data-mode="guided">🧠 Guiado paso a paso</button>
+                <button type="button" class="btn btn-sm ${state.mode === 'direct' ? 'btn-dark' : ''}" data-mode="direct">⚡ Diagnóstico directo</button>
+              </div>
+              <div class="row" style="gap:6px;">
+                <button type="button" class="btn btn-sm ${state.level === 0 ? 'btn-dark' : ''}" data-lv="0">Todos (20)</button>
+                <button type="button" class="btn btn-sm ${state.filter === 'all' ? 'btn-dark' : ''}" data-flt="all">Todos</button>
+                <button type="button" class="btn btn-sm ${state.filter === 'pending' ? 'btn-active' : ''}" data-flt="pending">Pendientes (${GYM_CASES.length - totalSolved})</button>
+                <button type="button" class="btn btn-sm ${state.filter === 'errors' ? 'btn-danger' : ''}" data-flt="errors" ${totalErr === 0 ? 'disabled' : ''}>Con errores (${totalErr})</button>
+              </div>
+              <span class="pill pill-intuition">Dominados: ${totalSolved}/${GYM_CASES.length}</span>
+            </div>
+
+            <div class="u05-level-grid">${levelButtonsHtml}</div>
+
+            ${visibleCases.length ? `
+              <div class="u05-case-pills" aria-label="Selector rápido de casos">
+                ${visibleCases.map(c => {
+                  const isCur = curCase && c.id === curCase.id;
+                  const isSol = Boolean(state.solved[c.id]);
+                  const hadE = Boolean(state.hadError[c.id]);
+                  const cls = isSol ? 'is-solved' : (hadE ? 'is-had-err' : '');
+                  return `<button type="button" class="u05-case-dot ${cls} ${isCur ? 'is-current' : ''}" data-cid="${c.id}">${isSol ? '✓ ' : ''}${helpers.escHtml(c.code)}</button>`;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            ${stageHtml}
+          </div>
+        `;
+
+        // Bindings
+        mountEl.querySelectorAll('[data-mode]').forEach(b => {
+          b.onclick = () => { state.mode = b.dataset.mode; render(); };
+        });
+        mountEl.querySelectorAll('[data-lv]').forEach(b => {
+          b.onclick = () => {
+            state.level = Number(b.dataset.lv);
+            const nextList = getFilteredCases();
+            if (nextList.length) resetCaseStage(nextList[0].id);
+            render();
+          };
+        });
+        mountEl.querySelectorAll('[data-flt]').forEach(b => {
+          b.onclick = () => {
+            state.filter = b.dataset.flt;
+            const nextList = getFilteredCases();
+            if (nextList.length) resetCaseStage(nextList[0].id);
+            render();
+          };
+        });
+        mountEl.querySelectorAll('[data-cid]').forEach(b => {
+          b.onclick = () => { resetCaseStage(b.dataset.cid); render(); };
+        });
+
+        const showAllBtn = mountEl.querySelector('#u05-show-all');
+        if (showAllBtn) showAllBtn.onclick = () => {
+          state.filter = 'all';
+          state.level = 0;
+          resetCaseStage(GYM_CASES[0].id);
+          render();
+        };
+
+        const cheatBtn = mountEl.querySelector('#u05-toggle-cheat');
+        if (cheatBtn) cheatBtn.onclick = () => { state.cheatOpen = !state.cheatOpen; render(); };
+
+        const rstCaseBtn = mountEl.querySelector('#u05-reset-case');
+        if (rstCaseBtn && curCase) rstCaseBtn.onclick = () => { resetCaseStage(curCase.id); render(); };
+
+        const peekBtn = mountEl.querySelector('#u05-peek-summary');
+        if (peekBtn) peekBtn.onclick = () => { state.showFullSummary = true; render(); };
+
+        const prevBtn = mountEl.querySelector('#u05-prev-case');
+        if (prevBtn && curIdxInVis > 0) prevBtn.onclick = () => {
+          resetCaseStage(visibleCases[curIdxInVis - 1].id);
+          render();
+        };
+
+        const nextBtn = mountEl.querySelector('#u05-next-case');
+        if (nextBtn && curIdxInVis >= 0 && curIdxInVis + 1 < visibleCases.length) nextBtn.onclick = () => {
+          resetCaseStage(visibleCases[curIdxInVis + 1].id);
+          render();
+        };
+
+        const randBtn = mountEl.querySelector('#u05-rand-case');
+        if (randBtn && visibleCases.length > 1) randBtn.onclick = () => {
+          const pool = visibleCases.filter(c => !curCase || c.id !== curCase.id);
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          if (picked) { resetCaseStage(picked.id); render(); }
+        };
+
+        // Guided step option clicks
+        mountEl.querySelectorAll('[data-sidx]').forEach(btn => {
+          btn.onclick = () => {
+            if (!curCase) return;
+            const sIdx = Number(btn.dataset.sidx);
+            const oIdx = Number(btn.dataset.oidx);
+            const opt = curCase.steps[sIdx].options[oIdx];
+            state.stepSelections[sIdx] = { optIdx: oIdx, ok: opt.ok, why: opt.why };
+            if (opt.ok) {
+              state.stepPassed[sIdx] = true;
+              const allDone = curCase.steps.every((_, i) => Boolean(state.stepPassed[i]));
+              if (allDone) markCaseSolved(curCase.id);
+            } else {
+              markCaseError(curCase.id);
+            }
+            render();
+          };
+        });
+
+        // Direct diagnosis option clicks
+        mountEl.querySelectorAll('[data-doidx]').forEach(btn => {
+          btn.onclick = () => {
+            if (!curCase) return;
+            const oIdx = Number(btn.dataset.doidx);
+            const opt = curCase.directOptions[oIdx];
+            state.directPick = { optIdx: oIdx, ok: opt.ok, why: opt.why };
+            if (opt.ok) {
+              state.directSolved = true;
+              markCaseSolved(curCase.id);
+            } else {
+              markCaseError(curCase.id);
+            }
+            render();
+          };
+        });
+      }
+
+      render();
+    };
+  })();
+  </script>
+</body>
+</html>
