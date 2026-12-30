@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.4 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.5 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.5.3
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -2008,10 +2008,7 @@
         <div class="rk-gmodal-panel" role="dialog" aria-modal="true" aria-label="Glosario rápido del módulo">
           <div class="rk-gmodal-head">
             <div class="row-between" style="gap:8px;">
-              <div>
-                <span class="kicker k-active" style="margin:0;">Consulta rápida • ${escHtml(lessonShortTag)}</span>
-                <h3 style="margin:2px 0 0 0;">Glosario y Siglas del Módulo</h3>
-              </div>
+              <h3 style="margin:0;">Glosario y Siglas • ${escHtml(lessonShortTag)}</h3>
               <button type="button" class="btn btn-sm" id="rk-gm-close">✕ Cerrar</button>
             </div>
             <div class="rk-gloss-toolbar">
@@ -2444,18 +2441,13 @@
           : b.tone === 'metric' ? 'box-metric'
           : b.tone === 'active' ? 'box-active'
           : 'box-concept';
-        const kTone = b.tone === 'intuition' ? 'k-intuition'
-          : b.tone === 'metric' ? 'k-metric'
-          : b.tone === 'active' ? 'k-active'
-          : 'k-concept';
         const previewText = b.preview || b.anticipate || b.callout || '';
         return `
           <div class="${tone} rk-concept-item ${isRead ? 'is-read' : ''}" data-concept-card="${escHtml(itemKey)}">
-            <div class="row-between" style="gap:8px;align-items:flex-start;margin-bottom:4px;">
-              <div><div class="kicker ${kTone}" style="margin:0;">${escHtml(b.tag || `Puente ${idx + 1}`)}</div></div>
+            <div class="row-between" style="gap:10px;align-items:flex-start;margin-bottom:6px;">
+              <h3 style="margin:0;flex:1;">${renderRichText(b.title || b.tag || `Puente ${idx + 1}`, glossary)}</h3>
               <button type="button" class="rk-read-toggle ${isRead ? 'is-read' : ''}" data-trans-read="${escHtml(itemKey)}" aria-pressed="${isRead ? 'true' : 'false'}" title="${isRead ? 'Desmarcar' : 'Marcar como entendido'}">${isRead ? '✓ Entendido' : '○ Entendido'}</button>
             </div>
-            <h3 style="margin-bottom:6px;">${renderRichText(b.title || '', glossary)}</h3>
             ${b.body ? `<p class="text-sm" style="margin:0;line-height:1.6;">${renderRichText(b.body, glossary)}</p>` : ''}
             ${b.bullets && b.bullets.length ? `<ul class="text-sm" style="margin:8px 0 0 0;padding-left:18px;">${b.bullets.map(bl => `<li style="margin-bottom:4px;">${renderRichText(bl, glossary)}</li>`).join('')}</ul>` : ''}
             ${previewText ? `<div class="rk-transition-preview"><strong>🔭 Para lo que viene:</strong> ${renderRichText(previewText, glossary)}</div>` : ''}
@@ -2635,8 +2627,7 @@
 
       let analogiesHtml = (sec.analogies || []).map((a, i) => `
         <div class="box-intuition">
-          <div class="kicker k-intuition">Idea base ${i + 1}</div>
-          <h3 style="margin-bottom:6px;">${escHtml(a.title)}</h3>
+          <h3 style="margin-bottom:6px;">${escHtml(a.title || `Idea base ${i + 1}`)}</h3>
           <p class="text-sm" style="margin:0 0 8px 0;">${renderRichText(a.body, glossary)}</p>
           ${a.analogy ? `<div class="text-sm" style="background:var(--bg-card);border:1px solid var(--c-intuition-bd);border-radius:10px;padding:10px 12px;"><strong>Analogía concreta:</strong> ${renderRichText(a.analogy, glossary)}</div>` : ''}
         </div>
@@ -2772,16 +2763,14 @@
 
       let itemsHtml = items.map((it, itIdx) => {
         const tone = it.tone === 'metric' ? 'box-metric' : it.tone === 'intuition' ? 'box-intuition' : it.tone === 'trap' ? 'box-trap' : 'box-concept';
-        const kTone = it.tone === 'metric' ? 'k-metric' : it.tone === 'intuition' ? 'k-intuition' : it.tone === 'trap' ? 'k-trap' : 'k-concept';
         const itemKey = itemKeys[itIdx];
         const isRead = session.readItems.has(itemKey);
         return `
           <div class="${tone} rk-concept-item ${isRead ? 'is-read' : ''}" data-concept-card="${escHtml(itemKey)}">
-            <div class="row-between" style="gap:8px;align-items:flex-start;margin-bottom:4px;">
-              <div>${it.tag ? `<div class="kicker ${kTone}" style="margin:0;">${escHtml(it.tag)}</div>` : ''}</div>
+            <div class="row-between" style="gap:10px;align-items:flex-start;margin-bottom:6px;">
+              <h3 style="margin:0;flex:1;">${renderRichText(it.title || it.tag || '', glossary)}</h3>
               <button type="button" class="rk-read-toggle ${isRead ? 'is-read' : ''}" data-read-key="${escHtml(itemKey)}" aria-pressed="${isRead ? 'true' : 'false'}" title="${isRead ? 'Desmarcar lectura' : 'Marcar esta tarjeta como leída'}">${isRead ? '✓ Leído' : '○ Leído'}</button>
             </div>
-            <h3 style="margin-bottom:6px;">${renderRichText(it.title, glossary)}</h3>
             ${it.body ? `<p class="text-sm" style="margin:0;">${renderRichText(it.body, glossary)}</p>` : ''}
             ${it.bullets && it.bullets.length ? `<ul class="text-sm" style="margin:8px 0 0 0;padding-left:18px;">${it.bullets.map(b => `<li style="margin-bottom:4px;">${renderRichText(b, glossary)}</li>`).join('')}</ul>` : ''}
           </div>
@@ -2794,8 +2783,10 @@
         metricsHtml = `
           <div class="rk-metrics-section">
             <div class="rk-metrics-heading">
-              <span class="kicker k-metric" style="margin:0;">Síntesis numérica del subtema</span>
-              <span class="text-xs muted">Repasa estas cifras después de leer las tarjetas</span>
+              <div class="rk-title-row">
+                <h3 style="font-size:0.95rem;">Síntesis numérica del subtema</h3>
+                ${renderInfoTipBtn('Repasa estas cifras después de leer las tarjetas.', 'Guía de síntesis numérica')}
+              </div>
             </div>
             <div class="${mGridCls}">
               ${sec.metrics.map(m => {
