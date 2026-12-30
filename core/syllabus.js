@@ -1976,8 +1976,8 @@ window.RK_FOUNDATIONS = [
     "code": "0",
     "icon": "📐",
     "isFoundation": true,
-    "shortTitle": "Base de Unidades",
-    "title": "Base Transversal de Unidades y Magnitudes en Fisiología",
+    "shortTitle": "Bases y Talleres",
+    "title": "Base Transversal de Unidades y Talleres Prácticos Guiados",
     "blocks": [
       {
         "id": "0.0",
@@ -2016,6 +2016,21 @@ window.RK_FOUNDATIONS = [
             "file": "lessons/U04.html",
             "title": "Escala Logarítmica y Razones (pH, log, V/Q, P50, R)",
             "domain": "unidades",
+            "isFoundation": true,
+            "subgroup": null
+          }
+        ]
+      },
+      {
+        "id": "0.1",
+        "title": "Talleres Prácticos Guiados — Gimnasio Clínico (fuera del temario oficial)",
+        "lessons": [
+          {
+            "num": 5,
+            "id": "U05",
+            "file": "lessons/U05.html",
+            "title": "Taller Guiado: Gasometría y Equilibrio Ácido-Base (Básico → Avanzado)",
+            "domain": "taller",
             "isFoundation": true,
             "subgroup": null
           }

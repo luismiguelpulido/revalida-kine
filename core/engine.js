@@ -719,7 +719,9 @@
     const isFoundationLesson = Boolean(lesson.isFoundation || /^U\d+$/i.test(String(lesson.id || '')));
     const lessonShortTag = isFoundationLesson ? `Base ${lesson.id}` : `Lección #${lesson.num}`;
     const lessonHeaderTag = isFoundationLesson ? `Base ${lesson.id} • ${lesson.blockId}` : `Lección ${lesson.num} • ${lesson.blockId}`;
-    const lessonDomainPill = lesson.domain === 'unidades'
+    const lessonDomainPill = lesson.domain === 'taller'
+      ? { cls: 'pill-active', label: 'Taller práctico' }
+      : lesson.domain === 'unidades'
       ? { cls: 'pill-active', label: 'Base de Unidades' }
       : lesson.domain === 'basico'
       ? { cls: 'pill-intuition', label: 'Ciencia básica' }
@@ -2191,7 +2193,7 @@
           <div>
             <span class="kicker k-intuition">${escHtml(sec.physioAnchorsKicker || sec.kicker || 'Anclaje Fisiológico • Normal → Alterado')}</span>
             <h2>${renderRichText(sec.physioAnchorsTitle || (sec.type === 'physio_anchors' ? sec.title : '') || 'Base fisiológica necesaria antes de lo clínico', glossary)}</h2>
-            <p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.physioAnchorsIntro || (sec.type === 'physio_anchors' ? sec.intro : '') || 'Repaso relámpago: conecta la regla normal que ya dominaste con lo que se altera en esta lección. Toca cualquier chip <strong>Lxxx ↗</strong> para abrir la base en otra pestaña.', glossary)}</p>
+            <p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.physioAnchorsIntro || (sec.type === 'physio_anchors' ? sec.intro : '') || 'Repaso relámpago: conecta la regla normal que ya dominaste con lo que se altera en esta lección. Toca cualquier chip **Lxxx ↗** para abrir la base en otra pestaña.', glossary)}</p>
           </div>
           <span class="pill ${readCount === anchors.length ? 'pill-intuition' : 'pill-neutral'}" data-anchor-pill>Base activa: ${readCount}/${anchors.length}</span>
         </div>
