@@ -623,7 +623,7 @@
           <select class="select" id="sim-scope">
             <option value="all">Todas las lecciones oficiales publicadas</option>
             <option value="errors">Solo Banco de Errores</option>
-            <option value="a0">📐 Base de Unidades (U01–U04)</option>
+            <option value="a0">📐 Bases y Talleres (U01–U05)</option>
             <option value="a1">Área 1: Desempeño Profesional</option>
             <option value="a2">Área 2: Músculo-Esquelética</option>
             <option value="a3">Área 3: Cuidados Respiratorios</option>
@@ -1410,7 +1410,7 @@
           const isFoundLes = Boolean(les.isFoundation || area.isFoundation);
           const badgeTxt = isFoundLes ? les.id : `#${les.num}`;
           const badgeCls = isLive ? (isFoundLes ? 'pill-active' : 'pill-concept') : 'pill-neutral';
-          const domainTxt = les.domain === 'unidades' ? 'Base de Unidades' : (les.domain === 'basico' ? 'Ciencia básica' : 'Clínico');
+          const domainTxt = les.domain === 'taller' ? 'Taller práctico' : (les.domain === 'unidades' ? 'Base de Unidades' : (les.domain === 'basico' ? 'Ciencia básica' : 'Clínico'));
           return `${subHeader}
             <div class="lesson-row ${isLive ? 'is-live' : 'is-pending'}">
               <div style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:220px;">
