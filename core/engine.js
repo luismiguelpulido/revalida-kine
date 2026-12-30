@@ -1,5 +1,5 @@
 // ============================================================================
-// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.3 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
+// CORE/ENGINE.JS — MOTOR COMPARTIDO v3.7.4 PARA TODAS LAS MICRO-APPS (lessons/Lxxx.html y Uxx.html)
 // Paleta Papel Cálido + Código Semántico Cognitivo + Glosario Canónico v3.5.3
 // (Analogías + Cifra/Contraste opcional + ★ Me cuesta conectado a SRS/Anki +
 // Modal rápido superior + Pestaña dedicada + Bloqueo en Modo Examen) +
@@ -634,7 +634,73 @@
         background: var(--c-concept-bg);
       }
 
+      /* ---- TÍTULO ÚNICO + BOTÓN ⓘ POPOVER AL TOQUE/CLIC (v3.7.4) ---- */
+      .rk-title-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rk-title-row h2,
+      .rk-title-row h3 {
+        margin: 0;
+      }
+      .rk-info-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1.5px solid var(--border-strong);
+        background: var(--bg-paper);
+        color: var(--text-muted);
+        font-family: ui-serif, Georgia, serif;
+        font-style: italic;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.14s ease;
+      }
+      .rk-info-btn:hover,
+      .rk-info-btn.is-open {
+        border-color: var(--c-active);
+        background: var(--c-active-bg);
+        color: var(--c-active-dark);
+      }
+      .rk-info-popover {
+        position: fixed;
+        z-index: 105;
+        width: min(360px, calc(100vw - 24px));
+        background: var(--bg-card);
+        border: 1.5px solid var(--c-active-bd);
+        border-radius: 14px;
+        padding: 12px 14px;
+        box-shadow: var(--shadow-md);
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--text);
+        animation: fadeIn 0.14s ease-out;
+      }
+      .rk-info-popover.hidden {
+        display: none !important;
+      }
+
       @media (pointer: coarse), (max-width: 900px) {
+        .rk-info-btn {
+          width: 28px;
+          height: 28px;
+          font-size: 14px;
+        }
+        .rk-info-btn::after {
+          content: '';
+          position: absolute;
+          inset: -8px;
+        }
         .rk-star-btn,
         .rk-extra-toggle,
         .rk-trap-toggle,
@@ -1022,7 +1088,14 @@
         const gs = session.gameStates[k];
         if (!gs) return;
         if (Array.isArray(gs.items)) {
-          games[k] = { type: 'seq', order: gs.items.map(it => it.correctIdx), checked: !!gs.checked };
+          games[k] = {
+            type: 'seq',
+            order: gs.items.map(it => it.correctIdx),
+            checked: !!gs.checked,
+            firstCheckHits: gs.firstCheckHits != null ? gs.firstCheckHits : null,
+            firstCheckTotal: gs.firstCheckTotal != null ? gs.firstCheckTotal : null,
+            checks: gs.checks || 0
+          };
         } else if (Array.isArray(gs.leftOrder) && Array.isArray(gs.rightOrder)) {
           games[k] = {
             type: 'match',
@@ -1519,7 +1592,10 @@
               session.gameStates[k] = {
                 items: saved.order.map(i => indexed[i]),
                 checked: !!saved.checked,
-                selectedIdx: null
+                selectedIdx: null,
+                firstCheckHits: saved.firstCheckHits != null ? saved.firstCheckHits : null,
+                firstCheckTotal: saved.firstCheckTotal != null ? saved.firstCheckTotal : null,
+                checks: Number(saved.checks) || 0
               };
             }
           } else if (saved.type === 'match' && blk.type === 'game_match' && Array.isArray(blk.pairs)) {
@@ -1625,9 +1701,93 @@
 
     let activePopoverAnchor = null;
 
+    // ---- POPOVER DE INFORMACIÓN ⓘ AL TOQUE / CLIC (DESCRIPCIONES SIN RUIDO VISUAL) ----
+    let infoPopover = document.getElementById('rk-info-popover');
+    if (!infoPopover) {
+      infoPopover = document.createElement('div');
+      infoPopover.id = 'rk-info-popover';
+      infoPopover.className = 'rk-info-popover hidden';
+      document.body.appendChild(infoPopover);
+    }
+    let activeInfoAnchor = null;
+
+    function hideInfoPopover() {
+      infoPopover.classList.add('hidden');
+      if (activeInfoAnchor) {
+        activeInfoAnchor.classList.remove('is-open');
+        activeInfoAnchor.setAttribute('aria-expanded', 'false');
+        activeInfoAnchor = null;
+      }
+    }
+
+    function renderInfoRichText(text) {
+      if (!text) return '';
+      const plainTokens = String(text).replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, rawKey, rawLabel) => {
+        const key = rawKey.trim();
+        const entry = glossary && glossary[key];
+        const label = rawLabel ? rawLabel.trim() : (entry ? (entry.short || entry.term || key) : key);
+        return `**${label}**`;
+      });
+      return escHtml(plainTokens)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\s\n](?:[^*\n]*[^*\s\n])?)\*(?!\*)/g, '$1<em>$2</em>')
+        .replace(/`([^`\n]+)`/g, '<code class="rk-inline-code">$1</code>')
+        .replace(/\n/g, '<br />');
+    }
+
+    function renderInfoTipBtn(text, ariaLabel) {
+      const clean = String(text || '').trim();
+      if (!clean) return '';
+      return `<button type="button" class="rk-info-btn" data-info-tip="${escHtml(clean)}" aria-label="${escHtml(ariaLabel || 'Ver explicación del bloque')}" aria-expanded="false" title="Toca para ver la guía">i</button>`;
+    }
+
+    function showInfoPopover(tipText, anchorEl) {
+      if (!tipText || !anchorEl) return;
+      if (activeInfoAnchor === anchorEl && !infoPopover.classList.contains('hidden')) {
+        hideInfoPopover();
+        return;
+      }
+      popover.classList.add('hidden');
+      activePopoverAnchor = null;
+      if (activeInfoAnchor && activeInfoAnchor !== anchorEl) {
+        activeInfoAnchor.classList.remove('is-open');
+        activeInfoAnchor.setAttribute('aria-expanded', 'false');
+      }
+      activeInfoAnchor = anchorEl;
+      anchorEl.classList.add('is-open');
+      anchorEl.setAttribute('aria-expanded', 'true');
+
+      infoPopover.innerHTML = `
+        <div class="row-between" style="gap:8px;align-items:flex-start;margin-bottom:4px;">
+          <span class="text-xs" style="font-weight:850;color:var(--c-active-dark);">ⓘ Guía del bloque</span>
+          <button type="button" class="btn btn-sm" id="rk-close-info-pop" style="min-height:24px;padding:1px 7px;font-size:11px;">✕</button>
+        </div>
+        <div>${renderInfoRichText(tipText)}</div>
+      `;
+      infoPopover.classList.remove('hidden');
+
+      const rect = anchorEl.getBoundingClientRect();
+      const popW = Math.min(360, window.innerWidth - 24);
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+      let top = rect.bottom + 8;
+      infoPopover.style.left = `${left}px`;
+      infoPopover.style.top = `${top}px`;
+
+      const popRect = infoPopover.getBoundingClientRect();
+      if (popRect.bottom > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - popRect.height - 8);
+        infoPopover.style.top = `${top}px`;
+      }
+
+      const closeBtn = document.getElementById('rk-close-info-pop');
+      if (closeBtn) closeBtn.onclick = hideInfoPopover;
+    }
+
     function hidePopover() {
       popover.classList.add('hidden');
       activePopoverAnchor = null;
+      hideInfoPopover();
     }
 
     function positionPopover(anchorEl) {
@@ -1912,20 +2072,34 @@
     }
 
     document.addEventListener('click', (e) => {
+      const infoBtn = e.target.closest('.rk-info-btn');
+      if (infoBtn) {
+        e.stopPropagation();
+        showInfoPopover(infoBtn.getAttribute('data-info-tip'), infoBtn);
+        return;
+      }
       const termBtn = e.target.closest('.gloss-term');
       if (termBtn) {
         e.stopPropagation();
         if (isExamLocked()) return;
+        hideInfoPopover();
         showPopover(termBtn.getAttribute('data-term'), termBtn, false);
         return;
       }
-      if (!e.target.closest('#rk-gloss-popover')) hidePopover();
+      if (!e.target.closest('#rk-gloss-popover')) {
+        popover.classList.add('hidden');
+        activePopoverAnchor = null;
+      }
+      if (!e.target.closest('#rk-info-popover')) {
+        hideInfoPopover();
+      }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const popOpen = !popover.classList.contains('hidden');
+        const infoOpen = !infoPopover.classList.contains('hidden');
         const modalOpen = Boolean(session.glossModalOpen);
-        if (popOpen || modalOpen) {
+        if (popOpen || infoOpen || modalOpen) {
           hidePopover();
           if (modalOpen) closeGlossaryModal();
           return;
@@ -2082,11 +2256,10 @@
       const card = document.createElement('div');
       card.className = 'card stack-md';
       card.innerHTML = `
-        <div class="row-between" style="gap:10px;align-items:flex-start;">
-          <div>
-            <span class="kicker k-active">Consolidación de Vocabulario • Antes del Examen</span>
+        <div class="row-between" style="gap:10px;align-items:center;">
+          <div class="rk-title-row">
             <h2>Glosario y Siglas del Módulo (${items.length})</h2>
-            <p class="text-sm muted" style="margin:4px 0 0 0;">Repasa las siglas y conceptos clave con sus analogías. Marca <strong>★ Me cuesta</strong> en los que necesites memorizar para sumarlos a <strong>Repaso de Hoy (SRS)</strong> y a tu exportación <strong>Anki</strong>.</p>
+            ${renderInfoTipBtn('Repasa las siglas y conceptos clave con sus analogías. Marca **★ Me cuesta** en los que necesites memorizar para sumarlos a **Repaso de Hoy (SRS)** y a tu exportación **Anki**.', 'Guía del glosario')}
           </div>
           <span class="pill pill-concept">${siglasCnt} siglas • ${termCnt} términos</span>
         </div>
@@ -2188,12 +2361,12 @@
         `;
       }).join('');
 
+      const anchorTip = sec.physioAnchorsIntro || (sec.type === 'physio_anchors' ? sec.intro : '') || 'Repaso relámpago: conecta la regla normal que ya dominaste con lo que se altera en esta lección. Toca cualquier chip **Lxxx ↗** para abrir la base en otra pestaña.';
       card.innerHTML = `
-        <div class="row-between" style="gap:8px;align-items:flex-start;">
-          <div>
-            <span class="kicker k-intuition">${escHtml(sec.physioAnchorsKicker || sec.kicker || 'Anclaje Fisiológico • Normal → Alterado')}</span>
-            <h2>${renderRichText(sec.physioAnchorsTitle || (sec.type === 'physio_anchors' ? sec.title : '') || 'Base fisiológica necesaria antes de lo clínico', glossary)}</h2>
-            <p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.physioAnchorsIntro || (sec.type === 'physio_anchors' ? sec.intro : '') || 'Repaso relámpago: conecta la regla normal que ya dominaste con lo que se altera en esta lección. Toca cualquier chip **Lxxx ↗** para abrir la base en otra pestaña.', glossary)}</p>
+        <div class="row-between" style="gap:8px;align-items:center;">
+          <div class="rk-title-row">
+            <h2>${renderRichText(sec.physioAnchorsTitle || (sec.type === 'physio_anchors' ? sec.title : '') || 'Base fisiológica necesaria (Normal → Alterado)', glossary)}</h2>
+            ${renderInfoTipBtn(anchorTip, 'Guía del anclaje fisiológico')}
           </div>
           <span class="pill ${readCount === anchors.length ? 'pill-intuition' : 'pill-neutral'}" data-anchor-pill>Base activa: ${readCount}/${anchors.length}</span>
         </div>
@@ -2294,13 +2467,14 @@
         ? `<span class="pill ${readCount === bridges.length ? 'pill-intuition' : 'pill-neutral'}" data-trans-pill>Entendidos: ${readCount}/${bridges.length}</span>`
         : '';
 
+      const transTipParts = [];
+      if (sec.intro) transTipParts.push(sec.intro);
+      if (hasGlossary) transTipParts.push('Toca cualquier palabra subrayada en violeta para abrir su ficha rápida en el **Glosario al toque** sin perder el hilo.');
       mainCard.innerHTML = `
-        <div class="row-between" style="gap:8px;align-items:flex-start;">
-          <div>
-            <span class="kicker k-active">${escHtml(sec.kicker || 'Capa de Transición • De lo cotidiano a lo técnico')}</span>
+        <div class="row-between" style="gap:8px;align-items:center;">
+          <div class="rk-title-row">
             <h2>${renderRichText(sec.title || 'Puente guiado al vocabulario del módulo', glossary)}</h2>
-            ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
-            ${hasGlossary ? `<p class="text-xs muted" style="margin:6px 0 0 0;">💡 Toca cualquier palabra subrayada en violeta para abrir su ficha rápida en el <strong>Glosario al toque</strong> sin perder el hilo.</p>` : ''}
+            ${renderInfoTipBtn(transTipParts.join('\n'), 'Guía de transición')}
           </div>
           ${readPillHtml}
         </div>
@@ -2353,10 +2527,7 @@
         checkCard.className = 'card stack-md';
         checkCard.innerHTML = `
           <div class="row-between">
-            <div>
-              <span class="kicker k-active">Micro-check de transición</span>
-              <h3>${escHtml(sec.quickCheckTitle || 'Comprueba que conectaste los términos antes de entrar al detalle')}</h3>
-            </div>
+            <h3>${escHtml(sec.quickCheckTitle || 'Micro-check de transición: comprueba que conectaste los términos')}</h3>
             <span class="pill pill-active">${qs.length} ${qs.length === 1 ? 'pregunta' : 'preguntas'}</span>
           </div>
           <div id="rk-trans-qs" class="stack-md"></div>
@@ -2473,10 +2644,9 @@
 
       card.innerHTML = `
         <div class="card stack-md">
-          <div>
-            <span class="kicker k-intuition">Capa 0 • Entiende la base desde cero</span>
+          <div class="rk-title-row">
             <h2>${escHtml(sec.title || 'Antes de los tecnicismos: el mapa mental')}</h2>
-            ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
+            ${renderInfoTipBtn(sec.intro, 'Guía de Capa 0')}
           </div>
           <div class="stack-md">${analogiesHtml}</div>
         </div>
@@ -2488,10 +2658,7 @@
         filterBox.className = 'card stack-md';
         filterBox.innerHTML = `
           <div class="row-between">
-            <div>
-              <span class="kicker k-active">Filtro de comprensión rápida</span>
-              <h3>Comprueba en 1 minuto si la base quedó clara</h3>
-            </div>
+            <h3>Filtro rápido: comprueba en 1 minuto si la base quedó clara</h3>
             <span class="pill pill-active">${qs.length} preguntas relámpago</span>
           </div>
           <div id="rk-capa0-qs" class="stack-md"></div>
@@ -2665,13 +2832,16 @@
         ? `<span class="pill ${readCount === items.length ? 'pill-intuition' : 'pill-neutral'}" data-read-pill>Leídos: ${readCount}/${items.length}</span>`
         : '';
 
+      const conTipParts = [];
+      if (sec.intro) conTipParts.push(sec.intro);
+      if (hasGlossary && /puente/i.test(String(sec.kicker || ''))) {
+        conTipParts.push('Toca cualquier palabra subrayada en violeta para abrir el **Glosario al toque** y marcar **★ Me cuesta** si quieres repasarla después.');
+      }
       card.innerHTML = `
-        <div class="row-between" style="gap:8px;align-items:flex-start;">
-          <div>
-            <span class="kicker k-concept">${escHtml(sec.kicker || 'Estructura y Fundamentos')}</span>
+        <div class="row-between" style="gap:8px;align-items:center;">
+          <div class="rk-title-row">
             <h2>${renderRichText(sec.title, glossary)}</h2>
-            ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
-            ${hasGlossary && /puente/i.test(String(sec.kicker || '')) ? `<p class="text-xs muted" style="margin:6px 0 0 0;">💡 Toca cualquier palabra subrayada en violeta para abrir el <strong>Glosario al toque</strong> (y marcar <strong>★ Me cuesta</strong> si quieres repasarla después).</p>` : ''}
+            ${renderInfoTipBtn(conTipParts.join('\n'), 'Guía del subtema')}
           </div>
           ${readPillHtml}
         </div>
@@ -2723,13 +2893,28 @@
     }
 
     function renderCustomWidget(sec, container) {
+      const rawKicker = String(sec.kicker || '').trim();
+      const rawTitle = String(sec.title || '').trim();
+      const kickerTail = rawKicker.includes('•') ? rawKicker.split('•').slice(1).join('•').trim() : '';
+      const isActionTitle = /^(?:interpreta|simula|explora|visualiza|prueba|observa|compara|practica|calcula)\b/i.test(rawTitle);
+      const useKickerTailAsHeading = Boolean(
+        kickerTail &&
+        kickerTail.length >= 10 &&
+        !/^\d+\s/.test(kickerTail) &&
+        isActionTitle
+      );
+      const mainHeading = useKickerTailAsHeading ? kickerTail : (rawTitle || kickerTail || 'Recurso interactivo');
+      const tipParts = [];
+      if (useKickerTailAsHeading && rawTitle) tipParts.push(rawTitle);
+      else if (!useKickerTailAsHeading && kickerTail && !rawTitle.toLowerCase().includes(kickerTail.toLowerCase())) tipParts.push(`**Contenido:** ${kickerTail}`);
+      if (sec.intro) tipParts.push(sec.intro);
+
       const card = document.createElement('div');
       card.className = 'card stack-md';
       card.innerHTML = `
-        <div>
-          <span class="kicker k-active">${escHtml(sec.kicker || 'Recurso Interactivo del Tema')}</span>
-          <h2>${escHtml(sec.title)}</h2>
-          ${sec.intro ? `<p class="text-sm muted" style="margin:6px 0 0 0;">${renderRichText(sec.intro, glossary)}</p>` : ''}
+        <div class="rk-title-row">
+          <h2>${escHtml(mainHeading)}</h2>
+          ${renderInfoTipBtn(tipParts.join('\n'), 'Guía del recurso interactivo')}
         </div>
         <div class="rk-widget-mount"></div>
       `;
@@ -2771,10 +2956,9 @@
       card.className = 'card stack-md';
       card.innerHTML = `
         <div class="row-between">
-          <div>
-            <span class="kicker k-active">Micro-juego • Constructor de Secuencia</span>
+          <div class="rk-title-row">
             <h3>${escHtml(sec.title)}</h3>
-            <p class="text-xs muted" style="margin:4px 0 0 0;">Toca un paso y luego toca la posición destino para moverlo directo, arrastra desde <strong>☰</strong> o ajusta con ↑ ↓.</p>
+            ${renderInfoTipBtn('Toca un paso y luego toca la posición destino para moverlo directo, arrastra desde **☰** o ajusta con ↑ ↓.', 'Cómo ordenar la secuencia')}
           </div>
           <span class="pill pill-active">${gs.items.length} pasos</span>
         </div>
@@ -2896,6 +3080,12 @@
       });
       card.querySelector('#seq-check').onclick = () => {
         userInteractedLocally = true;
+        const curHits = gs.items.filter((it, idx) => it.correctIdx === idx).length;
+        if (gs.firstCheckHits == null) {
+          gs.firstCheckHits = curHits;
+          gs.firstCheckTotal = gs.items.length;
+        }
+        gs.checks = (gs.checks || 0) + 1;
         gs.checked = true;
         gs.selectedIdx = null;
         persistProgress();
@@ -2937,10 +3127,9 @@
       card.className = 'card stack-md';
       card.innerHTML = `
         <div class="row-between">
-          <div>
-            <span class="kicker k-active">Micro-juego • Emparejamiento Relámpago</span>
+          <div class="rk-title-row">
             <h3>${escHtml(sec.title)}</h3>
-            <p class="text-xs muted" style="margin:4px 0 0 0;">Toca un elemento de cualquiera de las dos columnas y luego su pareja correspondiente en la opuesta.</p>
+            ${renderInfoTipBtn('Toca un elemento de cualquiera de las dos columnas y luego su pareja correspondiente en la opuesta.', 'Cómo emparejar')}
           </div>
           <span class="pill ${done ? 'pill-intuition' : 'pill-active'}">${gs.paired.length}/${total} parejas • ${gs.errors} errores</span>
         </div>
@@ -3045,9 +3234,9 @@
       card.className = 'card stack-md';
       card.innerHTML = `
         <div class="row-between">
-          <div>
-            <span class="kicker k-active">Micro-juego • Detector de Trampas (V / F)</span>
+          <div class="rk-title-row">
             <h3>${escHtml(sec.title)}</h3>
+            ${renderInfoTipBtn('Indica si cada afirmación es **Verdadera** o **Falsa** para detectar trampas frecuentes antes del examen.', 'Cómo jugar V/F')}
           </div>
           <span class="pill ${answered === items.length ? 'pill-intuition' : 'pill-active'}">${hits}/${items.length} aciertos</span>
         </div>
@@ -3145,11 +3334,10 @@
         }).join('');
 
         card.innerHTML = `
-          <div class="row-between" style="gap:10px;align-items:flex-start;">
-            <div>
-              <span class="kicker ${isChallenge ? 'k-metric' : 'k-intuition'}">Reglas Clave y Distractores de Examen</span>
+          <div class="row-between" style="gap:10px;align-items:center;">
+            <div class="rk-title-row">
               <h2>${escHtml(sec.title || 'Reglas clave y distractores frecuentes')}</h2>
-              <p class="text-xs muted" style="margin:4px 0 0 0;">${subtitle}</p>
+              ${renderInfoTipBtn(subtitle, 'Cómo usar este bloque')}
             </div>
             <div class="row" style="gap:6px;flex-shrink:0;">
               <button type="button" class="btn btn-sm ${!isChallenge ? 'btn-success' : ''}" data-trap-mode="anchor" aria-pressed="${!isChallenge ? 'true' : 'false'}">✓ Verdad ancla</button>
@@ -3240,10 +3428,10 @@
         : '';
 
       card.innerHTML = `
-        <div class="row-between" style="gap:10px;align-items:flex-start;">
-          <div>
-            <span class="kicker k-active">Evaluación Estándar Nivel B • Aleatorización en vivo</span>
+        <div class="row-between" style="gap:10px;align-items:center;">
+          <div class="rk-title-row">
             <h2>Examen del Módulo (${qs.length} preguntas)</h2>
+            ${renderInfoTipBtn('Evaluación Nivel B con aleatorización en vivo (Fisher-Yates). Usa **? No lo sé** cuando dudes para registrarlo aparte sin adivinar.', 'Información del examen')}
           </div>
           <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end;">
             <button type="button" class="btn btn-sm ${session.examMode === 'practica' ? 'btn-active' : ''}" id="mode-practica" ${session.examSubmitted ? 'disabled' : ''}>Modo Práctica (con pista)</button>
@@ -3614,10 +3802,9 @@
       fcCard.className = 'card stack-md';
       fcCard.innerHTML = `
         <div class="row-between">
-          <div>
-            <span class="kicker k-concept">Puente con Anki • Texto Plano</span>
-            <h2>Flashcards de Alto Rendimiento (${fcs.length} tarjetas)</h2>
-            <p class="text-xs muted" style="margin:4px 0 0 0;">Formato exacto <code>Front;Back</code> listo para importar a Anki (también se programan automáticamente en "Repaso de Hoy" del Hub).</p>
+          <div class="rk-title-row">
+            <h2>Flashcards para Anki (${fcs.length} tarjetas)</h2>
+            ${renderInfoTipBtn('Formato exacto `Front;Back` listo para importar a Anki. También se programan automáticamente en **Repaso de Hoy** del Portal.', 'Formato de flashcards')}
           </div>
           <button type="button" class="btn btn-primary" id="btn-copy-anki">Copiar Front;Back</button>
         </div>
@@ -3638,10 +3825,9 @@
         const glossTabIdx = tabs.findIndex(t => t.type === 'glossary');
         glossAnkiCard.innerHTML = `
           <div class="row-between" style="gap:10px;">
-            <div>
-              <span class="kicker k-metric">Glosario Personalizado • ★ Me cuesta</span>
-              <h2>Siglas y Términos Marcados (${starredList.length})</h2>
-              <p class="text-xs muted" style="margin:4px 0 0 0;">Solo los términos que marcaste con <strong>★ Me cuesta</strong> en esta lección (ya sincronizados en <strong>Repaso de Hoy</strong>).</p>
+            <div class="rk-title-row">
+              <h2>Glosario marcado ★ Me cuesta (${starredList.length})</h2>
+              ${renderInfoTipBtn('Solo los términos que marcaste con **★ Me cuesta** en esta lección (ya sincronizados en **Repaso de Hoy**).', 'Glosario marcado')}
             </div>
             <div class="row" style="gap:6px;">
               ${glossTabIdx >= 0 ? `<button type="button" class="btn btn-sm" id="btn-go-gloss-tab">Editar ★ en Glosario</button>` : ''}
@@ -3670,10 +3856,9 @@
       const fbCard = document.createElement('div');
       fbCard.className = 'card stack-md';
       fbCard.innerHTML = `
-        <div>
-          <span class="kicker k-active">Ciclo de Iteración Diaria</span>
+        <div class="rk-title-row">
           <h2>Reporte de Feedback Post-Estudio</h2>
-          <p class="text-xs muted" style="margin:4px 0 0 0;">Marca 3 clics rápidos y copia el reporte para pegarlo en el chat y ajustar la siguiente micro-app.</p>
+          ${renderInfoTipBtn('Marca 3 clics rápidos y copia el reporte para pegarlo en el chat; incluye automáticamente tu desempeño en Capa 0, micro-juegos (Secuencia, Emparejar y V/F) y Examen Nivel B.', 'Cómo usar el reporte')}
         </div>
 
         <div class="grid-3">
@@ -3719,11 +3904,77 @@
         const missedBlock = missedList.length
           ? missedList.map(m => `  - ${m}`).join('\n')
           : '  - Ninguna registrada en esta sesión';
+        const gameLines = [];
+        const allBlocks = [];
+        (lesson.sections || []).forEach(s => {
+          if (!s) return;
+          if (s.type === 'composite') (s.blocks || []).forEach(b => allBlocks.push(b));
+          else allBlocks.push(s);
+        });
+        allBlocks.forEach(blk => {
+          if (!blk) return;
+          const bTitle = stripRichTokens(blk.title || blk.id || '', glossary);
+          const shortT = bTitle.length > 58 ? `${bTitle.slice(0, 58).trim()}...` : bTitle;
+          if (blk.type === 'transition') {
+            const qList = blk.quickCheck || blk.filterQuestions || [];
+            if (qList.length) {
+              const ts = session.transitionState[blk._key || blk.id || 'transition'];
+              if (ts && ts.submitted && Array.isArray(ts.order)) {
+                const hits = ts.order.filter((q, idx) => {
+                  const chosen = q.shuffledOptions[ts.answers[idx]];
+                  return chosen && chosen.isCorrect;
+                }).length;
+                gameLines.push(`  - [Micro-check Transición]: ${hits}/${ts.order.length}`);
+              } else {
+                gameLines.push(`  - [Micro-check Transición]: No completado`);
+              }
+            }
+          } else if (blk.type === 'game_sequence') {
+            const gs = session.gameStates[blk._key];
+            const total = Array.isArray(blk.steps) ? blk.steps.length : 0;
+            if (!gs || (!gs.checked && gs.firstCheckHits == null)) {
+              gameLines.push(`  - [Secuencia] ${shortT}: No comprobado`);
+            } else {
+              const curHits = Array.isArray(gs.items) ? gs.items.filter((it, idx) => it.correctIdx === idx).length : 0;
+              const firstTxt = gs.firstCheckHits != null ? `1.er intento ${gs.firstCheckHits}/${gs.firstCheckTotal || total} · ` : '';
+              const chkTxt = gs.checks ? ` (${gs.checks} ${gs.checks === 1 ? 'intento' : 'intentos'})` : '';
+              gameLines.push(`  - [Secuencia] ${shortT}: ${firstTxt}actual ${curHits}/${total}${chkTxt}`);
+            }
+          } else if (blk.type === 'game_match') {
+            const gs = session.gameStates[blk._key];
+            const total = Array.isArray(blk.pairs) ? blk.pairs.length : 0;
+            if (!gs || (gs.paired.length === 0 && (gs.errors || 0) === 0)) {
+              gameLines.push(`  - [Emparejar] ${shortT}: Sin iniciar`);
+            } else {
+              gameLines.push(`  - [Emparejar] ${shortT}: ${gs.paired.length}/${total} parejas · ${gs.errors || 0} ${(gs.errors || 0) === 1 ? 'error' : 'errores'}`);
+            }
+          } else if (blk.type === 'game_vf') {
+            const gs = session.gameStates[blk._key];
+            const items = Array.isArray(blk.items) ? blk.items : [];
+            const answered = gs && gs.answers ? Object.keys(gs.answers).length : 0;
+            if (answered === 0) {
+              gameLines.push(`  - [V/F] ${shortT}: Sin responder`);
+            } else {
+              const hits = items.filter((it, i) => gs.answers[i] === it.isTrue).length;
+              gameLines.push(`  - [V/F] ${shortT}: ${hits}/${items.length} aciertos (${answered}/${items.length} resp.)`);
+              items.forEach((it, i) => {
+                if (gs.answers[i] !== undefined && gs.answers[i] !== it.isTrue) {
+                  const stClean = stripRichTokens(it.statement, glossary);
+                  const stShort = stClean.length > 88 ? `${stClean.slice(0, 88).trim()}...` : stClean;
+                  gameLines.push(`    * Fallo #${i + 1} (era ${it.isTrue ? 'V' : 'F'}): ${stShort}`);
+                }
+              });
+            }
+          }
+        });
+        const gamesBlock = gameLines.length ? gameLines.join('\n') : '  - Sin micro-juegos en este módulo';
+
         const report = [
           `REPORTE POST-ESTUDIO — ${lesson.id} (${lesson.blockId} • ${lesson.title})`,
           `- Tiempo activo acumulado en la lección: ${liveTotalMin} min`,
           `- Filtro Capa 0: ${stLesson.capa0Score || 'No completado'}`,
           `- Examen Nivel B: ${session.examResult ? `${session.examResult.hits}/${session.examResult.total} (${session.examResult.pct}%)` : (stLesson.bestPct != null ? `Mejor histórico ${stLesson.bestPct}%` : 'Pendiente')}`,
+          `- Desempeño en micro-juegos:\n${gamesBlock}`,
           `- Claridad desde cero: ${session.fbClarity ? session.fbClarity + '/5' : 'Sin marcar'}`,
           `- Densidad/Dificultad: ${session.fbDifficulty || 'Sin marcar'}`,
           `- Utilidad de micro-juegos: ${session.fbGames || 'Sin marcar'}`,
